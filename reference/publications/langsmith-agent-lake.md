@@ -25,8 +25,8 @@ Demonstrated, per the vendor: a production trace store and the features above, a
 ## Key takeaways
 
 - **Volumes (vendor-reported, no exact figures):** traces "from billions of agent runs per month"; one customer (Clay) sends "hundreds of millions of events per day"; Engine "has analyzed more than 60 million production traces".
-- **The one benchmark:** on "a subset of IssueBench", LangChain's internal benchmark for detecting and grouping issues in traces, a Kimi K3 model fine-tuned with SmithTune on trajectories from one of Engine's agents scored 96, base Kimi K3 90, GPT-5.6 Sol 87. The subset size, task count, scoring rule, number of runs and variance are not given. The measured object is *trace triage quality*, not the improvement of any agent's task outcome.
-- **No performance, cost or before/after outcome numbers** for any customer agent improved by Engine fixes or SmithTune. Decision models are called "affordable" with no price; LLM-as-a-judge evaluation is called "expensive", and low-cost online evaluation "an active area of research".
+- **The one benchmark in the November announcement:** on "a subset of IssueBench", LangChain's internal benchmark for detecting and grouping issues in traces, a Kimi K3 model fine-tuned with SmithTune on trajectories from one of Engine's agents scored 96, base Kimi K3 90, GPT-5.6 Sol 87. The subset size, task count, scoring rule, number of runs and variance are not given. The measured object is *trace triage quality*, not the improvement of any agent's task outcome.
+- **What is measured and what is not.** The fine-tuned triage model's IssueBench score is a measured outcome for trace triage, and the August update reports relative fix-quality gains on public benchmarks; what is absent is a matched before/after comparison of any downstream agent's task outcomes, cost or regressions after Engine fixes or SmithTune fine-tuning. Decision models are called "affordable" with no price; LLM-as-a-judge evaluation is called "expensive", and low-cost online evaluation "an active area of research".
 - **Nothing about compilers, kernels or performance optimization.** Code appears only as coding agents scored by merged pull requests and as Engine's proposed fixes.
 
 ## Why it matters for this survey
@@ -39,7 +39,7 @@ Placement: same category as [DeepSeek Harness](deepseek-harness.md) and [SKILL.s
 
 ## Limits / caveats
 
-- Vendor blog; the only quantitative result is an internal benchmark subset with no protocol, and it measures trace triage, not agent improvement.
+- Vendor blog; the November announcement's only quantitative result is an internal benchmark subset with no protocol, measuring trace triage, and the August fix-quality figures are relative gains without absolute numbers; neither is a downstream-agent before/after comparison.
 - No evidence that Engine's fixes or SmithTune's fine-tunes improve the agents they target, under any matched comparison, or how often proposed fixes are rejected or regress.
 - Pre-review eval checks built from observed failures are development-set results for those examples; whether a sealed, workload-family-independent partition exists is not specified, so neither contamination nor independence can be asserted.
 - Hosted platform apart from the SmithTune CLI; the Engine and SmithTune primaries were read by ChatGPT, not re-read by Claude; the SmithDB post was not read.
