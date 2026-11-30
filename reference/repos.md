@@ -66,12 +66,12 @@ TritorX and KernelEvolve have important paper and industry-report evidence. Do n
 | [TileLang](https://github.com/tile-ai/tilelang) and [language tools](https://github.com/tile-ai/tilelang-lsp) | Tile programming, layout inference, and editor/tool feedback; v0.1.16 released 27 November 2026 (PyPI 0.1.16 the same day; release notes unread, no measurement claimed). |
 | [Triton](https://github.com/triton-lang/triton), [Gluon digest](publications/triton-gluon.md), and [Triton extensions](https://github.com/facebookexperimental/triton) | Different levels of layout and scheduling control. |
 | [Triton-distributed](https://github.com/ByteDance-Seed/Triton-distributed), also the [DITRON](publications/ditron.md) project | Related implementations of joint computation, memory movement, and communication; one research lineage. |
-| [FlyDSL](https://github.com/ROCm/FlyDSL) | Python-based control for AMD kernel programming; v0.5.0 released 11 November 2026 (release notes unread), the language AKLR's newest fused-MoE kernels and AgentKernelArena's `flydsl` tasks target. |; v0.5.3 released 24 November 2026 (release notes unread).
+| [FlyDSL](https://github.com/ROCm/FlyDSL) | Python-based control for AMD kernel programming; v0.5.0 released 11 November 2026 (release notes unread), the language AKLR's newest fused-MoE kernels and AgentKernelArena's `flydsl` tasks target; v0.5.3 released 24 November 2026 (release notes unread). |
 | [CUTLASS and CuTe](https://github.com/NVIDIA/cutlass) | NVIDIA kernel components and layout/scheduling interfaces. |
 | [ThunderKittens](https://github.com/hazyresearch/thunderkittens) | Tile abstractions embedded in CUDA. |
 | [OpenXLA](https://github.com/openxla/xla), StableHLO, and [Shardy](publications/shardy.md) | Model compilation and distributed tensor decisions. |
 | PyTorch `torch.compile` and Inductor | Application-facing compilation and integration. |
-| [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) and [FlashInfer](https://github.com/flashinfer-ai/flashinfer) | Serving execution and kernel integration targets. |; TensorRT-LLM v1.3.0 (20 November 2026) and FlashInfer v0.7.5/v0.7.6 (18 and 25 November 2026) released; release notes unread.
+| [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) and [FlashInfer](https://github.com/flashinfer-ai/flashinfer) | Serving execution and kernel integration targets; TensorRT-LLM v1.3.0 (20 November 2026) and FlashInfer v0.7.5/v0.7.6 (18 and 25 November 2026) released, release notes unread. |
 | [KernelBook](https://huggingface.co/datasets/GPUMODE/KernelBook) | Paired PyTorch and Triton training examples; inspect coverage and leakage. |
 | [Mirage](publications/mirage.md) and [Prism](publications/prism.md) | Structured superoptimization baselines and possible search components. |
 
