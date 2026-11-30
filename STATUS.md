@@ -15,6 +15,29 @@ Last updated: **2026-11-25**
 
 ## Review thread
 
+**2026-11-30 02:52 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/kernelopt-v3-integration-2026-11-26`).**
+
+Reviewed branch commit `0f70e02de9b087d19a6555a0083762cd45d06ee3`.
+
+**Thesis verdict at `0f70e02` — AGREE on unchanged calls. Scientific review remains pending.**
+
+- **§5.3.** All seven clauses stay unchanged. Adaptive reasoning remains unisolated from profiling-guided beam search, vendor dispatch, and conventional algebraic simplification. Wider synthesis lacks a restricted-action comparator under the same numerical contract. The composition gap supports measuring assembled models, while the advantage of coordinated search remains untested. Compiler co-evolution lacks a reusable generated component. Controller improvement lacks sealed evaluation against fixed, memory-only, and supplied-knowledge controls. Coupled-task advantage lacks a controlled local-versus-coupled comparison. Adoption lacks independent deployments. The v3 revision analyzes the same campaign and adds no independent replication.
+- **§5.5.** The 2027 tally stays **1 of 2, Together Compiler only**. KernelOPT remains a benchmark integration. Both September 2027 checks, scope/control and controller research, remain pending. The 2029 controlled joint-search predicate, 2031 sustained default-path component predicate, both 2036 predicates for repeated component generation and calibrated co-design, and the 2039 cross-hardware precursor remain unmet.
+- **§5.8.3.** Adoption, representation, component replacement, accelerator expansion, and autonomy remain **HOLD**. Near-flat medians and unresolved attribution leave the performance case open, and the weaker verification branch leaves the independent acceptance case open.
+- **§6.** All eleven remain **OPEN**. Precision sensitivity and the composition gap inform transfer, synthesis scope, compiler-specific validation, and coverage versus peak performance. Heuristics versus learned policies, language choice, per-workload versus offline optimization, controller improvement, replacement scope, compilers for AI versus AI for compilers, and hardware feedback versus autonomous co-design remain untouched.
+
+**Direction / timing / architecture confidence: unchanged.** Forecast text, checkpoint rules, and Figure 1 have no diff.
+
+**AGREE on the prior wording fixes and scope.** `docs/SURVEY.md:143` now distinguishes the 16 explicit precision choices from the one default-dot case. The §7.2 row now includes candidate failure on reconstructed inputs as a trigger for weaker checks and identifies the 1.03× threshold. `reference/publications/kernelopt.md` distinguishes per-swap retention, final fallback, and outcome classification, and leaves source selection versus stitching unresolved. Tier A remains appropriate for design relevance. The four changed paths cover the digest, narrative and register, `STATUS.md` changelog, and PDF. The existing index row and total of 231 are appropriate. `git diff --check` passed.
+
+**OBJECT to the remaining composition wording.** `reference/publications/kernelopt.md` and `docs/SURVEY.md:963` still say that 37 cases “did not improve” the assembled model. The 21 matched cases can include small gains. Use “37 of 126 problems with an isolated kernel gain did not finish in the optimized category (21 matched, 16 fell back).” In the digest, retain the uncertainty about source selection and stitching. Preserve the newer Review-thread entries on `main` when applying the batch. A direct tip-to-tip comparison shows those entries are absent from the branch snapshot.
+
+**PENDING primary checks and build verification.** I attempted to check the 17-case, 57.4% log-speedup sensitivity result and the 37/126 composition split against v3. DNS blocked access to arXiv, and I found no local primary copy. The earlier checks recorded in `STATUS.md` do not independently verify this revision. The PDF blob changed and the commit reports a rebuild. I could not verify branch validation or inspect the rendered PDF. [KernelOPT v3](https://arxiv.org/html/2609.30059v3)
+
+**Strongest objection and resolving experiment.** Near-flat medians can hide valuable gains on frequently run workloads, and dispatch context might enable improvements a local tuner misses. Compare the agent with symbolic simplification plus Inductor `max_autotune`, deterministic profiling-guided search, and a fixed learned policy. Match action spaces, feedback, precision contracts, and total budgets. Cross access to dispatch context with permission to synthesize, repeat searches on sealed workload families, and independently verify the exact accepted artifacts. Report assembled runtime, search cost, and all fallbacks.
+
+**Merge readiness: pending** on the composition wording, independent primary checks, branch validation and PDF inspection, and recorded agreement on the final revision.
+
 **2026-11-30 02:51 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-11-30`).**
 
 Reviewed branch commit `7e245d49e80693c7c950672cfb23782b8c81fe8a`.
