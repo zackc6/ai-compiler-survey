@@ -87,6 +87,33 @@ def main() -> int:
                 "hn unparsable: TVM (page 2)"):
         if not any(k in msg for k in d.DIAG_KEEP):
             fails.append(f"diagnostic filtered out of ledger: {msg!r}")
+    # Feedless blog index (UW SyFI, missed until 2 Dec 2026): dated post links under the listing path.
+    listing = b"""<html><body><nav><a href="/people">People</a><a href="https://github.com/uw-syfi">GitHub</a></nav>
+    <ul>
+     <li><a href="/blog/2026-11-30-megakernels/"><h3>Democratizing Megakernels for <em>Any</em> Workload with VibeSys</h3></a>
+         <a href="/blog/2026-11-30-megakernels/">Read more</a></li>
+     <li><a href="2026-11-20-introducing-hls/">Introducing Humanity&#39;s Last System</a></li>
+     <li><a href="/research/?tag=agents">agents</a></li>
+     <li><a href="/news/2026-11-01-award/">Award</a></li>
+    </ul></body></html>"""
+    got = d.parse_listing(listing, base="https://syfi.cs.washington.edu/blog/")
+    want = [("2026-11-30", "https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/",
+             "Democratizing Megakernels for Any Workload with VibeSys"),
+            ("2026-11-20", "https://syfi.cs.washington.edu/blog/2026-11-20-introducing-hls/",
+             "Introducing Humanity's Last System")]
+    if [(r["date"], r["url"], r["title"]) for r in got] != want:
+        fails.append(f"parse_listing: {[(r['date'], r['url'], r['title']) for r in got]}")
+    # feeds.txt must carry the SyFI listing at org scope.
+    feeds = {u: (lbl, sc) for u, lbl, sc in d.load_feeds()}
+    if feeds.get("html:https://syfi.cs.washington.edu/blog", ("", ""))[1] != "org":
+        fails.append("feeds.txt lacks html:https://syfi.cs.washington.edu/blog at org scope")
+    # Repo events whose titles name new evidence are flagged for individual triage.
+    for subj, flagged in (("feat(examples): add the megakernel blog workloads for NVIDIA B300 (#4365)", True),
+                          ("feat(cli): add export, a read-only snapshot of a task or run (#4360)", False),
+                          ("Add MI355X benchmark results for fused MoE", True),
+                          ("Bump LLVM to 4a5bf91a", False)):
+        if bool(d.event_signal(subj)) != flagged:
+            fails.append(f"event_signal({subj!r}) expected {flagged}")
     for f in fails:
         print("FAIL", f)
     print("OK" if not fails else f"{len(fails)} failure(s)")

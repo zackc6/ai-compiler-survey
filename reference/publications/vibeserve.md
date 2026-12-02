@@ -36,3 +36,5 @@ Evidence for **§5.8 T6** (serving oracles/benchmarks as admit gates) and **T10*
 
 - Research harness; not a commercial default-path A/B SKU
 - Correctness delegated to user checkers — whole-program/GPU-race contracts still missing
+
+**Same family (added 2 December 2026).** The lab's later VibeSys work, agent-built serving engines on MI300A (8 October 2026) and Trainium2 (4 November) and single-launch megakernels on B300, MI350X and Trainium2 (30 November), is digested in [VibeSys](vibesys.md). These are one evidence family with this paper, not independent confirmations.

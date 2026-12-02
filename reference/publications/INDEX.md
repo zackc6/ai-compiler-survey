@@ -211,6 +211,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | GPU kernels & inference compilers | Stanford University · Carnegie Mellon University · RadixArk | arXiv | [PTXBench: Benchmarking and Adapting LLMs for GPU Kernel Optimization with Architecture-specific PTX](ptxbench.md) ★ contrary case | [source](https://arxiv.org/abs/2608.17379) |
 | 2026 | paper | GPU kernels & inference compilers | Alibaba Group · HKUST · USTC | arXiv | [D2K-Bench: Can LLM Agents Turn Expert Designs into Efficient GPU Kernels?](d2k-bench.md) ★ design vs implementation gap | [source](https://arxiv.org/abs/2610.03226) |
 | 2026 | code | GPU kernels & inference compilers | Xingyu Dang (independent; affiliation not stated) | GitHub · author site | [A Megakernel per Model (megakernel-zoo): model-specific decode megakernel engines written by coding agents](megakernel-zoo.md) ★ oracle design; whole-model agent-written engines | [source](https://github.com/dangxingyu/megakernel-zoo) |
+| 2026 | company | GPU kernels & inference compilers | University of Washington (SyFI Lab) | UW SyFI blog · GitHub | [VibeSys (UW SyFI): agent-built megakernels and serving engines against the strongest non-agent baselines](vibesys.md) ★ per-chip best non-agent baseline, three vendors | [source](https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/) |
 | 2026 | paper | GPU kernels & inference compilers | UC San Diego (co-author affiliations unverified) | ICML 2026 · PMLR | [TritonGym: A Benchmark for Agentic LLM Workflows in Triton GPU Code Generation](tritongym.md) | [source](https://proceedings.mlr.press/v306/guan26d.html) |
 | 2026 | paper | GPU kernels & inference compilers | Peking University · Fudan University · Simon Fraser University (others unverified) | ICML 2026 · PMLR | [KernelBand: Steering LLM-based Kernel Optimization via Hardware-Aware Multi-Armed Bandits](kernelband.md) | [source](https://proceedings.mlr.press/v306/ran26b.html) |
 | 2026 | paper | Agentic & RL compilers | Pennsylvania State University | arXiv | [Verified Learning for Compiler Optimization: An LLM-Guided Architecture with Formal Control](verified-learning-lazification.md) | [source](https://arxiv.org/abs/2609.27214) |
@@ -248,7 +249,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 
-**Total:** 235 digests
+**Total:** 236 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 

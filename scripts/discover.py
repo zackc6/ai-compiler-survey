@@ -39,6 +39,7 @@ import email.utils
 import json
 import math
 import os
+import html
 import re
 import sys
 import time
@@ -1330,10 +1331,11 @@ def indexed_repo_event_candidates(idx: dict, since: dt.date, *, max_repos: int =
             if not sha or (date and date < since.isoformat()):
                 continue
             subject = (data.get("message") or "").split("\n", 1)[0]
+            flag = event_signal(subject)
             out.append({"channel": "repoevent", "id": f"{repo}@{sha}",
                         "title": f"{repo}: {subject}"[:160], "date": date,
                         "url": event.get("html_url") or f"https://github.com/{repo}/commit/{sha}",
-                        "why": f"indexed-repo COMMIT event {sha[:12]}; {provenance}; "
+                        "why": f"{flag}indexed-repo COMMIT event {sha[:12]}; {provenance}; "
                                f"observed in sweep {dt.date.today()}; "
                                "inspect changed files, tests and design impact"})
         # A tag may mark an already-existing commit; commit enumeration alone misses
@@ -1426,6 +1428,22 @@ HN_MAX_PAGES, HN_MIN_POINTS = 3, None
 GH_MAX_PAGES, GH_MIN_STARS_NEW, GH_MIN_STARS_ACTIVE = 3, 5, 25
 
 
+EVENT_SIGNAL = ["blog", "paper", "benchmark", "bench ", "results", "workload", "speedup", "evaluation",
+                "megakernel", "experiment", "artifact", "reproduc", "leaderboard", "release notes", "case study"]
+
+
+def event_signal(subject: str) -> str:
+    """Marker for an indexed-repository commit whose title points at new evidence.
+
+    The 30 Nov sweep bulk-IGNORED four uw-syfi/vibesys commits ("add the megakernel blog
+    workloads for NVIDIA B300 / AMD MI350X / AWS Trainium2", 28 Nov) under a family-level
+    reason, two days before the blog post they announced. A flagged row must be decided on its
+    own title; the ledger header says so."""
+    low = subject.lower()
+    hits = [k.strip() for k in EVENT_SIGNAL if k in low]
+    return f"**EVIDENCE SIGNAL ({', '.join(hits[:3])}): decide individually**; " if hits else ""
+
+
 def _theme_hit(text: str, scope: str) -> list[str]:
     low = text.lower()
     core = [k for k in CORE if k in low]
@@ -1494,6 +1512,40 @@ def parse_feed(data: bytes, base: str = "") -> list[dict]:
     return items
 
 
+_LISTING_LINK = re.compile(r'<a\b[^>]*href=["\']([^"\'#?]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
+_SLUG_DATE = re.compile(r"(\d{4})[-/](\d{2})[-/](\d{2})")
+
+
+def parse_listing(data: bytes, base: str) -> list[dict]:
+    """Posts from a blog index page that publishes no RSS/Atom feed (maintainer, 2 Dec 2026).
+
+    The UW SyFI blog (VibeServe/VibeSys family) has no feed, so its posts never reached the
+    blogs channel. A listing entry is a link under the listing URL's path whose path carries a
+    date (`/blog/2026-11-30-megakernels/`, `/2026/11/30/slug`). The anchor text is the title;
+    tags inside it are stripped; duplicate links keep the longest text.
+    """
+    text = data.decode("utf-8", "replace")
+    base_path = urllib.parse.urlparse(base).path.rstrip("/")
+    best: dict[str, dict] = {}
+    for href, inner in _LISTING_LINK.findall(text):
+        url = urllib.parse.urljoin(base if base.endswith("/") else base + "/", href.strip())
+        path = urllib.parse.urlparse(url).path
+        if base_path and not path.startswith(base_path + "/"):
+            continue
+        m = _SLUG_DATE.search(path[len(base_path):])
+        if not m:
+            continue
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip()
+        title = html.unescape(title)
+        if not title:
+            continue
+        date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+        url = url.rstrip("/") + "/"
+        if url not in best or len(title) > len(best[url]["title"]):
+            best[url] = {"title": title, "url": url, "date": date, "summary": ""}
+    return sorted(best.values(), key=lambda r: r["date"], reverse=True)
+
+
 def load_feeds() -> list[tuple[str, str, str]]:
     if not FEEDS.exists():
         return []
@@ -1521,18 +1573,23 @@ def hn_numeric_filters(since_epoch: int, min_points: int | None = None) -> str:
 def blog_candidates(since: dt.date) -> list[dict]:
     out = []
     for url, label, scope in load_feeds():
+        listing = url.startswith("html:")
+        if listing:
+            url = url[len("html:"):]
         data = get(url, timeout=25, retries=1)
         if not data:
             DIAG.append(f"feed failed: {label} {url}")
             continue
-        items = parse_feed(data, base=url)
+        items = parse_listing(data, base=url) if listing else parse_feed(data, base=url)
         if not items:
             DIAG.append(f"feed empty or unparsable: {label} {url}")
             continue
         for it in items:
             if it["date"] and dt.date.fromisoformat(it["date"]) < since:
                 continue
-            hits = _theme_hit(it["title"] + " " + it["summary"], scope)
+            # scope "org": a blog of an organization whose work is already indexed. Keep every
+            # post; the organization, not the vocabulary, is the signal (AGENTS.md discovery rule 3).
+            hits = ["indexed org"] if scope == "org" else _theme_hit(it["title"] + " " + it["summary"], scope)
             if not hits:
                 continue
             out.append({"channel": "blog", "id": it["url"], "title": f"{label}: {it['title']}"[:160],
@@ -2055,7 +2112,8 @@ def main() -> int:
              "Triage source rows as INCLUDE (digest it), EXCLUDE (reason), or PENDING "
              "(what is missing). For indexed-repo events use UPDATE-DIGEST, "
              "NOTE-IN-REPOS or IGNORE with a reason. Mark every Decision cell "
-             "on the batch branch; blank means the sweep is unfinished.", ""]
+             "on the batch branch; blank means the sweep is unfinished. A row marked EVIDENCE SIGNAL "
+             "must be decided on its own title, never by a family-level rule.", ""]
     for ch in ("refs", "repoevent", "blog", "github", "pypi", "arxiv", "venue", "cites"):
         rows = by.get(ch, [])
         if not rows:
