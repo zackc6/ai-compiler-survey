@@ -85,6 +85,26 @@ CONTROLLER = [
 ]
 
 
+# Wider than CONTROLLER: used only to mark rows, not to admit them. Harness² ("Recursive Agent
+# Harnessing for an Open World", Google Research) reached the 29 Nov ledger through the cites
+# channel and the 30 Nov sweep excluded it with a bulk title-level rule, contradicting the
+# 25 Nov controller rule in the survey skill (maintainer-reported miss, 3 Dec 2026).
+CONTROLLER_MARK = CONTROLLER + [
+    "harness", "skill evol", "skill optimi", "self-evolution", "recursive", "gödel", "godel",
+    "meta-agent", "agent evolution", "co-evolv", "experience", "procedural memory", "episodic memory",
+]
+
+
+def controller_lane_mark(row: dict) -> str:
+    """Prefix for a source row the controller rule governs: EXCLUDE needs a named §4.6 reason."""
+    if row.get("channel") == "repoevent":
+        return ""
+    low = (row.get("title") or "").lower()
+    hits = [k for k in CONTROLLER_MARK if k in low]
+    return (f"**CONTROLLER LANE ({', '.join(hits[:2])}): no bulk or title-level EXCLUDE; name the §4.6 row "
+            "it bears on no part of**; ") if hits else ""
+
+
 def controller_hit(text: str) -> list[str]:
     low = text.lower()
     return [k for k in CONTROLLER if k in low]
@@ -931,6 +951,9 @@ KNOWN_POSITIVES = [
     ("Harness-Delta Attribution: Dissecting Gains from Harness Evolution", "cites"),
     ("The Winner's Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules", "cites"),
     ("Reflections on Trusting Trust, Revisited: Contaminating Self-Modifying AI Coding Agents with Poisoned Benchmarks", "cites"),
+    # 3 December 2026: Harness² (Google Research) reached the 29 Nov ledger through cites (it cites
+    # ADAS) and was lost in triage, not in discovery; kept here so every ledger reports it.
+    ("Harness^2: Recursive Agent Harnessing for an Open World", "cites"),
 ]
 
 
@@ -2113,7 +2136,9 @@ def main() -> int:
              "(what is missing). For indexed-repo events use UPDATE-DIGEST, "
              "NOTE-IN-REPOS or IGNORE with a reason. Mark every Decision cell "
              "on the batch branch; blank means the sweep is unfinished. A row marked EVIDENCE SIGNAL "
-             "must be decided on its own title, never by a family-level rule.", ""]
+             "must be decided on its own title, never by a family-level rule. A row marked CONTROLLER LANE "
+             "is governed by the survey skill's controller rule (25 Nov 2026): EXCLUDE only with a reason that "
+             "names why it bears on no §4.6 row; a bulk or title-level EXCLUDE is a triage error.", ""]
     for ch in ("refs", "repoevent", "blog", "github", "pypi", "arxiv", "venue", "cites"):
         rows = by.get(ch, [])
         if not rows:
@@ -2148,7 +2173,7 @@ def main() -> int:
             lines += ["| Date | Candidate | Why it surfaced | Decision |", "|---|---|---|---|"]
             for c in sorted(grp, key=lambda r: (r["date"], r["title"], r["url"]), reverse=True):
                 t = c["title"].replace("|", "/")
-                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {c['why']} | |")
+                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {controller_lane_mark(c)}{c['why']} | |")
             lines.append("")
     per = {}
     for c in cands:

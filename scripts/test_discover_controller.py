@@ -118,6 +118,15 @@ class ControllerLaneAdmission(unittest.TestCase):
         self.assertTrue(any(t.startswith("Harness-Delta Attribution") for t in titles))
         self.assertTrue(any(t.startswith("The Winner's Curse") for t in titles))
 
+    def test_controller_lane_mark_forbids_bulk_exclusion(self):
+        # Harness² miss, 3 Dec 2026: cites/arxiv rows naming a controller mechanism are marked;
+        # compiler-only titles and repo events are not.
+        self.assertTrue(d.controller_lane_mark({"channel": "cites", "title": "Harness^2: Recursive Agent Harnessing for an Open World"}))
+        self.assertTrue(d.controller_lane_mark({"channel": "arxiv", "title": "When Self-Evolution Backfires: Pre-Commit Gating"}))
+        self.assertFalse(d.controller_lane_mark({"channel": "venue", "title": "Symbolic Basic Block Profiling for Machine Learning Kernels"}))
+        self.assertFalse(d.controller_lane_mark({"channel": "repoevent", "title": "harness: bump version"}))
+        self.assertTrue(any(t.startswith("Harness^2") for t, _ in d.KNOWN_POSITIVES))
+
 
 if __name__ == "__main__":
     unittest.main()

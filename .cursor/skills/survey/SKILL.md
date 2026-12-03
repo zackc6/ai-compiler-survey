@@ -86,7 +86,7 @@ For agent skills, distinguish vendor optimization packs, the Agent Skills packag
 - **Tier B** if it is a new controller mechanism with a held-out evaluation (harness editing at runtime, harness-versus-weights choice, editable improvement procedure).
 - **Tier C** for taxonomies, surveys and environments of recursive self-improvement, and for production loops outside compilers.
 - **EXCLUDE** only with a named reason why it bears on no §4.6 row, for example training-recipe automation with no controller change.
-An EXCLUDE that contradicts an indexed digest of the same family (for example excluding a Meta-Harness successor while Meta-Harness is indexed) is a triage error. The 2026-11-08 and 2026-11-15 ledgers excluded *The Last AI Built by Humans* this way.
+An EXCLUDE that contradicts an indexed digest of the same family (for example excluding a Meta-Harness successor while Meta-Harness is indexed) is a triage error. A bulk or title-level EXCLUDE of controller-lane rows is also a triage error, whatever the ledger's size; the 30 November sweep excluded 437 cites rows that way, including Harness² (Google Research), and `scripts/validate_survey.py` now rejects such cells. If a ledger is too large to read, mark rows PENDING with the §4.6 row named; never EXCLUDE them unread. The 2026-11-08 and 2026-11-15 ledgers excluded *The Last AI Built by Humans* this way.
 
 Include hardware research when executable workloads, representations, simulation, or compiler feedback connect it to co-design. Keep general chip-design automation outside the main survey unless that connection is demonstrated.
 

@@ -58,8 +58,20 @@ def validate_narrative_and_links(errors: list[str]) -> None:
                 errors.append(f"{path.relative_to(ROOT)}: missing survey anchor {fragment}")
 
 
+def validate_ledgers(errors: list[str]) -> None:
+    """A bulk title-level EXCLUDE in a discovery ledger is a triage error (Harness² miss, 3 Dec 2026).
+
+    The survey skill's controller rule (25 Nov 2026) allows EXCLUDE on a controller-lane lead only
+    with a reason naming why it bears on no §4.6 row."""
+    for path in sorted((ROOT / "reference" / "discovery").glob("20*.md")):
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if line.startswith("| 20") and "| **EXCLUDE (title-level)**" in line:
+                errors.append(f"{path.relative_to(ROOT)}:{n}: bulk title-level EXCLUDE; decide the row under the controller rule")
+
+
 def main() -> int:
     errors: list[str] = []
+    validate_ledgers(errors)
     warnings: list[str] = []
     validate_narrative_and_links(errors)
 
