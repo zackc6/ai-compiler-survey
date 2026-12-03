@@ -8,7 +8,7 @@
 | **Type** | paper |
 | **Group** | Classic DL compilers |
 | **Link** | [Primary source](https://proceedings.mlsys.org/paper_files/paper/2026/hash/2093ed77c549eda95bd6f7212b735b43-Abstract-Conference.html) · [camera-ready PDF (first author's site)](https://nachocano.github.io/papers/catwild-camera-ready.pdf) · [Google Research listing](https://research.google/pubs/catwild-compiler-autotuning-for-tpu-workloads-in-the-wild/) |
-| **Evidence tier** | A: the non-agentic, production-scale baseline that any agentic compiler optimizer must beat; it fixes the gain (5–15% graph-level, 10–25% subgraph-level over XLA defaults), the budget (12 TPU-hours per day for thousands of graphs), the return (8:1 to 30:1 savings-to-cost) and the operational constraints (numerical validation, configuration staleness, opt-outs) of conventional search over compiler flags and tile sizes |
+| **Evidence tier** | A: the non-agentic, production-scale baseline that any agentic compiler optimizer must beat; it fixes the gain (5–15% graph-level, 10–25% subgraph-level over XLA defaults), the budget (12 hours allocated daily for thousands of graphs; unit and realized coverage unstated), the return (8:1 to 30:1 savings-to-cost, Google's own accounting) and the operational constraints (numerical validation, configuration staleness, opt-outs) of conventional search over compiler flags and tile sizes |
 | **Version / reviewed** | MLSys 2026 proceedings version; camera-ready PDF text reviewed by Claude 30 November 2026 (the proceedings page exposes no PDF link, and no arXiv or OpenReview version was found); figure values read from the text only, not from the charts; slides and poster on the first author's site not reviewed |
 
 ## Key contributions
