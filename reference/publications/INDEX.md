@@ -238,6 +238,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2023/25 | paper | Controller improvement | UC Berkeley · Letta | arXiv | [MemGPT: Towards LLMs as Operating Systems (with Sleep-time Compute)](memgpt.md) | [source](https://arxiv.org/abs/2310.08560) |
 | 2025 | paper | Controller improvement | Zep AI | arXiv | [Zep: A Temporal Knowledge Graph Architecture for Agent Memory](zep.md) | [source](https://arxiv.org/abs/2501.13956) |
 | 2026 | paper | Controller improvement | Amazon · New York University | arXiv | [Harness-Delta Attribution: Dissecting Gains from Harness Evolution](harness-delta-attribution.md) ★ controller counterevidence | [source](https://arxiv.org/abs/2610.22466) |
+| 2026 | paper | Controller improvement | Google Research | arXiv · GitHub | [Harness²: Recursive Agent Harnessing for an Open World](harness2.md) | [source](https://arxiv.org/abs/2610.14224) |
 | 2026 | paper | Controller improvement | Meta · Microsoft | arXiv | [The Winner's Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules](winners-curse-self-improvement.md) ★ controller counterevidence | [source](https://arxiv.org/abs/2610.09239) |
 | 2026 | paper | Controller improvement | Xing Zhang et al. (affiliations not listed) | arXiv | [Who Grades the Grader? Co-Evolving Evaluation Metrics and Skills for Self-Improving LLM Agents](who-grades-the-grader.md) | [source](https://arxiv.org/abs/2607.12790) |
 | 2026 | paper | Controller improvement | Independent · UC Berkeley · Purdue · Stanford | arXiv | [Harness Evolution Hits a Ceiling: When Weight Training Should Begin](harness-evolution-ceiling.md) | [source](https://arxiv.org/abs/2610.11655) |
@@ -246,7 +247,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 
-**Total:** 233 digests
+**Total:** 234 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
