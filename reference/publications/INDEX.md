@@ -184,6 +184,8 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2014 | paper | Classic DL compilers | MIT CSAIL | ACM PACT 2014 | [OpenTuner: An Extensible Framework for Program Autotuning](opentuner-pact14.md) | [source](https://commit.csail.mit.edu/papers/2014/ansel-pact14-opentuner.pdf) |
 | 2019 | paper | Classic DL compilers | Facebook AI Research · UC Berkeley · MIT CSAIL · Adobe · Google · Stanford University | ACM SIGGRAPH 2019 | [Learning to Optimize Halide with Tree Search and Random Programs](halide-autoscheduler-siggraph19.md) | [source](https://halide-lang.org/papers/halide_autoscheduler_2019.pdf) |
 | 2019 | paper | Classic DL compilers | Stanford University | ACM SOSP 2019 | [TASO: Optimizing Deep Learning Computation with Automatic Generation of Graph Substitutions](taso-sosp19.md) | [source](https://people.eecs.berkeley.edu/~matei/papers/2019/sosp_taso.pdf) |
+| 2005 | paper | Classic DL compilers | IBM Austin Research Laboratory · Massachusetts Institute of Technology | Proceedings of the IEEE 93(2) | [The Design and Implementation of FFTW3](fftw3-ieee05.md) | [source](https://www.fftw.org/~fftw/fftw-paper-ieee.pdf) |
+| 2005 | paper | Classic DL compilers | Carnegie Mellon University · Drexel University · University of Illinois Urbana-Champaign · STMicroelectronics | Proceedings of the IEEE 93(2) | [SPIRAL: Code Generation for DSP Transforms](spiral-ieee05.md) | [source](https://www.cs.cmu.edu/~mmv/papers/05SpiralIEEE.pdf) |
 | 2025 | paper | Structured and distributed compilation | ByteDance Seed · Tsinghua University · Peking University · Shanghai Jiao Tong University · Zhejiang University | arXiv | [Triton-distributed: Programming Overlapping Kernels on Distributed AI Systems with the Triton Compiler](triton-distributed.md) | [source](https://arxiv.org/abs/2504.19442v3) |
 | 2026 | code | Structured and distributed compilation | OpenXLA (GSPMD and PartIR teams) | OpenXLA documentation | [Shardy: A Tensor Partitioning System](shardy.md) | [source](https://openxla.org/shardy/overview) |
 
@@ -237,6 +239,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2023/25 | paper | Controller improvement | UC Berkeley · Letta | arXiv | [MemGPT: Towards LLMs as Operating Systems (with Sleep-time Compute)](memgpt.md) | [source](https://arxiv.org/abs/2310.08560) |
 | 2025 | paper | Controller improvement | Zep AI | arXiv | [Zep: A Temporal Knowledge Graph Architecture for Agent Memory](zep.md) | [source](https://arxiv.org/abs/2501.13956) |
 | 2026 | paper | Controller improvement | Amazon · New York University | arXiv | [Harness-Delta Attribution: Dissecting Gains from Harness Evolution](harness-delta-attribution.md) ★ controller counterevidence | [source](https://arxiv.org/abs/2610.22466) |
+| 2026 | paper | Controller improvement | Google Research | arXiv · GitHub | [Harness²: Recursive Agent Harnessing for an Open World](harness2.md) | [source](https://arxiv.org/abs/2610.14224) |
 | 2026 | paper | Controller improvement | Meta · Microsoft | arXiv | [The Winner's Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules](winners-curse-self-improvement.md) ★ controller counterevidence | [source](https://arxiv.org/abs/2610.09239) |
 | 2026 | paper | Controller improvement | Xing Zhang et al. (affiliations not listed) | arXiv | [Who Grades the Grader? Co-Evolving Evaluation Metrics and Skills for Self-Improving LLM Agents](who-grades-the-grader.md) | [source](https://arxiv.org/abs/2607.12790) |
 | 2026 | paper | Controller improvement | Independent · UC Berkeley · Purdue · Stanford | arXiv | [Harness Evolution Hits a Ceiling: When Weight Training Should Begin](harness-evolution-ceiling.md) | [source](https://arxiv.org/abs/2610.11655) |
@@ -245,7 +248,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 
-**Total:** 232 digests
+**Total:** 235 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
