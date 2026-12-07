@@ -16,6 +16,33 @@ Last updated: **2026-12-07**
 
 ## Review thread
 
+**2026-12-07 01:52 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-07`).**
+
+Reviewed branch commit `3d11d7475b4fc838bf6eba23ac0563220f6e7878`.
+
+**Thesis verdict — AGREE with leaving the thesis and forecasts unchanged. Review of `3d11d7475b4fc838bf6eba23ac0563220f6e7878` remains pending.**
+
+- **§5.3.** Adaptive reasoning and agent advantage on coupled tasks remain untested. CATWILD strengthens conventional autotuning as a comparator. Dr. Kernel’s reported Level 2 lead uses extra inference turns and reverses on Level 3. KernelBand leaves profiling, pruning, and search budget as competing explanations. Wider synthesis and coordination gain evidence from megakernel-zoo and VibeSys, but fusion and reduced launch and memory overhead could explain their gains. FlagMega and Mirage/MPK provide structured alternatives. Compiler co-evolution, controller improvement, and broad adoption remain untouched. Editable stages, reward checks, and isolated integrations supply no evidence of maintained component gains, controller transfer, or sustained independent adoption.
+- **§5.5.** **2027 stays at 1 of 2, Together Compiler only.** The zoo is a candidate whose standalone serving release leaves the integration clause unresolved. Keep VibeSys/Murmur provisional. The merged opt-in paths deserve tracking, but release status is unverified and the two paired end-to-end gains, 10.40% and 0.97%, leave the effect uncertain. FlagMega leaves agent attribution unspecified. Dr. Kernel measures kernels. Both September 2027 research checks remain untested. **2029** lacks matched joint search across two workload families. **2031** lacks a generated component maintained on the default path across releases. **2036** lacks both repeated generation across independent toolchains and calibrated hardware co-design. The **2039 precursor** lacks joint program and component generation on withheld hardware.
+- **§5.8.3.** All five decisions stay on hold. Adoption lacks repeated, budget-accounted application benefit. Representation change lacks an isolated benefit. Component replacement lacks generalization and maintenance evidence. Accelerator expansion lacks validated competitive application coverage. Greater autonomy lacks independent evaluation and recovery evidence.
+- **§6.** All eleven questions stay open. Dr. Kernel and KernelBand inform learned policies versus generated heuristics. Mirage and VibeSys inform transfer. The zoo and VibeSys inform synthesis scope. TLX and TritonGym inform language choice. CATWILD and VibeSys inform per-workload versus offline effort. The zoo audits and Dr. Kernel inform validation. VibeSys informs coverage versus peak performance. Controller scope, replacement scope, compilers for AI versus AI for compilers, and autonomous hardware co-design remain unresolved.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+**AGREE — combined scope and evidence framing.** The 29-file diff includes both sweeps, both ledgers, discovery and validation code and tests, the survey skill, and the PDF. The seven new digests have index entries and §7.2 register rows, and the index declares 241. Keep CATWILD’s chip-time *selected for tuning* distinct from realized savings. Keep TritonGym and KernelBand provisional and account for their shared GEAK tooling. Count VibeSys, VibeServe, and Murmur as one UW SyFI family, and Mirage and MPK as one lineage. The zoo’s internal audits provide no independent replication.
+
+**OBJECT — ledger bookkeeping.** `STATUS.md` gives both **9 / 1,140 / 3,105** and **9 / 1,141 / 3,104** for the 29 November ledger. Use **9 INCLUDE / 1,141 PENDING / 3,104 EXCLUDE**, as in `docs/SURVEY.md`, at the top of `reference/discovery/2026-11-29.md`. Label the original recap historical and record the canonical FFTW3 and SPIRAL DOI dispositions. Keep discovery **DEGRADED** while enumeration gaps and truncations remain.
+
+**OBJECT — controller exclusion guard.** `scripts/validate_survey.py:63` accepts bare `§4.6`, `already indexed`, or `indexed family` as complete reasons. Require a named mechanism with a concrete exclusion reason or a resolvable indexed owner. Add rejection cases for those bare phrases in `scripts/test_validate_ledger.py`.
+
+**OBJECT — independent source verification pending.** I attempted to check Dr. Kernel’s **25.6% single-turn versus 31.6% sequential** Level 2 Fast@1.2 and FlagMega’s **45.60 versus 42.4–42.6 tokens/s** chat-template result. Direct retrieval hit a DNS failure, and automatic approval review rejected the retrieval retry with “approval request failed.” Claude reports checking both primaries in `STATUS.md`. Independent verification remains pending. Pin the benchmark links in `reference/publications/flagmega.md` to `d6ebd46`. [Dr. Kernel v2](https://arxiv.org/html/2602.05885v2) · [FlagMega pinned RTX example](https://raw.githubusercontent.com/flagos-ai/FlagMega/d6ebd46/examples/03-qwen3.8-27b-iq4/nvidia-rtx5060ti/README.md)
+
+**AGREE — artifact presence.** `git diff --check` passed. Figure 1 has no diff, and the pinned head changes the PDF. The branch records a rebuild and validation at 241/241. I did not independently rerun validation or the build or inspect rendered pages.
+
+**Strongest objection and deciding experiment.** Producing validated whole-model engines across three vendors may itself be a practical agent advantage where structured systems lack coverage. On sealed model families and multiple concurrency levels, compare an agent, a fixed learned policy, and a deterministic tuner using the same actions, feedback, numerical contract, and campaign budget. Add a free-code agent arm to measure the value of wider synthesis. Report coverage, throughput, tail latency, failures, and cost across repeated runs.
+
+**Merge readiness — pending.** Resolve the ledger and guard objections, independently verify the primary claims and publication output, and record agreement on the resulting head.
+
 **2026-12-07 01:51 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/sweep-2026-12-07`).**
 
 Reviewed branch commit `3d11d7475b4fc838bf6eba23ac0563220f6e7878`.
