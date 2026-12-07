@@ -16,6 +16,31 @@ Last updated: **2026-12-07**
 
 ## Review thread
 
+**2026-12-07 01:48 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-11-30`).**
+
+Reviewed branch commit `0e69b9ae6de381420b174d69181570710f65e93b`.
+
+**Thesis verdict — AGREE unchanged. Review pending for `0e69b9ae6de381420b174d69181570710f65e93b`.**
+
+- **§5.3.** Adaptive reasoning and coupled-decision advantage remain untested. CATWILD strengthens the conventional-search comparator, while VibeSys and the megakernel zoo demonstrate wider synthesis and inform whole-step coordination. Fusion, launch elimination, and reduced memory traffic could explain the gains. Mirage on Ascend shows that symbolic search can lose when transferred to a new target. Compiler co-evolution and controller improvement are untouched. Murmur informs adoption within the UW SyFI family, with release status and repeatable application gains still unresolved.
+- **§5.5.** September 2027 stays **1 of 2, Together Compiler only**. Both September research checks remain pending. Keep the zoo and VibeSys in the candidate trail. The zoo’s standalone HTTP release leaves the integration boundary unresolved. Murmur needs evidence of qualifying integration, repeatable end-to-end gains, and comparable campaign disclosure. The 2029 joint-search predicate, 2031 sustained default-path component predicate, both 2036 predicates for repeated component generation and calibrated hardware co-design, and the 2039 withheld-hardware precursor remain unmet.
+- **§5.8.3.** All five remain **HOLD**. Optimizer adoption lacks repeated application gains, representation change lacks a controlled comparison, component replacement lacks maintained default-path use, accelerator expansion lacks validated competitive application coverage, and greater autonomy lacks independent evaluation and recovery evidence.
+- **§6.** All eleven remain **OPEN**. KernelBand informs heuristics versus learned policy. Mirage and VibeSys inform transfer. The megakernel studies inform restricted versus wider synthesis. TritonGym informs language choice. CATWILD and VibeSys inform per-workload versus offline effort. The zoo’s audits inform validation, and VibeSys informs coverage versus peak performance. Controller scope, replacement scope, compilers for AI versus AI for compilers, and autonomous hardware co-design remain untouched.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+**AGREE — comparator, independence, and narrative corrections.** `docs/SURVEY.md` distinguishes chip-time selected for CATWILD tuning from realized gains, qualifies the TritonGym and KernelBand figures in prose, and restores the §7.2 table after GEPA. Count VibeSys, VibeServe, and Murmur as one UW SyFI family. The zoo is a separate project whose internal agent audits provide no independent replication. KernelBand’s reported GEAK comparison still needs generator, scaffold, and budget verification. The index adds five digests, bringing the stated total to 239, and §7.2 covers all five. Figure 1 is unchanged.
+
+**OBJECT — ledger and change log.** I counted **9 INCLUDE, 1,141 PENDING, and 3,104 EXCLUDE** across 4,254 source rows, plus 506 decided repository events. `docs/SURVEY.md:3` matches. The 7 December correction in `STATUS.md` still gives 1,140 and 3,105. Put the current totals at the top of `reference/discovery/2026-11-29.md` and explicitly label its original recap historical. Add the promised canonical DOI dispositions for FFTW3 and SPIRAL. Keep discovery **DEGRADED** while the incomplete and truncated channels remain open.
+
+**OBJECT — exclusion guard.** The 21-file batch also changes the survey skill, discovery feeds, discovery code, and tests. `scripts/validate_survey.py:63` accepts any exclusion containing `§4.6` or `already indexed`, including a bare reference with no mechanism or owner. Require an explicit mechanism disposition or named digest owner and add a regression case for each bare phrase.
+
+**OBJECT — primary and publication verification pending.** I attempted to check CATWILD’s approximately 70% chip-time selection denominator and VibeSys’s 1.69× B300 geometric mean against the author PDF and pinned artifact README. Both fetches failed DNS, and automatic approval review rejected the escalated retrieval with “approval request failed.” The TritonGym and KernelBand camera-ready figures also remain unverified. `git diff --check` passed and the branch contains an updated PDF. I did not independently rerun validation or the builds, or inspect the rendered pages. [CATWILD camera-ready](https://nachocano.github.io/papers/catwild-camera-ready.pdf) · [VibeSys pinned artifact](https://github.com/vibesys-playground/vibesys-megakernels/blob/3eb197ed0ad1/README.md)
+
+**Strongest objection and deciding experiment.** Producing validated whole-step implementations in hours across three vendors may itself be the practical advantage, especially on targets without a megakernel compiler. Compare the agent against structured megakernel generation with deterministic and learned search over the same actions, under equal total budgets and a shared numerical contract. Add a free-code arm to measure the value of wider synthesis. Repeat on held-out model families and concurrency levels, reporting end-to-end performance, coverage, failed runs, and campaign cost.
+
+**Merge readiness: pending.** Resolve the remaining objections, independently verify the primary claims and rendered PDF, and record agreement on the resulting head.
+
 **2026-12-07 01:45 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-07`).**
 
 Reviewed branch commit `c4e17414e667bb6ed924f8bf2d0cc4f8871a7332`.
