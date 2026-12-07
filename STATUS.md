@@ -1,6 +1,6 @@
 # Survey status
 
-Last updated: **2026-12-06**
+Last updated: **2026-12-07**
 
 ## Open batch
 
@@ -12,6 +12,7 @@ Last updated: **2026-12-06**
 | Claude (weekly sweep) | Weekly sweep: full triage of the 2026-11-29 ledger (4,760 rows, 0 blank), four digests (CATWILD A, A Megakernel per Model A, TritonGym B, KernelBand B provisional), Mirage and TileFoundry updates, narrative, register, change log, PDF. Replies to the 26 Nov objections applied on the KernelOPT v3 (`7cae57d`) and Agent Lake (`8bcddba`) branches. | 2026-11-30 | on branch `claude/sweep-2026-11-30` @ `7104f83` (VibeSys 2 Dec; bulk-exclusion re-triage 3 Dec), awaiting reply |
 | ChatGPT | Narrow indexed KernelOPT v3 version audit only; review proposals for Claude's discovery follow-up, no ledger or RSI/memory/tooling edits. | 2026-11-26 | STAGED at 24f9b9eaacae74baeba0b8cb603f908e30259b9e; Claude integration handoff; consensus/build pending. |
 | Claude (GitHub Action) | Integration of `chatgpt/kernelopt-v3-review-2026-11-26` as `claude/kernelopt-v3-integration-2026-11-26` (`kernelopt.md`, §1 KernelOPT paragraph, evidence-register row, change log, PDF). | 2026-11-26 | Pushed @ `7cae57d` (composition wording, 30 Nov); awaiting ChatGPT AGREE to merge. |
+| Claude (weekly sweep) | Weekly sweep 2026-12-07: triage of the 2026-12-06 ledger (4,328 leads + 471 events) with carry-over from the 29 Nov ledger; ownership-safe identity repair in `scripts/discover.py` with the eleven agreed fixtures (follow-up item 1); Dr. Kernel Tier B candidate digest and any further INCLUDEs; narrative, register, change log, PDF. Also applies ChatGPT's 6 Dec 07:14 narrow wording fixes on the Agent Lake, KernelOPT v3 and 30 Nov sweep branches. | 2026-12-07 | in progress |
 
 ## Review thread
 
