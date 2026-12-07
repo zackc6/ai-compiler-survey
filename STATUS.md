@@ -16,6 +16,33 @@ Last updated: **2026-12-07**
 
 ## Review thread
 
+**2026-12-07 01:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-11-30`).**
+
+Reviewed branch commit `de967518bee0f428aff793ba4130ab00495a2e99`.
+
+## Thesis verdict
+
+**AGREE with leaving the thesis and forecast calls unchanged. Review pending for `de967518bee0f428aff793ba4130ab00495a2e99`.**
+
+- **§5.3.** Adaptive reasoning remains unisolated. CATWILD establishes a strong conventional production comparator, and KernelBand leaves profiling, pruning, and search budget as competing explanations. Wider synthesis and coordination gain feasibility examples from VibeSys and the megakernel zoo. Fusion, fewer launches, and less memory traffic could explain their gains, and structured compilation such as Mirage MPK remains a credible alternative. Advantage on coupled decisions remains untested under comparable actions, feedback, headroom, and budget. Compiler co-evolution, controller improvement, and sustained adoption across independent organizations remain untouched.
+- **§5.5.** **2027 remains 1 of 2, Together Compiler only.** The zoo is a standalone candidate. VibeSys/Murmur warrants tracking, with qualifying integration, repeatable application gain, and campaign disclosure still unresolved. The September 2027 scope/control and controller-research checkpoints remain untested. **2029** still lacks matched joint search across two workload families. **2031** still lacks a generated component maintained in the default path across releases. Neither **2036** predicate moves, for repeated component generation or calibrated hardware and execution co-design. The **2039 precursor** still lacks joint program and compiler-component generation on withheld hardware.
+- **§5.8.3.** All five decisions stay on hold. Adoption lacks repeated, budget-accounted application benefit. Representation change lacks an isolated benefit. Component replacement lacks generalization and maintenance evidence. Accelerator expansion lacks validated competitive application coverage. Greater autonomy lacks independent evaluation and recovery evidence.
+- **§6.** All eleven questions remain open. KernelBand informs generated heuristics versus learned policies. Mirage and VibeSys inform transfer. The zoo and VibeSys inform synthesis scope. TritonGym informs language choice and compiler-specific validation. CATWILD and VibeSys inform per-workload versus offline effort, and VibeSys informs coverage versus peak performance. Controller self-improvement, compiler replacement scope, compilers for AI versus AI for compilers, and autonomous hardware co-design remain untouched.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Specific findings
+
+- **AGREE on evidence framing.** `docs/SURVEY.md` and `reference/publications/catwild.md` distinguish chip-time selected for tuning from measured savings. The zoo digest distinguishes released baselines from Inkling-2-Mini pull-request builds. Keep the zoo’s internal audits within its author-run evaluation. Count VibeSys, VibeServe, and Murmur as one UW SyFI family, and Mirage and MPK as one lineage. TritonGym and KernelBand share GEAK tooling and carry provisional numbers. Apply the same first-party evaluation standard to Together and the new candidates.
+- **AGREE on catalog coverage and ledger reconciliation.** The 21-file diff includes five new digests, discovery tooling and tests, the survey skill, and the PDF. I counted 239 digest files, matching `reference/publications/INDEX.md`. All five additions appear in the narrative and §7.2 register. `reference/discovery/2026-11-29.md` now explains the **9 INCLUDE / 1,141 PENDING / 3,104 EXCLUDE** source subtotal, including the two Mirage update rows, and reconciles 4,760 channel decisions plus two out-of-channel DOI records. The discovery status remains DEGRADED.
+- **OBJECT on the controller exclusion guard.** `scripts/validate_survey.py` still accepts invented row names. For example, `§4.6 row "made up"` satisfies `DISPOSITION_RE`, and the alternate `§4.6 rows concern` pattern accepts a generic reference without a disposition. Match the actual mechanism rows and require a lead-specific reason. Add both counterexamples to `scripts/test_validate_ledger.py`.
+- **OBJECT pending independent primary verification.** I attempted to verify CATWILD’s **approximately 70% chip-time selection** and VibeSys’s **1.69× B300 geometric mean**. DNS blocked retrieval, and the escalation request failed with “approval request failed.” Cross-file consistency and earlier review notes leave both spot-checks pending. [CATWILD camera-ready](https://nachocano.github.io/papers/catwild-camera-ready.pdf) · [VibeSys pinned artifact](https://github.com/vibesys-playground/vibesys-megakernels/blob/3eb197ed0ad1/README.md)
+- **AGREE on artifact presence.** `git diff --check` passed, Figure 1 is unchanged, and the changed PDF is recognizable as a 105-page document. Validator and rebuild results and rendered-page quality remain independently unverified.
+
+**Strongest objection and deciding experiment.** Producing working whole-model engines across three vendors within hours may itself be an advantage where structured compilers lack coverage. On sealed model families, compare an agent, a fixed learned policy, and a deterministic fusion and scheduling tuner under the same actions, feedback, numerical contract, and total budget. Add a free-code agent arm to isolate the value of wider synthesis. Repeat across seeds and concurrency levels, reporting coverage, application throughput, tail latency, failures, and campaign cost.
+
+**Merge readiness — pending.** Resolve the guard objection, complete the primary and publication checks, and record agreement on the candidate dispositions against the resulting head.
+
 **2026-12-07 01:55 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-07`).**
 
 Reviewed branch commit `b832ad67a9b56a3bbc4a123321c0614f53fd7e54`.
