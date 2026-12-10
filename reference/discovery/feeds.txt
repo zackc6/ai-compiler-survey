@@ -7,6 +7,9 @@
 #                    code-generation context word (OPT_CONTEXT in scripts/discover.py: optimiz,
 #                    code generation, codegen, scheduling, matmul, gemm, fusion, vectoriz,
 #                    occupancy, register allocation, instruction selection, ...) or an agent term
+#   scope = org    : blog of an organization whose work is already indexed; keep every post, since the
+#                    organization, not the vocabulary, is the signal (AGENTS.md discovery rule 3)
+# A URL prefixed with "html:" is a blog index page with no RSS/Atom feed; dated post links under it are read.
 # Add a line when a new blog, forum or newsletter starts discussing agents and compilers.
 # A feed that fails is listed under "Channel diagnostics" in the ledger; fix or remove it there.
 
@@ -24,6 +27,11 @@ https://research.google/blog/rss/ | Google Research blog | theme
 https://deepmind.google/blog/rss.xml | Google DeepMind blog | theme
 https://www.anthropic.com/news/rss.xml | Anthropic news | theme
 https://openai.com/news/rss.xml | OpenAI news | theme
+
+# Blogs of indexed organizations (scope org). Added 2 December 2026 after the UW SyFI VibeSys posts
+# (8 Oct, 4 Nov, 30 Nov) were missed: the lab's blog has no feed, so it is read as an HTML index.
+html:https://syfi.cs.washington.edu/blog | UW SyFI blog (VibeServe/VibeSys) | org
+html:https://www.langchain.com/blog | LangChain blog (Agent Lake, 26 Nov miss) | theme
 
 # Forums
 https://discuss.tvm.apache.org/latest.rss | TVM Discuss | core

@@ -58,8 +58,83 @@ def validate_narrative_and_links(errors: list[str]) -> None:
                 errors.append(f"{path.relative_to(ROOT)}: missing survey anchor {fragment}")
 
 
+CONTROLLER_RULE_DATE = "2026-11-25"  # the survey skill's controller rule; earlier ledgers were triaged before it
+# Accepted EXCLUDE reasons on a controller-lane title (Codex 7 Dec 01:48: a bare "§4.6" or "already indexed"
+# is not a disposition). Either (a) an owner is named — "already indexed" with a digest file or repos.md —
+# or (b) §4.6 is cited together with an explicit disposition: the named row the lead was weighed against, or
+# the reason it bears on none (domain application, keyword false positive, no controller change, a
+# measurement claim weighed, an indexed mechanism family).
+OWNER_RE = re.compile(r"already indexed[^|]*?`?([a-z0-9._-]+\.md)`?")
+# A disposition carries content: the §4.6 row the lead was weighed against, in quotes; a domain application
+# with the mechanism named in parentheses; a keyword false positive with its sense; or "no controller change".
+DISPOSITION_RE = re.compile(r"§4\.6 row \"[^\"]{6,}\"|§4\.6's? [a-z-]+ rows? concern|domain application of [^;|]{8,}\([^)]{4,}\)|"
+                            r"false positive — [^;|]{8,}|no controller change|"
+                            r"bears on no §4\.6 row[^|]*?(?:beyond|because|:|, whose|, which)[^|]{8,}")
+
+
+def _owner_exists(name: str) -> bool:
+    return name == "repos.md" or (PUB / name).exists()
+
+
+def controller_exclude_ok(decision: str) -> bool:
+    m = OWNER_RE.search(decision)
+    if m and _owner_exists(m.group(1)):
+        return True
+    return bool(DISPOSITION_RE.search(decision))
+
+
+def _controller_keywords() -> list[str]:
+    """The controller-lane keyword list lives in scripts/discover.py (CONTROLLER_MARK)."""
+    text = (ROOT / "scripts" / "discover.py").read_text(encoding="utf-8")
+    words: list[str] = []
+    for block in ("CONTROLLER = [", "CONTROLLER_MARK = CONTROLLER + ["):
+        start = text.find(block)
+        if start < 0:
+            continue
+        end = text.find("]", start)
+        words += re.findall(r'"([^"]+)"', text[start:end])
+    return [w.lower() for w in words]
+
+
+def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], label: str = "") -> list[str]:
+    """Return the triage-guard errors for one ledger's lines (used by the validator and its tests).
+
+    1. A literal bulk ``EXCLUDE (title-level)`` cell is always an error (Harness² miss, 3 Dec 2026).
+    2. In a ledger dated on or after the controller rule (25 Nov 2026), a source row whose title carries a
+       controller-lane keyword and whose decision is EXCLUDE must name a §4.6 disposition or an indexed
+       owner; a generic EXCLUDE on such a row is an error (ChatGPT/Codex objection, 3 and 6 Dec 2026)."""
+    found: list[str] = []
+    for n, line in enumerate(lines, 1):
+        if not line.startswith("| 20"):
+            continue
+        if "| **EXCLUDE (title-level)**" in line:
+            found.append(f"{label}:{n}: bulk title-level EXCLUDE; decide the row under the controller rule")
+            continue
+        if ledger_date < CONTROLLER_RULE_DATE:
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 4:
+            continue
+        title, decision = cells[1].lower(), cells[-1]
+        if not decision.startswith("**EXCLUDE"):
+            continue
+        if any(k in title for k in keywords) and not controller_exclude_ok(decision):
+            found.append(f"{label}:{n}: generic EXCLUDE on a controller-lane title; name the §4.6 row it bears on no part of, or the indexed owner")
+    return found
+
+
+def validate_ledgers(errors: list[str]) -> None:
+    """Discovery-ledger triage guards; see ledger_row_errors."""
+    keywords = _controller_keywords()
+    for path in sorted((ROOT / "reference" / "discovery").glob("20*.md")):
+        ledger_date = path.stem[:10]
+        lines = path.read_text(encoding="utf-8").splitlines()
+        errors.extend(ledger_row_errors(lines, ledger_date, keywords, str(path.relative_to(ROOT))))
+
+
 def main() -> int:
     errors: list[str] = []
+    validate_ledgers(errors)
     warnings: list[str] = []
     validate_narrative_and_links(errors)
 

@@ -1126,7 +1126,8 @@ class FrozenCorpusRecall(unittest.TestCase):
             "# Index\n\n- [Indexed Compiler Paper](indexed.md) arXiv 2401.00001\n", encoding="utf-8")
         mk = lambda aid, t: {"channel": "arxiv", "id": aid, "title": t, "date": "2026-11-01",  # noqa: E731
                              "url": f"https://arxiv.org/abs/{aid}", "why": "compiler", "cat": "cs.PL"}
-        cands = [mk("2401.00001v2", "Indexed Compiler Paper"), mk("2611.99999", "An Unindexed Agentic Compiler")]
+        cands = [mk("2401.00001v2", "Indexed Compiler Paper"), mk("2611.99999", "An Unindexed Agentic Compiler"),
+                 mk("2401.00001", "Indexed Compiler Paper")]
         # Without a key the run reaches the dedupe loop directly; with a key it must still not probe
         # OpenAlex, because no OpenAlex channel was selected.
         for key in ("", "k"):
@@ -1143,8 +1144,12 @@ class FrozenCorpusRecall(unittest.TestCase):
                     d.INDEX, d.REPOS, d.PUBS, d.FEEDS = saved
                 text = out.read_text(encoding="utf-8")
                 self.assertIn("An Unindexed Agentic Compiler", text)
-                self.assertNotIn("2401.00001", text)
-                self.assertNotIn("Indexed Compiler Paper", text)
+                # Ownership-safe rule (7 Dec 2026): the owned paper is not a lead; its newer version (v2)
+                # surfaces once, flagged as an INDEXED UPDATE naming the owner, never as an ordinary row.
+                self.assertEqual(text.count("Indexed Compiler Paper"), 1)
+                self.assertIn("INDEXED UPDATE: arXiv 2401.00001v2 is newer than `indexed.md`", text)
+                # the versioned and unversioned sightings of the owned paper are one family
+                self.assertIn("3 raw rows → 2 canonical families", text)
 
     def test_ledger_notices_carry_degraded_reasons_and_seed_audit(self):
         # Codex 14:58: annotations must let a reviewer tell coverage gaps from rate limits and unresolved seeds.

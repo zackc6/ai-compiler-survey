@@ -1,0 +1,11 @@
+# Verified aliases for discovery identity reconciliation (scripts/discover.py, owning_index).
+# One per line: <digest stem> <kind>:<value>, kinds arxiv | doi | gh | url | title.
+# An alias states equivalence between two records of one source; it confers "owned" status only
+# because the named digest exists. Add a line only after reading both records (title and authors).
+# Agreed 6 December 2026 (ChatGPT 05:49, Claude 05:53).
+flashinfer-bench arxiv:2601.00227
+# Dr. Kernel: PMLR v306/liu26fd and arXiv 2602.05885 are one paper (same title, seven authors); both
+# are in dr-kernel.md's Link row since 7 December 2026, so no alias line is needed — kept as the record.
+# Historical comparators digested from author PDFs on 3 December 2026; canonical DOIs owned here.
+fftw3-ieee05 doi:10.1109/jproc.2004.840301
+spiral-ieee05 doi:10.1109/jproc.2004.840306

@@ -39,6 +39,7 @@ import email.utils
 import json
 import math
 import os
+import html
 import re
 import sys
 import time
@@ -82,6 +83,26 @@ CONTROLLER = [
     "agent memory", "memory mechanism", "skill library", "experience replay for agent",
     "agentic system design", "automated design of agent", "improvement loop",
 ]
+
+
+# Wider than CONTROLLER: used only to mark rows, not to admit them. Harness² ("Recursive Agent
+# Harnessing for an Open World", Google Research) reached the 29 Nov ledger through the cites
+# channel and the 30 Nov sweep excluded it with a bulk title-level rule, contradicting the
+# 25 Nov controller rule in the survey skill (maintainer-reported miss, 3 Dec 2026).
+CONTROLLER_MARK = CONTROLLER + [
+    "harness", "skill evol", "skill optimi", "self-evolution", "recursive", "gödel", "godel",
+    "meta-agent", "agent evolution", "co-evolv", "experience", "procedural memory", "episodic memory",
+]
+
+
+def controller_lane_mark(row: dict) -> str:
+    """Prefix for a source row the controller rule governs: EXCLUDE needs a named §4.6 reason."""
+    if row.get("channel") == "repoevent":
+        return ""
+    low = (row.get("title") or "").lower()
+    hits = [k for k in CONTROLLER_MARK if k in low]
+    return (f"**CONTROLLER LANE ({', '.join(hits[:2])}): no bulk or title-level EXCLUDE; name the §4.6 row "
+            "it bears on no part of**; ") if hits else ""
 
 
 def controller_hit(text: str) -> list[str]:
@@ -282,7 +303,8 @@ def load_index() -> dict:
     blob = text + "\n" + pubs + "\n" + repos
     arxiv_ids = {m.lower() for m in re.findall(r"(\d{4}\.\d{4,5})(?:v\d+)?", blob)}
     dois = {m.lower() for m in re.findall(r"10\.\d{4,9}/[^\s)\]|>]+", blob)}
-    ghs = {m.lower() for m in re.findall(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", blob)}
+    # GitHub names cannot end in "."; a sentence-final citation ("github.com/org/repo.") otherwise leaks it in.
+    ghs = {m.lower().rstrip(".").removesuffix(".git") for m in re.findall(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", blob)}
     titles = set()
     for line in text.splitlines():
         m = re.search(r"\[([^\]]+)\]\([a-z0-9._-]+\.md\)", line)
@@ -291,7 +313,139 @@ def load_index() -> dict:
     orgs = sorted({g.split("/")[0] for g in ghs})
     urls = {u.lower().rstrip("/") for u in re.findall(r"https?://[^\s)\]|>]+", blob)}
     urls |= {u + "/" for u in urls}
-    return {"arxiv": arxiv_ids, "doi": dois, "github": ghs, "titles": titles, "orgs": orgs, "urls": urls}
+    idx = {"arxiv": arxiv_ids, "doi": dois, "github": ghs, "titles": titles, "orgs": orgs, "urls": urls}
+    idx.update(owning_index(text, repos))
+    return idx
+
+
+# --------------------------------------------------------------------------- ownership (identity repair, 7 Dec 2026)
+# Agreed in the Review thread on 6 December 2026 (ChatGPT 04:50 / 05:49, Claude 04:55 / 05:53): a lead is
+# suppressed as "already indexed" only when a named digest OWNS it — its `| **Link** |` row carries the
+# arXiv ID, DOI, repository or URL, its index title matches exactly, a `reference/repos.md` row lists the
+# repository, or the verified alias table names it. Everything the corpus merely CITES (an ID in a digest
+# body, a loose title containment) stays a lead, annotated "cited/watch". The broad sets above
+# (`arxiv`, `doi`, `github`, `urls`) remain for feed selection and citation annotation; they no longer
+# suppress. A newer arXiv version of an owned ID is an "indexed update" row, never a silent drop.
+ALIASES = OUT_DIR / "aliases.txt"
+
+
+def load_aliases(path: Path = None) -> dict:
+    """Verified aliases: `<digest-stem> <kind>:<value>` per line (kinds arxiv, doi, gh, url, title).
+
+    Equivalence only: an alias makes two records one family; it confers ownership only because the
+    named digest exists in the index, which `owning_index` checks."""
+    out = {"arxiv": {}, "doi": {}, "gh": {}, "url": {}, "title": {}}
+    p = path or ALIASES
+    if not p.exists():
+        return out
+    for ln in p.read_text(encoding="utf-8").splitlines():
+        ln = ln.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        parts = ln.split(None, 1)
+        if len(parts) != 2 or ":" not in parts[1]:
+            continue
+        stem, rest = parts
+        kind, _, value = rest.partition(":")
+        if kind in out:
+            key = norm_title(value) if kind == "title" else value.strip().lower().rstrip("/")
+            out[kind][key] = stem + ".md"
+    return out
+
+
+def owning_index(index_text: str = None, repos_text: str = None) -> dict:
+    """Owning identities, each mapped to the digest (or `repos.md`) that owns it."""
+    index_text = INDEX.read_text(encoding="utf-8") if index_text is None else index_text
+    repos_text = (REPOS.read_text(encoding="utf-8") if REPOS.exists() else "") if repos_text is None else repos_text
+    own = {"own_arxiv": {}, "own_doi": {}, "own_gh": {}, "own_url": {}, "own_title": {}, "own_pin": {}}
+    for p in sorted(PUBS.glob("*.md")):
+        if p.name in ("INDEX.md", "_TEMPLATE.md"):
+            continue
+        t = p.read_text(encoding="utf-8", errors="ignore")
+        ids = _owning_ids(t)
+        for a in ids["arxiv"]:
+            own["own_arxiv"].setdefault(a, p.name)
+        for d_ in ids["doi"]:
+            own["own_doi"].setdefault(d_, p.name)
+        for g in ids["gh"]:
+            own["own_gh"].setdefault(g, p.name)
+        row = next((ln for ln in t.splitlines() if ln.startswith("| **Link** |")), "")
+        for u in re.findall(r"https?://[^\s)\]|>]+", row):
+            own["own_url"].setdefault(u.lower().rstrip("/"), p.name)
+        for m in re.finditer(r"arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})v(\d+)", row):
+            own["own_pin"].setdefault(m.group(1), int(m.group(2)))
+    for line in index_text.splitlines():
+        m = re.search(r"\[([^\]]+)\]\(([a-z0-9._-]+\.md)\)", line)
+        if m:
+            own["own_title"].setdefault(norm_title(m.group(1)), m.group(2))
+    for g in re.findall(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", repos_text):
+        own["own_gh"].setdefault(g.lower().rstrip(".").removesuffix(".git"), "repos.md")
+    al = load_aliases()
+    existing = {p.name for p in PUBS.glob("*.md")}
+    for kind, key in (("arxiv", "own_arxiv"), ("doi", "own_doi"), ("gh", "own_gh"), ("url", "own_url"), ("title", "own_title")):
+        for v, stem in al[kind].items():
+            if stem in existing:
+                own[key].setdefault(v, stem)
+    return own
+
+
+def ownership(idx: dict, *, arxiv: str = "", doi: str = "", gh: str = "", title: str = "", url: str = "") -> tuple[str, str]:
+    """Return ("owned", digest), ("ambiguous", note), ("cited", digest-or-"") or ("new", "").
+
+    Owned: an owning identity (Link row, exact index title, repos.md row, verified alias).
+    Cited: the identifier or a loose title containment appears somewhere in the corpus but no digest
+    owns it — a lead to triage, annotated, never suppressed."""
+    a = arxiv.lower().split("v")[0] if arxiv else ""
+    d_ = doi.lower().rstrip(".") if doi else ""
+    g = gh.lower().removesuffix(".git") if gh else ""
+    u = url.lower().rstrip("/") if url else ""
+    nt = norm_title(title) if title else ""
+    if a and a in idx.get("own_arxiv", {}):
+        return "owned", idx["own_arxiv"][a]
+    if d_ and d_ in idx.get("own_doi", {}):
+        return "owned", idx["own_doi"][d_]
+    if d_.startswith("10.48550/arxiv.") and d_.split("arxiv.", 1)[1] in idx.get("own_arxiv", {}):
+        return "owned", idx["own_arxiv"][d_.split("arxiv.", 1)[1]]
+    if g and g in idx.get("own_gh", {}):
+        return "owned", idx["own_gh"][g]
+    if u and u in idx.get("own_url", {}):
+        return "owned", idx["own_url"][u]
+    if nt and nt in idx.get("own_title", {}):
+        owner = idx["own_title"][nt]
+        # ChatGPT 7 Dec 03:37: an exact title owns a lead only when the owning digest holds no conflicting
+        # stable identifier of the same type. A distinct arXiv ID or DOI under the same title stays a lead
+        # ("ambiguous", both identities recorded), matching the held-out matcher's title-only rule.
+        cand_ax = a or (d_.split("arxiv.", 1)[1].split("v")[0] if d_.startswith("10.48550/arxiv.") else "")
+        cand_doi = d_ if d_ and not d_.startswith("10.48550/arxiv.") else ""
+        own_ax = sorted(k for k, v in idx.get("own_arxiv", {}).items() if v == owner)
+        own_doi = sorted(k for k, v in idx.get("own_doi", {}).items()
+                         if v == owner and not k.startswith("10.48550/arxiv."))
+        if cand_ax and own_ax and cand_ax not in own_ax:
+            return "ambiguous", f"{owner} (owns arXiv {', '.join(own_ax)}; lead has arXiv {cand_ax})"
+        if cand_doi and own_doi and cand_doi not in own_doi:
+            return "ambiguous", f"{owner} (owns DOI {', '.join(own_doi)}; lead has DOI {cand_doi})"
+        return "owned", owner
+    cited = (a and a in idx["arxiv"]) or (d_ and d_ in idx["doi"]) or (g and g in idx["github"]) or (u and u in idx["urls"])
+    if not cited and nt and len(nt) > 25:
+        cited = any(nt in t or t in nt for t in idx["titles"])
+    return ("cited", "") if cited else ("new", "")
+
+
+def arxiv_version(url: str) -> int:
+    m = re.search(r"(\d{4}\.\d{4,5})v(\d+)", url or "")
+    return int(m.group(2)) if m else 0
+
+
+FUNNEL = {"raw": 0, "families": 0, "owned": 0, "updates": 0, "ambiguous": 0, "cited": 0, "new": 0,
+          "repo_owned": 0, "repo_cited": 0, "repo_new": 0}
+
+
+def repo_disposition(idx: dict, full: str) -> tuple[str, str]:
+    """Ownership of a repository lead; counts into the funnel. Used by both the tracked-org and the
+    GitHub-search paths so that a cited-only repository survives in both (fixture 10)."""
+    st, owner = ownership(idx, gh=full)
+    FUNNEL["repo_" + st] += 1
+    return st, owner
 
 
 def known(idx: dict, *, arxiv: str = "", doi: str = "", gh: str = "", title: str = "") -> bool:
@@ -930,6 +1084,9 @@ KNOWN_POSITIVES = [
     ("Harness-Delta Attribution: Dissecting Gains from Harness Evolution", "cites"),
     ("The Winner's Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules", "cites"),
     ("Reflections on Trusting Trust, Revisited: Contaminating Self-Modifying AI Coding Agents with Poisoned Benchmarks", "cites"),
+    # 3 December 2026: Harness² (Google Research) reached the 29 Nov ledger through cites (it cites
+    # ADAS) and was lost in triage, not in discovery; kept here so every ledger reports it.
+    ("Harness^2: Recursive Agent Harnessing for an Open World", "cites"),
 ]
 
 
@@ -1109,7 +1266,8 @@ def references_candidates(idx: dict, min_digests: int = 2, top: int = 80) -> lis
             doi = (r.get("doi") or "").replace("https://doi.org/", "")
             m = re.search(r"(\d{4}\.\d{4,5})", doi + json.dumps(r.get("primary_location") or {}))
             ax = m.group(1) if m else ""
-            indexed = known(idx, arxiv=ax, doi=doi, title=title)
+            st, owner = ownership(idx, arxiv=ax, doi=doi, title=title)
+            indexed = st == "owned"  # ChatGPT 6 Dec: honour `indexed` only when computed from an owning ID
             by = sorted(counts[wid])
             # Two or more citing digests: always a lead. One: only if the title names an agent or
             # optimizer mechanism, so single-citation foundations (a memory or reflection paper
@@ -1118,7 +1276,7 @@ def references_candidates(idx: dict, min_digests: int = 2, top: int = 80) -> lis
                 continue
             loc = (r.get("primary_location") or {}).get("landing_page_url") or (f"https://doi.org/{doi}" if doi else r["id"])
             out.append({"channel": "refs", "id": doi, "title": title, "date": r.get("publication_date", ""),
-                        "url": loc, "n": len(by), "indexed": indexed,
+                        "url": loc, "n": len(by), "indexed": indexed, "owner": owner,
                         "why": f"cited by {len(by)} digests: " + ", ".join(by[:6]) + (" …" if len(by) > 6 else "")})
     out.sort(key=lambda c: -c["n"])
     # Indexed works are returned too (the index dedupe in main drops them) so the known-positive
@@ -1138,6 +1296,19 @@ def references_candidates(idx: dict, min_digests: int = 2, top: int = 80) -> lis
 
 
 # --------------------------------------------------------------------------- github / pypi
+def repo_lead(idx: dict, rp: dict, why: str) -> dict | None:
+    """An eligible repository becomes a lead unless a digest or repos.md OWNS it. A repository that is
+    only cited in a digest body is retained and annotated (ownership-safe rule, 6 Dec 2026)."""
+    full = rp.get("full_name", "")
+    st, owner = repo_disposition(idx, full)
+    if st == "owned":
+        return None
+    desc = rp.get("description") or ""
+    note = "; cited in the corpus but owned by no digest (cited/watch)" if st == "cited" else ""
+    return {"channel": "github", "id": full, "title": f"{full}: {desc}"[:160],
+            "date": (rp.get("created_at") or "")[:10], "url": rp.get("html_url", ""), "why": why + note}
+
+
 def github_candidates(idx: dict, since: dt.date) -> list[dict]:
     out = []
     token = os.environ.get("GITHUB_TOKEN", "")
@@ -1170,13 +1341,11 @@ def github_candidates(idx: dict, since: dt.date) -> list[dict]:
             recent_created = bool(created) and dt.date.fromisoformat(created) >= since
             recent_push = bool(pushed) and dt.date.fromisoformat(pushed) >= since
             kh = keyword_hit(rp.get("name", "") + " " + desc)
-            if known(idx, gh=full):
-                continue
             core = [k for k in CORE if k in (rp.get("name", "") + " " + desc).lower()]
             if (recent_created and (kh or rp.get("stargazers_count", 0) >= 20)) or (recent_push and core and rp.get("stargazers_count", 0) >= 10):
-                out.append({"channel": "github", "id": full, "title": f"{full}: {desc}"[:160],
-                            "date": created, "url": rp.get("html_url", ""),
-                            "why": f"{'new' if recent_created else 'active'} repo in tracked org {org}; stars {rp.get('stargazers_count', 0)}; pushed {pushed}"})
+                row = repo_lead(idx, rp, f"{'new' if recent_created else 'active'} repo in tracked org {org}; stars {rp.get('stargazers_count', 0)}; pushed {pushed}")
+                if row:
+                    out.append(row)
         time.sleep(0.3)
     for pkg in PYPI_PACKAGES:
         data = get(f"https://pypi.org/pypi/{pkg}/json", timeout=20, retries=1)
@@ -1330,10 +1499,11 @@ def indexed_repo_event_candidates(idx: dict, since: dt.date, *, max_repos: int =
             if not sha or (date and date < since.isoformat()):
                 continue
             subject = (data.get("message") or "").split("\n", 1)[0]
+            flag = event_signal(subject)
             out.append({"channel": "repoevent", "id": f"{repo}@{sha}",
                         "title": f"{repo}: {subject}"[:160], "date": date,
                         "url": event.get("html_url") or f"https://github.com/{repo}/commit/{sha}",
-                        "why": f"indexed-repo COMMIT event {sha[:12]}; {provenance}; "
+                        "why": f"{flag}indexed-repo COMMIT event {sha[:12]}; {provenance}; "
                                f"observed in sweep {dt.date.today()}; "
                                "inspect changed files, tests and design impact"})
         # A tag may mark an already-existing commit; commit enumeration alone misses
@@ -1426,6 +1596,22 @@ HN_MAX_PAGES, HN_MIN_POINTS = 3, None
 GH_MAX_PAGES, GH_MIN_STARS_NEW, GH_MIN_STARS_ACTIVE = 3, 5, 25
 
 
+EVENT_SIGNAL = ["blog", "paper", "benchmark", "bench ", "results", "workload", "speedup", "evaluation",
+                "megakernel", "experiment", "artifact", "reproduc", "leaderboard", "release notes", "case study"]
+
+
+def event_signal(subject: str) -> str:
+    """Marker for an indexed-repository commit whose title points at new evidence.
+
+    The 30 Nov sweep bulk-IGNORED four uw-syfi/vibesys commits ("add the megakernel blog
+    workloads for NVIDIA B300 / AMD MI350X / AWS Trainium2", 28 Nov) under a family-level
+    reason, two days before the blog post they announced. A flagged row must be decided on its
+    own title; the ledger header says so."""
+    low = subject.lower()
+    hits = [k.strip() for k in EVENT_SIGNAL if k in low]
+    return f"**EVIDENCE SIGNAL ({', '.join(hits[:3])}): decide individually**; " if hits else ""
+
+
 def _theme_hit(text: str, scope: str) -> list[str]:
     low = text.lower()
     core = [k for k in CORE if k in low]
@@ -1494,6 +1680,40 @@ def parse_feed(data: bytes, base: str = "") -> list[dict]:
     return items
 
 
+_LISTING_LINK = re.compile(r'<a\b[^>]*href=["\']([^"\'#?]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
+_SLUG_DATE = re.compile(r"(\d{4})[-/](\d{2})[-/](\d{2})")
+
+
+def parse_listing(data: bytes, base: str) -> list[dict]:
+    """Posts from a blog index page that publishes no RSS/Atom feed (maintainer, 2 Dec 2026).
+
+    The UW SyFI blog (VibeServe/VibeSys family) has no feed, so its posts never reached the
+    blogs channel. A listing entry is a link under the listing URL's path whose path carries a
+    date (`/blog/2026-11-30-megakernels/`, `/2026/11/30/slug`). The anchor text is the title;
+    tags inside it are stripped; duplicate links keep the longest text.
+    """
+    text = data.decode("utf-8", "replace")
+    base_path = urllib.parse.urlparse(base).path.rstrip("/")
+    best: dict[str, dict] = {}
+    for href, inner in _LISTING_LINK.findall(text):
+        url = urllib.parse.urljoin(base if base.endswith("/") else base + "/", href.strip())
+        path = urllib.parse.urlparse(url).path
+        if base_path and not path.startswith(base_path + "/"):
+            continue
+        m = _SLUG_DATE.search(path[len(base_path):])
+        if not m:
+            continue
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip()
+        title = html.unescape(title)
+        if not title:
+            continue
+        date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+        url = url.rstrip("/") + "/"
+        if url not in best or len(title) > len(best[url]["title"]):
+            best[url] = {"title": title, "url": url, "date": date, "summary": ""}
+    return sorted(best.values(), key=lambda r: r["date"], reverse=True)
+
+
 def load_feeds() -> list[tuple[str, str, str]]:
     if not FEEDS.exists():
         return []
@@ -1521,18 +1741,23 @@ def hn_numeric_filters(since_epoch: int, min_points: int | None = None) -> str:
 def blog_candidates(since: dt.date) -> list[dict]:
     out = []
     for url, label, scope in load_feeds():
+        listing = url.startswith("html:")
+        if listing:
+            url = url[len("html:"):]
         data = get(url, timeout=25, retries=1)
         if not data:
             DIAG.append(f"feed failed: {label} {url}")
             continue
-        items = parse_feed(data, base=url)
+        items = parse_listing(data, base=url) if listing else parse_feed(data, base=url)
         if not items:
             DIAG.append(f"feed empty or unparsable: {label} {url}")
             continue
         for it in items:
             if it["date"] and dt.date.fromisoformat(it["date"]) < since:
                 continue
-            hits = _theme_hit(it["title"] + " " + it["summary"], scope)
+            # scope "org": a blog of an organization whose work is already indexed. Keep every
+            # post; the organization, not the vocabulary, is the signal (AGENTS.md discovery rule 3).
+            hits = ["indexed org"] if scope == "org" else _theme_hit(it["title"] + " " + it["summary"], scope)
             if not hits:
                 continue
             out.append({"channel": "blog", "id": it["url"], "title": f"{label}: {it['title']}"[:160],
@@ -1611,7 +1836,7 @@ def ghsearch_candidates(idx: dict, since: dt.date) -> list[dict]:
         below = 0
         for rp in items:
             full = rp.get("full_name", "")
-            if not full or known(idx, gh=full):
+            if not full:
                 continue
             stars = rp.get("stargazers_count", 0)
             created = (rp.get("created_at") or "")[:10]
@@ -1622,9 +1847,9 @@ def ghsearch_candidates(idx: dict, since: dt.date) -> list[dict]:
             desc = rp.get("description") or ""
             if not _theme_hit(full + " " + desc, "core"):
                 continue
-            out.append({"channel": "github", "id": full, "title": f"{full}: {desc}"[:160],
-                        "date": created, "url": rp.get("html_url", ""),
-                        "why": f"GitHub search '{q}'; {'new' if new_repo else 'active'}; stars {stars}"})
+            row = repo_lead(idx, rp, f"GitHub search '{q}'; {'new' if new_repo else 'active'}; stars {stars}")
+            if row:
+                out.append(row)
         if below:
             DIAG.append(f"ghsearch threshold: {q}: {below} repositories below the star threshold dropped")
         time.sleep(2.5)  # search API: 30 requests/min with a token
@@ -1820,6 +2045,114 @@ def recall_section(later_root: Path, cands: list[dict], since: dt.date) -> list[
 RUN_START = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
 
 
+def family_key(c: dict) -> tuple:
+    """Canonical identity of a candidate: an arXiv ID or DOI when one is present in its id or URL
+    (so one paper seen by two channels or two publishers is one family), else the channel and
+    normalized title. Two distinct IDs never merge, whatever their titles (fixtures 2 and 4)."""
+    if c["channel"] == "repoevent":
+        return ("repoevent", c["id"])
+    ids = _cand_ids(c)
+    if ids["arxiv"]:
+        return ("arxiv", sorted(ids["arxiv"])[0])
+    if ids["doi"]:
+        return ("doi", sorted(ids["doi"])[0])
+    if ids["gh"] and c["channel"] == "github":
+        return ("gh", sorted(ids["gh"])[0])
+    # full normalized title: an 80-character prefix let two distinct long no-ID titles collapse (ChatGPT 7 Dec 02:25)
+    return (c["channel"], norm_title(c["title"]))
+
+
+def reconcile(idx: dict, cands: list[dict]) -> tuple[list[dict], int]:
+    """Ownership-safe identity reconciliation (replaces the corpus-wide `known()` gate, 7 Dec 2026).
+
+    1. Raw rows are grouped into canonical families (`family_key`); every channel that saw a family is
+       kept in its `why` as provenance, and the raw count is reported in the funnel.
+    2. A family is dropped as already indexed only when a digest OWNS it (`ownership` == "owned");
+       the owning digest is named in the funnel and, for an arXiv version newer than the digest's
+       pinned version (or any numbered version when the digest pins none), the family is kept as an
+       "indexed update" row for the sweep to check instead of being dropped.
+    3. A family the corpus merely cites is kept and annotated "cited/watch"; title containment never
+       suppresses.
+    Returns (rows for the ledger, number of owned duplicates)."""
+    for k in FUNNEL:
+        if not k.startswith("repo_"):
+            FUNNEL[k] = 0
+    FUNNEL["raw"] = len(cands)
+    fams: dict[tuple, dict] = {}
+    for c in cands:
+        key = family_key(c)
+        if key in fams:
+            f = fams[key]
+            if c["channel"] not in f["_channels"]:
+                f["_channels"].append(c["channel"])
+                f["_urls"].append(c["url"])
+            # track the highest arXiv version across every raw row's id AND url, same channel or not, so an
+            # owned v1 cannot hide a v2 whatever the input order (ChatGPT 7 Dec 02:25)
+            f["_maxver"] = max(f["_maxver"], arxiv_version(c["url"]), arxiv_version(str(c.get("id") or "")))
+            if arxiv_version(c["url"]) > arxiv_version(f["url"]):
+                f["url"] = c["url"]
+            continue
+        f = dict(c)
+        f["_channels"], f["_urls"] = [c["channel"]], [c["url"]]
+        f["_maxver"] = max(arxiv_version(c["url"]), arxiv_version(str(c.get("id") or "")))
+        fams[key] = f
+    FUNNEL["families"] = len(fams)
+    new, owned = [], 0
+    for key, f in fams.items():
+        if f["channel"] == "repoevent":
+            new.append(f)
+            continue
+        ids = _cand_ids(f)
+        aid = sorted(ids["arxiv"])[0] if ids["arxiv"] else ""
+        doi = sorted(ids["doi"])[0] if ids["doi"] else (f["id"] if str(f["id"]).startswith("10.") else "")
+        gh = f["id"] if f["channel"] == "github" else ""
+        st, owner = ownership(idx, arxiv=aid, doi=doi, gh=gh, title=f["title"], url=f["url"])
+        prov = ""
+        if len(f["_channels"]) > 1:
+            prov = "; also seen by " + ", ".join(f["_channels"][1:]) + " (" + ", ".join(u for u in f["_urls"][1:] if u) + ")"
+        if st == "owned":
+            # the arXiv channel keeps the version in `id` and strips it from the URL
+            ver = max([f["_maxver"]] + [arxiv_version(u) for u in f["_urls"] + [f["url"], str(f.get("id") or "")]])
+            pinned = idx.get("own_pin", {}).get(aid, 0) if aid else 0
+            if aid and ver and (ver > pinned):
+                FUNNEL["updates"] += 1
+                if arxiv_version(f["url"]) < ver and "arxiv.org/" in (f["url"] or ""):
+                    f["url"] = f"https://arxiv.org/abs/{aid}v{ver}"  # newer version visible in the lead itself
+                f["why"] = (f"INDEXED UPDATE: arXiv {aid}v{ver} is newer than `{owner}`"
+                            + (f" (pins v{pinned})" if pinned else " (pins no version)") + "; check the revision note and re-pin; " + f["why"] + prov)
+                new.append(f)
+            else:
+                owned += 1
+                FUNNEL["owned"] += 1
+            continue
+        if st == "ambiguous":
+            FUNNEL["ambiguous"] += 1
+            f["why"] = (f"AMBIGUOUS TITLE: exact title of `{owner}`; stable identifiers conflict, kept PENDING "
+                        "until a sweep decides whether it is the same work; " + f["why"] + prov)
+            new.append(f)
+            continue
+        if st == "cited":
+            FUNNEL["cited"] += 1
+            f["why"] = f["why"] + "; cited in the corpus but owned by no digest (cited/watch)" + prov
+        else:
+            FUNNEL["new"] += 1
+            f["why"] = f["why"] + prov
+        new.append(f)
+    for f in new:
+        f.pop("_channels", None); f.pop("_urls", None); f.pop("_maxver", None)
+    return new, owned
+
+
+def funnel_line() -> str:
+    return (f"Identity funnel (ownership-safe reconciliation, 7 Dec 2026): {FUNNEL['raw']} raw rows → "
+            f"{FUNNEL['families']} canonical families → {FUNNEL['owned']} owned duplicates dropped (a digest's Link row, "
+            f"exact index title, repos.md row or verified alias) → {FUNNEL['updates']} indexed updates kept (newer arXiv version) → "
+            f"{FUNNEL['ambiguous']} ambiguous title matches kept (exact owned title, conflicting stable ID) → "
+            f"{FUNNEL['cited']} cited/watch leads kept (in the corpus, owned by no digest) → {FUNNEL['new']} new families; "
+            f"repository leads: {FUNNEL['repo_owned']} owned (suppressed, events still watched), {FUNNEL['repo_cited']} cited-only kept, "
+            f"{FUNNEL['repo_new']} new. A family with two provenances is one row; ambiguous identities stay PENDING for triage.")
+
+
 def ledger_date(out: Path, today: dt.date) -> str:
     """Header date for the ledger (ChatGPT/Codex 00:54). When the output file is named YYYY-MM-DD.md,
     as the workflow's --out always is, that date is the run's publication date and the header must
@@ -1932,24 +2265,7 @@ def main() -> int:
         cands += dedupe_repo_events(indexed_repo_event_candidates(idx, since))
         _lap("repoevent")
 
-    seen = set()
-    new, already = [], 0
-    for c in cands:
-        # A known repository may repeat a commit subject: only its SHA identifies the event.
-        key = (c["channel"], c["id"]) if c["channel"] == "repoevent" else (c["channel"], norm_title(c["title"])[:80])
-        if key in seen:
-            continue
-        seen.add(key)
-        aid = c["id"] if c["channel"] == "arxiv" else ""
-        doi = c["id"] if c["channel"] in ("venue", "cites", "refs") and c["id"].startswith("10.") else ""
-        gh = c["id"] if c["channel"] == "github" else ""
-        if c["channel"] == "blog" and c["id"].lower() in idx["urls"]:
-            already += 1
-            continue
-        if c["channel"] != "repoevent" and known(idx, arxiv=aid, doi=doi, gh=gh, title=c["title"]):
-            already += 1
-            continue
-        new.append(c)
+    new, already = reconcile(idx, cands)
 
     raw_titles: dict[str, set[str]] = {}
     for c in cands:
@@ -2034,8 +2350,9 @@ def main() -> int:
              + (f", {OA['skipped']} calls skipped" if OA["skipped"] else "") + ".", "",
              *([cutoff_note, ""] if cutoff_note else []),
              f"Window: since {since.isoformat()}. Channels: {', '.join(sorted(chans)) or 'none'}. "
-             f"Candidates: {len(cands)} raw, {already} already indexed, "
+             f"Candidates: {len(cands)} raw, {already} already indexed (owned), "
              f"**{source_count} new source leads**, **{event_count} indexed-repo events**.", "",
+             funnel_line(), "",
              ("**Status: DEGRADED** — " + "; ".join(degraded) + ". "
               "Read the diagnostics before trusting this ledger's coverage." if degraded else
               "**Status: NOT RUN** — fixture mode (`--channels none`); no channel was executed, so this ledger "
@@ -2055,7 +2372,10 @@ def main() -> int:
              "Triage source rows as INCLUDE (digest it), EXCLUDE (reason), or PENDING "
              "(what is missing). For indexed-repo events use UPDATE-DIGEST, "
              "NOTE-IN-REPOS or IGNORE with a reason. Mark every Decision cell "
-             "on the batch branch; blank means the sweep is unfinished.", ""]
+             "on the batch branch; blank means the sweep is unfinished. A row marked EVIDENCE SIGNAL "
+             "must be decided on its own title, never by a family-level rule. A row marked CONTROLLER LANE "
+             "is governed by the survey skill's controller rule (25 Nov 2026): EXCLUDE only with a reason that "
+             "names why it bears on no §4.6 row; a bulk or title-level EXCLUDE is a triage error.", ""]
     for ch in ("refs", "repoevent", "blog", "github", "pypi", "arxiv", "venue", "cites"):
         rows = by.get(ch, [])
         if not rows:
@@ -2090,7 +2410,7 @@ def main() -> int:
             lines += ["| Date | Candidate | Why it surfaced | Decision |", "|---|---|---|---|"]
             for c in sorted(grp, key=lambda r: (r["date"], r["title"], r["url"]), reverse=True):
                 t = c["title"].replace("|", "/")
-                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {c['why']} | |")
+                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {controller_lane_mark(c)}{c['why']} | |")
             lines.append("")
     per = {}
     for c in cands:
