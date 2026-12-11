@@ -90,6 +90,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2023 | forum | Forums & workshops | LLVM community | LLVM Discourse | [LLVM Discourse: ML-Guided Compiler Optimization Workshop 2023](llvm-ml-workshop-2023.md) | [source](https://discourse.llvm.org/t/llvm-dev23-ml-guided-compiler-optimization-in-llvm-workshop/73090) |
 | 2026 | forum | Forums & workshops | LLVM community | LLVM Discourse | [LLVM Discourse: Automated review with agents (~30 bugs / 207 PRs)](llvm-agent-pr-review.md) | [source](https://discourse.llvm.org/t/automated-review-with-agents-30-bugs-on-207-prs/90093) |
 | 2026 | forum | Forums & workshops | comp.compilers community | comp.compilers | [comp.compilers: Magellan paper notice](compilers-magellan-notice.md) | [source](https://compilers.iecc.com/comparch/article/26-01-006) |
+| 2026 | forum | Forums & workshops | Google · Google DeepMind · Meta · Microsoft · Georgia Tech · UT Austin · Stanford (program) | NeurIPS 2026 workshop | [Workshop on ML for Systems at NeurIPS 2026 (program)](mlforsystems-neurips2026.md) | [source](https://mlforsystems.org/) |
 | 2025 | company | Forums & workshops | IEEE EMBS Pulse | IEEE Pulse | [IEEE Pulse: LLMs in Compiler Optimization — Challenges and Future Direction](ieee-pulse-llm-compilers.md) | [source](https://www.embs.org/pulse/articles/llms-in-compiler-optimization-challenges-and-future-direction/) |
 | 2026 | company | Forums & workshops | Moonlight | Moonlight | [Moonlight literature review: Magellan](moonlight-magellan-review.md) | [source](https://www.themoonlight.io/en/review/magellan-autonomous-discovery-of-novel-compiler-optimization-heuristics-with-alphaevolve) |
 | 2010s+ | code | Correctness lineage | Google | GitHub | [Souper: A superoptimizer for LLVM IR](souper.md) | [source](https://github.com/google/souper) |
@@ -151,6 +152,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Agent control-plane substrate | RightNow AI | arXiv | [Auto: The AGI Compiler](auto-agi-compiler.md) ★ freeze/amortize | [source](https://arxiv.org/abs/2607.04542) |
 | 2026 | paper | Agent control-plane substrate | UMass Amherst · MIT · MIT-IBM Watson AI Lab | arXiv | [FlowCompile: An Optimizing Compiler for Structured LLM Workflows](flowcompile.md) ★ workflow compile | [source](https://arxiv.org/abs/2605.13647) |
 | 2026 | paper | Agent control-plane substrate | Huazhong University of Science and Technology · Macquarie University | arXiv | [AgentFlow: Building Agent Dependency Graphs for Static Analysis of Agent Programs](agentflow.md) | [source](https://arxiv.org/abs/2607.01640) |
+| 2026 | forum | Agent control-plane substrate | UC Berkeley · Stanford · Google DeepMind · IBM (program) | NeurIPS 2026 workshop | [AgenticOS: Co-designing Systems and ML Foundations of an OS Layer for Agentic AI (NeurIPS 2026 workshop program)](agenticos-neurips2026.md) | [source](https://agentic-fmos.github.io/) |
 | 2025 | paper | Agent control-plane substrate | Stanford · Gimlet Labs · Intel | arXiv | [Efficient and Scalable Agentic AI with Heterogeneous Systems](agentic-ai-hetero-systems.md) | [source](https://arxiv.org/abs/2507.19635) |
 | 2026 | paper | Agent control-plane substrate | University of Washington (SyFI) | arXiv | [VibeServe: Can AI Agents Build Bespoke LLM Serving Systems?](vibeserve.md) | [source](https://arxiv.org/abs/2605.06068) |
 | 2026 | code | Agent control-plane substrate | DeepSeek AI | GitHub | [DeepSeek Harness (`dsh`)](deepseek-harness.md) plugin runtime / session log | [source](https://github.com/deepseek-ai/deepseek-harness) |
@@ -254,7 +256,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 
-**Total:** 241 digests
+**Total:** 243 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
