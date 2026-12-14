@@ -136,6 +136,9 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | GPU kernels & inference compilers | University of Michigan | arXiv | [Kernel Forge: Agent Harness for CUDA Kernel Opt](kernel-forge.md) | [source](https://arxiv.org/abs/2607.24762) |
 | 2026 | paper | GPU kernels & inference compilers | University of Toronto · Standard Kernel | arXiv | [CuTeGen: Agentic GPU Kernels using CuTe](cutegen.md) ★ CuTe lane / C4 | [source](https://arxiv.org/abs/2604.01489) |
 | 2026 | paper | GPU kernels & inference compilers | NVIDIA · UC Berkeley | arXiv | [KernelBlaster: Memory-Augmented In-Context RL for CUDA](kernelblaster.md) | [source](https://arxiv.org/abs/2602.14293) |
+| 2026 | paper | GPU kernels & inference compilers | Carnegie Mellon University · Arm | arXiv | [KernelShift: Benchmarking Kernel Optimization Across Evolving Hardware](kernelshift.md) ★ A, CPU application denominator | [source](https://arxiv.org/abs/2611.29590) |
+| 2026 | paper | GPU kernels & inference compilers | NVIDIA | arXiv | [SOL-ExecBench: Speed-of-Light Benchmarking for Real-World GPU Kernels Against Hardware Limits](sol-execbench.md) ★ A, speed-of-light denominator | [source](http://arxiv.org/abs/2603.19173) |
+| 2026 | paper | GPU kernels & inference compilers | ByteDance Seed · Tsinghua University AIR | arXiv | [CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation](cuda-agent.md) ★ A, matched harness across six models | [source](http://arxiv.org/abs/2602.24286) |
 | 2026 | paper | GPU kernels & inference compilers | NVIDIA · UC Berkeley | arXiv | [ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends](modelblaster.md) ★ A | [source](https://arxiv.org/abs/2611.04104) |
 | 2026 | paper | GPU kernels & inference compilers | NVIDIA · Carnegie Mellon University | arXiv | [CAKE: Compiler–Agent Co-Design for Frontier Kernel Evolution](cake.md) ★ typed schedule IR | [source](https://arxiv.org/abs/2608.12629) |
 | 2026 | paper | GPU kernels & inference compilers | CausalFlow · HKUST · Tsinghua University · Stanford · UCAS · UC Riverside | arXiv | [Ave: Guiding Agentic GPU Optimization Using Data-Flow Invariants](argus.md) ★ data-flow checks; formerly Argus | [source](https://arxiv.org/abs/2604.18616v2) |
@@ -245,6 +248,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2023 | paper | Controller improvement | Northeastern University · MIT · Princeton University | NeurIPS 2023 · arXiv | [Reflexion: Language Agents with Verbal Reinforcement Learning](reflexion.md) | [source](https://arxiv.org/abs/2303.11366) |
 | 2023 | paper | Controller improvement | NVIDIA · Caltech · UT Austin · Stanford University · UW–Madison | arXiv | [Voyager: An Open-Ended Embodied Agent with Large Language Models](voyager.md) | [source](https://arxiv.org/abs/2305.16291) |
 | 2023/25 | paper | Controller improvement | UC Berkeley · Letta | arXiv | [MemGPT: Towards LLMs as Operating Systems (with Sleep-time Compute)](memgpt.md) | [source](https://arxiv.org/abs/2310.08560) |
+| 2026 | paper | Controller improvement | Google Cloud AI Research · UIUC · Yale University | ICLR 2026 | [ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory](reasoningbank.md) ★ memory ablated against test-time scaling | [source](https://proceedings.iclr.cc/paper_files/paper/2026/hash/980ea04d23d1f6908964eba2a74afe45-Abstract-Conference.html) |
 | 2025 | paper | Controller improvement | Zep AI | arXiv | [Zep: A Temporal Knowledge Graph Architecture for Agent Memory](zep.md) | [source](https://arxiv.org/abs/2501.13956) |
 | 2026 | paper | Controller improvement | Amazon · New York University | arXiv | [Harness-Delta Attribution: Dissecting Gains from Harness Evolution](harness-delta-attribution.md) ★ controller counterevidence | [source](https://arxiv.org/abs/2610.22466) |
 | 2026 | paper | Controller improvement | Google Research | arXiv · GitHub | [Harness²: Recursive Agent Harnessing for an Open World](harness2.md) | [source](https://arxiv.org/abs/2610.14224) |
@@ -256,7 +260,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 
-**Total:** 243 digests
+**Total:** 247 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
