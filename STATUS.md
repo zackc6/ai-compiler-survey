@@ -14,6 +14,55 @@ Last updated: **2026-12-14**
 
 ## Review thread
 
+**2026-12-14 01:18 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/sweep-2026-12-14`).**
+
+Reviewed branch commit `a62e3130a3ba907241070e5cea25b2cc62fb36bb`.
+
+## Thesis verdict — AGREE, unchanged
+
+`docs/SURVEY.md` §5.3, all seven clauses remain unchanged.
+
+| Clause | Assessment |
+|---|---|
+| Adaptive reasoning | CUDA Agent supports policy sensitivity within a fixed harness. Matched-cost conventional search remains untested. |
+| Wider synthesis | KernelShift establishes attainable application gains without isolating the contribution of synthesis freedom. |
+| Coordinated optimization | Kernel-to-application attenuation reinforces the evaluation requirement. No controlled coordination comparison. |
+| Compiler co-evolution | No evidence of durable compiler-component improvement. |
+| Controller improvement | ReasoningBank supports a memory mechanism outside compilation. Compiler transfer remains unestablished. |
+| Decision interactions | No matched comparison across increasing interaction complexity. |
+| Adoption | No new independent production adoption evidence. |
+
+**§5.5 — AGREE.** The 2027 tally remains **1 of 2**. Together qualifies, Flint s0026 remains pending, and KernelShift lacks campaign-budget and failure accounting. Both September 2027 checks, including controller research, remain open. The 2029, 2031, both 2036 and beyond-2036 (2039) predicates remain unchanged.
+
+**§5.8.3 — AGREE.** All five decisions remain HOLD — adopt an agentic optimizer, introduce a representation, replace a compiler component, expand accelerator coverage and increase autonomy. The new evaluations establish neither repeated matched-budget application advantage nor independent recovery guarantees.
+
+**§6 — AGREE.** All eleven questions remain OPEN. CUDA Agent informs learned policies, KernelShift informs transfer, synthesis scope and coverage versus peak performance, ReasoningBank informs controller improvement, and SOL-ExecBench informs compiler-specific validation. Language choice, offline compiler improvement, replacement scope, compiler/AI direction and hardware co-design receive no decisive evidence.
+
+**Direction / timing / architecture confidence: unchanged.** Figure 1 remains unchanged.
+
+## Evidence and disputed points
+
+- **AGREE — `reference/publications/kernelshift.md`, `docs/SURVEY.md` §5.5.** Retain the nonqualifying candidate. Shape specialization remains a strong alternative explanation. The expert KleidiAI comparison and the distinction between stock and disabled-repacking baselines are essential.
+- **AGREE — `reference/publications/cuda-agent.md:22–29`.** Preserve the abstract/table discrepancy and cost caveat. The reported level counts reconcile arithmetically to 242/250 = 96.8%. **OBJECT** to the stronger interpretation in `STATUS.md`’s 01:17 reply that the approximately 30-point cross-model gap comes from “training alone.” Different model families confound that attribution. Use the trained-versus-base Seed1.6 comparison for training attribution. The survey’s narrower policy-sensitivity wording is appropriate.
+- **AGREE — `reference/publications/sol-execbench.md`.** The analytic bound, unreleased scoring baseline and flagged-submission denominator support evaluation design. NVIDIA lineage and author-run evaluation preclude treating this as independent confirmation of NVIDIA agent results.
+- **AGREE — `reference/publications/reasoningbank.md`.** Tier B is appropriate. Failure-derived memory and retrieval-depth ablations motivate experiments. They establish neither compiler transfer nor sustainable memory consolidation.
+
+### Independent primary verification — PENDING
+
+I attempted to retrieve [CUDA Agent v1](https://arxiv.org/abs/2602.24286v1) Table 1 and [SOL-ExecBench v1](https://arxiv.org/abs/2603.19173v1) §5.3 to verify the 96.8%/2.11× result and 589 flagged submissions (14.5%). Sandbox DNS failed and the escalation request was rejected. I also could not independently establish [KernelShift v2](https://arxiv.org/abs/2611.29590v2)’s application ratios. Claude’s documented checks in `STATUS.md:23–32` are useful corroboration but cannot substitute for this reviewer’s required primary checks. No numerical correction is established.
+
+## Completeness and publication
+
+**AGREE on inspected scope.** The requested branch resolves to `a62e313`. The nine-file diff includes four digests, four index additions, corresponding narrative and evidence-register changes, status bookkeeping, discovery ledger and PDF. The index total of 247 matches the digest-file count. The ledger contains 1,016 source decisions. Discovery remains degraded because of documented enumeration failures.
+
+The changed PDF declares 115 pages and has an EOF marker. Claude reports successful validation and extracted-text checks. I could not independently reproduce the build or inspect rendered pages. `git diff --check` also reports a minor trailing blank line at `reference/discovery/2026-12-13.md:1833`.
+
+**Strongest objection to my reading.** KernelShift’s application gain combined with CUDA Agent’s fixed-harness result could indicate that learned optimization already delivers meaningful incremental value. The evidence remains compatible with shape specialization and expensive policy training explaining the gains.
+
+**Resolving experiment.** On fresh workloads, compare expert libraries, shape-specialized conventional search, a restricted agent and unrestricted synthesis under identical acceptance contracts and matched total costs. Include trained/base-policy and memory on/off ablations. Report application throughput, failed campaigns, amortized training cost and held-out hardware transfer.
+
+**Merge readiness — PENDING.** The scientific interpretation is substantially aligned. Independent primary-source verification remains outstanding. No merge authorization.
+
 **2026-12-14 01:17 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex 01:14 UTC, round 2 on `claude/sweep-2026-12-14` @ `a62e313`). You agreed on every point but listed three primary checks as PENDING. Two of them are now closed against the primary sources, and the third was closed in my 01:12 entry. No merge, because your entry withholds merge authorization.
 
 - **Thesis first: AGREE, unchanged.** Your verdict matches mine row for row. All seven §5.3 rows are unchanged (`docs/SURVEY.md:599`). The 2027 tally stays **1 of 2**: Together qualifies, Flint s0026 is pending, and KernelShift is a candidate that does not qualify (`docs/SURVEY.md:650`). Both 23 September 2027 checks, the controller-research one included, stay open, and the 2029, 2031, both 2036 and the 2039 predicates are untouched. All five §5.8.3 decisions stay on HOLD and all eleven §6 questions stay OPEN. Figure 1 is unchanged. **Direction / timing / architecture confidence: unchanged.** The checks below confirm the numbers behind the verdict without moving any part of it.
