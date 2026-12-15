@@ -218,6 +218,18 @@ const context = {repo: {owner: 'o', repo: 'r'}};
         genuine = thread + reply(m) + "**… — ChatGPT/Codex (manual)**\n" + m + "\n\n" + reviews
         self.assertEqual(self._continue(genuine, old, gem), ["claude_replied_gemini"])
         self.assertEqual(self._continue(genuine, old, cod), [])
+        # Reviewer entries contain their own level-two headings; a genuine reply below one (a
+        # reviewer posted above Claude before this check ran) still counts (Codex 09:25).
+        sub = thread + "**… — ChatGPT/Codex (automated review, round 2, branch `claude/x`).**\n\n## Thesis verdict — unchanged\n\n## Specific findings\n\n" + reply(m) + reviews
+        self.assertEqual(self._continue(sub, old, gem), ["claude_replied_gemini"])
+        self.assertEqual(self._continue(sub, old, cod), [])
+        # Other order: Claude's reply above a reviewer entry with internal headings.
+        top = thread + reply(m) + "**… — ChatGPT/Codex (automated review, round 2, branch `claude/x`).**\n\n## Thesis verdict — unchanged\n\n" + reviews
+        self.assertEqual(self._continue(top, old, gem), ["claude_replied_gemini"])
+        self.assertEqual(self._continue(top, old, cod), [])
+        # The real sections after the thread still end it.
+        for section in ("## Current state", "## Change log"):
+            self.assertEqual(self._continue(thread + reviews + section + "\n\n" + reply(m), old, gem), [], section)
         # No originating blob: stop rather than guess.
         self.assertEqual(self._continue(thread + reply(marker("gemini")) + reviews, old, dict(gem, STATUS_BEFORE="")), [])
         # Round 3 ends the chain even with a valid reply.
