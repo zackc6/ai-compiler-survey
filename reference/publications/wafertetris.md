@@ -7,9 +7,9 @@
 | **Publisher** | arXiv |
 | **Type** | paper |
 | **Group** | Structured and distributed compilation |
-| **Link** | [arXiv 2611.18527](https://arxiv.org/html/2611.18527v1) |
+| **Link** | [arXiv 2611.18527](https://arxiv.org/abs/2611.18527) |
 | **Evidence tier** | **A** — a non-agentic place-and-route compiler that beats hand-optimized wafer-scale code on real hardware; the strongest non-agentic comparison arm this survey has for a spatial target |
-| **Version / reviewed** | v1 (latest reference access 12 April 2026; no publication date on the page); reviewed 15 December 2026 |
+| **Version / reviewed** | v2 (v1 submitted 13 November 2026, v2 revised 16 November 2026, per the arXiv record); reviewed 15 December 2026; the throughput, utilization, mapping-time and WaferLLM figures were re-checked against the v2 HTML on 15 December 2026 |
 
 ## Key contributions
 
