@@ -181,6 +181,11 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Structured and distributed compilation | Zhejiang University | arXiv | [Unleashing the Power of Equality Saturation for Tensor Program Superoptimization (EqiForge)](eqiforge.md) ★ non-agent alternative | [source](https://arxiv.org/abs/2609.12330) |
 | 2025/26 | paper | Structured and distributed compilation | Carnegie Mellon University · Tsinghua University · NVIDIA · University of Michigan · Peking University | USENIX OSDI 2026 · arXiv | [MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs](mpk.md) ★ scope expansion without an agent | [source](https://arxiv.org/abs/2512.22219) |
 | 2026 | paper | Structured and distributed compilation | Baidu | arXiv | [Ada-MK: Adaptive MegaKernel Optimization via Automated DAG-based Search for LLM Inference](ada-mk.md) | [source](https://arxiv.org/abs/2605.11581) |
+| 2025 | paper | Structured and distributed compilation | University of Edinburgh · Microsoft Research | USENIX OSDI 2025 | [WaferLLM: Large Language Model Inference at Wafer Scale](waferllm.md) ★ wafer-scale hand-written baseline | [source](https://www.usenix.org/system/files/osdi25-he.pdf) |
+| 2026 | paper | Structured and distributed compilation | University of Edinburgh · University of Toronto · University of Waterloo | arXiv | [WaferTetris: Efficient Freeform Mapping on Wafer-Scale Accelerators](wafertetris.md) ★ non-agentic spatial place-and-route | [source](https://arxiv.org/abs/2611.18527) |
+| 2026 | paper | Structured and distributed compilation | TU Berlin · EPCC, University of Edinburgh · Imperial College London · University of Cambridge | ACM ASPLOS 2026 · arXiv | [An MLIR Lowering Pipeline for Stencils at Wafer-Scale](wse-stencil-mlir.md) | [source](https://doi.org/10.1145/3779212.3790124) |
+| 2026 | paper | Agentic & RL compilers | University of Minnesota, Twin Cities · Argonne National Laboratory · University of Chicago | arXiv | [FABRICA: Agentic CUDA-to-CSL Translation and Optimization for Wafer-Scale Systems](fabrica.md) ★ only agentic wafer-scale system | [source](https://arxiv.org/abs/2608.25124) |
+| 2026 | company | Company infra | Cerebras Systems | Cerebras blog and SDK documentation | [Cerebras wafer-scale systems: CS-4, the Hot Chips 2026 inference deep dive, and the WSE programming surface](cerebras-wafer-scale.md) | [source](https://cerebras.ai/blog/introducing-cerebras-cs-4) |
 | 2026 | paper | HW codesign & bring-up | Samsung Advanced Institute of Technology | arXiv | [ServeTwin: A Benchmark-Validated Simulator for Distributed LLM Architecture Exploration](servetwin.md) | [source](https://arxiv.org/abs/2610.02732) |
 | 2026 | paper | MLGO & RL gyms | Institute of Software, CAS · UCAS | arXiv | [Toward Compiler World Models: Learning Latent Dynamics for Efficient Tensor Program Search](compiler-world-models.md) | [source](https://arxiv.org/abs/2606.09312) |
 | 2026 | company | Classic DL compilers | Meta (PyTorch/Helion team) | PyTorch blog | [From Minutes to Seconds: LLM-Guided Autotuning for Helion Kernels](helion-llm-autotuning.md) | [source](https://pytorch.org/blog/from-minutes-to-seconds-llm-guided-autotuning-for-helion-kernels/) |
@@ -260,7 +265,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 
-**Total:** 247 digests
+**Total:** 252 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 

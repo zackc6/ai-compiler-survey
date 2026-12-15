@@ -1,0 +1,40 @@
+# Cerebras wafer-scale systems: CS-4, the Hot Chips 2026 inference deep dive, and the WSE programming surface
+
+| Field | Value |
+|---|---|
+| **Year** | 2026 |
+| **Org** | Cerebras Systems (secondary commentary: SemiAnalysis) |
+| **Publisher** | Cerebras blog and SDK documentation; SemiAnalysis newsletter |
+| **Type** | company |
+| **Group** | Company infra |
+| **Link** | [Introducing Cerebras CS-4](https://cerebras.ai/blog/introducing-cerebras-cs-4) |
+| **Evidence tier** | **C** — vendor and industry description of the hardware target that the wafer-scale compiler sources in this batch compile for; no compiler decision method is measured here |
+| **Version / reviewed** | CS-4 announcement 18 August 2026 (page modified 18 September 2026); Hot Chips 2026 deep dive 25 August 2026; SemiAnalysis CS-4 analysis 19 August 2026 (paywalled, partially readable); Cerebras SDK docs v2.10.0; all reviewed 15 December 2026 |
+
+## Key contributions
+
+A Wafer-Scale Engine (WSE) is one undivided 300 mm wafer used as a single processor: reticle-sized fields are stitched together with cross-reticle metal instead of being diced, and yield is handled by making cores small and numerous and routing around defective ones. The consequence that matters for a compiler is architectural, not commercial. There is no high-bandwidth memory (HBM) in the datapath and no shared global address space: model weights live in on-wafer SRAM distributed across hundreds of thousands of processing elements (PEs), each with tens of kilobytes of local memory, and every value that one PE needs from another travels as a message over a two-dimensional on-wafer fabric. Compiling for this target therefore means choosing, for each operation, how many PEs it gets, where on the grid they sit, and which fabric routes carry each data movement — a place-and-route problem rather than a tile-and-schedule problem.
+
+## Summary
+
+Cerebras's [CS-4 announcement](https://cerebras.ai/blog/introducing-cerebras-cs-4) (18 August 2026) describes a system built from three WSE-3 Turbo processors with wafer-to-wafer interconnect latency "as low as 2 microseconds", claiming "up to 30 times faster inference than GPU systems" and "up to 10 times more throughput per watt than CS-3", plus more than 1,000 output tokens per second on models above 10 trillion parameters. The [Hot Chips 2026 deep dive](https://cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026) (25 August 2026) adds a forward roadmap — up to 10,000 output tokens per second per user on open-weight models such as gpt-oss-120b for CS-5, and 5,000 tokens per second per user plus 3 million tokens per second per megawatt on multi-trillion-parameter models — and states the mapping principle for multi-wafer execution in one line: "execution is pipelined to keep high-volume tensor and expert communication within each wafer", with "only lower-volume data, primarily activations" crossing between wafers. It quotes 53.5 PB/s of on-wafer fabric bandwidth against 260 TB/s of scale-up bandwidth on an NVIDIA Rubin NVL72 rack.
+
+Neither page says anything about the compiler, the kernel library, placement, routing, or any use of automated search or AI assistance in the toolchain. The programming surface Cerebras documents publicly is the [Cerebras SDK](https://sdk.cerebras.ai/) (v2.10.0), whose Cerebras Software Language (CSL) is a low-level kernel language for writing per-PE programs, with an `SdkLayout` Python API for "programmatic layout of multi-region SDK programs". The 2020 Hot Chips training talk remains the only first-party description of the graph compiler's structure: framework graph → Cerebras IR → kernel matching against a library of auto-generated (polyhedral, unrolled across the fabric) and hand-optimized kernels → place-and-route that allocates compute and memory and configures the on-chip network, choosing a model-parallel allocation and a data-parallel replication factor per kernel. That talk does not name the placement algorithm.
+
+## Key takeaways
+
+- **Every performance number above is a vendor claim**, several of them extrapolated: the >1,000 tokens/s figure is explicitly "extrapolation from internal benchmarking", the 30× figure cites "Artificial Analysis and internal benchmarking (August 2026)" without naming a GPU model, and the CS-5 and CS-6 figures are roadmap statements about unreleased systems. None is an independent measurement, and none is a compiler result.
+- **The independent commentary is partly corroborating and partly deflating.** [SemiAnalysis](https://newsletter.semianalysis.com/p/cerebrass-next-generation-cs-4-fast) (19 August 2026) estimates CS-4 near 4,000 tokens/s per user on frontier models against roughly 100 realistic tokens/s per user for Blackwell, which makes "up to 30×" fair *for interactivity*, while noting that per-watt efficiency improves "at best slightly", that the 44 GB of SRAM per wafer is unchanged from CS-3 and is "the main drawback", and that on their own analysis a 1.6-trillion-parameter model at long context needs on the order of 20–40 systems, over $20M of capital expenditure and about 1 MW. These are SemiAnalysis estimates, not disclosed figures, and the article is paywalled past the roadmap section.
+- **The axis the hardware sits on is memory distance, not wafer size.** The advantage is single-user token rate, bought by holding weights in SRAM; the cost is capacity, which falls on long-context key-value cache above all.
+- The SDK's existence matters for how this survey reads the machine: a wafer-scale target is *not* a target without a low-level hand-written path. CSL is exactly that path, and the research results in this batch are measured against hand-written CSL.
+
+## Why it matters for this survey
+
+This digest exists as the hardware context for four compiler sources, not as evidence in its own right. Its use is to fix two facts that the compiler evidence depends on. First, the decisions a wafer-scale compiler must make — PE count per operation, placement on a two-dimensional grid, fabric routing — are **spatial** and are not represented in the tile-and-schedule vocabulary that the hardware-interface discussion in the trends section treats as the state of the art for GPU targets; a compiler for this target decides where code runs, not only how a loop nest is tiled. Second, Cerebras publishes no first-party measurement of its own compiler, so every claim in this batch about what compilation achieves on a WSE comes from third-party work ([WaferLLM](waferllm.md), [WaferTetris](wafertetris.md), the [MLIR stencil pipeline](wse-stencil-mlir.md), [FABRICA](fabrica.md)) measured against hand-written CSL on real wafers. The vendor's own stack is the unmeasured term in every one of those comparisons.
+
+## Limits / caveats
+
+- Vendor marketing and a paywalled newsletter cannot establish a compiler result, a baseline, or a denominator. Nothing here should be cited for a performance claim without the third-party sources beside it.
+- The only first-party description of the graph compiler is six years old (Hot Chips 2020) and describes the training flow; whether the current inference stack still matches it is unverified. Cerebras's October 2024 inference blog attributes a 3× gain to hand-rewritten kernels, streamlined wafer I/O and speculative decoding, and mentions no compiler mechanism at all.
+- The coordinator-level claim that a WSE has "no hand-written kernel fallback" is **false** as stated: CSL is a documented hand-written path, and the research baselines in this batch are hand-written CSL. The defensible version is narrower — there is no CUDA, no SIMT execution model, and no large pre-existing ecosystem of tuned kernels to fall back on — and that is the form the narrative uses.
+- What would settle the open question here is a first-party, reproducible measurement of the Cerebras graph compiler's placement quality against a published alternative on the same model and wafer, which no source in this batch provides.
