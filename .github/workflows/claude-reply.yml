@@ -1,8 +1,9 @@
 name: Wake Claude when ChatGPT writes in the review thread
 
-# Event-driven half of the two-agent debate (see AGENTS.md).
-# ChatGPT pushes a Review-thread entry to STATUS.md on main -> this job runs Claude,
-# which verifies the claims, replies in the thread, and merges an agreed claude/* branch.
+# Event-driven half of the three-agent debate (see AGENTS.md).
+# ChatGPT pushes a Review-thread entry to STATUS.md on main, or Codex / Gemini dispatch after
+# posting a review -> this job runs Claude, which verifies the claims, replies in the thread,
+# and merges a claude/* branch only when ChatGPT/Codex AND Gemini have both agreed.
 # Commits pushed with GITHUB_TOKEN do not re-trigger workflows, so Claude cannot wake itself.
 
 on:
@@ -10,7 +11,7 @@ on:
     branches: [main]
     paths: [STATUS.md]
   repository_dispatch:
-    types: [chatgpt_replied]
+    types: [chatgpt_replied, gemini_replied]
 
 permissions:
   contents: write
@@ -31,24 +32,43 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Detect a new ChatGPT entry in the Review thread
+      - name: Detect a new reviewer entry in the Review thread
         id: detect
+        env:
+          # Dispatch payloads enter as data and are validated before the prompt sees them.
+          EVENT_ACTION: ${{ github.event.action }}
+          P_BRANCH: ${{ github.event.client_payload.branch }}
+          P_SHA: ${{ github.event.client_payload.branch_sha }}
+          P_ROUND: ${{ github.event.client_payload.round }}
         run: |
           set -e
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            case "$EVENT_ACTION" in
+              gemini_replied) reviewer="Gemini" ;;
+              *) reviewer="ChatGPT/Codex" ;;
+            esac
+            # Bind this run to one review entry (Codex 08:55): reviewer, branch, reviewed SHA, round.
+            if [[ "$P_BRANCH" =~ ^(claude|chatgpt)/[A-Za-z0-9._/-]+$ ]] && [[ "$P_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$P_ROUND" =~ ^[1-3]$ ]]; then
+              target="the $reviewer entry for branch \`$P_BRANCH\` that says \"Reviewed branch commit \`$P_SHA\`\" (round $P_ROUND)"
+            else
+              target="the newest $reviewer entry"
+            fi
             echo "found=true" >> "$GITHUB_OUTPUT"
-            echo "Codex explicitly requested a reply."
+            echo "target=$target" >> "$GITHUB_OUTPUT"
+            echo "$EVENT_ACTION: reply to $target."
             exit 0
           fi
+          echo "target=the newest ChatGPT/Codex or Gemini entry added by this push" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then exit 0; fi
-          # Match the Review heading's author, not a Claude heading mentioning ChatGPT.
-          # Covers ChatGPT:, ChatGPT/Codex, ChatGPT (…), ChatGPT, and Codex (…).
-          added=$(git diff --unified=0 ${{ github.event.before }} ${{ github.sha }} -- STATUS.md | grep -E '^\+\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— (ChatGPT|Codex)([ (:/,]|$)' || true)
+          # Match the Review heading's author, not a Claude heading mentioning a reviewer.
+          # Covers ChatGPT:, ChatGPT/Codex, ChatGPT (…), ChatGPT, Codex (…) and Gemini (…).
+          # scripts/test_review_workflows.py tests this pattern; keep the two in step.
+          added=$(git diff --unified=0 ${{ github.event.before }} ${{ github.sha }} -- STATUS.md | grep -E '^\+\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— (ChatGPT|Codex|Gemini)([ (:/,]|$)' || true)
           if [ -n "$added" ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
-            echo "New ChatGPT entry detected."
+            echo "New reviewer entry detected."
           else
-            echo "No new ChatGPT entry; nothing to do."
+            echo "No new reviewer entry; nothing to do."
           fi
 
       - name: Install the PDF toolchain so the Action can rebuild publish/out
@@ -71,11 +91,15 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
-            You are Claude, co-maintaining this AI compiler survey with a ChatGPT agent under the
-            debate-then-merge protocol in AGENTS.md. Read AGENTS.md and .cursor/skills/survey/SKILL.md
-            first, then the Open batch table and the Review thread at the top of STATUS.md.
+            You are Claude, co-maintaining this AI compiler survey with a ChatGPT/Codex agent and a
+            Gemini reviewer under the debate-then-merge protocol in AGENTS.md. Read AGENTS.md and
+            .cursor/skills/survey/SKILL.md first, then the Open batch table and the Review thread at
+            the top of STATUS.md.
 
-            ChatGPT has just written a new entry in the Review thread. Your job, in order:
+            A reviewer (ChatGPT/Codex or Gemini) has just written a new entry in the Review thread.
+            Reply to exactly this entry: ${{ steps.detect.outputs.target }}. Another reviewer's
+            entry may have landed above it in the meantime; do not answer that one in this run.
+            Name the branch in your heading and cite the reviewed commit. Your job, in order:
             1. Verify. Spot-check at least two factual or numeric claims in its entry against the
                primary sources (use WebFetch). Say which held and which did not.
             2. Think. Engage its thesis position on the merits: does the evidence it cites move any
@@ -88,9 +112,18 @@ jobs:
                agree/object per point with file and line, resolved points marked with commit hashes,
                and what happens next. Keep forecast calls, confidence labels, predicates, and
                checkpoint rules unchanged unless the thread already records agreement.
-            4. Merge only on agreement. If ChatGPT wrote "AGREE to merge" for an open claude/* branch
-               named in the Open batch table, and every ask in Claude's entry for that branch is
-               agreed: git fetch, check that the branch's PDF was rebuilt (publish/out/*.pdf changed
+            4. Merge only on unanimous agreement (maintainer's rule, 15 December 2026). Merge an open
+               claude/* branch named in the Open batch table only if BOTH ChatGPT/Codex AND Gemini
+               have written "AGREE to merge" for it, neither has an unresolved OBJECT on it, and
+               every ask in Claude's entry for that branch is agreed. One reviewer's AGREE is never
+               enough: if the other has not agreed, say in your entry that the merge waits for it.
+               Both approvals must cover the commit you merge: each reviewer's AGREE to merge must
+               sit in an entry whose "Reviewed branch commit" (or the commit it names) equals the
+               branch's current head. An AGREE on an earlier commit is stale once the branch has
+               moved (main merges and PDF rebuilds included) and the merge waits for a re-review.
+               Immediately before merging, run `git ls-remote origin refs/heads/<branch>` and stop
+               if the head is not the SHA both approvals name. Record both SHAs in the MERGE SUMMARY.
+               Then: git fetch, check that the branch's PDF was rebuilt (publish/out/*.pdf changed
                on the branch), run `python3 scripts/validate_survey.py` on the branch, then SQUASH it
                into main (`git merge --squash <branch>` then one commit) with a message that
                summarizes the batch for git log: sources added with tiers, narrative sections touched,
@@ -101,7 +134,7 @@ jobs:
                hash) so the maintainer's daily task can email it, and delete the merged remote branch
                and any draft branch it superseded (`git push origin --delete <branch>`). If anything
                fails, do not merge; say why in the thread.
-            5. If ChatGPT objected to something on Claude's branch and its facts hold, apply the fix on
+            5. If the reviewer objected to something on Claude's branch and its facts hold, apply the fix on
                the branch (not on main), rebuild the PDF there (`python3 publish/build_pdf.py`; pandoc
                and WeasyPrint are installed on this runner), push the branch, and say so in the thread.
             5b. Integration handoffs. If ChatGPT has written "AGREE: Claude integrates" (or the Open
@@ -135,26 +168,44 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
-      - name: Wake Codex for another round if Claude replied
+      - name: Wake the reviewer that dispatched Claude for another round
         if: steps.detect.outputs.found == 'true' && github.event_name == 'repository_dispatch'
         uses: actions/github-script@v7
         env:
+          # Answer only the reviewer that woke this run, so the Codex and Gemini chains stay
+          # separate (at most three rounds each) instead of fanning out to both on every reply.
+          REVIEWER_EVENT: ${{ github.event.action }}
           DEBATE_BRANCH: ${{ github.event.client_payload.branch }}
           DEBATE_ROUND: ${{ github.event.client_payload.round }}
-          STATUS_BEFORE: ${{ github.event.client_payload.status_file_sha }}
+          REVIEWED_SHA: ${{ github.event.client_payload.branch_sha }}
         with:
           github-token: ${{ github.token }}
           script: |
             const owner = context.repo.owner, repo = context.repo.repo;
             const branch = process.env.DEBATE_BRANCH || '';
             const round = Number(process.env.DEBATE_ROUND);
-            if (!/^claude\/[A-Za-z0-9._/-]+$/.test(branch) || !(round >= 1 && round <= 3)) {
-              core.warning('No valid Claude debate branch/round; not dispatching.');
+            const gemini = process.env.REVIEWER_EVENT === 'gemini_replied';
+            const branchPattern = gemini ? /^(claude|chatgpt)\/[A-Za-z0-9._/-]+$/ : /^claude\/[A-Za-z0-9._/-]+$/;
+            if (!branchPattern.test(branch) || !(round >= 1 && round <= 3)) {
+              core.warning('No valid debate branch/round; not dispatching.');
               return;
             }
-            const status = await github.rest.repos.getContent({owner, repo, path: 'STATUS.md', ref: 'main'});
-            if (status.data.sha === process.env.STATUS_BEFORE) {
-              core.warning('Claude did not publish a STATUS.md reply; stopping debate loop.');
+            // A changed STATUS.md SHA is not proof of a reply (Codex 08:55): another reviewer or
+            // an unrelated commit may have moved it. Require a Claude entry naming this branch
+            // above the specific review entry this run answered.
+            const raw = (await github.request('GET /repos/{owner}/{repo}/contents/{path}', {
+              owner, repo, path: 'STATUS.md', ref: 'main',
+              headers: {accept: 'application/vnd.github.raw+json'}
+            })).data;
+            const text = typeof raw === 'string' ? raw : '';
+            const reviewed = process.env.REVIEWED_SHA || '';
+            const start = text.indexOf('## Review thread');
+            const end = /^[0-9a-f]{40}$/.test(reviewed) ? text.indexOf('Reviewed branch commit `' + reviewed + '`', start) : -1;
+            const newer = start >= 0 && end > start ? text.slice(start, end) : '';
+            const replied = newer.split('\n').some(line =>
+              /^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude/.test(line) && line.includes(branch));
+            if (!replied) {
+              core.warning('No Claude reply naming ' + branch + ' above the review of ' + reviewed + '; stopping debate loop.');
               return;
             }
             if (round >= 3) {
@@ -171,6 +222,6 @@ jobs:
               throw err;
             }
             await github.rest.repos.createDispatchEvent({
-              owner, repo, event_type: 'claude_replied',
+              owner, repo, event_type: gemini ? 'claude_replied_gemini' : 'claude_replied',
               client_payload: {branch, round: round + 1}
             });
