@@ -110,6 +110,59 @@ class ClaudeReply(unittest.TestCase):
         self.assertEqual(step["env"]["REVIEWER_EVENT"], "${{ github.event.action }}")
         self.assertIn("gemini ? 'claude_replied_gemini' : 'claude_replied'", step["with"]["script"])
 
+    def test_merge_requires_current_head_approvals(self):
+        prompt = " ".join(claude_steps()["Claude reviews and replies"]["with"]["prompt"].split())
+        for needle in ("equals the branch's current head", "is stale once the branch has moved",
+                       "git ls-remote origin refs/heads/<branch>", "Record both SHAs in the MERGE SUMMARY"):
+            self.assertIn(needle, prompt)
+
+    def test_reply_is_bound_to_one_review_entry(self):
+        st = claude_steps()
+        detect = st["Detect a new reviewer entry in the Review thread"]
+        self.assertEqual(detect["env"]["P_SHA"], "${{ github.event.client_payload.branch_sha }}")
+        self.assertIn("Reviewed branch commit", detect["run"])
+        prompt = st["Claude reviews and replies"]["with"]["prompt"]
+        self.assertIn("${{ steps.detect.outputs.target }}", prompt)
+        self.assertNotIn("github.event.client_payload", prompt, "payload must reach the prompt only after validation")
+
+    def test_next_round_needs_a_matching_claude_reply(self):
+        """Run the wake step's script against stub STATUS.md texts (needs node)."""
+        import json, shutil, subprocess
+        if not shutil.which("node"):
+            self.skipTest("node not installed")
+        step = claude_steps()["Wake the reviewer that dispatched Claude for another round"]
+        script = step["with"]["script"]
+        sha = "a" * 40
+        review = "**2026-12-15 09:00 UTC — Gemini (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `" + sha + "`.\n\nOBJECT ...\n"
+        cases = {
+            "replied": "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply to Gemini 09:00 UTC on `claude/x`)\n\n" + review,
+            "other_branch": "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply on `claude/y`)\n\n" + review,
+            "codex_only": "**2026-12-15 09:10 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/x`).**\n\n" + review,
+        }
+        harness = """
+const [script, text, env] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+Object.assign(process.env, env);
+const sent = [];
+const github = {
+  request: async () => ({data: text}),
+  rest: {repos: {
+    getBranch: async () => ({}),
+    createDispatchEvent: async (a) => { sent.push(a.event_type); },
+  }},
+};
+const core = {warning: () => {}, notice: () => {}};
+const context = {repo: {owner: 'o', repo: 'r'}};
+(async () => { await (new Function('github', 'core', 'context', 'return (async () => {' + script + '})()'))(github, core, context);
+  console.log(JSON.stringify(sent)); })();
+"""
+        env = {"REVIEWER_EVENT": "gemini_replied", "DEBATE_BRANCH": "claude/x", "DEBATE_ROUND": "1", "REVIEWED_SHA": sha}
+        got = {}
+        for name, body in cases.items():
+            text = "# Survey status\n\n## Review thread\n\n" + body
+            out = subprocess.run(["node", "-e", harness], input=json.dumps([script, text, env]),
+                                 capture_output=True, text=True, check=True).stdout
+            got[name] = json.loads(out)
+        self.assertEqual(got, {"replied": ["claude_replied_gemini"], "other_branch": [], "codex_only": []})
 
 if __name__ == "__main__":
     unittest.main()

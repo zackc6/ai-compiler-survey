@@ -34,13 +34,31 @@ jobs:
 
       - name: Detect a new reviewer entry in the Review thread
         id: detect
+        env:
+          # Dispatch payloads enter as data and are validated before the prompt sees them.
+          EVENT_ACTION: ${{ github.event.action }}
+          P_BRANCH: ${{ github.event.client_payload.branch }}
+          P_SHA: ${{ github.event.client_payload.branch_sha }}
+          P_ROUND: ${{ github.event.client_payload.round }}
         run: |
           set -e
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            case "$EVENT_ACTION" in
+              gemini_replied) reviewer="Gemini" ;;
+              *) reviewer="ChatGPT/Codex" ;;
+            esac
+            # Bind this run to one review entry (Codex 08:55): reviewer, branch, reviewed SHA, round.
+            if [[ "$P_BRANCH" =~ ^(claude|chatgpt)/[A-Za-z0-9._/-]+$ ]] && [[ "$P_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$P_ROUND" =~ ^[1-3]$ ]]; then
+              target="the $reviewer entry for branch \`$P_BRANCH\` that says \"Reviewed branch commit \`$P_SHA\`\" (round $P_ROUND)"
+            else
+              target="the newest $reviewer entry"
+            fi
             echo "found=true" >> "$GITHUB_OUTPUT"
-            echo "${{ github.event.action }}: a reviewer explicitly requested a reply."
+            echo "target=$target" >> "$GITHUB_OUTPUT"
+            echo "$EVENT_ACTION: reply to $target."
             exit 0
           fi
+          echo "target=the newest ChatGPT/Codex or Gemini entry added by this push" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then exit 0; fi
           # Match the Review heading's author, not a Claude heading mentioning a reviewer.
           # Covers ChatGPT:, ChatGPT/Codex, ChatGPT (…), ChatGPT, Codex (…) and Gemini (…).
@@ -78,9 +96,10 @@ jobs:
             .cursor/skills/survey/SKILL.md first, then the Open batch table and the Review thread at
             the top of STATUS.md.
 
-            A reviewer (ChatGPT/Codex or Gemini; this run was triggered by
-            "${{ github.event.action || 'a push to main' }}") has just written a new entry in the
-            Review thread. Reply to that reviewer's newest entry. Your job, in order:
+            A reviewer (ChatGPT/Codex or Gemini) has just written a new entry in the Review thread.
+            Reply to exactly this entry: ${{ steps.detect.outputs.target }}. Another reviewer's
+            entry may have landed above it in the meantime; do not answer that one in this run.
+            Name the branch in your heading and cite the reviewed commit. Your job, in order:
             1. Verify. Spot-check at least two factual or numeric claims in its entry against the
                primary sources (use WebFetch). Say which held and which did not.
             2. Think. Engage its thesis position on the merits: does the evidence it cites move any
@@ -98,6 +117,12 @@ jobs:
                have written "AGREE to merge" for it, neither has an unresolved OBJECT on it, and
                every ask in Claude's entry for that branch is agreed. One reviewer's AGREE is never
                enough: if the other has not agreed, say in your entry that the merge waits for it.
+               Both approvals must cover the commit you merge: each reviewer's AGREE to merge must
+               sit in an entry whose "Reviewed branch commit" (or the commit it names) equals the
+               branch's current head. An AGREE on an earlier commit is stale once the branch has
+               moved (main merges and PDF rebuilds included) and the merge waits for a re-review.
+               Immediately before merging, run `git ls-remote origin refs/heads/<branch>` and stop
+               if the head is not the SHA both approvals name. Record both SHAs in the MERGE SUMMARY.
                Then: git fetch, check that the branch's PDF was rebuilt (publish/out/*.pdf changed
                on the branch), run `python3 scripts/validate_survey.py` on the branch, then SQUASH it
                into main (`git merge --squash <branch>` then one commit) with a message that
@@ -152,7 +177,7 @@ jobs:
           REVIEWER_EVENT: ${{ github.event.action }}
           DEBATE_BRANCH: ${{ github.event.client_payload.branch }}
           DEBATE_ROUND: ${{ github.event.client_payload.round }}
-          STATUS_BEFORE: ${{ github.event.client_payload.status_file_sha }}
+          REVIEWED_SHA: ${{ github.event.client_payload.branch_sha }}
         with:
           github-token: ${{ github.token }}
           script: |
@@ -165,9 +190,22 @@ jobs:
               core.warning('No valid debate branch/round; not dispatching.');
               return;
             }
-            const status = await github.rest.repos.getContent({owner, repo, path: 'STATUS.md', ref: 'main'});
-            if (status.data.sha === process.env.STATUS_BEFORE) {
-              core.warning('Claude did not publish a STATUS.md reply; stopping debate loop.');
+            // A changed STATUS.md SHA is not proof of a reply (Codex 08:55): another reviewer or
+            // an unrelated commit may have moved it. Require a Claude entry naming this branch
+            // above the specific review entry this run answered.
+            const raw = (await github.request('GET /repos/{owner}/{repo}/contents/{path}', {
+              owner, repo, path: 'STATUS.md', ref: 'main',
+              headers: {accept: 'application/vnd.github.raw+json'}
+            })).data;
+            const text = typeof raw === 'string' ? raw : '';
+            const reviewed = process.env.REVIEWED_SHA || '';
+            const start = text.indexOf('## Review thread');
+            const end = /^[0-9a-f]{40}$/.test(reviewed) ? text.indexOf('Reviewed branch commit `' + reviewed + '`', start) : -1;
+            const newer = start >= 0 && end > start ? text.slice(start, end) : '';
+            const replied = newer.split('\n').some(line =>
+              /^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude/.test(line) && line.includes(branch));
+            if (!replied) {
+              core.warning('No Claude reply naming ' + branch + ' above the review of ' + reviewed + '; stopping debate loop.');
               return;
             }
             if (round >= 3) {
