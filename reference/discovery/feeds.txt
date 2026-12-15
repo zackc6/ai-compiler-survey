@@ -15,14 +15,15 @@
 
 # Compiler and kernel projects
 https://tvm.apache.org/feed.xml | Apache TVM blog | core
-https://blog.mlc.ai/feed.xml | MLC blog | core
+html:https://blog.mlc.ai/ | MLC blog | org
 https://blog.llvm.org/index.xml | LLVM blog | core
-https://tile-ai.github.io/TileFoundry.github.io/feed.xml | TileFoundry blog | core
+# Undated direct child links. Revisit on every sweep and deduplicate by URL.
+children:https://tile-ai.github.io/TileFoundry.github.io/blog/ | TileFoundry blog | org
 https://pytorch.org/feed/ | PyTorch blog | theme
-https://www.modular.com/blog/rss.xml | Modular blog | theme
+https://www.modular.com/blog/rss.xml | Modular blog | org
 https://developer.nvidia.com/blog/feed/ | NVIDIA technical blog | theme
-https://rocm.blogs.amd.com/feed.xml | AMD ROCm blogs | theme
-https://hazyresearch.stanford.edu/blog/feed.xml | Hazy Research blog | theme
+https://rocm.blogs.amd.com/blog/atom.xml | AMD ROCm blogs | theme
+html:https://hazyresearch.stanford.edu/blog | Hazy Research blog | theme
 https://research.google/blog/rss/ | Google Research blog | theme
 https://deepmind.google/blog/rss.xml | Google DeepMind blog | theme
 https://www.anthropic.com/news/rss.xml | Anthropic news | theme
@@ -31,7 +32,7 @@ https://openai.com/news/rss.xml | OpenAI news | theme
 # Blogs of indexed organizations (scope org). Added 2 December 2026 after the UW SyFI VibeSys posts
 # (8 Oct, 4 Nov, 30 Nov) were missed: the lab's blog has no feed, so it is read as an HTML index.
 html:https://syfi.cs.washington.edu/blog | UW SyFI blog (VibeServe/VibeSys) | org
-html:https://www.langchain.com/blog | LangChain blog (Agent Lake, 26 Nov miss) | theme
+html:https://www.langchain.com/blog | LangChain blog (Agent Lake, 26 Nov miss) | org
 
 # Forums
 https://discuss.tvm.apache.org/latest.rss | TVM Discuss | core

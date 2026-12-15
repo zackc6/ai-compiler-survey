@@ -1057,10 +1057,12 @@ def _digest_title(t: str) -> str:
 
 
 def _digest_keys(t: str) -> tuple[str, str]:
-    m = re.search(r"arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})", t)
+    # Never borrow an identifier from a comparison or citation in the body.
+    row = next((line for line in t.splitlines() if line.startswith("| **Link** |")), "")
+    m = re.search(r"arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})", row)
     if m:
         return "10.48550/arxiv." + m.group(1), ""
-    m = re.search(r"doi\.org/(10\.\d{4,9}/[^\s)\]|>]+)", t) or re.search(r"\b(10\.1145/\d+\.\d+|10\.1145/\d+)", t)
+    m = re.search(r"doi\.org/(10\.\d{4,9}/[^\s)\]|>]+)", row) or re.search(r"\b(10\.1145/\d+\.\d+|10\.1145/\d+)", row)
     if m:
         return m.group(1).lower().rstrip("."), ""
     return "", _digest_title(t)
@@ -1072,6 +1074,7 @@ MECHANISM_TERMS = ["memory", "reflect", "skill", "self-improv", "self-evolv", "e
 # Sources the method once missed. Each run must recover them from the raw candidates (before the
 # index dedupe) or say which ones it missed: a regression test for the channels themselves.
 KNOWN_POSITIVES = [
+    ("Harmony Harness: Multi-Objective Self-Evolution of Agent Harnesses", "cites"),
     ("AccelOpt: A Self-Improving LLM Agentic System for AI Accelerator Kernel Optimization", "venue"),
     ("Reflexion: Language Agents with Verbal Reinforcement Learning", "refs"),
     ("Voyager: An Open-Ended Embodied Agent with Large Language Models", "refs"),
@@ -1445,6 +1448,39 @@ def resolve_canonical_repos(names: list[str], fetch_json) -> list[dict]:
     return records
 
 
+def repository_threads(repo: str, since: dt.date, fetch_json, pages: int = 3) -> list[dict]:
+    """Read issues (including PRs) and discussions as leads, with independent failure reporting."""
+    out = []
+    for endpoint in ("issues", "discussions"):
+        for page in range(1, pages + 1):
+            params = dict(sort="updated", direction="desc", per_page=100, page=page)
+            if endpoint == "issues":
+                params.update(state="all", since=since.isoformat()+"T00:00:00Z")
+            url = f"https://api.github.com/repos/{repo}/{endpoint}?" + urllib.parse.urlencode(params)
+            try:
+                batch = fetch_json(url)
+                if not isinstance(batch, list):
+                    raise ValueError("expected list")
+            except Exception as exc:
+                DIAG.append(f"repoevent failed: {repo} {endpoint} page {page}: {exc}")
+                break
+            for item in batch:
+                date = (item.get("updated_at") or "")[:10]
+                link = item.get("html_url")
+                if date < since.isoformat() or not link:
+                    continue
+                kind = "PR" if "pull_request" in item else endpoint[:-1].upper()
+                title = " ".join((item.get("title") or "").split())
+                out.append(dict(channel="repoevent", id=canonical_event_url(link),
+                                title=f"{repo} {kind}: {title}"[:160], date=date, url=link,
+                                why=f"{event_signal(title)}{kind} updated; family {repo}; verify against code"))
+            if len(batch) < 100:
+                break
+        else:
+            DIAG.append(f"repoevent truncated: {repo} {endpoint} after {pages} pages")
+    return out
+
+
 def indexed_repo_event_candidates(idx: dict, since: dt.date, *, max_repos: int = 120,
                                   max_events: int = 8, fetch_json=None) -> list[dict]:
     """Enumerate commit events even for repositories ALREADY in the index.
@@ -1479,6 +1515,8 @@ def indexed_repo_event_candidates(idx: dict, since: dt.date, *, max_repos: int =
         renamed = [a for a in aliases if a != repo]
         label = f"{repo} (indexed as {', '.join(aliases)})" if renamed else repo
         provenance = f"family {repo}" + (f" (indexed as {', '.join(aliases)})" if renamed else "")
+        if repo in priority or repo in ("uw-syfi/vibesys", "uw-syfi/murmur"):
+            out.extend(repository_threads(repo, since, fetch_json))
         repo_limit = max(max_events, 50) if repo in priority else max_events
         url = (f"https://api.github.com/repos/{repo}/commits?since={since.isoformat()}T00%3A00%3A00Z"
                f"&per_page={min(repo_limit+1, 100)}")
@@ -1592,7 +1630,7 @@ OPT_CONTEXT = ["optimiz", "code generation", "codegen", "scheduling", "matrix mu
                "gemm", "fusion", "vectoriz", "occupancy", "register allocation", "instruction selection"]
 # Do not gate HN discovery by popularity: a low-vote first-party architecture post
 # can still be a useful lead. Only the bounded page cap limits retrieval.
-HN_MAX_PAGES, HN_MIN_POINTS = 3, None
+HN_MAX_PAGES, HN_MIN_POINTS = 10, None
 GH_MAX_PAGES, GH_MIN_STARS_NEW, GH_MIN_STARS_ACTIVE = 3, 5, 25
 
 
@@ -1702,6 +1740,14 @@ def parse_listing(data: bytes, base: str) -> list[dict]:
             continue
         m = _SLUG_DATE.search(path[len(base_path):])
         if not m:
+            # LangChain uses empty overlay links on its cards, with undated slugs.
+            # Keep the slug as a lead, never infer its publication date.
+            if (urllib.parse.urlparse(base).hostname == "www.langchain.com"
+                    and urllib.parse.urlparse(url).hostname == "www.langchain.com"
+                    and re.fullmatch(r"/blog/[a-z0-9-]+/?", path)):
+                slug = path.rstrip("/").split("/")[-1]
+                url = urllib.parse.urljoin(base, path.rstrip("/"))
+                best[url] = dict(title=slug.replace("-", " "), url=url, date="", summary="")
             continue
         title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip()
         title = html.unescape(title)
@@ -1712,6 +1758,19 @@ def parse_listing(data: bytes, base: str) -> list[dict]:
         if url not in best or len(title) > len(best[url]["title"]):
             best[url] = {"title": title, "url": url, "date": date, "summary": ""}
     return sorted(best.values(), key=lambda r: r["date"], reverse=True)
+
+
+def child_posts(data: bytes, base: str) -> list[dict]:
+    """Undated project posts: only direct children of this blog, never site navigation."""
+    found = {}
+    for href, inner in _LISTING_LINK.findall(data.decode("utf-8", "replace")):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+/?", href):
+            continue
+        url = urllib.parse.urljoin(base, href.rstrip("/") + "/")
+        title = html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+        if title:
+            found[url] = dict(title=" ".join(title.split()), url=url, date="", summary="")
+    return list(found.values())
 
 
 def load_feeds() -> list[tuple[str, str, str]]:
@@ -1742,13 +1801,15 @@ def blog_candidates(since: dt.date) -> list[dict]:
     out = []
     for url, label, scope in load_feeds():
         listing = url.startswith("html:")
-        if listing:
-            url = url[len("html:"):]
+        children = url.startswith("children:")
+        if listing or children:
+            url = url.split(":", 1)[1]
         data = get(url, timeout=25, retries=1)
         if not data:
             DIAG.append(f"feed failed: {label} {url}")
             continue
-        items = parse_listing(data, base=url) if listing else parse_feed(data, base=url)
+        parser = child_posts if children else parse_listing if listing else parse_feed
+        items = parser(data, base=url)
         if not items:
             DIAG.append(f"feed empty or unparsable: {label} {url}")
             continue
@@ -1765,15 +1826,16 @@ def blog_candidates(since: dt.date) -> list[dict]:
                         "why": f"{scope} feed; terms: {', '.join(sorted(set(hits))[:5])}"})
         time.sleep(0.2)
     # Hacker News stories (Algolia API) with discussion, for posts on sites no feed covers.
-    ts = int(dt.datetime.combine(since, dt.time()).timestamp())
+    ts = int(dt.datetime.combine(since, dt.time(), tzinfo=dt.timezone.utc).timestamp() - 1)
     # No popularity threshold: obscure architectural posts must be discoverable.
     # HN_MAX_PAGES bounds cost and its truncation is explicitly logged.
+    seen_stories = set()
     for q in HN_QUERIES:
         hits = []
         for page in range(HN_MAX_PAGES):
             u = ("https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100"
                  f"&page={page}&query={urllib.parse.quote(q)}"
-                 f"&numericFilters={hn_numeric_filters(ts, HN_MIN_POINTS)}")
+                 f"&numericFilters={urllib.parse.quote(hn_numeric_filters(ts, HN_MIN_POINTS))}")
             data = get(u, timeout=20, retries=1)
             if not data:
                 DIAG.append(f"hn failed: {q} (page {page})")
@@ -1785,6 +1847,8 @@ def blog_candidates(since: dt.date) -> list[dict]:
                 break
             hits += j.get("hits", [])
             if page + 1 >= int(j.get("nbPages", 0) or 0):
+                if len(hits) < int(j.get("nbHits", 0) or 0):
+                    DIAG.append(f"hn truncated: {q}: retrieved {len(hits)} of {j['nbHits']} reported stories")
                 break
         else:
             DIAG.append(f"hn truncated: {q}: stopped after {HN_MAX_PAGES} pages ({len(hits)} stories)")
@@ -1793,6 +1857,11 @@ def blog_candidates(since: dt.date) -> list[dict]:
             th = _theme_hit(title, "theme") or _theme_hit(title, "core")
             if not th:
                 continue
+            story = h.get("objectID")
+            if story and story in seen_stories:
+                continue
+            if story:
+                seen_stories.add(story)
             link = h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}"
             out.append({"channel": "blog", "id": link, "title": f"HN: {title}"[:160],
                         "date": (h.get("created_at") or "")[:10], "url": link,
@@ -2058,6 +2127,10 @@ def family_key(c: dict) -> tuple:
         return ("doi", sorted(ids["doi"])[0])
     if ids["gh"] and c["channel"] == "github":
         return ("gh", sorted(ids["gh"])[0])
+    # HN and RSS titles can differ for the same target. Retain distinct URLs
+    # even for identical headlines. Do not collapse issues or PRs to repo roots.
+    if c["channel"] == "blog" and c.get("url"):
+        return ("blog-url", c["url"].split("#", 1)[0])
     # full normalized title: an 80-character prefix let two distinct long no-ID titles collapse (ChatGPT 7 Dec 02:25)
     return (c["channel"], norm_title(c["title"]))
 
@@ -2086,6 +2159,8 @@ def reconcile(idx: dict, cands: list[dict]) -> tuple[list[dict], int]:
             if c["channel"] not in f["_channels"]:
                 f["_channels"].append(c["channel"])
                 f["_urls"].append(c["url"])
+            if "thread news.ycombinator.com/item?id=" in c["why"] and c["why"] not in f["why"].split("; also "):
+                f["why"] += "; also " + c["why"]
             # track the highest arXiv version across every raw row's id AND url, same channel or not, so an
             # owned v1 cannot hide a v2 whatever the input order (ChatGPT 7 Dec 02:25)
             f["_maxver"] = max(f["_maxver"], arxiv_version(c["url"]), arxiv_version(str(c.get("id") or "")))
@@ -2292,6 +2367,11 @@ def main() -> int:
     if "cites" in chans and CITES_INCOMPLETE:
         degraded.append(f"cites: {len(CITES_INCOMPLETE)} seeds or batches incomplete ("
                         + "; ".join(CITES_INCOMPLETE[:6]) + (" …" if len(CITES_INCOMPLETE) > 6 else "") + ")")
+    for prefix in ("feed ", "hn ", "ghsearch ", "repoevent "):
+        gaps = [msg for msg in DIAG if msg.startswith(prefix)
+                and any(reason in msg.split(":", 1)[0] for reason in ("failed", "unparsable", "truncated"))]
+        if gaps:
+            degraded.append(f"{prefix.strip()}: {len(gaps)} incomplete fetches (see diagnostics)")
     if corpus and since != corpus[1] + dt.timedelta(days=1):
         degraded.append(f"cutoff: --since {since.isoformat()} does not follow frozen corpus `{corpus[0][:12]}` "
                         f"(committed {corpus[1].isoformat()}); date classes and windows are relative to the wrong day")

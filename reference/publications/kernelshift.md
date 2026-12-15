@@ -7,7 +7,7 @@
 | **Publisher** | arXiv · project documentation · Hugging Face dataset |
 | **Type** | paper |
 | **Group** | GPU kernels & inference compilers |
-| **Link** | [arXiv:2611.29590](https://arxiv.org/abs/2611.29590) |
+| **Link** | [arXiv:2611.29590](https://arxiv.org/abs/2611.29590v2) |
 | **Evidence tier** | **A** — a CPU-side agentic kernel result with an application denominator, an explicit expert-library comparison the agents lose, and a negative result on an unfamiliar instruction set |
 | **Version / reviewed** | v2, 4 December 2026 (v1 22–24 November); documentation, dataset card, `TASKS.md` and the Qwen end-to-end results JSON read 14 December 2026 |
 

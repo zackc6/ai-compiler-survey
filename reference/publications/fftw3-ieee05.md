@@ -7,7 +7,7 @@
 | **Publisher** | Proceedings of the IEEE 93(2), 216–231 |
 | **Type** | paper |
 | **Group** | Classic DL compilers |
-| **Link** | [Author PDF](https://www.fftw.org/~fftw/fftw-paper-ieee.pdf) |
+| **Link** | [Author PDF](https://www.fftw.org/~fftw/fftw-paper-ieee.pdf) · [DOI](https://doi.org/10.1109/jproc.2004.840301) |
 | **Evidence tier** | A — directly relevant conventional comparator for empirical planning, generated implementations, persistent plans and amortized cost |
 | **Version / reviewed** | February 2005 journal publication, DOI 10.1109/JPROC.2004.840301; first flagged 26 November 2026, primary paper checked 3 December 2026; [3.3.11 manual](https://www.fftw.org/fftw3_doc/Planner-Flags.html) checked 3 December; documentation update date not established |
 

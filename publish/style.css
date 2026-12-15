@@ -168,6 +168,8 @@ hr {
   margin: 0;
 }
 .wide-figure img {
+  max-height: 122mm;
+  object-fit: contain;
   display: block;
   width: 100%;
   max-width: 100%;

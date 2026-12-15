@@ -7,7 +7,7 @@
 | **Publisher** | ACM ASPLOS 2013 |
 | **Type** | paper |
 | **Group** | Correctness lineage |
-| **Link** | https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf |
+| **Link** | https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf · [DOI](https://doi.org/10.1145/2451116.2451150) |
 | **Evidence tier** | A: non-agent broad synthesis comparator |
 | **Version / reviewed** | ASPLOS 2013, full author paper read 22 October 2026 |
 

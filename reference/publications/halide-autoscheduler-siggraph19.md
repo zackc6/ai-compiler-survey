@@ -7,7 +7,7 @@
 | **Publisher** | ACM SIGGRAPH 2019 / ACM Transactions on Graphics 38(4); Halide project |
 | **Type** | paper |
 | **Group** | Classic DL compilers |
-| **Link** | [Halide primary paper](https://halide-lang.org/papers/halide_autoscheduler_2019.pdf) |
+| **Link** | [Halide primary paper](https://halide-lang.org/papers/halide_autoscheduler_2019.pdf) · [DOI](https://doi.org/10.1145/3306346.3322967) |
 | **Evidence tier** | **A** — non-agent learned-cost-model and coupled schedule-search comparator with budget ablations |
 | **Version / reviewed** | SIGGRAPH 2019 full paper; reviewed 22 October 2026 (ChatGPT); figures re-verified against the full text 4 November 2026 (Claude, NSF PAR mirror) |
 

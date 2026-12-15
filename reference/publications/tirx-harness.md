@@ -7,9 +7,9 @@
 | **Publisher** | MLC blog · GitHub |
 | **Type** | company |
 | **Group** | GPU kernels & inference compilers |
-| **Link** | [Blog post](https://blog.mlc.ai/2026/09/29/tirx-harness-an-open-compiler-harness-for-agentic-gpu-programming) · [mlc-ai/TIRx-harness](https://github.com/mlc-ai/TIRx-harness) · [documentation](https://tirxharness.mlc.ai/) |
+| **Link** | [MegaVerify](https://blog.mlc.ai/2026/12/14/automated-checking-of-gpu-megakernels-with-task-decomposition) · [Blog post](https://blog.mlc.ai/2026/09/29/tirx-harness-an-open-compiler-harness-for-agentic-gpu-programming) · [mlc-ai/TIRx-harness](https://github.com/mlc-ai/TIRx-harness) · [documentation](https://tirxharness.mlc.ai/) |
 | **Evidence tier** | **A** for harness design; **B** for the reported speedups (author-measured, references differ per family, no component ablation) |
-| **Version / reviewed** | Blog 29 September 2026; reviewed 15 October 2026 |
+| **Version / reviewed** | Blog 29 September 2026; reviewed 15 October 2026. MegaVerify post dated 14 December, reviewed 15 December 2026 |
 
 ## Key contributions
 
@@ -25,6 +25,8 @@ Experiments used the Humanize 2 "flame chase" workflow from Humanfia with web ac
 ## Summary
 
 On NVIDIA Blackwell, geometric-mean GPU kernel time improvements per family against that family's own reference, from the 25–26 September 2026 curated sweep: KDA forward **2.94×** over FlashKDA; KDA backward **6.84×** over Flash Linear Attention; MSA prefill 2.59×; MSA decode 3.99×; KDA decode 1.33×; MLA 1.71×; VSA 1.68×. The authors say the speedups should be read within each family and may change within days as agents, workflows, compilers, and references improve.
+
+**MegaVerify.** MLC reports 52 distinct bugs in 51 of 97 agent-decomposed TIRx kernels (82 transcriptions and 15 written from scratch). The agent supplies tasks, reference functions and synchronization links. A CPU execution checks accesses against program order and synchronization contracts. Under those contracts the claimed race and deadlock guarantee covers schedules for each tested input. Correctness of the contracts, task references and lowering remains material. The authors report that repaired versions pass their checks. The bug count describes these TIRx implementations and cannot be attributed to the upstream libraries.
 
 ## Key takeaways
 

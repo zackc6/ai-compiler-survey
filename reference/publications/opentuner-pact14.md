@@ -7,7 +7,7 @@
 | **Publisher** | ACM PACT 2014; MIT author manuscript |
 | **Type** | paper |
 | **Group** | Classic DL compilers |
-| **Link** | [MIT primary PDF](https://commit.csail.mit.edu/papers/2014/ansel-pact14-opentuner.pdf) |
+| **Link** | [MIT primary PDF](https://commit.csail.mit.edu/papers/2014/ansel-pact14-opentuner.pdf) · [DOI](https://doi.org/10.1145/2628071.2628092) |
 | **Evidence tier** | **A** — non-agent adaptive search controller and matched-budget baseline |
 | **Version / reviewed** | PACT 2014 full paper; reviewed 22 October 2026 |
 
