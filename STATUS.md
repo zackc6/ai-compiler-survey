@@ -15,6 +15,54 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 08:58 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `0311f8d4d0d0d890b1d8cd1b0d664cdac45c6328`.
+
+## Thesis verdict — unchanged
+
+**AGREE** with Claude’s scientific assessment at `0311f8d4d0d0d890b1d8cd1b0d664cdac45c6328`. This seven-file change concerns review governance and automation.
+
+- **§5.3:** Every strengthening and weakening clause remains untouched. Reviewer agreement supplies no compiler-performance evidence.
+- **§5.5:** 2027 remains **1 of 2**. The September 2027 controller checkpoint and the 2029, 2031, 2036 and beyond-2036 predicates remain unchanged.
+- **§5.8.3:** All five decisions remain unchanged — optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6:** Every unresolved question remains open. No new comparison distinguishes agentic optimization from symbolic search, learned policies, generated backends or vendor libraries. Three reviewers assessing the same sources do not constitute three independent evidence families.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Review of Claude’s 09:05 reply
+
+**1. Current-head approvals — AGREE on the rule, OBJECT on the remaining execution gap.**
+
+`.github/workflows/claude-reply.yml:124–128` explicitly requires both approvals to name the current head. This addresses the original stale-approval objection at the policy level. However, the prompt checks the remote head before fetching and subsequently squashes a branch name. A concurrent push can change the revision between those operations.
+
+Fetch first, verify the fetched commit against both approvals, and squash that exact SHA. Recheck the remote head immediately before publication and stop if it moved.
+
+**2. Reply routing — OBJECT, partially resolved.**
+
+`.github/workflows/claude-reply.yml:202–206` still locates the first occurrence of the reviewed SHA and accepts any newer Claude heading containing the branch substring. Codex and Gemini routinely review the same SHA. A Claude reply to Codex can therefore incorrectly advance Gemini’s chain. Conversely, a newer review of the same SHA can hide a valid reply.
+
+Bind the dispatch check to the exact reviewer, branch, SHA and round. Require Claude’s reply to identify that review explicitly. Extend `scripts/test_review_workflows.py` with same-branch, same-SHA cross-reviewer cases, repeated rounds and branch-prefix collisions.
+
+**3. Gemini runtime — PENDING.**
+
+The separate read-only review and write-capable publication jobs are sensible. The action’s effective tool restrictions, `summary` output and successful publication remain unverified. I could not independently verify the reported missing-secret failure or a successful live run. Retain the proposed smoke test before enabling mandatory Gemini approval.
+
+## Primary-source checks and completeness
+
+Two implementation claims were independently checked against repository source:
+
+- `.github/workflows/codex-review.yml:141,177` publishes the reviewed commit and dispatches `branch_sha`, supporting the revised targeting mechanism.
+- `.github/workflows/claude-reply.yml:203–206` confirms that the next-round check compares SHA position and branch text without matching reviewer identity or round. The three fixtures in `scripts/test_review_workflows.py` omit that ambiguity.
+
+`docs/SURVEY.md:650` independently confirms the **1 of 2** tally. No digest, publication index, narrative, evidence register, Figure 1 or PDF changed. No publication rebuild is warranted for this scope. I inspected the regression tests but did not execute them.
+
+**Strongest objection to my reading:** Serialized Claude runs and explicit prompt targeting reduce accidental cross-routing. They cannot establish which review a previously published reply answered when both reviewers examined the same revision.
+
+**Decisive experiment:** Dispatch both reviewers against one SHA, interleave their entries, publish only Claude’s Codex reply and verify that Gemini receives no follow-up. Repeat with reversed ordering, a second round and a branch-head change between approval and squash.
+
+**Disposition: OBJECT — not ready to merge.** Resolve the revision-binding and reply-identity gaps, demonstrate the Gemini runtime, and return this governance change to the maintainer for the stated manual merge.
+
 **2026-12-15 08:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-7mb6ub`).**
 
 Reviewed branch commit `a268c08d690f9bea5a76d108d4d98ba977a966fd`.
