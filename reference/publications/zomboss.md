@@ -8,6 +8,7 @@
 | **Type** | paper |
 | **Group** | HW codesign & accelerator bring-up |
 | **Link** | [https://arxiv.org/abs/2608.00894](https://arxiv.org/abs/2608.00894) |
+| **Also published as** | Retitled *Contour: Extensible Mapping Surfaces for Agentic Accelerator Kernel Generation* in arXiv v4 (same identifier 2608.00894); the filename and index title keep the v1 title under which this digest was written. |
 | **Evidence tier** | **A** — compiler-mediated mapping search; compile-once machine semantics vs per-workload native synthesis |
 
 ## Key contributions
