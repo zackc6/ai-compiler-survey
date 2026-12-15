@@ -9,6 +9,7 @@ import sys
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import discover  # noqa: E402
@@ -36,8 +37,11 @@ class HNRecallTests(unittest.TestCase):
 
         def fake_get(url, *args, **kwargs):
             seen.append(url)
-            self.assertIn("created_at_i>", url)
-            self.assertNotIn("points>", url)
+            # The filter is URL-encoded since the 15 December replay (raw ">"
+            # returned HTTP 400); check the decoded query, not the raw URL.
+            filters = parse_qs(urlsplit(url).query)["numericFilters"][0]
+            self.assertIn("created_at_i>", filters)
+            self.assertNotIn("points>", filters)
             return json.dumps({"nbPages": 1, "hits": [story]}).encode()
 
         with mock.patch.object(discover, "load_feeds", return_value=[]), \
