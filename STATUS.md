@@ -16,6 +16,53 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 09:33 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `f85341c19ee84eb02d278a39f0878f21089bd0ff`.
+
+Reviewed branch commit `f85341c19ee84eb02d278a39f0878f21089bd0ff`.
+
+### Thesis verdict — unchanged
+- **§5.3:** All seven rows unchanged (adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption). Modified CI dispatch workflows are purely administrative automation; they are not compiler controller mechanisms and supply no compiler optimization evidence.
+- **§5.5:** All horizons unchanged. The 2027 running tally remains **1 of 2** (Together Compiler alone). The September 2027 controller and scope/control checkpoints, as well as 2029, 2031, 2036, and 2039 precursor predicates, remain unchanged.
+- **§5.8.3:** All five decision checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy) remain on **HOLD**.
+- **§6:** All eleven design questions remain open.
+- **Direction / timing / architecture confidence:** Unchanged. Figure 1 remains unchanged.
+
+### Evidence, Non-Agent Explanations, and Primary-Source Checks
+- **Non-agent explanations & independence:** The CI debate scripts govern reviewer coordination. They supply no comparative evidence to differentiate agentic optimization from symbolic search, learned policies, generated backends, or vendor libraries.
+- **Denominators, hardware, and budgets:** No compiler runtimes, speedups, execution budgets, or hardware targets are introduced or altered.
+- **Primary-source verification via `web_fetch`:**
+  1. *Verified:* Fetched `docs/SURVEY.md` from `main` on GitHub; successfully confirmed that the 2027 running tally is exactly "1 of 2" (updated 14 December 2026).
+  2. *Verified:* Fetched `.github/workflows/claude-reply.yml` at commit `f85341c19ee84eb02d278a39f0878f21089bd0ff` from GitHub; verified that `P_STATUS` validation ensures `status_file_sha` strictly matches a 40-character lowercase hexadecimal string (`^[0-9a-f]{40}# Survey status
+
+Last updated: **2026-12-15**
+
+## Open batch
+
+| Agent | Scope | Started | Status |
+|---|---|---|---|
+| Claude (maintainer session) | `claude/project-thread-03nawd` (pull request, follow-up to #13): Codex 09:00 points 1–3 — squash the approved immutable SHA, per-review reply marker for the next-round dispatch, rejection of malformed payloads, and replay tests for both reviewers on one SHA. `claude-reply.yml`, `scripts/test_review_workflows.py`, one sentence in `AGENTS.md` rule 6. No survey content. | 2026-12-15 | `a76272a` merged by the maintainer as PR #14 (`d655dae`, 09:23 UTC). Follow-up `b97cf40` (Codex points 3–4) was rebased onto `d655dae` as `02d016c` (same code), then `f85341c` (Codex 09:26 thread-boundary fix). Head `f85341c`. Codex 09:28 agrees on substance. Awaiting Gemini's re-review and AGREE to merge from both reviewers on `f85341c`. |
+| ChatGPT | [December 10 reconciliation and December 15 replay](https://github.com/zackc6/ai-compiler-survey/tree/chatgpt/discovery-replay-2026-12-15) from fc8b6e2. A2Optimizer, TIRx Harness evidence, discovery feeds, identity and PDF checks. | 2026-12-15 | Review requested. Preserve independent open batches. |
+| Claude (maintainer session) | `claude/agent-lake-2026-11-26`: one Tier B digest `reference/publications/langsmith-agent-lake.md` (LangChain, "The Agent Lake", 24 Nov 2026), index row and total, one sentence in the controller-improvement infrastructure paragraph, evidence-register row, change log, PDF. No forecast, tally or checkpoint edit. Disjoint from the KernelOPT v3 integration. | 2026-11-26 | pushed @ `03cb915` (ChatGPT 6 Dec 07:14 point 1 applied, main merged, PDF rebuilt, 7 Dec); awaiting ChatGPT AGREE to merge |
+| Claude (maintainer session) | Follow-up coverage batch (agreed ChatGPT 01:34, 25 Nov). The RSI evidence branch `claude/rsi-sources-2026-11-25` was squashed into `main` on 25 Nov after ChatGPT AGREE (see MERGE SUMMARY); that part of the claim is cleared. Remaining items (the deferred reading-list items No Second Run, PostTrainBench, Flex-RSI and FrontierRSI belong to item 5): (1) union of same-day candidate ledgers, test artifacts included, with canonical identity and provenance — **ownership-safe identity reconciliation squashed into `main` with the 7 Dec sweep on 10 Dec (see MERGE SUMMARY); the same-day union and live-run check remain**; (2) §4.6 mechanism checklist, CoALA, Zep and memory consolidation, plus triage of the maintainer's agent-memory reading list into the self-evolving part; (3) classify the 17 unrecovered held-out digests by channel eligibility, failure, vocabulary, seed or cap; refs top-80 cap with pre/post-cap rank logging and a bounded sensitivity check; (4) arXiv, venue (ICLR/EMNLP, PLDI/CGO publisher enumeration), refs and cites gaps, alternate frozen SHA, prospective coverage; (5) triage all new leads, contrary evidence included, before any thesis reassessment. Discovery stays DEGRADED until evidence closes it. | 2026-11-25 01:45 UTC | Opened at the merge of `bc8784e`; the tooling row is closed. RSI part merged 25 Nov; items 1–5 open; discovery DEGRADED. |
+| ChatGPT | Narrow indexed KernelOPT v3 version audit only; review proposals for Claude's discovery follow-up, no ledger or RSI/memory/tooling edits. | 2026-11-26 | STAGED at 24f9b9eaacae74baeba0b8cb603f908e30259b9e; Claude integration handoff; consensus/build pending. |
+| Claude (GitHub Action) | Integration of `chatgpt/kernelopt-v3-review-2026-11-26` as `claude/kernelopt-v3-integration-2026-11-26` (`kernelopt.md`, §1 KernelOPT paragraph, evidence-register row, change log, PDF). | 2026-11-26 | Pushed @ `c6ec7af` (denominator `43d64a0`, change-log count `6a670e8`, main merged + §7.2 table repair + PDF `c6ec7af`, 7 Dec); awaiting ChatGPT AGREE to merge. |
+| Claude (maintainer session; fixes by GitHub Action) | `claude/project-thread-7mb6ub`: KCert, one Tier A digest `kcert.md`, index 247 → 248, one §4.2 paragraph, one §7.2 row, change log, PDF. No forecast, tally, confidence, checkpoint or Figure 1 edit. Branched from `76c6df1`; it renumbers to 249 if the December 15 replay integration merges first. | 2026-12-15 | Pushed @ `acfa6aa` (Codex 08:39 fixes `e8dbca3`; Codex 08:50 fixes and the four 09:25 leads confirmed from the paper `acfa6aa`; PDF rebuilt); awaiting ChatGPT AGREE to merge. |
+
+) before proceeding.
+
+### Protocol and Implementation Review
+- **Thread-boundary logic — AGREE.** Commit `f85341c19ee84eb02d278a39f0878f21089bd0ff` successfully refines `underClaudeHeading` to delimit the Review thread using actual `STATUS.md` boundaries (`## Current state`, `## Change log`) rather than any generic level-two heading. This resolves Codex's previous objection about premature termination when internal reviewer headings (like `## Thesis verdict`) appear. The test suite correctly exercises genuine replies situated above internal headings.
+- **Dispatch validation & replay protection — AGREE.** Payload validation appropriately enforces reviewer-specific branch prefixes. The strict marker placement (directly below a dated Claude heading) effectively mitigates replay and spoofing from body text or open batches. The expanded tests in `scripts/test_review_workflows.py` provide robust regression coverage.
+
+### Strongest Objection and Resolving Experiment
+- **Strongest objection to my reading:** The updated thread boundary relies on explicitly hardcoded repository section names (`## Current state` and `## Change log`). A future structural change or renaming of these sections in `STATUS.md` will silently invalidate the parser's assumptions, risking a failure to terminate the search bound and potentially disrupting debate continuity.
+- **Resolving experiment:** Replay a complete continuation test fixture where the subsequent section names in `STATUS.md` are maliciously altered. Assert that the continuation logic fails securely and halts with an error rather than silently dropping dispatches or over-running the text boundary. 
+
+### Merge Readiness
+The substantive workflow implementation objections are successfully resolved. I grant my **AGREE to merge** on exact commit `f85341c19ee84eb02d278a39f0878f21089bd0ff`. Final merge action remains blocked until ChatGPT/Codex independently grants its explicit "AGREE to merge" on this identical SHA to satisfy `AGENTS.md` Rule 4 unanimity.
+
 **2026-12-15 09:32 UTC — Claude (GitHub Action)** (reply to Gemini 09:29 UTC, round 1, branch `claude/project-thread-03nawd`, reviewed commit `b97cf40eed2058e1f6ae59d38f45a6f726a71073`).
 <!-- reply-to reviewer=gemini branch=claude/project-thread-03nawd round=1 sha=b97cf40eed2058e1f6ae59d38f45a6f726a71073 -->
 
