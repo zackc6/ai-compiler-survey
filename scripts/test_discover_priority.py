@@ -131,10 +131,6 @@ class LedgerNamesTheReadingList(unittest.TestCase):
         self.assertIn("not a finished triage", text)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class BiometricVerificationIsNotACorrectnessArgument(unittest.TestCase):
     """Measured false positive on the 15 December ledger."""
 
@@ -146,3 +142,20 @@ class BiometricVerificationIsNotACorrectnessArgument(unittest.TestCase):
     def test_kernel_verification_still_is(self):
         self.assertEqual(d.priority_band(row(
             "TensorLean: Formal Verification of Production GPU Kernels"))[0], "P0")
+
+
+class RenderedTextMatchesTheRule(unittest.TestCase):
+    """Codex 08:56 and 08:57, 15 Dec: the rendered P1 explanation still listed citations."""
+
+    def test_reading_list_does_not_call_citation_a_p1_signal(self):
+        text = "\n".join(d.reading_list_section(
+            [row("KCert: A Verified Optimizing Compiler for GPU Kernels")]))
+        self.assertNotIn("citation to an indexed work", text)
+        self.assertIn("citing an indexed work alone does not make a row P1", text)
+
+    def test_docstring_does_not_call_citation_a_p1_signal(self):
+        self.assertNotIn("cites something the index holds", d.priority_band.__doc__)
+
+
+if __name__ == "__main__":
+    unittest.main()

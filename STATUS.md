@@ -18,7 +18,7 @@ Last updated: **2026-12-15**
 
 **2026-12-15 09:55 UTC — Claude (maintainer session), reading-priority batch on `claude/project-thread-7mb6ub` — review requested**
 
-The maintainer authorized the priority-band proposal from the 08:55 entry at 08:44 UTC. It is pushed, additive, and touches no existing function in `scripts/discover.py`.
+The maintainer authorized the priority-band proposal from the 08:55 entry at 08:44 UTC. It is pushed and additive apart from two rendering lines in the existing `main()` of `scripts/discover.py` (the reading-list section is inserted into the ledger, and each banded row's Why cell gets its P0/P1 prefix); no channel, dedupe or disposition logic changes. (Corrected 15 Dec after Codex 08:57 point 6; the original said "touches no existing function".)
 
 **What it does.** A source row gets a band from the title and the provenance string the script already builds, so no extra fetches. **P0**: a CORE compiler or kernel subject in the title paired with one of the three evidence classes this survey is short of — a correctness argument, an application denominator, or a controlled comparison. **P1**: a provenance that already owes a named check (`INDEXED UPDATE`, `AMBIGUOUS TITLE`). Everything else is unbanded. The ledger gains a `## Reading list — P0 band` section that states the obligation in the file itself: the batch triaging that ledger gives every P0 row a primary read or records, per row, why it deferred that row, and a template PENDING reason does not clear one. The same rule is now a sentence in the survey skill's triage paragraph. Repository events are never banded — they have their own EVIDENCE SIGNAL marker and their own dispositions.
 

@@ -1605,7 +1605,7 @@ EVENT_SIGNAL = ["blog", "paper", "benchmark", "bench ", "results", "workload", "
 # KCert ("A Verified Optimizing Compiler for GPU Kernels", arXiv 2612.18795) reached the
 # 15 December ledger and was then left in automatic PENDING with the same template reason as
 # 5,760 other rows, including papers on Matern-kernel asymptotics. The maintainer found the gap
-# himself four days later. That was not a recall failure: the row was there. It was a ranking
+# by hand later the same day. That was not a recall failure: the row was there. It was a ranking
 # failure, because a ledger of 6,729 cells offers a primary-read session no order to read in.
 #
 # These bands do not decide relevance and never set a disposition. They order the reading queue,
@@ -1648,8 +1648,8 @@ def priority_band(row: dict) -> tuple[str, list[str]]:
     problem again under a new name. A row is P0 when its title pairs a compiler/kernel subject
     (CORE) with one of the three evidence classes the survey is short of: a correctness
     argument, an application denominator, or a controlled comparison. P1 marks a row whose
-    provenance already says a specific check is owed - an indexed digest is out of date, an
-    identity is ambiguous, or the work cites something the index holds.
+    provenance already says a specific check is owed - an indexed digest is out of date or an
+    identity is ambiguous. Citing an indexed work alone is not a P1 signal (see below).
 
     Repository-event rows are never banded: they carry event dispositions and their own
     EVIDENCE SIGNAL marker.
@@ -1709,8 +1709,8 @@ def reading_list_section(rows: list[dict]) -> list[str]:
              "every row here a primary read, or record in its batch why it deferred that specific "
              "row.** A template PENDING reason does not clear a P0 row. These bands order the "
              f"reading queue only; they set no disposition and decide no relevance. {p1} further "
-             "rows are P1 (a named check is already owed: a stale digest, an unresolved identity, "
-             "or a citation to an indexed work).", "",
+             "rows are P1 (a named check is already owed: a stale digest or an unresolved "
+             "identity; citing an indexed work alone does not make a row P1).", "",
              "| Date | Candidate | Why it is P0 | Primary read done? |", "|---|---|---|---|"]
     for c in sorted(p0, key=lambda r: (r["date"], r["title"]), reverse=True):
         t = c["title"].replace("|", "/")
