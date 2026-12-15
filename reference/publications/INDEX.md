@@ -202,6 +202,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | code | Validation and approximate hardware | Meta / Facebook Research | GitHub | [lean_kernel_verify: Lean-checked GPU kernel safety from compiler IR](lean-kernel-verify.md) | [source](https://github.com/facebookresearch/lean_kernel_verify) |
 | 2026 | code | Validation and approximate hardware | Meta / Facebook Experimental | GitHub | [LLVM GPU Backend Benchmarks: reproducible kernel code-generation comparisons](llvm-gpu-backend-benchmarks.md) | [source](https://github.com/facebookexperimental/llvm_gpu_backend_benchmarks) |
 | 2026 | code | Validation and approximate hardware | Meta (PyTorch, `meta-pytorch`) | GitHub | [ptxv: binary-level verifier for Blackwell GPU kernels (schedule-exhaustive execution checks, proven numerical bounds, error distributions)](ptxv.md) ★ A | [source](https://github.com/meta-pytorch/ptxv) |
+| 2026 | paper | Validation and approximate hardware | University of Texas at Austin | arXiv | [KCert: A Verified Optimizing Compiler for GPU Kernels](kcert.md) ★ A, proof-carrying pass space | [source](https://arxiv.org/abs/2612.18795) |
 | 2026 | paper | Validation and approximate hardware | National University of Singapore · Nanyang Technological University · VinUniversity | arXiv | [Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles](measuring-the-checker.md) ★ Tier A | [source](https://arxiv.org/abs/2609.22220) |
 | 2026 | paper | GPU kernels & inference compilers | University of Wisconsin–Milwaukee · Illinois Institute of Technology | arXiv | [Evaluating CUDA Tile for AI Workloads on Hopper and Blackwell GPUs](cutile-evaluation.md) | [source](https://arxiv.org/abs/2604.23466v2) |
 | 2026 | company | Company infra | NVIDIA | NVIDIA Developer blog | [Advancing GPU Programming with the CUDA Tile IR Backend for OpenAI Triton](triton-tileir-backend.md) | [source](https://developer.nvidia.com/blog/advancing-gpu-programming-with-the-cuda-tile-ir-backend-for-openai-triton/) |
@@ -260,7 +261,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 
-**Total:** 247 digests
+**Total:** 248 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
