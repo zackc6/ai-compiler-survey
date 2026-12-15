@@ -1600,6 +1600,124 @@ EVENT_SIGNAL = ["blog", "paper", "benchmark", "bench ", "results", "workload", "
                 "megakernel", "experiment", "artifact", "reproduc", "leaderboard", "release notes", "case study"]
 
 
+# --- Reading priority for PENDING rows (maintainer-reported miss, 15 December 2026) -----------
+#
+# KCert ("A Verified Optimizing Compiler for GPU Kernels", arXiv 2612.18795) reached the
+# 15 December ledger and was then left in automatic PENDING with the same template reason as
+# 5,760 other rows, including papers on Matern-kernel asymptotics. The maintainer found the gap
+# himself four days later. That was not a recall failure: the row was there. It was a ranking
+# failure, because a ledger of 6,729 cells offers a primary-read session no order to read in.
+#
+# These bands do not decide relevance and never set a disposition. They order the reading queue,
+# and the ledger header names the top band so that the next session must clear it or write down,
+# per row, why it deferred. A band is computed from the title and the provenance string the
+# script already builds, so it adds no fetches.
+PROOF_TERMS = ["verif", "verified", "proof", "proved", "prove ", "certif", "formal",
+               "rocq", "coq", "lean 4", "isabelle", "sound and complete", "equivalence check",
+               "translation validation", "alive2", "theorem"]
+# "Verification" also names biometric tasks. These contexts are not a correctness argument about a
+# program, and on the 15 December ledger each produced a P0 false positive.
+PROOF_FALSE_FRIENDS = ["face verification", "speaker verification", "signature verification",
+                       "identity verification", "age verification", "writer verification"]
+# An application or deployment denominator: the survey's scarcest evidence class (section 5.5).
+APPLICATION_TERMS = ["end-to-end", "end to end", "whole-model", "whole model", "application-level",
+                     "in production", "production serving", "deployed", "deployment",
+                     "llama.cpp", "vllm", "sglang", "tensorrt", "inference engine", "serving system"]
+# A controlled comparison: what the thesis table in section 5.3 needs and almost never gets.
+COMPARISON_TERMS = ["ablation", "matched", "budget-matched", "cost-matched", "controlled",
+                    "versus conventional", "against conventional", "non-agent", "random search",
+                    "bayesian optimization", "head-to-head", "a/b test"]
+
+
+def _core_subjects(title: str) -> list[str]:
+    """CORE terms in a title, matched at a word start.
+
+    The plain substring test the channels use for tagging is too loose to rank with: it reads
+    "Visuo-Tactile" as `tile` and so would have promoted a robotics paper to the top band. A
+    left boundary is enough, and keeps the stems (compil-, autotun-, superoptim-) open on the
+    right. A compound that embeds a term, such as `megakernel` for `kernel`, is matched by its
+    own CORE entry rather than by the embedded one.
+    """
+    return [k for k in CORE if re.search(r"(?<![0-9a-z])" + re.escape(k), title)]
+
+
+def priority_band(row: dict) -> tuple[str, list[str]]:
+    """Reading priority for a source row: ("P0", reasons) | ("P1", reasons) | ("", []).
+
+    P0 is deliberately narrow, because a band that fires on a thousand rows is the ordering
+    problem again under a new name. A row is P0 when its title pairs a compiler/kernel subject
+    (CORE) with one of the three evidence classes the survey is short of: a correctness
+    argument, an application denominator, or a controlled comparison. P1 marks a row whose
+    provenance already says a specific check is owed - an indexed digest is out of date, an
+    identity is ambiguous, or the work cites something the index holds.
+
+    Repository-event rows are never banded: they carry event dispositions and their own
+    EVIDENCE SIGNAL marker.
+    """
+    if row.get("channel") == "repoevent":
+        return "", []
+    title = (row.get("title") or "").lower()
+    why = (row.get("why") or "")
+    core = _core_subjects(title)
+    if core:
+        classes = []
+        if (any(k in title for k in PROOF_TERMS)
+                and not any(k in title for k in PROOF_FALSE_FRIENDS)):
+            classes.append("correctness argument")
+        if any(k in title for k in APPLICATION_TERMS):
+            classes.append("application denominator")
+        if any(k in title for k in COMPARISON_TERMS):
+            classes.append("controlled comparison")
+        if classes:
+            return "P0", [f"{', '.join(core[:3])} + {' + '.join(classes)}"]
+    reasons = []
+    if "INDEXED UPDATE" in why:
+        reasons.append("an indexed digest is out of date")
+    if "AMBIGUOUS TITLE" in why:
+        reasons.append("identity unresolved against an indexed digest")
+    # Deliberately not a P1 signal: "cites an indexed work". On the 15 December ledger that fired
+    # on 2,601 of 4,225 source rows, which is the unordered queue again with a label on it.
+    if reasons:
+        return "P1", reasons
+    return "", []
+
+
+def priority_mark(row: dict) -> str:
+    """Prefix for a banded source row. Rendered before the controller and keyword text."""
+    band, reasons = priority_band(row)
+    if not band:
+        return ""
+    if band == "P0":
+        return (f"**P0 READ ({'; '.join(reasons)}): on this ledger's reading list; clear it or "
+                "record a named deferral reason**; ")
+    return f"**P1 ({'; '.join(reasons)})**; "
+
+
+def reading_list_section(rows: list[dict]) -> list[str]:
+    """The P0 band, named in the ledger so a primary-read session cannot leave it implicit."""
+    p0 = [c for c in rows if priority_band(c)[0] == "P0"]
+    p1 = sum(1 for c in rows if priority_band(c)[0] == "P1")
+    if not p0:
+        return ["## Reading list — P0 band (0)", "",
+                "No row pairs a compiler or kernel subject with a correctness argument, an "
+                f"application denominator or a controlled comparison. {p1} rows are P1. "
+                "An empty P0 band is a fact about this window, not a finished triage: every "
+                "PENDING row still needs its own decision.", ""]
+    lines = [f"## Reading list — P0 band ({len(p0)})", "",
+             "Each row below pairs a compiler or kernel subject with one of the three evidence "
+             "classes this survey is short of. **The session that triages this ledger must give "
+             "every row here a primary read, or record in its batch why it deferred that specific "
+             "row.** A template PENDING reason does not clear a P0 row. These bands order the "
+             f"reading queue only; they set no disposition and decide no relevance. {p1} further "
+             "rows are P1 (a named check is already owed: a stale digest, an unresolved identity, "
+             "or a citation to an indexed work).", "",
+             "| Date | Candidate | Why it is P0 | Primary read done? |", "|---|---|---|---|"]
+    for c in sorted(p0, key=lambda r: (r["date"], r["title"]), reverse=True):
+        t = c["title"].replace("|", "/")
+        lines.append(f"| {c['date']} | [{t}]({c['url']}) | {'; '.join(priority_band(c)[1])} | |")
+    return lines + [""]
+
+
 def event_signal(subject: str) -> str:
     """Marker for an indexed-repository commit whose title points at new evidence.
 
@@ -2376,6 +2494,7 @@ def main() -> int:
              "must be decided on its own title, never by a family-level rule. A row marked CONTROLLER LANE "
              "is governed by the survey skill's controller rule (25 Nov 2026): EXCLUDE only with a reason that "
              "names why it bears on no §4.6 row; a bulk or title-level EXCLUDE is a triage error.", ""]
+    lines += reading_list_section([c for c in new if c.get("channel") != "repoevent"])
     for ch in ("refs", "repoevent", "blog", "github", "pypi", "arxiv", "venue", "cites"):
         rows = by.get(ch, [])
         if not rows:
@@ -2410,7 +2529,7 @@ def main() -> int:
             lines += ["| Date | Candidate | Why it surfaced | Decision |", "|---|---|---|---|"]
             for c in sorted(grp, key=lambda r: (r["date"], r["title"], r["url"]), reverse=True):
                 t = c["title"].replace("|", "/")
-                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {controller_lane_mark(c)}{c['why']} | |")
+                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {priority_mark(c)}{controller_lane_mark(c)}{c['why']} | |")
             lines.append("")
     per = {}
     for c in cands:
