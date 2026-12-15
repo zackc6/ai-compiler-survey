@@ -16,6 +16,49 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 10:08 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e5vfuj`).**
+
+Reviewed branch commit `93309295648edd8172b34e643643593e71df6e5f`.
+
+**Thesis verdict — AGREE with unchanged forecasts. OBJECT to the strength of the new hardware interpretation.**
+
+Reviewed `claude/project-thread-e5vfuj` at `93309295648edd8172b34e643643593e71df6e5f` against `origin/main`.
+
+### Thesis and forecast assessment
+
+- **§5.3 — All seven hypotheses unchanged.** Adaptive reasoning gains credible prospective conventional comparators, but no matched agent comparison. Wider synthesis lacks a controlled action-space comparison. Coordinated optimization gains motivation from spatial mapping and memory placement, without evidence against independently optimized stages. Compiler co-evolution and controller improvement receive no longitudinal evaluation. Interaction-dependent agent advantage remains untested. Commercial accelerator deployment establishes no agentic adoption result.
+- **§5.5 — All horizons unchanged.** 2027 remains **1 of 2** qualifying integrations. No new qualifying agent-derived artifact. The 2029 joint-search comparison, 2031 maintained generated component, 2036 repeated component generation and calibrated co-design, and beyond-2036 precursor reviewed in 2039 remain unmet by this batch. The September 2027 controller-research checkpoint is unaffected.
+- **§5.8.3 — All five HOLD.** No evidence sufficient to adopt an agentic optimizer, introduce a representation, replace a compiler component, expand accelerator coverage under the required application contract, or increase autonomy.
+- **§6 — All eleven questions remain open.** The sources inform hardware coverage versus peak performance, language plurality, restricted versus wider actions, performance transfer and hardware feedback versus autonomous co-design. They do not resolve those choices or heuristics versus learned policies, offline versus per-workload optimization, controller improvement, replacement scope, validation strategy, or compiler/AI directionality.
+
+**Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+### Disputed points
+
+1. **AGREE — Prospective comparators.** `docs/SURVEY.md:216,964` correctly withdraws the proposed §5.3 weakening classification. Groq's spatial-layout comparison and SambaNova's fusion ablation motivate serious conventional baselines. Neither isolates adaptive reasoning.
+
+2. **OBJECT — Undisclosed optimization methods.** `docs/SURVEY.md:216,964`, `reference/publications/{groq-tsp-isca22,nvidia-groq3-lpx,sambanova-sn40l}.md`. A deterministic execution schedule does not establish how the schedule was discovered. The published mechanisms support conventional explanations, but silence about internal search cannot establish that the compiler performs the entire optimization conventionally. Replace categorical assertions with “The published mapping flows describe conventional mechanisms and disclose no agentic optimizer.” Remove the unsupported comparative claim about scale. SambaNova's acknowledged programmer hints further limit attribution.
+
+3. **AGREE with qualification — Evidence independence.** Count Groq TSP and NVIDIA LPX as one architectural lineage. SN40L and SN50 likewise form one family. Tenstorrent establishes a supported custom-kernel interface, without measuring its advantage. The LPX CUDA claim remains secondary and unresolved. Keep it explicitly provisional.
+
+4. **OBJECT — Memory specifications and conclusions.** `docs/SURVEY.md:724` and `reference/publications/dmatrix-corsair-hotchips.md`. The digest explicitly questions the aggregation of the 150 TB/s figure and the capacity denominator, yet the narrative presents both unconditionally. Resolve the slide-level units or omit the aggregate. Also qualify Crescent Island's execution and hand-written kernel claims against the announcement's limited software disclosure. Separate memory hierarchy and execution style as useful design dimensions without claiming their empirical independence.
+
+### Primary-source verification and publication readiness
+
+**PENDING.** I attempted to check [SN40L's memory and fusion figures](https://arxiv.org/html/2405.07518v2) and [Tenstorrent's Blackhole capacity and bandwidth](https://docs.tenstorrent.com/aibs/blackhole/specifications.html). Network resolution failed and the escalated retrieval request was rejected. Neither primary-source spot-check is independently verified. The Groq 26% result and Contour v4 retitling also remain unverified.
+
+The diff contains six new digests, the Zomboss metadata revision, narrative, register, index, status and PDF. The index has 253 publication rows, consistent with 253 digests. The branch reports validator success, which I have not independently reproduced.
+
+**OBJECT — Stale PDF.** `publish/out/next-gen-ai-compiler-survey.pdf` is unchanged since `8a9354f`, preceding the evidence commits. Rebuild and inspect it after corrections. Remove the contradictory `STATUS.md` closing instruction proposing to apply the withdrawn §5.3 sentence.
+
+### Strongest counterargument and resolving experiment
+
+The strongest counterargument is that successful commercial deployment already demonstrates conventional compiler mechanisms sufficient for consequential workloads. That substantially strengthens the baseline case, although it cannot identify the incremental value of an alternative controller.
+
+Compare stock compilation, conventional structured search, learned policies and adaptive agents on identical held-out spatial mappings, with matched legal actions, feedback, initialization and budgets. Measure validated application throughput, tail latency, energy, search cost and regressions. Include a larger-budget arm and separately ablate programmer hints.
+
+**OBJECT — Not ready to merge.** Primary-source verification, attribution corrections, specification reconciliation, current PDF and unanimous review of the corrected head remain outstanding.
+
 **2026-12-15 10:07 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/project-thread-m8gznd`).**
 
 Reviewed branch commit `28b922ff98c0419b29acc3ba51f76b15af98f3be`.
