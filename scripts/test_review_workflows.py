@@ -114,8 +114,8 @@ class ClaudeReply(unittest.TestCase):
 
     def test_merge_requires_current_head_approvals(self):
         prompt = " ".join(claude_steps()["Claude reviews and replies"]["with"]["prompt"].split())
-        for needle in ("equals the branch's current head", "is stale once the branch has moved",
-                       "git ls-remote origin refs/heads/<branch>", "Record both SHAs in the MERGE SUMMARY"):
+        for needle in ("is one full SHA, APPROVED", "is stale once the branch has moved",
+                       "git ls-remote origin refs/heads/<branch>", "agreement record with APPROVED and the squash commit hash"):
             self.assertIn(needle, prompt)
 
     def test_reply_is_bound_to_one_review_entry(self):
@@ -127,44 +127,96 @@ class ClaudeReply(unittest.TestCase):
         self.assertIn("${{ steps.detect.outputs.target }}", prompt)
         self.assertNotIn("github.event.client_payload", prompt, "payload must reach the prompt only after validation")
 
-    def test_next_round_needs_a_matching_claude_reply(self):
-        """Run the wake step's script against stub STATUS.md texts (needs node)."""
-        import json, shutil, subprocess
+    # ---- executable checks (Codex 09:00: replay both reviewers on one SHA, both orders) ----
+
+    def _detect(self, env):
+        """Run the detect step's bash with a dispatch payload; return its GITHUB_OUTPUT dict."""
+        import os, subprocess, tempfile
+        run = claude_steps()["Detect a new reviewer entry in the Review thread"]["run"]
+        with tempfile.NamedTemporaryFile("r+") as out:
+            full = dict(os.environ, EVENT_NAME="repository_dispatch", GITHUB_OUTPUT=out.name, **env)
+            subprocess.run(["bash", "-c", run], env=full, check=True, capture_output=True)
+            return dict(l.split("=", 1) for l in out.read().splitlines() if "=" in l)
+
+    def test_detect_rejects_malformed_payloads(self):
+        good = {"EVENT_ACTION": "gemini_replied", "P_BRANCH": "claude/x", "P_SHA": "a" * 40, "P_ROUND": "1"}
+        out = self._detect(good)
+        self.assertEqual(out["found"], "true")
+        self.assertEqual(out["marker"], "<!-- reply-to reviewer=gemini branch=claude/x round=1 sha=" + "a" * 40 + " -->")
+        for bad in ({"P_SHA": "abc"}, {"P_ROUND": "4"}, {"P_BRANCH": "main"}, {"P_BRANCH": "claude/x;rm"},
+                    {"EVENT_ACTION": "other_event"}):
+            self.assertNotIn("found", self._detect(dict(good, **bad)), bad)
+        self.assertIn("reviewer=codex", self._detect(dict(good, EVENT_ACTION="chatgpt_replied"))["marker"])
+
+    def _continue(self, now, old, env):
+        import json, shutil, subprocess, base64
         if not shutil.which("node"):
             self.skipTest("node not installed")
-        step = claude_steps()["Wake the reviewer that dispatched Claude for another round"]
-        script = step["with"]["script"]
-        sha = "a" * 40
-        review = "**2026-12-15 09:00 UTC — Gemini (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `" + sha + "`.\n\nOBJECT ...\n"
-        cases = {
-            "replied": "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply to Gemini 09:00 UTC on `claude/x`)\n\n" + review,
-            "other_branch": "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply on `claude/y`)\n\n" + review,
-            "codex_only": "**2026-12-15 09:10 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/x`).**\n\n" + review,
-        }
+        script = claude_steps()["Wake the reviewer that dispatched Claude for another round"]["with"]["script"]
         harness = """
-const [script, text, env] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const [script, now, old, env] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 Object.assign(process.env, env);
 const sent = [];
 const github = {
-  request: async () => ({data: text}),
-  rest: {repos: {
-    getBranch: async () => ({}),
-    createDispatchEvent: async (a) => { sent.push(a.event_type); },
-  }},
+  request: async () => ({data: now}),
+  rest: {
+    git: {getBlob: async () => ({data: {content: Buffer.from(old).toString('base64'), encoding: 'base64'}})},
+    repos: {getBranch: async () => ({}), createDispatchEvent: async (a) => { sent.push(a.event_type); }},
+  },
 };
 const core = {warning: () => {}, notice: () => {}};
 const context = {repo: {owner: 'o', repo: 'r'}};
 (async () => { await (new Function('github', 'core', 'context', 'return (async () => {' + script + '})()'))(github, core, context);
   console.log(JSON.stringify(sent)); })();
 """
-        env = {"REVIEWER_EVENT": "gemini_replied", "DEBATE_BRANCH": "claude/x", "DEBATE_ROUND": "1", "REVIEWED_SHA": sha}
-        got = {}
-        for name, body in cases.items():
-            text = "# Survey status\n\n## Review thread\n\n" + body
-            out = subprocess.run(["node", "-e", harness], input=json.dumps([script, text, env]),
-                                 capture_output=True, text=True, check=True).stdout
-            got[name] = json.loads(out)
-        self.assertEqual(got, {"replied": ["claude_replied_gemini"], "other_branch": [], "codex_only": []})
+        out = subprocess.run(["node", "-e", harness], input=json.dumps([script, now, old, env]),
+                             capture_output=True, text=True, check=True).stdout
+        return json.loads(out)
+
+    def test_next_round_needs_a_new_reply_to_that_exact_review(self):
+        sha = "a" * 40
+        def marker(key, branch="claude/x", rnd=1):
+            return "<!-- reply-to reviewer=%s branch=%s round=%d sha=%s -->" % (key, branch, rnd, sha)
+        def env(key, event):
+            return {"REVIEWER_EVENT": event, "DEBATE_BRANCH": "claude/x", "DEBATE_ROUND": "1",
+                    "REVIEWED_SHA": sha, "STATUS_BEFORE": "b" * 40, "REPLY_MARKER": marker(key)}
+        gem, cod = env("gemini", "gemini_replied"), env("codex", "chatgpt_replied")
+        thread = "# Survey status\n\n## Review thread\n\n"
+        reviews = ("**… — Gemini (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `%s`.\n\n"
+                   "**… — ChatGPT/Codex (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `%s`.\n\n") % (sha, sha)
+        reply = lambda m: "**… — Claude (GitHub Action)** (reply on `claude/x`)\n" + m + "\n\n"
+        old = thread + reviews
+        # Both reviewers reviewed the same SHA; Claude answered only Gemini.
+        now = thread + reply(marker("gemini")) + reviews
+        self.assertEqual(self._continue(now, old, gem), ["claude_replied_gemini"])
+        self.assertEqual(self._continue(now, old, cod), [])
+        # Reverse: Claude answered only Codex.
+        now = thread + reply(marker("codex")) + reviews
+        self.assertEqual(self._continue(now, old, cod), ["claude_replied"])
+        self.assertEqual(self._continue(now, old, gem), [])
+        # A reply that already existed when the reviewer published does not count.
+        stale = thread + reply(marker("gemini")) + reviews
+        self.assertEqual(self._continue(stale, stale, gem), [])
+        # A reply for a branch whose name extends this one, or for another round, does not count.
+        for m in (marker("gemini", branch="claude/x-2"), marker("gemini", rnd=2)):
+            self.assertEqual(self._continue(thread + reply(m) + reviews, old, gem), [])
+        # No originating blob: stop rather than guess.
+        self.assertEqual(self._continue(thread + reply(marker("gemini")) + reviews, old, dict(gem, STATUS_BEFORE="")), [])
+        # Round 3 ends the chain even with a valid reply.
+        m3 = marker("gemini", rnd=3)
+        self.assertEqual(self._continue(thread + reply(m3) + reviews, old, dict(gem, DEBATE_ROUND="3", REPLY_MARKER=m3)), [])
+
+    def test_merge_squashes_the_approved_sha(self):
+        prompt = " ".join(claude_steps()["Claude reviews and replies"]["with"]["prompt"].split())
+        for needle in ("`git merge --squash APPROVED`", "require `git rev-parse FETCH_HEAD` == APPROVED",
+                       "Immediately before `git push origin HEAD:main`", "if it is not APPROVED, do not push"):
+            self.assertIn(needle, prompt)
+        self.assertNotIn("git merge --squash <branch>", prompt)
+
+    def test_prompt_carries_the_reply_marker(self):
+        prompt = claude_steps()["Claude reviews and replies"]["with"]["prompt"]
+        self.assertIn("steps.detect.outputs.marker", prompt)
+
 
 if __name__ == "__main__":
     unittest.main()
