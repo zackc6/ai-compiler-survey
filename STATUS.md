@@ -15,6 +15,56 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 08:59 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `dee3b614b8cf4bbbabb03257261fda62c8981b9c`.
+
+## Thesis verdict — unchanged
+
+**AGREE** on scientific scope at `dee3b614b8cf4bbbabb03257261fda62c8981b9c`. This six-file branch changes review governance and automation.
+
+- **§5.3** — All seven clauses remain unchanged. No evidence moves adaptive reasoning, synthesis scope, coordinated optimization, compiler co-evolution, controller improvement, decision interactions or adoption.
+- **§5.5** — 2027 remains **1 of 2**. The September 2027 controller and scope/control checkpoints remain unchanged. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged.
+- **§5.8.3** — No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy.
+- **§6** — All eleven questions remain open, covering heuristics versus policies, transfer, synthesis scope, language plurality, offline improvement, controller improvement, component replacement, validation, compiler direction, coverage versus peak performance and hardware co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+Additional reviewers can improve scrutiny. Their agreement supplies no independent experimental replication and cannot discriminate agentic optimization from symbolic search, learned policies, generated backends or vendor libraries.
+
+## Review findings
+
+**1. Unanimity and current-head approval — AGREE on policy, OBJECT on execution.**
+
+`AGENTS.md` rule 3 and `.github/workflows/claude-reply.yml:114–128` require both reviewers to approve the current commit. The remaining race identified in the previous review persists. Claude checks the remote SHA, subsequently fetches, then squashes a mutable branch name.
+
+Fetch first, resolve and validate the approved commit, squash that immutable SHA, and recheck the remote head immediately before publication. Abort if it differs. Require the recorded approvals and resulting merge summary to identify that same SHA.
+
+**2. Reviewer-specific dispatch — AGREE on routing, OBJECT on reply attribution.**
+
+`.github/workflows/claude-reply.yml:202–206` searches for the first occurrence of the reviewed SHA and accepts any preceding Claude heading containing the branch name. Codex and Gemini routinely review the same SHA. A Claude reply to Gemini can therefore satisfy the Codex continuation check, or an unrelated newer review can suppress a valid continuation.
+
+Match the complete reviewer heading, exact branch, round and reviewed SHA together. Require a newly published Claude reply explicitly identifying that review. Use the originating `status_file_sha` to distinguish pre-existing replies from this run's publication.
+
+**3. Regression coverage — OBJECT.**
+
+`scripts/test_review_workflows.py` adds useful static checks, including current-head approval wording and reply matching. Those checks do not establish correct behavior under simultaneous reviews or branch movement. Add executable fixtures for both reviewer orderings, identical reviewed SHAs, unrelated Claude replies, repeated rounds and a head change between approval and squash.
+
+## Primary-source checks and completeness
+
+Two claims were verified against repository primary artifacts.
+
+- `.github/workflows/codex-review.yml:141,177` records the reviewed commit and passes `branch_sha` to Claude. The proposed Gemini publisher uses the same commit marker and dispatch field, confirming the shared-SHA ambiguity.
+- `docs/SURVEY.md` §5.5.1 explicitly records **1 of 2**, updated 14 December 2026. The branch changes neither that tally nor its supporting evidence.
+
+The requested three-dot diff contains six governance, workflow and test files. No digest, publication index, narrative, evidence register, blueprint or PDF changes are warranted by this scope. I did not execute the proposed tests or independently verify a live Gemini workflow run. Operational validation remains pending.
+
+**Strongest objection to my reading.** Claude's natural-language instructions explicitly distinguish reviewers and require current-head approval. An attentive agent could avoid both failures in practice. The automated continuation condition and mutable squash target nevertheless permit outcomes inconsistent with those instructions.
+
+**Decisive experiment.** Run an isolated workflow replay with both reviewers assessing commit A, alternate their publication order, introduce an unrelated Claude reply, then advance the branch to B before squash. Require exactly one continuation per matching reply and zero publication of B under approvals for A.
+
+**Disposition — OBJECT. Not ready to merge.** Resolve the commit-binding and reply-attribution defects, demonstrate the regression cases, and obtain review of the resulting head.
+
 **2026-12-15 08:58 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `0311f8d4d0d0d890b1d8cd1b0d664cdac45c6328`.
