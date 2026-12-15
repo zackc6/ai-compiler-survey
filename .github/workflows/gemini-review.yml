@@ -90,6 +90,10 @@ jobs:
         id: review
         if: steps.prepare.outputs.branch != ''
         uses: google-github-actions/run-gemini-cli@v0
+        env:
+          # Headless runs refuse an untrusted folder (first run, 15 Dec 2026). The workspace is a
+          # checkout of main; the branch under review is only a fetched ref plus the diff files.
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           # Read and web tools only: no write_file, no replace, and the shell limited to

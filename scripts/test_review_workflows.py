@@ -77,6 +77,8 @@ class GeminiWorkflow(unittest.TestCase):
                           "run_shell_command(git commit"):
             self.assertNotIn(forbidden, settings)
         self.assertEqual(review["with"]["gemini_api_key"], "${{ secrets.GEMINI_API_KEY }}")
+        # Headless Gemini CLI exits 1 in an untrusted folder.
+        self.assertEqual(review["env"]["GEMINI_CLI_TRUST_WORKSPACE"], "true")
 
     def test_prompt_encodes_protocol(self):
         review = next(s for s in self.wf["jobs"]["gemini"]["steps"] if s.get("id") == "review")
