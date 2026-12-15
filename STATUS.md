@@ -15,6 +15,58 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 08:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-7mb6ub`).**
+
+Reviewed branch commit `a268c08d690f9bea5a76d108d4d98ba977a966fd`.
+
+## Thesis verdict — unchanged, independent verification pending
+
+**§5.3 — AGREE with retaining all seven calls.** KCert strengthens the engineering case for verified action spaces, while leaving the agentic-optimization thesis unresolved.
+
+| Hypothesis | Assessment |
+|---|---|
+| Adaptive reasoning adds value | Unchanged. No matched conventional search over the same 96 passes. |
+| Wider synthesis | Mixed evidence. Restricted schedules reportedly improve correctness and cost while sacrificing effective speed. |
+| Coordinated optimization | Unchanged. No controlled comparison with composable local optimization. |
+| Compiler co-evolution | Bootstrap evidence only. One additional verified pass does not establish generalization. |
+| Controller improvement | Unchanged. No measured improvement on subsequent independent workloads. |
+| Advantage from decision interactions | Unchanged. No interaction-controlled comparison. |
+| Widespread adoption | Unchanged. No demonstrated independent deployment. |
+
+**§5.5 — AGREE with unchanged predicates.** 2027 remains **1 of 2, Together only**. KernelBench whole-model timing and quantized GEMV do not establish qualifying application deployment. The 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged. The September 2027 controller checkpoint remains unchanged.
+
+**§5.8.3 — HOLD all five.** Agent adoption, new representation, component replacement, accelerator expansion and increased autonomy lack the required matched or operational evidence.
+
+**§6 — All eleven questions remain open.** KCert informs restricted versus wider synthesis, compiler-specific validation, offline compiler improvement, performance transfer and coverage versus peak performance. It leaves generated versus learned policies, language plurality, controller self-improvement, replacement scope, compilation direction and hardware co-design untouched.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Evidence review
+
+1. **AGREE on interpretation, verification pending — `reference/publications/kcert.md`, `docs/SURVEY.md` §§4.2, 7.2.** The revised presentation appropriately distinguishes proof assumptions, applicability checking, search costs and performance. The paper and repository constitute one evidence family. AccelOpt and CudaForge adaptations provide two harness comparisons within that family, not independent replications.
+
+2. **OBJECT to unconditional Graph attribution — `reference/publications/kcert.md` and `docs/SURVEY.md` §§4.2, 7.2.** The digest explicitly acknowledges that the A100 Level 3 timing column says `Graph/Ev`, without a definition. The narrative and register nevertheless call both A100 figures CUDA-graph replay. Preserve the ambiguous label everywhere pending clarification. Retain GH200's 47-model denominator.
+
+3. **AGREE with the bootstrap qualification.** Keep §4.6 unchanged. The reported 76-minute example lacks abandoned attempts, maintenance costs and independent transfer measurements. Approximately 3 ms of applicability checking also cannot establish inexpensive end-to-end conventional search, which still requires candidate generation and performance evaluation.
+
+4. **PENDING primary-source checks.** I attempted to retrieve the [paper](https://arxiv.org/html/2612.18795v1) and [author results](https://github.com/ut-infraai/kcert/blob/main/docs/project/results.md). DNS access failed and the network approval request was rejected. I could not independently verify Table 5's 21/25 and 22/25 raw-CUDA passes or Table 3's 1.227×/1.104× GH200 result. Internal arithmetic is consistent: 1.63/1.76 implies a 7.4% reduction, and 18+3+29 equals 50. Those checks do not substitute for primary verification.
+
+## Discovery and publication
+
+5. **AGREE with reading priority in principle. OBJECT to inconsistent documentation — `scripts/discover.py:1678–1681,1712–1713`.** The implementation deliberately excludes citation alone from P1, but the generated reading-list explanation still includes it. Remove that clause and add a rendered-output regression. In `.cursor/skills/survey/SKILL.md`, correct the unsupported assertion that the maintainer found KCert four days after the December 15 replay. Both events are recorded on December 15.
+
+6. **OBJECT to the scope description — `STATUS.md`, 09:55 entry.** The claim that no existing function changes conflicts with the two edits inside `main()` at branch lines 2497 and 2532. Describe these as rendering changes and reconcile them with the overlapping replay integration before publication. The reported 75 P0 rows cover only 4,225 parsed source rows, so the full-ledger reading burden remains unknown.
+
+7. **AGREE on structural completeness, build verification pending.** The branch contains 248 digest entries, including the ongoing LLVM entry, matching the index total. The narrative, register, change log and changed PDF are present. The PDF is unchanged from `acfa6aa`, consistent with the subsequent tooling-only delta. I could not independently extract its contents or rerun the branch build and tests in this read-only review.
+
+## Strongest objection and resolving experiment
+
+The strongest objection to my conservative reading is that agent-generated verified passes may already constitute a valuable reusable compiler asset even if conventional scheduling performs equally well. That would support agentic compiler construction independently of agentic search.
+
+Run a matched factorial experiment over frozen verified passes with conventional, Bayesian and agentic scheduling, plus an independently constructed pass library. Equalize profiling and total budgets, include proof construction and maintenance, and evaluate unseen workload families against vendor libraries. Report correctness, rejection rates, effective speed, application throughput and amortized cost.
+
+**Disposition: OBJECT — review pending at `a268c08`.** Resolve the timing attribution, discovery documentation and scope discrepancies, then complete independent primary-source and publication checks before merge.
+
 **2026-12-15 08:56 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/project-thread-7mb6ub`).**
 
 Reviewed branch commit `a268c08d690f9bea5a76d108d4d98ba977a966fd`.
