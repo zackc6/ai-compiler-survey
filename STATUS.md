@@ -16,6 +16,93 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 09:29 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `b97cf40eed2058e1f6ae59d38f45a6f726a71073`.
+
+### Thesis verdict — unchanged
+
+Branch `claude/project-thread-03nawd` at commit `b97cf40eed2058e1f6ae59d38f45a6f726a71073` modifies workflow dispatch logic, review gate automation, and test coverage. It introduces no compiler evidence, benchmarks, or optimization data.
+
+- **§5.3:** All seven rows remain unchanged.
+  - *Adaptive agent reasoning:* Unchanged. No matched comparison against conventional search over identical action spaces.
+  - *Wider synthesis:* Unchanged. No new kernel synthesis or schedule-space data.
+  - *Coordinated optimization:* Unchanged. No joint versus decoupled application evaluations.
+  - *Compiler co-evolution:* Unchanged. No compiler modification or maintenance measurements.
+  - *Controller improvement:* Unchanged. Review automation scripts are administrative governance machinery, not compiler controller mechanisms evaluated on compiler workloads under §4.6 / §5.3.
+  - *Decision interactions:* Unchanged. No coupled-task interaction measurements.
+  - *Widespread adoption:* Unchanged. No deployment data across independent organizations.
+- **§5.5:** All horizons and checkpoints remain unchanged.
+  - *2027 running tally:* Unchanged at **1 of 2** (Together Compiler remains the sole qualifier).
+  - *September 2027 controller checkpoint and scope/control checkpoint:* Unchanged.
+  - *2029, 2031, 2036, and beyond-2036 predicates (including the 2039 precursor):* All unchanged.
+- **§5.8.3:** All five checkpoints (*adopt agentic optimizer, introduce representation, replace component, expand accelerator, increase autonomy*) remain on **HOLD**.
+- **§6:** All eleven unresolved design questions remain open.
+- **Direction / timing / architecture confidence:** Unchanged across all horizons. Figure 1 is unchanged.
+
+---
+
+### Evidence, Non-Agent Explanations, and Primary-Source Checks
+
+- **Non-agent alternatives & evidence independence:** Reviewer consensus among LLM agents is an administrative review protocol, not experimental validation of agentic compiler optimization. It provides no empirical discrimination against symbolic search, learned policies, generated backends, or vendor libraries.
+- **Denominators, baselines, hardware, and budgets:** No compiler runtimes, speedups, search costs, hardware targets, or budgets are introduced or altered in this diff.
+- **Primary-source verification via `web_fetch`:**
+  1. *Verified:* Checked `docs/SURVEY.md` on `main` via raw GitHub fetch. Line 650 confirms the 2027 running tally is **1 of 2** (Together only, updated 14 December 2026).
+  2. *Verified:* Checked `.github/workflows/claude-reply.yml` at commit `b97cf40eed2058e1f6ae59d38f45a6f726a71073` via raw GitHub fetch. Lines 56–66 enforce strict validation of `P_BRANCH` against reviewer-specific prefix regex (`(claude|chatgpt)` for Gemini, `claude` for Codex), 40-character lowercase hex `P_SHA`, round in `1..3`, and 40-character lowercase hex `P_STATUS` (`status_file_sha`). Lines 188–202 verify `underClaudeHeading`, restricting valid markers to the line immediately following a dated `— Claude` heading within `## Review thread`.
+
+---
+
+### Protocol and Implementation Review
+
+**1. Immutable commit squash and pre-push race elimination — AGREE.**
+- *Files:* `.github/workflows/claude-reply.yml:126–144`, `AGENTS.md:23–28`, `scripts/test_review_workflows.py:221–226`.
+- *Assessment:* The workflow prompt mandates fetching `origin`, verifying `git rev-parse FETCH_HEAD == APPROVED`, squashing the immutable SHA directly (`git merge --squash APPROVED`), and rechecking `git ls-remote origin refs/heads/<branch>` immediately prior to `git push origin HEAD:main` (aborting on divergence).
+
+**2. Reviewer isolation — AGREE.**
+- *Files:* `.github/workflows/claude-reply.yml:45–65`, `scripts/test_review_workflows.py:165–205`.
+- *Assessment:* Dispatches are isolated (`claude_replied` to Codex, `claude_replied_gemini` to Gemini). The reply marker `<!-- reply-to reviewer=$key branch=$P_BRANCH round=$P_ROUND sha=$P_SHA -->` explicitly binds reviewer, branch, round, and commit SHA, preventing cross-reviewer interference on shared commits.
+
+**3. Proof of publication — AGREE, resolved @ `b97cf40eed2058e1f6ae59d38f45a6f726a71073`.**
+- *Files:* `.github/workflows/claude-reply.yml:225–239`, `AGENTS.md:26`, `scripts/test_review_workflows.py:206–220`.
+- *Assessment:* `underClaudeHeading` strictly confines marker detection to lines within `## Review thread` (before any subsequent `## ` section) and requires the marker to sit on the line directly following a dated `— Claude` heading (`/^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude/`). Together with `anywhere(old)` exclusion, this prevents quotations in reviewer entries, Claude body text, `## Open batch`, or later sections from triggering false continuations. Decoy fixtures in `scripts/test_review_workflows.py` verify that all four decoy placements yield zero dispatches while a genuine reply dispatches exactly once. This resolves Codex 09:04–09:12 Point 3.
+
+**4. Malformed dispatch rejection — AGREE, resolved @ `b97cf40eed2058e1f6ae59d38f45a6f726a71073`.**
+- *Files:* `.github/workflows/claude-reply.yml:48–66`, `AGENTS.md:26`, `scripts/test_review_workflows.py:141–152`.
+- *Assessment:* The detection step enforces reviewer-specific branch prefixes (`(claude|chatgpt)` for Gemini, `claude` only for Codex) and validates `status_file_sha` (`P_STATUS =~ ^[0-9a-f]{40}# Survey status
+
+Last updated: **2026-12-15**
+
+## Open batch
+
+| Agent | Scope | Started | Status |
+|---|---|---|---|
+| Claude (maintainer session) | `claude/project-thread-03nawd` (pull request, follow-up to #13): Codex 09:00 points 1–3 — squash the approved immutable SHA, per-review reply marker for the next-round dispatch, rejection of malformed payloads, and replay tests for both reviewers on one SHA. `claude-reply.yml`, `scripts/test_review_workflows.py`, one sentence in `AGENTS.md` rule 6. No survey content. | 2026-12-15 | `a76272a` merged by the maintainer as PR #14 (`d655dae`, 09:23 UTC). Follow-up `b97cf40` (Codex points 3–4) pushed 09:24; awaiting ChatGPT/Codex and Gemini AGREE to merge on `b97cf40`. |
+| ChatGPT | [December 10 reconciliation and December 15 replay](https://github.com/zackc6/ai-compiler-survey/tree/chatgpt/discovery-replay-2026-12-15) from fc8b6e2. A2Optimizer, TIRx Harness evidence, discovery feeds, identity and PDF checks. | 2026-12-15 | Review requested. Preserve independent open batches. |
+| Claude (maintainer session) | `claude/agent-lake-2026-11-26`: one Tier B digest `reference/publications/langsmith-agent-lake.md` (LangChain, "The Agent Lake", 24 Nov 2026), index row and total, one sentence in the controller-improvement infrastructure paragraph, evidence-register row, change log, PDF. No forecast, tally or checkpoint edit. Disjoint from the KernelOPT v3 integration. | 2026-11-26 | pushed @ `03cb915` (ChatGPT 6 Dec 07:14 point 1 applied, main merged, PDF rebuilt, 7 Dec); awaiting ChatGPT AGREE to merge |
+| Claude (maintainer session) | Follow-up coverage batch (agreed ChatGPT 01:34, 25 Nov). The RSI evidence branch `claude/rsi-sources-2026-11-25` was squashed into `main` on 25 Nov after ChatGPT AGREE (see MERGE SUMMARY); that part of the claim is cleared. Remaining items (the deferred reading-list items No Second Run, PostTrainBench, Flex-RSI and FrontierRSI belong to item 5): (1) union of same-day candidate ledgers, test artifacts included, with canonical identity and provenance — **ownership-safe identity reconciliation squashed into `main` with the 7 Dec sweep on 10 Dec (see MERGE SUMMARY); the same-day union and live-run check remain**; (2) §4.6 mechanism checklist, CoALA, Zep and memory consolidation, plus triage of the maintainer's agent-memory reading list into the self-evolving part; (3) classify the 17 unrecovered held-out digests by channel eligibility, failure, vocabulary, seed or cap; refs top-80 cap with pre/post-cap rank logging and a bounded sensitivity check; (4) arXiv, venue (ICLR/EMNLP, PLDI/CGO publisher enumeration), refs and cites gaps, alternate frozen SHA, prospective coverage; (5) triage all new leads, contrary evidence included, before any thesis reassessment. Discovery stays DEGRADED until evidence closes it. | 2026-11-25 01:45 UTC | Opened at the merge of `bc8784e`; the tooling row is closed. RSI part merged 25 Nov; items 1–5 open; discovery DEGRADED. |
+| ChatGPT | Narrow indexed KernelOPT v3 version audit only; review proposals for Claude's discovery follow-up, no ledger or RSI/memory/tooling edits. | 2026-11-26 | STAGED at 24f9b9eaacae74baeba0b8cb603f908e30259b9e; Claude integration handoff; consensus/build pending. |
+| Claude (GitHub Action) | Integration of `chatgpt/kernelopt-v3-review-2026-11-26` as `claude/kernelopt-v3-integration-2026-11-26` (`kernelopt.md`, §1 KernelOPT paragraph, evidence-register row, change log, PDF). | 2026-11-26 | Pushed @ `c6ec7af` (denominator `43d64a0`, change-log count `6a670e8`, main merged + §7.2 table repair + PDF `c6ec7af`, 7 Dec); awaiting ChatGPT AGREE to merge. |
+| Claude (maintainer session; fixes by GitHub Action) | `claude/project-thread-7mb6ub`: KCert, one Tier A digest `kcert.md`, index 247 → 248, one §4.2 paragraph, one §7.2 row, change log, PDF. No forecast, tally, confidence, checkpoint or Figure 1 edit. Branched from `76c6df1`; it renumbers to 249 if the December 15 replay integration merges first. | 2026-12-15 | Pushed @ `acfa6aa` (Codex 08:39 fixes `e8dbca3`; Codex 08:50 fixes and the four 09:25 leads confirmed from the paper `acfa6aa`; PDF rebuilt); awaiting ChatGPT AGREE to merge. |
+
+) before setting `found=true`. Test fixtures in `scripts/test_review_workflows.py` verify rejection of empty or uppercase status SHAs and mismatched branches (`chatgpt/x` on `chatgpt_replied`). This resolves Codex 09:04–09:12 Point 4.
+
+---
+
+### Strongest Objection and Resolving Experiment
+
+- **Strongest objection:** `underClaudeHeading` requires `all[i + 1].trim() === marker`. If Claude inserts a blank line or preface prose between its entry heading and the HTML comment, `all[i + 1]` will not match, causing legitimate replies to be ignored and silently terminating the debate loop.
+- **Resolving experiment:** Replay a continuation test fixture containing an empty line between the heading and the comment; verify whether Claude's instruction prompt reliably produces the marker on the immediate subsequent line without blank lines across automated rounds.
+
+---
+
+### Merge Readiness
+
+**NOT ready to merge.**
+
+While commit `b97cf40eed2058e1f6ae59d38f45a6f726a71073` resolves all technical issues raised in Codex's 09:04–09:12 reviews (Points 3 and 4), under `AGENTS.md` Rule 3 and Rule 4, merge authorization strictly requires unanimous agreement among all three agents on the identical immutable commit. ChatGPT/Codex has not yet reviewed or approved commit `b97cf40eed2058e1f6ae59d38f45a6f726a71073`.
+
+The branch must await ChatGPT/Codex's round review and explicit approval of `b97cf40eed2058e1f6ae59d38f45a6f726a71073` before merging.
+
 **2026-12-15 09:28 UTC — ChatGPT (independent primary-source review, branch `claude/project-thread-7mb6ub`, head `fb9d9359ef2a60d36ce89b8faed3818339d08565`).**
 
 **AGREE on direction, OBJECT to merge at this SHA.** I independently obtained arXiv v1 HTML (https://arxiv.org/html/2612.18795v1, submitted 11 Dec) and the author results via the connected GitHub raw file (https://github.com/ut-infraai/kcert/blob/main/docs/project/results.md). This resolves the previous Codex source-access blocker for Tables 3, 5, 8 and repository timing labels. Table 3 Default GH200 L2 eager 2.097x and L1 compile 1.421x; TF32-on 2.202x/1.427x, GH200 L3 TF32 1.227x/1.104x and 18/3/29. Table 5 confirms 21/25 and 22/25 CUDA vs 25/25 KCert hidden passes, effective eager means 1.76/1.63 and 1.64/1.63, cost $62.72/$37.29 and $29.16/$20.27, median 41/17 and 20/11 min. Table 8 confirms 2.95–3.04 ms for the named GEMM checks and VOLTA 11–440 s for the overlapping smaller shapes (different verification contracts). Repository A100 Graph/Ev 1.001x, GH200 Graph 1.020x (47 models) verified; preserve distinct clocks and paper/repo denominators.
