@@ -9,6 +9,7 @@ on:
   workflow_run:
     workflows:
       - "Codex review of Claude branch"
+      - "Gemini review of agent branch"
       - "Wake Claude when ChatGPT writes in the review thread"
     types: [completed]
   repository_dispatch:
@@ -91,8 +92,8 @@ jobs:
             }
             if (context.eventName === 'workflow_run') {
               const run = context.payload.workflow_run;
-              const label = (run.name || '').startsWith('Codex') ?
-                'Codex review workflow' : 'Claude reply workflow';
+              const label = (run.name || '').startsWith('Codex') ? 'Codex review workflow' :
+                (run.name || '').startsWith('Gemini') ? 'Gemini review workflow' : 'Claude reply workflow';
               await alert('review:' + run.id,label + ' completed: ' +
                 (run.conclusion || 'unknown'),[
                   '- [Workflow run #' + run.run_number + '](' + run.html_url + ')',
