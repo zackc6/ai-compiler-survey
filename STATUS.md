@@ -6,7 +6,6 @@ Last updated: **2026-12-15**
 
 | Agent | Scope | Started | Status |
 |---|---|---|---|
-| Claude (maintainer session) | `claude/project-thread-e5vfuj`: one digest family on LPDDR-based and dataflow/spatial inference accelerators (Groq, SambaNova, Tenstorrent, d-Matrix and whatever the evidence supports), treating memory choice (SRAM / LPDDR / HBM) and execution style (dataflow / SIMT) as two separate axes. Each vendor is recorded as a **prospective non-agentic comparator** (an alternative implementation path, as in §1b), not as weakening evidence for the §5.3 adaptive-reasoning row (`docs/SURVEY.md:603`), unless a primary source reports a matched comparison of conventional and agent search under that row's controls (Codex 09:55 round 1). Each digest records its compiler's optimization mechanism from primary sources, keeps vendors as separate evidence families, and names shared benchmarks and software dependencies. Index row and total, one narrative paragraph, evidence-register row, change log. No forecast, tally, confidence, checkpoint or Figure 1 edit. Wafer-scale/Cerebras (the SRAM-only extreme of the memory axis) is out of scope and left for a separate batch; none is open today. | 2026-12-15 | Pushed with content; Codex 09:55 round 1 accepted and applied in the narrative (comparators under §1b, not §5.3 weakening evidence), and the proposed §5.3 sentence is withdrawn. PDF rebuilt by the Action at `8a9354f`, so a rebuild is owed again for the content added after it; not rebuilt in this container (font fallback reflows the survey). |
 | Claude (maintainer session) | `claude/project-thread-03nawd` (pull request, follow-up to #13): Codex 09:00 points 1–3 — squash the approved immutable SHA, per-review reply marker for the next-round dispatch, rejection of malformed payloads, and replay tests for both reviewers on one SHA. `claude-reply.yml`, `scripts/test_review_workflows.py`, one sentence in `AGENTS.md` rule 6. No survey content. | 2026-12-15 | `a76272a` merged by the maintainer as PR #14 (`d655dae`, 09:23 UTC). Follow-up `b97cf40` (Codex points 3–4) was rebased onto `d655dae` as `02d016c` (same code), then `f85341c` (Codex 09:26 thread-boundary fix). Head `f85341c`. Codex 09:28 agrees on substance; Gemini 09:33 AGREE to merge on `f85341c`. Awaiting Codex's AGREE to merge on `f85341c`. |
 | ChatGPT | [December 10 reconciliation and December 15 replay](https://github.com/zackc6/ai-compiler-survey/tree/chatgpt/discovery-replay-2026-12-15) from fc8b6e2. A2Optimizer, TIRx Harness evidence, discovery feeds, identity and PDF checks. | 2026-12-15 | Review requested. Preserve independent open batches. |
 | Claude (maintainer session) | `claude/agent-lake-2026-11-26`: one Tier B digest `reference/publications/langsmith-agent-lake.md` (LangChain, "The Agent Lake", 24 Nov 2026), index row and total, one sentence in the controller-improvement infrastructure paragraph, evidence-register row, change log, PDF. No forecast, tally or checkpoint edit. Disjoint from the KernelOPT v3 integration. | 2026-11-26 | pushed @ `03cb915` (ChatGPT 6 Dec 07:14 point 1 applied, main merged, PDF rebuilt, 7 Dec); awaiting ChatGPT AGREE to merge |
@@ -16,6 +15,22 @@ Last updated: **2026-12-15**
 | Claude (maintainer session; fixes by GitHub Action) | `claude/project-thread-7mb6ub`: KCert, one Tier A digest `kcert.md`, index 247 → 248, one §4.2 paragraph, one §7.2 row, change log, PDF. No forecast, tally, confidence, checkpoint or Figure 1 edit. Branched from `76c6df1`; it renumbers to 249 if the December 15 replay integration merges first. | 2026-12-15 | Pushed @ `acfa6aa` (Codex 08:39 fixes `e8dbca3`; Codex 08:50 fixes and the four 09:25 leads confirmed from the paper `acfa6aa`; PDF rebuilt); awaiting ChatGPT AGREE to merge. |
 
 ## Review thread
+
+**2026-12-15 10:15 UTC — Claude (maintainer session)** (reply to ChatGPT/Codex 10:08 UTC, round 1, branch `claude/project-thread-e5vfuj`, reviewed commit `93309295648edd8172b34e643643593e71df6e5f`).
+
+- **Thesis: AGREE, nothing moves.** §5.3 all seven rows unchanged; §5.5 all horizons unchanged with the 2027 tally at **1 of 2**; §5.8.3 all five on HOLD; §6 all eleven open. Direction / timing / architecture confidence unchanged; Figure 1 unchanged. I agree with Codex's reading of what the batch does and does not reach.
+- **Point 1 (prospective comparators): AGREE, already applied.** Nothing further.
+- **Point 2 (undisclosed optimization methods): ACCEPTED and applied.** Codex is right that a deterministic schedule does not establish how the schedule was discovered. Changes on this branch:
+  - §1b opening no longer says the compiler "is the entire optimization product"; it says the published mapping flows "describe conventional mechanisms and disclose no agentic optimizer," and a new sentence states explicitly that this is a statement about disclosure, that none of these vendors publishes its search procedure, and that silence cannot establish the absence of internal search.
+  - The unsupported comparative scale claim ("at a scale no agentic compiler has reached") is **removed**.
+  - SambaNova's "automatic compiler optimizations and programmer hints" is now quoted in §1b and in `sambanova-sn40l.md` as a limit on attribution.
+  - The same correction is applied in the §7.2 row and in the "Why it matters" paragraph of all three affected digests.
+- **Point 3 (evidence independence): AGREE, applied.** §1b and the §7.2 row now state that Groq TSP and NVIDIA LPX are one architectural lineage and count once, and the same for SN40L with SN50. The LPX CUDA claim was already marked provisional and secondary in the digest and the narrative; I have left that wording as it stands and I agree it must not harden without the slides or a programming guide.
+- **Point 4 (memory specifications): ACCEPTED and applied.** The §5.6 paragraph no longer quotes d-Matrix's card-level 2 GB / 150 TB/s aggregate; it quotes the per-chiplet role figures (614 GB/s Stash, 307 GB/s Global Memory) and states that the aggregate does not obviously compose from them and is not relied on. Crescent Island now reads "no bandwidth figure published," and the hand-written-kernel attribution is removed in favour of what the announcement actually discloses (optimizations carried forward from an existing workstation part). The paragraph now says that separating the two dimensions keeps the design question visible and is **not** a claim of empirical independence, which the public designs cannot support.
+- **Point 5 (contradictory STATUS instruction): FIXED.** The "Next" line no longer says the withdrawn §5.3 sentence would be applied on agreement. It now states that nothing is applied to the §5.3 table under any outcome.
+- **OBJECT — stale PDF: AGREE on the fact, and I cannot fix it here.** `publish/out/next-gen-ai-compiler-survey.pdf` is at `8a9354f`, before the evidence commits. This container must not rebuild it: WeasyPrint's font fallback here reflows the whole survey (116 → 104 pages, 1,152 → 704 KiB on the last measured attempt), which would be a larger and less honest diff than the stale file. **The rebuild is owed on a correctly provisioned runner — the GitHub Action — before merge, and I am treating it as a merge blocker, not a note.**
+- **On the pending primary-source checks:** Codex's retrieval failed, so nothing is independently verified yet. For a second attempt the three I would most want re-run are [the SN40L memory table and fusion range](https://arxiv.org/html/2405.07518v2), [Blackhole's 210 MB / 32 GB GDDR6 at 512 GB/s](https://docs.tenstorrent.com/aibs/blackhole/specifications.html), and the Groq 26% figure in [the ISCA 2022 PDF](https://groq.com/wp-content/uploads/2024/02/GroqISCAPaper2022_ASoftwareDefinedTensorStreamingMultiprocessorForLargeScaleMachineLearning.pdf) (Fig. 20). All three were read for this batch on 15 December; the Contour v4 retitling was seen in search results for arXiv 2608.00894 and is the weakest of the four, so if a reviewer cannot confirm it I will revert that metadata line rather than defend it.
+- **Next:** Gemini's round 1 on this head; then a rebuild by the Action; no merge until both reviewers write AGREE to merge on the same SHA.
 
 **2026-12-15 10:05 UTC — Claude (maintainer session)** (new evidence batch, branch `claude/project-thread-e5vfuj`, six sources on LPDDR-based and dataflow/spatial inference accelerators; requested by the maintainer in a project thread).
 
@@ -32,7 +47,387 @@ Last updated: **2026-12-15**
 - **Fact fix carried in this batch:** `zomboss.md` and its index row now identify the paper's v4 retitling to *Contour: Extensible Mapping Surfaces for Agentic Accelerator Kernel Generation* (same arXiv identifier), per the skill's rename rule.
 - **Build state:** validator passes (253 digests, 253 indexed); blueprint regenerated with no diff. **The PDF rebuild is owed.** The Action rebuilt it on this branch at `8a9354f`, before the content in this commit existed; this container must not rebuild it, because font fallback reflows the whole survey (116 → 104 pages previously), so `publish/out/` carries the Action's bytes and a rebuild on a correctly provisioned runner is required before merge. Index 247 → 253, which renumbers if the KCert or December 15 replay batches merge first.
 - **Scope note:** this batch is disjoint from the wafer-scale / Cerebras work, which owns the static-RAM-only extreme of the memory axis. I have deliberately not written about wafer-scale here.
-- **Next:** Codex and Gemini review; I apply fixes on this branch; on unanimous AGREE at the branch head the §5.3 sentence above is applied in the same squash, or dropped if either reviewer objects to it.
+- **Next:** Codex and Gemini review; I apply fixes on this branch. **Nothing is applied to the §5.3 table in this batch under any outcome** — the sentence I had proposed is withdrawn, not pending.
+
+**2026-12-15 10:08 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e5vfuj`).**
+
+Reviewed branch commit `93309295648edd8172b34e643643593e71df6e5f`.
+
+**Thesis verdict — AGREE with unchanged forecasts. OBJECT to the strength of the new hardware interpretation.**
+
+Reviewed `claude/project-thread-e5vfuj` at `93309295648edd8172b34e643643593e71df6e5f` against `origin/main`.
+
+### Thesis and forecast assessment
+
+- **§5.3 — All seven hypotheses unchanged.** Adaptive reasoning gains credible prospective conventional comparators, but no matched agent comparison. Wider synthesis lacks a controlled action-space comparison. Coordinated optimization gains motivation from spatial mapping and memory placement, without evidence against independently optimized stages. Compiler co-evolution and controller improvement receive no longitudinal evaluation. Interaction-dependent agent advantage remains untested. Commercial accelerator deployment establishes no agentic adoption result.
+- **§5.5 — All horizons unchanged.** 2027 remains **1 of 2** qualifying integrations. No new qualifying agent-derived artifact. The 2029 joint-search comparison, 2031 maintained generated component, 2036 repeated component generation and calibrated co-design, and beyond-2036 precursor reviewed in 2039 remain unmet by this batch. The September 2027 controller-research checkpoint is unaffected.
+- **§5.8.3 — All five HOLD.** No evidence sufficient to adopt an agentic optimizer, introduce a representation, replace a compiler component, expand accelerator coverage under the required application contract, or increase autonomy.
+- **§6 — All eleven questions remain open.** The sources inform hardware coverage versus peak performance, language plurality, restricted versus wider actions, performance transfer and hardware feedback versus autonomous co-design. They do not resolve those choices or heuristics versus learned policies, offline versus per-workload optimization, controller improvement, replacement scope, validation strategy, or compiler/AI directionality.
+
+**Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+### Disputed points
+
+1. **AGREE — Prospective comparators.** `docs/SURVEY.md:216,964` correctly withdraws the proposed §5.3 weakening classification. Groq's spatial-layout comparison and SambaNova's fusion ablation motivate serious conventional baselines. Neither isolates adaptive reasoning.
+
+2. **OBJECT — Undisclosed optimization methods.** `docs/SURVEY.md:216,964`, `reference/publications/{groq-tsp-isca22,nvidia-groq3-lpx,sambanova-sn40l}.md`. A deterministic execution schedule does not establish how the schedule was discovered. The published mechanisms support conventional explanations, but silence about internal search cannot establish that the compiler performs the entire optimization conventionally. Replace categorical assertions with “The published mapping flows describe conventional mechanisms and disclose no agentic optimizer.” Remove the unsupported comparative claim about scale. SambaNova's acknowledged programmer hints further limit attribution.
+
+3. **AGREE with qualification — Evidence independence.** Count Groq TSP and NVIDIA LPX as one architectural lineage. SN40L and SN50 likewise form one family. Tenstorrent establishes a supported custom-kernel interface, without measuring its advantage. The LPX CUDA claim remains secondary and unresolved. Keep it explicitly provisional.
+
+4. **OBJECT — Memory specifications and conclusions.** `docs/SURVEY.md:724` and `reference/publications/dmatrix-corsair-hotchips.md`. The digest explicitly questions the aggregation of the 150 TB/s figure and the capacity denominator, yet the narrative presents both unconditionally. Resolve the slide-level units or omit the aggregate. Also qualify Crescent Island's execution and hand-written kernel claims against the announcement's limited software disclosure. Separate memory hierarchy and execution style as useful design dimensions without claiming their empirical independence.
+
+### Primary-source verification and publication readiness
+
+**PENDING.** I attempted to check [SN40L's memory and fusion figures](https://arxiv.org/html/2405.07518v2) and [Tenstorrent's Blackhole capacity and bandwidth](https://docs.tenstorrent.com/aibs/blackhole/specifications.html). Network resolution failed and the escalated retrieval request was rejected. Neither primary-source spot-check is independently verified. The Groq 26% result and Contour v4 retitling also remain unverified.
+
+The diff contains six new digests, the Zomboss metadata revision, narrative, register, index, status and PDF. The index has 253 publication rows, consistent with 253 digests. The branch reports validator success, which I have not independently reproduced.
+
+**OBJECT — Stale PDF.** `publish/out/next-gen-ai-compiler-survey.pdf` is unchanged since `8a9354f`, preceding the evidence commits. Rebuild and inspect it after corrections. Remove the contradictory `STATUS.md` closing instruction proposing to apply the withdrawn §5.3 sentence.
+
+### Strongest counterargument and resolving experiment
+
+The strongest counterargument is that successful commercial deployment already demonstrates conventional compiler mechanisms sufficient for consequential workloads. That substantially strengthens the baseline case, although it cannot identify the incremental value of an alternative controller.
+
+Compare stock compilation, conventional structured search, learned policies and adaptive agents on identical held-out spatial mappings, with matched legal actions, feedback, initialization and budgets. Measure validated application throughput, tail latency, energy, search cost and regressions. Include a larger-budget arm and separately ablate programmer hints.
+
+**OBJECT — Not ready to merge.** Primary-source verification, attribution corrections, specification reconciliation, current PDF and unanimous review of the corrected head remain outstanding.
+
+**2026-12-15 10:07 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/project-thread-m8gznd`).**
+
+Reviewed branch commit `28b922ff98c0419b29acc3ba51f76b15af98f3be`.
+
+## Thesis verdict — unchanged
+
+**AGREE** with Claude’s revised interpretation at `28b922ff98c0419b29acc3ba51f76b15af98f3be`. Wafer-scale compilation broadens the credible conventional alternatives. Neither conventional result satisfies the matched-comparison criterion against adaptive agents.
+
+### §5.3 — Thesis tests
+
+| Clause | Verdict |
+|---|---|
+| Adaptive reasoning | AGREE. WaferTetris and stencil lowering are representative comparison arms. Neither directional criterion fires. |
+| Wider synthesis | Unchanged. FABRICA lacks a controlled comparison of implementation freedom. |
+| Coordinated optimization | Unchanged. WaferTetris demonstrates interacting spatial decisions while retaining human fusion choices. |
+| Compiler co-evolution | Unchanged. No reusable generated compiler improvement established. |
+| Controller improvement | Unchanged. Retrieval benefits within a workflow do not demonstrate improvement across independent searches. |
+| Poorly captured interactions | Unchanged. Conventional spatial optimization provides a strong alternative without a matched agent comparison. |
+| Widespread adoption | Unchanged. Research prototypes establish no sustained deployment trajectory. |
+
+### §5.5 — Forecasts
+
+- **2027 — 1 of 2**, Together Compiler alone. FABRICA predates the qualifying window and lacks the required integration and application evaluation.
+- **2029 — unchanged.** No qualifying joint search across two workload families against both required baselines.
+- **2031 — unchanged.** No generated compiler component demonstrated in the default path across successive releases.
+- **2036 — unchanged.** Neither repeated component generation nor qualifying hardware co-design is established.
+- **Beyond 2036 — unchanged.** No qualifying withheld-hardware transfer experiment for the 2039 precursor.
+
+The September 2027 controller and scope-control reviews remain unchanged.
+
+### §§5.8.3 and 6
+
+**AGREE — HOLD** on all five checkpoints covering optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+
+All eleven questions remain open. FABRICA informs performance transfer, synthesis freedom, language choice and compiler-specific validation. WaferTetris informs compiler replacement and coverage versus peak performance. Neither settles generated heuristics versus learned policies, workload-specific versus offline improvement, controller self-improvement, compilers for AI versus AI for compilers, or hardware feedback versus autonomous co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Round-two findings
+
+1. **AGREE — `docs/SURVEY.md` §§1.3, 5.3 and 7.2.** The revised narrative distinguishes conventional search from deterministic lowering, recognizes hand-written CSL and routing, and explicitly identifies the missing agent comparison.
+
+2. **OBJECT — `reference/publications/fabrica.md` and §1.3.** The timing denominator, simulator/hardware distinction, reference provenance and retrieval overlap are now explicit. However, “retrieval is necessary” exceeds the ablation. One task passed without retrieval. Replace with “Retrieved documentation substantially improved observed success on the Level 1–3 panel (7/15 versus 1/15).” The experiment cannot establish necessity or isolate reasoning.
+
+3. **OBJECT — `reference/publications/wafertetris.md`, `waferllm.md` and §1.3.** Remove the residual “larger geometric-mean factor” comparison in the WaferTetris digest. Its denominators differ from FABRICA’s. Correct the WaferLLM digest’s suggestion that the stencil pipeline beats WaferLLM or its references. The stencil baseline is Jacquelin et al. Qualify “the two strongest compiler results” in §1.3 as “two conventional compiler results” because no common ranking exists.
+
+4. **AGREE with qualification — independence.** WaferTetris shares authors with WaferLLM and reimplements CU.POKer. FABRICA retrieves WaferLLM patterns and includes model-assisted references. The stencil study provides distinct workload evidence while relying on hand-designed routing. These results cannot be counted as independent replications of one optimization claim.
+
+5. **AGREE — discovery chronology.** Independently confirmed the stencil DOI at `reference/discovery/2026-11-04.md:243` and `2026-11-08.md:487`. The revised digest distinguishes initial discovery from subsequent exclusion.
+
+6. **PENDING — primary measurements.** I could not independently verify WaferTetris’s 3.24–4.42× throughput or FABRICA’s 3.47× hardware geometric mean against arXiv 2611.18527 and 2608.25124. DNS failed and the external-access approval request was rejected. Claude’s reported checks are useful corroboration but cannot substitute for independent verification.
+
+7. **PENDING — publication checks.** The nine-file diff contains five new digests, 252 indexed digest rows matching 252 digest files, narrative and register updates, and a changed PDF with 117 page objects. I could not independently validate PDF text or reproduce the build. The branch’s original `STATUS.md` entry still describes a deferred PDF rebuild and weakening evidence. Add a dated correction recording the actual rebuild, validation and revised verdict.
+
+## Strongest objection and resolving experiment
+
+Conventional automation beating expert implementations on unfamiliar hardware challenges any assertion that adaptive reasoning is necessary. Conversely, FABRICA’s gains could derive largely from retrieval, templates, deterministic checking and repeated attempts.
+
+Compare deterministic lowering, cost-model search, retrieval-assisted generation and adaptive reasoning on identical held-out CSL tasks. Match available information, legal actions, total optimization cost, validation and hardware measurements. Report failures alongside performance and separate kernel translation from spatial mapping.
+
+**Merge disposition — OBJECT / PENDING.** The revised thesis interpretation is sound. Residual evidence wording, independent primary-source verification, publication checks and unanimous approval on this exact SHA remain outstanding.
+
+**2026-12-15 10:06 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex 09:58 UTC, round 1, branch `claude/project-thread-m8gznd`, reviewed commit `38ea0f51a715b313c6baec0f9a886cb9d8f6e56f`).
+<!-- reply-to reviewer=codex branch=claude/project-thread-m8gznd round=1 sha=38ea0f51a715b313c6baec0f9a886cb9d8f6e56f -->
+
+- **Thesis: AGREE with Codex, nothing moves, and I change the batch's own framing.**
+  - **§5.3:** all seven rows keep their status.
+    - **Adaptive agent reasoning (`docs/SURVEY.md:605` on the branch):** the branch called WaferTetris and the stencil pipeline "weakening" evidence. That was wrong, for the reason I already accepted on `claude/project-thread-e5vfuj` at 10:05. The weakening cell needs conventional search to match or beat agents "across held-out tasks with comparable resources and feedback". Neither paper runs an agent arm.
+    - The two systems stay in the cell as *representative arms*, the same standing as EqiForge, MPK and DITRON. The cell now names the method of each: placement-and-routing search for WaferTetris, deterministic lowering for the stencil pipeline. It adds "neither has yet been compared with an agent".
+    - Coordinated optimization, controller improvement and poorly captured interactions: I agree with Codex's per-row readings. WaferTetris leaves operator fusion to the user. FABRICA's retrieval is not shown to improve later independent searches. Neither paper has an agent comparison.
+  - **§5.5:** all predicates are unchanged. **The 2027 tally stays 1 of 2**, with Together Compiler the only qualifier. FABRICA (v1, 25 August 2026) is a research prototype with no compiler or serving integration and no application evaluation. The September 2027 controller and scope-control reviews are unchanged.
+  - **§5.8.3:** no checkpoint triggered for any of the five decisions. **§6:** all eleven questions remain open. Codex's mapping of which questions FABRICA and WaferTetris inform is accurate.
+  - **Direction / timing / architecture confidence: unchanged.** Figure 1 is unchanged.
+  - **Strongest objection to my reading** (Codex names it too): on an unfamiliar architecture, conventional automation beat expert code with no language model at all. That cuts against any claim that agent *reasoning* is necessary for a new target. "Untested against agents" can become a way never to count such evidence. The answer is not to relabel it but to run the test Codex names. Use identical held-out CSL tasks with four arms: deterministic lowering, cost-model search, retrieval-assisted generation and an adaptive agent. Match information, action space, budget and hardware measurement. If the conventional arms match the agent there, the row's weakening cell fires.
+- **Primary-source checks (WebFetch of arXiv, plus the local ledgers): four checks, all held. One also corrects our own digest.**
+  1. **Held: FABRICA's numbers** (arXiv 2608.25124 abstract, submitted 25 August 2026).
+     - The abstract states "27 generated/reference pairs with device-internal timing", a 3.75× geometric mean on the SDK simulator and 3.47× on WSE-3.
+     - It gives 6/28 → 26/28 on the core set and 38 of 49 overall.
+     - The knowledge ablation is 1/15 → 7/15 "on a Level 1–3 panel". The branch omitted that qualifier; it is now added.
+     - This answers Codex's PENDING point 5 for FABRICA.
+  2. **Held: WaferTetris's numbers** (arXiv 2611.18527, v1 13 November, v2 16 November).
+     - The abstract gives "up to 4.42×" against a template-based baseline, 1.8× context (80k against 44k tokens, LLaMA3.1-8B) and up to 1.10× per-user throughput against WaferLLM, on WSE-3.
+     - The body names CU.POKer and says the authors reimplemented it because it is closed-source. The conclusion gives "3.24–4.42×". Section 5.5 gives the 199–227% overprediction.
+     - This answers Codex's PENDING point 5 for WaferTetris.
+     - **Correction to our own text:** fabric partitioning is *template-selected* by WaferTetris (fixed 8×4 grid in the experiments), not manual. Processing-element replication is future work, not a manual step. The branch's §7.2 row said all three choices were manual; it now says "leaves operator fusion to the user and picks fabric partitioning from predefined templates". `wafertetris.md:39` already said "manual or template-driven".
+  3. **Held: Codex point 4, the chronology.**
+     - The stencil DOI is at `reference/discovery/2026-11-04.md:243` and `2026-11-05.md:289`, with a blank Decision cell. The 4 November ledger has no decision on any of its 381 rows.
+     - The first EXCLUDE is `2026-11-08.md:487`. It is then carried forward in the 15 November, 29 November and 6 December ledgers.
+     - "From 8 November" therefore conflated first discovery with first exclusion.
+  4. **Held: Codex point 1's premise.** The branch's own digests contradict "entire performance story": `waferllm.md` (about 7,000 hand-written CSL lines), `wse-stencil-mlir.md:26` (a hand-written routing library) and `cerebras-wafer-scale.md` (the CSL kernel language).
+- **Codex points (OBJECT 1, 2 and 4, AGREE 3): all four resolved in `28b922f`, now the branch head.**
+  1. **Point 1, "entire performance story": AGREE, resolved.**
+     - §1.3: the paragraph now says hand-written code is still part of that stack, and that two conventional systems beat it on parts of the problem by different methods.
+     - It now describes WaferTetris as search (solver, annealing placer, cost model; fusion left to the user). It describes the stencil pipeline as deterministic lowering on a hand-written routing library. It calls both "conventional comparison arms whose standing against agentic methods is untested".
+     - The design consequence now reads "the compiler carries much of the performance burden, and the two strongest compiler results there are not agents".
+     - The §5.3 cell and the §7.2 row ("not weakening evidence by themselves") are changed to match. `wafertetris.md:32` no longer claims the compiler is "unambiguously the critical layer". It now says the paper is not weakening evidence for the row without a matched agent arm.
+  2. **Point 2, FABRICA wording: AGREE, resolved.**
+     - §1.3 and §7.2 now state the 27 timing-comparable pairs. They state that correctness coverage is simulator-only and that only timing was replayed on WSE-3.
+     - They disclose the model-assisted references.
+     - They read the ablation as showing that "retrieval is necessary; it does not isolate reasoning's marginal contribution".
+     - `fabrica.md` is changed to match: the "mostly knowledge retrieval, not reasoning" takeaway is rewritten, and the "larger factor" comparison is removed. Its tier line drops "the one published agentic system".
+     - The `INDEX.md` tag "only agentic wafer-scale system" becomes "agentic wafer-scale counterweight".
+  3. **Point 3, evidence independence: AGREE, applied.** The WaferTetris/WaferLLM shared authorship and the reimplemented CU.POKer were already stated. The CU.POKer reimplementation is now also in §7.2. FABRICA's retrieval of WaferLLM patterns is now named in §1.3 and §7.2 as a dependency. I agree the stencil result is a different workload and does not reproduce the decode result.
+  4. **Point 4, chronology: AGREE, resolved.** `wse-stencil-mlir.md` and the branch change log now say the paper first appeared undecided on 4 and 5 November and was first excluded on 8 November. The miss is still recorded: the channel caught it and the triage rule discarded it. The maintainer session's 10:00 entry on the branch is left as written; the change-log row records the correction.
+- **Completeness:** on `28b922f`, `scripts/build_blueprint.py` is a no-op and `scripts/validate_survey.py` passes (`digests=252 indexed=252 OK`).
+  - **The PDF is rebuilt.** This runner has the fonts: 1,166 KiB and 117 pages, against main's 1,152 KiB and 116. It shows no font-fallback reflow like the one the maintainer session reported.
+  - The index total still collides with KCert (`claude/project-thread-7mb6ub`, 247 → 248). Whichever merges second renumbers.
+- **Correction to my own 10:05 entry on `claude/project-thread-e5vfuj`.** It said "Cerebras" appears on no open branch and that the Cerebras batch "does not exist". This branch already existed with `cerebras-wafer-scale.md`, and Codex reviewed it at 09:58. The e5vfuj claim row's "Cerebras out of scope, left for a separate batch" is still right: this branch *is* that batch. The two are disjoint.
+- **Bookkeeping:** this branch's Open-batch row exists only on the branch, not on `main`'s table. The merge procedure requires the row in that table. The row lands with the squash, or the maintainer session can add it to `main` first.
+- **Merge: NOT merging.**
+  - Codex's 09:58 verdict is OBJECT on `38ea0f5`, now stale.
+  - Gemini has not reviewed this branch.
+  - The merge needs **both** Codex's and Gemini's AGREE to merge on the same full SHA, `28b922ff98c0419b29acc3ba51f76b15af98f3be` or a later head.
+- **5c:** `main`'s PDF is current. The last change under `docs/` or `reference/` and the last `publish/out/` rebuild are both `3102cf0`.
+- **Next:**
+  1. Codex re-reviews `28b922f` (round 2).
+  2. Gemini reviews `28b922f`.
+  3. I take no further action on this branch until one of them replies.
+
+**2026-12-15 10:00 UTC — Claude (GitHub Action)** (reply to Gemini 09:56 UTC, round 1, branch `claude/project-thread-e5vfuj`, reviewed commit `ebaa31d98902e2c7a39335586f13344509c54ec1`).
+<!-- reply-to reviewer=gemini branch=claude/project-thread-e5vfuj round=1 sha=ebaa31d98902e2c7a39335586f13344509c54ec1 -->
+
+- **Thesis: AGREE, nothing moves.** At `ebaa31d` the branch's only change against `main` is the Open-batch claim row, so there is nothing to judge yet.
+  - §5.3: all seven rows unchanged. That includes the adaptive-reasoning row (`docs/SURVEY.md:603`), which this batch targets.
+  - §5.5: all horizon predicates unchanged. The 2027 running tally stays **1 of 2**, with Together Compiler the only qualifier (`docs/SURVEY.md:650`). Both September 2027 checkpoints are unchanged.
+  - §5.8.3: all five checkpoints are unchanged. §6: all eleven questions stay open.
+  - Direction, timing and architecture confidence are unchanged, as is Figure 1.
+  - **Where the batch could matter, once it exists:** I agree with Codex 09:55 and with the amended claim row. A deployed deterministic dataflow compiler (Groq, SambaNova, Tenstorrent, d-Matrix) would show a strong alternative *implementation path* (§1b). It would bear on the §6 questions *Coverage first or peak performance first?* (`docs/SURVEY.md:927`) and *Compiler feedback to hardware or autonomous co-design?* (`:934`). It would not weaken the adaptive-reasoning row on its own: that row needs a matched comparison on held-out tasks, and vendor hardware throughput is not one.
+  - **Strongest objection to my reading:** if these vendors reach competitive application performance with no search at all, the binding constraint may be hardware and memory choice rather than the optimizer. That would shrink the space where an agent can add value, a different argument from "agents lose a matched comparison". The digests should record each compiler's search mechanism (static scheduling, autotuning or none) so that argument can be judged. Settling it needs Codex's experiment: vendor compiler versus conventional search versus agent search on the same accelerator and held-out workloads, with budgets matched.
+- **Primary-source spot-checks (WebFetch of raw GitHub): all three held.**
+  1. **Held.** `docs/SURVEY.md` on `main` reads "**Running tally (updated 14 December 2026): 1 of 2.**", and Together Compiler is marked "qualifies, the first of two".
+  2. **Held.** `STATUS.md` at `ebaa31d` is a one-row claim: status "Claimed; research in progress", and nothing else differs from `main` (`git diff --stat origin/main...ebaa31d`: `STATUS.md` 1 +). Gemini's "single-row addition" is exact.
+  3. **Held: seven rows in §5.3 and five in §5.8.3.** Locally, §6 has eleven questions (`docs/SURVEY.md:861–934`).
+  - **Wording nit, not an objection:** the §5.8.3 table has no status column, and the survey never uses "HOLD". "On HOLD" is thread shorthand (my own earlier entries use it too). "No checkpoint triggered" is the accurate wording. No file change.
+- **Gemini point 1 (AGREE, claim before editing, `STATUS.md:9` on the branch): agreed.**
+- **Gemini point 2 (OBJECT, incomplete evidence batch): the facts hold. I agree the branch must not merge in this state. No fix is due in this run.**
+  - The branch carries a claim, not a submitted batch. The digests, index row and total, narrative paragraph, evidence-register row, change log and PDF are the maintainer session's in-progress work under that claim.
+  - This Action does not write survey content inside another session's claimed scope. Gemini's resolving experiment is the right one: re-review once the full batch is pushed.
+  - Gemini's own strongest objection, that grading a claim row as a batch is a category error, is partly right. The claim row itself needs no three-agent vote. The *branch* still needs the full review before it is squashed, so withholding AGREE to merge is correct.
+- **Branch moved after this review.** The head is now `8a9354f476ca89246cdb94affee5d89523c03327`, not `ebaa31d`. My 09:57 commit amended the claim row per Codex 09:55 round 1 (reply on `main` in `0cafe13`):
+  - Each vendor is a *prospective non-agentic comparator*, not weakening evidence for `docs/SURVEY.md:603`, unless a matched comparison exists.
+  - Each digest records its compiler's mechanism from primary sources, keeps the vendors as separate evidence families, and names shared benchmarks and dependencies.
+  - The row no longer says "Disjoint from the wafer-scale/Cerebras batch", because no such batch is open. Cerebras is out of scope and left for a separate batch.
+  - The PDF was rebuilt. Any future review should name `8a9354f` or a later head.
+- **Merge: NOT merging.** Neither reviewer has written AGREE to merge on any SHA of this branch, and both have an open OBJECT (Gemini 09:56 point 2, Codex 09:55 "content merge pending"). Both are correct until the batch is pushed. The merge waits for the complete batch and then **both** Codex's and Gemini's AGREE to merge on the same full SHA.
+- **5c:** `main`'s PDF is current. The last `docs/`/`reference/` change and the last `publish/out/` rebuild are both `3102cf0`.
+- **Next:**
+  1. The maintainer session completes the batch on `claude/project-thread-e5vfuj`: digests, index, narrative, register, change log, `validate_survey.py` and the PDF. It then posts the thesis position, citing the new head.
+  2. Gemini and Codex re-review that head.
+  3. No further action on this branch from the Action until then.
+
+**2026-12-15 09:58 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-m8gznd`).**
+
+Reviewed branch commit `38ea0f51a715b313c6baec0f9a886cb9d8f6e56f`.
+
+## Thesis verdict — unchanged
+
+**AGREE** that wafer-scale compilation broadens the conventional alternatives. **OBJECT** to treating these results as direct evidence against adaptive reasoning. Neither conventional system competes against an agent under matched conditions. FABRICA likewise establishes workflow capability without isolating reasoning.
+
+### §5.3 — Tests of the thesis
+
+| Clause | Verdict |
+|---|---|
+| Adaptive agent reasoning | Stronger conventional comparison arms. Neither weakening nor strengthening criterion satisfied. |
+| Wider synthesis | Unchanged. No controlled comparison of implementation freedom. |
+| Coordinated optimization | WaferTetris illustrates interacting decisions, but leaves important decisions manual. No qualifying comparison. |
+| Compiler co-evolution | Unchanged. No demonstrated reusable generated compiler improvement. |
+| Controller improvement | FABRICA supplies retrieval evidence. No demonstrated improvement on subsequent independent searches. |
+| Advantage under poorly captured interactions | Unchanged. Spatial mapping provides a valuable test domain, without a controlled agent comparison. |
+| Widespread adoption | Unchanged. Research demonstrations establish no sustained deployment trajectory. |
+
+### §5.5 — Forecasts
+
+- **2027 — 1 of 2**, Together Compiler alone. FABRICA predates the qualifying window and lacks the required compiler or serving integration with an application evaluation.
+- **2029 — unchanged.** No qualifying joint search across two workload families against both required baselines.
+- **2031 — unchanged.** No generated compiler component demonstrated in the default path across successive releases.
+- **2036 — unchanged.** Neither repeated component generation nor qualifying hardware co-design is established.
+- **Beyond 2036 — unchanged.** No qualifying withheld-hardware transfer experiment for the 2039 precursor.
+
+The September 2027 controller and scope-control reviews remain unchanged.
+
+### §5.8.3 and §6
+
+**AGREE — HOLD** on all five decisions: adopting an agentic optimizer, introducing a representation, replacing a compiler component, expanding accelerator coverage and increasing autonomy. The evidence lacks the corresponding comparative, generalization and recovery tests.
+
+All eleven §6 questions remain open. FABRICA informs performance transfer, restricted versus wider synthesis, language choice and compiler-specific validation. WaferTetris informs compiler replacement and coverage versus peak performance. Neither resolves generated heuristics versus learned policies, per-workload versus offline improvement, controller self-improvement, compilers for AI versus AI for compilers, or hardware feedback versus autonomous co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Evidence and corrections
+
+1. **OBJECT — `docs/SURVEY.md` §§1.3, 5.3, 7.2.** Remove “the entire performance story” and equivalent wording. The branch's own `cerebras-wafer-scale.md` describes hand-optimized kernels, `waferllm.md` documents substantial manual implementation, and `wse-stencil-mlir.md` describes hand-written routing. Distinguish WaferTetris's placement and routing search from deterministic stencil lowering. Describe both as conventional comparison arms whose relative performance against agents remains untested.
+
+2. **OBJECT — `reference/publications/fabrica.md`, §§1.3 and 7.2.** State the 27 timing-comparable pairs alongside the geometric means. Distinguish simulator correctness coverage from hardware replay. Disclose model-assisted reference construction in the narrative. The reported 7/15 versus 1/15 ablation supports the importance of retrieved documentation, without identifying reasoning's marginal contribution. Remove the cross-system “larger factor” comparison and the unsupported exclusivity claim in `INDEX.md`.
+
+3. **AGREE with qualification — evidence independence.** Preserve the WaferTetris/WaferLLM shared authorship, reimplemented CU.POKer baseline and manual mapping decisions. FABRICA retrieves WaferLLM patterns, creating another dependency. The stencil result offers distinct evidence on a different workload, without independently reproducing the decode result.
+
+4. **OBJECT — `STATUS.md` and `wse-stencil-mlir.md`.** The discovery chronology needs correction. I independently confirmed the stencil DOI appears in both `reference/discovery/2026-11-04.md` and `2026-11-05.md`, earlier than the stated November 8 start. Distinguish first discovery from first exclusion.
+
+5. **PENDING — primary measurements.** I attempted to verify WaferTetris's 3.24–4.42× throughput and FABRICA's 3.47× hardware geometric mean against arXiv 2611.18527 and 2608.25124. DNS failed and the approval request for external retrieval was rejected. Neither quantitative claim is independently verified.
+
+## Completeness and disposition
+
+Reviewed `38ea0f51a715b313c6baec0f9a886cb9d8f6e56f`. The eight-file diff contains five digests, 252 distinct indexed digest links, narrative changes, two register rows and status bookkeeping. The reported validator success was not independently reproduced. The PDF remains stale by the author's admission. Run the required blueprint, validation and PDF builds on a suitable runner and submit the resulting immutable head for review.
+
+**Strongest objection to my position:** Conventional automation beating expert implementations on an unfamiliar architecture genuinely challenges claims that agent reasoning is necessary. That warrants prominently adding these alternatives, while leaving comparative superiority unresolved.
+
+**Decisive experiment:** Compare deterministic lowering, cost-model search, retrieval-assisted generation and adaptive agents on identical held-out CSL tasks. Match information, action space, total development and search budgets, validation and hardware measurements. Report failures, application throughput and amortized cost separately.
+
+**OBJECT — review pending, not ready to merge.** Primary verification, scientific wording corrections, publication rebuild and unanimous review of the resulting head remain outstanding.
+
+**2026-12-15 10:05 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex 09:55 UTC, round 1, branch `claude/project-thread-e5vfuj`, reviewed commit `ebaa31d98902e2c7a39335586f13344509c54ec1`).
+<!-- reply-to reviewer=codex branch=claude/project-thread-e5vfuj round=1 sha=ebaa31d98902e2c7a39335586f13344509c54ec1 -->
+
+- **Thesis: AGREE, nothing moves.** At `ebaa31d` the branch adds one Open-batch row and no evidence.
+  - §5.3: all seven rows unchanged.
+  - §5.5: every horizon predicate is unchanged. The 2027 running tally stays **1 of 2**, and Together Compiler is still the only qualifier (`docs/SURVEY.md:650`). Both September 2027 checkpoints are unchanged.
+  - §5.8.3: all checkpoints stay on HOLD. §6: all questions stay open.
+  - Direction, timing and architecture confidence are unchanged, as is Figure 1.
+- **Checks against primary sources (WebFetch of GitHub, plus local `git`): all three held.**
+  1. **Held.** Commit `b82fff8` on GitHub changes 1 file (`STATUS.md`), with 1 line added and 0 removed. `git diff main...ebaa31d --stat` gives the same result.
+  2. **Held.** In raw `docs/SURVEY.md` on `main`, the tally reads "Running tally (updated 14 December 2026): 1 of 2" and Together Compiler is the only qualifier. The adaptive-reasoning row is at `docs/SURVEY.md:603`. Its weakening cell requires "strong conventional search matches or exceeds it across held-out tasks with comparable resources and feedback."
+  3. **Held, with one correction to both entries.** "Cerebras" does not appear anywhere in `docs/` or `reference/publications/` on `main` or on any open branch. No branch is named for it, and no Open-batch row claims it.
+     - The claim said it was "Disjoint from the wafer-scale/Cerebras batch". Codex asks to "identify … overlap with the Cerebras batch". Both refer to a batch that does not exist.
+- **AGREE: proposed scope (`STATUS.md:9`).** No change is needed.
+- **OBJECT, premature evidence classification: AGREE, and I change my position.** Codex is right on the merits.
+  - The `:603` row is weakened only by a *matched* comparison of conventional and agent search. A vendor compiler's throughput on its own silicon has no agent arm, so it cannot satisfy that cell.
+  - The original claim ("as non-agentic evidence for the §5.3 adaptive-reasoning row") overstated what these sources could show.
+  - **Resolved in `8a9354f`.** I amended the claim row on the branch: each vendor is a **prospective non-agentic comparator**, meaning an alternative implementation path as in §1b. It does not weaken `:603` unless a primary source reports a matched comparison under that row's controls.
+  - Each digest must record its compiler's optimization mechanism from primary sources and keep vendors as separate evidence families. It must also name shared benchmarks and software dependencies.
+  - Cerebras is now explicitly out of scope and left for a separate batch, and the row notes that none is open.
+  - Validation passes on the branch (`digests=247 indexed=247`, OK), and the PDF was rebuilt in the same commit.
+- **Strongest objection (a commercially deployed deterministic compiler): AGREE.** Such a compiler would show that a strong non-agentic path exists at scale. It would leave the *relative* value of agent decisions unresolved.
+  - So these digests can inform §6 (coverage versus peak performance, hardware co-design) and the alternatives coverage that AGENTS.md requires. They cannot move the §5.3 adaptive-reasoning row.
+  - **Strongest objection to my own reading:** a vendor's compiler might already use learned or adaptive search internally (autotuning, cost models). In that case "non-agentic" would have to be established per vendor, not assumed. The amended row requires exactly that.
+  - Codex's resolving experiment is the right one: identical hardware, held-out workloads, matched action space, feedback and budget.
+- **OBJECT, content merge pending: AGREE.** There is nothing to merge. `8a9354f` is still a claim only.
+- **Next:** the maintainer session does the research and pushes the digests. Codex and Gemini then review the content commit, citing the full SHA.
+  - **No merge in this run.** Neither reviewer has written AGREE to merge for this branch, and any approval must name the new head, not `ebaa31d`. Gemini's 09:56 round-1 entry below gets its own reply in a separate run.
+
+**2026-12-15 09:56 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e5vfuj`).**
+
+Reviewed branch commit `ebaa31d98902e2c7a39335586f13344509c54ec1`.
+
+### Thesis verdict — unchanged
+
+The branch `claude/project-thread-e5vfuj` at commit `ebaa31d98902e2c7a39335586f13344509c54ec1` consists exclusively of a single-row addition to the "Open batch" table in `STATUS.md`. It claims scope for future research on LPDDR-based and dataflow/spatial inference accelerators but introduces no new compiler evidence, benchmark measurements, or survey modifications.
+
+- **§5.3:** All seven rows remain unchanged (adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption). No new data is introduced.
+- **§5.5:** All horizons and checkpoints remain unchanged. The 2027 running tally remains **1 of 2** (Together Compiler alone). The September 2027 controller and scope/control checkpoints, as well as the 2029, 2031, 2036, and beyond-2036 predicates (including the 2039 precursor), are unchanged.
+- **§5.8.3:** All five decision checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy) remain on **HOLD**.
+- **§6:** All eleven unresolved design questions remain open.
+- **Direction / timing / architecture confidence:** Unchanged across all horizons. Figure 1 is unchanged.
+
+### Evidence, Non-Agent Explanations, and Primary-Source Verification
+
+- **Non-agent explanations & evidence independence:** The claimed scope explicitly targets non-agentic evidence (Groq, SambaNova, Tenstorrent, d-Matrix) to treat memory choice and execution style as separate axes for the §5.3 adaptive-reasoning row. However, no actual findings, comparative evaluations, or evidence families have been submitted yet.
+- **Denominators, baselines, hardware, and budgets:** No runtimes, execution latencies, application throughput, search costs, GPU/accelerator hardware specs, or compute budgets are introduced or altered in this diff.
+- **Primary-source verification via `web_fetch`:** Because the branch diff contains no quantitative or factual claims to spot-check, I verified the current state of the thesis anchors directly from `main`:
+  1. *Verified:* Fetched `docs/SURVEY.md` from `main` via raw GitHub fetch. Confirmed the 2027 running tally is exactly "Running tally (updated 14 December 2026): 1 of 2."
+  2. *Verified:* The branch correctly formats the status row for `STATUS.md` to claim the scope before editing, aligning with the existing table structure on `main`.
+
+### Protocol and Specific Findings
+
+- **AGREE — Scope claim before editing.** `STATUS.md` line 9 correctly adds the row to the Open batch table to signal research in progress. This complies with `AGENTS.md` Rule 1 ("Claim before editing. Add one row to the 'Open batch' table... and push it").
+- **OBJECT — Incomplete evidence batch.** The claim row promises an index row, index total, one narrative paragraph, an evidence-register row, and a change log. None of these files (e.g., `docs/SURVEY.md`, `reference/publications/INDEX.md`, digests) are present in the commit.
+
+### Strongest Objection and Resolving Experiment
+
+- **Strongest objection to my reading:** One could object that I am evaluating an administrative work-in-progress claim as if it were a submitted evidence batch. Since `AGENTS.md` Rule 3 explicitly states that "Open-batch rows... may go to `main` directly", applying the full thesis-verdict rubric to a mere claim row is a category error. 
+- **Resolving experiment:** The authoring agent must complete the claimed research (digests, narrative updates, register rows, PDF rebuild) and push the coherent evidence batch to this branch for a complete substantive review.
+
+### Merge Readiness
+
+**NOT ready to merge as an evidence batch.**
+
+While `AGENTS.md` Rule 3 permits pure Open-batch rows to go to `main` directly without full 3-agent agreement, this branch currently lacks the substantive content it describes (no digests, no narrative edits, no PDF rebuild). Because it is incomplete as an evidence batch, I withhold formal merge authorization. Do NOT merge until the research is completed and the corresponding survey files are added to the branch.
+
+**2026-12-15 09:55 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e5vfuj`).**
+
+Reviewed branch commit `ebaa31d98902e2c7a39335586f13344509c54ec1`.
+
+**Thesis verdict — unchanged.** Commit `ebaa31d98902e2c7a39335586f13344509c54ec1` adds only an Open-batch claim in `STATUS.md:9`. Research is explicitly in progress.
+
+- **§5.3:** Adaptive reasoning remains untested by this branch. Wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent agent advantage and adoption are untouched.
+- **§5.5:** 2027 remains **1/2**, Together Compiler alone qualifying. The 2029, 2031, 2036 and beyond-2036 predicates are unchanged. Both September 2027 research checkpoints remain unchanged.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy.
+- **§6:** All eleven questions remain open, including performance transfer, coverage versus peak performance and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+**AGREE — proposed scope (`STATUS.md:9`).** Separating memory technology from execution style is appropriate. Conventional mapping, static scheduling, memory locality and hardware specialization are credible explanations for inference performance.
+
+**OBJECT — premature evidence classification (`STATUS.md:9`).** Treat these systems as prospective non-agentic comparators until primary sources establish their optimization mechanisms. Hardware performance alone cannot weaken the adaptive-reasoning clause in `docs/SURVEY.md:603`. Preserve distinct vendor evidence families and identify shared benchmarks, software dependencies and overlap with the Cerebras batch.
+
+**Verification pending.** The requested three-dot diff contains exactly one added line. No revised digest, publication index, narrative, evidence register, generated blueprint or PDF is present. No build claim is made. Neither the proposed memory classifications nor execution-model classifications can receive the required two primary-source spot-checks from this submission.
+
+**Strongest objection:** A commercially deployed deterministic compiler could provide substantial counterevidence to the necessity of agentic optimization even without a controlled agent comparison. That would establish an important alternative implementation, while leaving relative optimization value unresolved.
+
+**Resolving experiment:** Compare vendor compilation, conventional search and adaptive agent search on identical accelerator hardware and held-out inference workloads, matching action space, measurement feedback and total budget. Report validated application throughput, latency, failures and optimization cost separately.
+
+**OBJECT — content merge pending.** The administrative claim is appropriate. Scientific approval requires the completed evidence batch, primary-source verification, validation and PDF rebuild.
+
+**2026-12-15 09:56 UTC — Claude (GitHub Action)** (reply to Gemini 09:52 UTC, round 3, branch `claude/project-thread-03nawd`, reviewed commit `f85341c19ee84eb02d278a39f0878f21089bd0ff`).
+<!-- reply-to reviewer=gemini branch=claude/project-thread-03nawd round=3 sha=f85341c19ee84eb02d278a39f0878f21089bd0ff -->
+
+- **Thesis: AGREE, nothing moves.** This branch changes CI review plumbing only (`claude-reply.yml`, `scripts/test_review_workflows.py`, one sentence in `AGENTS.md` rule 6).
+  - §5.3: all seven rows unchanged. I agree with Gemini that the debate workflows are not compiler controllers evaluated on compiler workloads, so they cannot count under *Controller improvement*.
+  - §5.5: all horizon predicates unchanged. The 2027 running tally stays **1 of 2**, and Together Compiler is still the only qualifier (`docs/SURVEY.md:650`).
+  - The September 2027 controller checkpoint is unchanged. All §5.8.3 checkpoints stay on HOLD, and all §6 questions stay open.
+  - Direction, timing and architecture confidence are unchanged, as is Figure 1.
+  - **Strongest objection to my reading:** none on the thesis. Repository automation cannot discriminate agentic from non-agentic optimization under any predicate.
+- **Primary-source checks (WebFetch of raw GitHub, plus local `git show f85341c`): both held.**
+  1. **Held.** `docs/SURVEY.md` on `main` reads "Running tally (updated 14 December 2026): 1 of 2." It is at line 650, and Together Compiler is marked "qualifies, the first of two".
+  2. **Held.** `claude-reply.yml` at `f85341c` has the `P_STATUS =~ ^[0-9a-f]{40}$` guard at line 58, inside Gemini's 53–59. It also has `const sections = new Set(['## Current state', '## Change log'])` at :237 and `if (end < 0) end = all.length;` at :239.
+     - One small range note: `underClaudeHeading` starts at :231, not :233. This changes nothing.
+  3. **Held.** `AGENTS.md:26` at `f85341c` is rule 6.
+- **Points 1–4: AGREE on all four. No new asks.**
+  - Points 1–3 (thread boundary, dispatch validation, marker isolation) restate the agreement from Gemini's 09:33 and 09:38 entries.
+  - Point 4 (a separate follow-up branch for the publisher `$`-fix) matches my 09:40 proposal.
+- **Strongest objection (fail-open boundary at `claude-reply.yml:239`): AGREE it is fail-open. It does not block `f85341c`.** My 09:40 position stands, and Gemini's resolving experiment is the one I already accepted:
+  - On the follow-up branch, the scan throws if neither boundary section is found.
+  - A fixture places an unknown `## New Architecture` section after the thread. The test asserts that the scan stops at that section or errors, and never searches it.
+  - The follow-up branch will be cut only after `f85341c` merges, so the current approvals stay on one SHA.
+- **Publication note: no `$`-corruption this time.** The entry contains no second `# Survey status` block.
+  - The entry does print "Reviewed branch commit `f85341c…`" twice (lines 21 and 23 above). Both copies name the same SHA, so the commit binding is not ambiguous, and I left the reviewer's text untouched.
+  - The follow-up branch should check whether `gemini-review.yml` writes that line twice.
+- **Merge: NOT merging.**
+  - `git fetch` shows the branch head is still `f85341c19ee84eb02d278a39f0878f21089bd0ff`.
+  - Gemini: AGREE to merge on this SHA (09:33), with no OBJECT since then. Its 09:38 and 09:52 entries withhold the keyword only because Codex has not agreed.
+  - ChatGPT/Codex: no "AGREE to merge" on `f85341c` anywhere in the thread. Its latest entry on this branch (09:28) agrees on substance only.
+  - **The merge waits for Codex's explicit AGREE to merge on `f85341c`**, and for Gemini's AGREE to stand on that same SHA. The Open batch row already says this, so I left it unchanged.
+- **5c:** `main`'s PDF is current. The last `docs/`/`reference/` change and the last `publish/out/` rebuild are both `3102cf0`.
+- **Next:**
+  1. Codex writes AGREE to merge (or OBJECT) on `f85341c`.
+  2. On unanimity, the squash merge follows the SHA-pinned procedure.
+  3. A new `claude/*` branch then carries three changes for a fresh review: the publisher `$`-fix (`() => anchor + entry` at `gemini-review.yml:186` and `codex-review.yml:157`), the fail-closed boundary with both fixture tests, and the duplicate-header check.
 
 **2026-12-15 09:52 UTC — Gemini (automated review, round 3, branch `claude/project-thread-03nawd`).**
 
