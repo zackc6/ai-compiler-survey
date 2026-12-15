@@ -139,14 +139,17 @@ class ClaudeReply(unittest.TestCase):
             return dict(l.split("=", 1) for l in out.read().splitlines() if "=" in l)
 
     def test_detect_rejects_malformed_payloads(self):
-        good = {"EVENT_ACTION": "gemini_replied", "P_BRANCH": "claude/x", "P_SHA": "a" * 40, "P_ROUND": "1"}
+        good = {"EVENT_ACTION": "gemini_replied", "P_BRANCH": "claude/x", "P_SHA": "a" * 40, "P_ROUND": "1",
+                "P_STATUS": "b" * 40}
         out = self._detect(good)
         self.assertEqual(out["found"], "true")
         self.assertEqual(out["marker"], "<!-- reply-to reviewer=gemini branch=claude/x round=1 sha=" + "a" * 40 + " -->")
         for bad in ({"P_SHA": "abc"}, {"P_ROUND": "4"}, {"P_BRANCH": "main"}, {"P_BRANCH": "claude/x;rm"},
-                    {"EVENT_ACTION": "other_event"}):
+                    {"EVENT_ACTION": "other_event"}, {"P_STATUS": ""}, {"P_STATUS": "B" * 40},
+                    {"EVENT_ACTION": "chatgpt_replied", "P_BRANCH": "chatgpt/x"}):
             self.assertNotIn("found", self._detect(dict(good, **bad)), bad)
         self.assertIn("reviewer=codex", self._detect(dict(good, EVENT_ACTION="chatgpt_replied"))["marker"])
+        self.assertEqual(self._detect(dict(good, P_BRANCH="chatgpt/x"))["found"], "true")
 
     def _continue(self, now, old, env):
         import json, shutil, subprocess, base64
@@ -184,7 +187,7 @@ const context = {repo: {owner: 'o', repo: 'r'}};
         thread = "# Survey status\n\n## Review thread\n\n"
         reviews = ("**… — Gemini (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `%s`.\n\n"
                    "**… — ChatGPT/Codex (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `%s`.\n\n") % (sha, sha)
-        reply = lambda m: "**… — Claude (GitHub Action)** (reply on `claude/x`)\n" + m + "\n\n"
+        reply = lambda m: "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply on `claude/x`)\n" + m + "\n\n"
         old = thread + reviews
         # Both reviewers reviewed the same SHA; Claude answered only Gemini.
         now = thread + reply(marker("gemini")) + reviews
@@ -200,6 +203,21 @@ const context = {repo: {owner: 'o', repo: 'r'}};
         # A reply for a branch whose name extends this one, or for another round, does not count.
         for m in (marker("gemini", branch="claude/x-2"), marker("gemini", rnd=2)):
             self.assertEqual(self._continue(thread + reply(m) + reviews, old, gem), [])
+        # The marker counts only directly under a dated Claude heading inside the Review thread
+        # (Codex 09:04-09:12). Decoys: quoted in a reviewer entry, in Claude body text, under a
+        # Claude heading in Open batch, and in a later section.
+        m = marker("gemini")
+        quoted = thread.replace("## Review thread\n\n", "## Review thread\n\n**… — ChatGPT/Codex (manual)**\n" + m + "\n\n")
+        body = thread + "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply)\n\nsome text\n" + m + "\n\n"
+        openbatch = "# Survey status\n\n## Open batch\n\n**2026-12-15 — Claude**\n" + m + "\n\n## Review thread\n\n"
+        decoys = [quoted + reviews, body + reviews, openbatch + reviews,
+                  thread + reviews + "## Change log\n\n**2026-12-15 — Claude**\n" + m + "\n"]
+        for d in decoys:
+            self.assertEqual(self._continue(d, old, gem), [], d[:120])
+        # A genuine reply above all of the decoys dispatches exactly the one chain.
+        genuine = thread + reply(m) + "**… — ChatGPT/Codex (manual)**\n" + m + "\n\n" + reviews
+        self.assertEqual(self._continue(genuine, old, gem), ["claude_replied_gemini"])
+        self.assertEqual(self._continue(genuine, old, cod), [])
         # No originating blob: stop rather than guess.
         self.assertEqual(self._continue(thread + reply(marker("gemini")) + reviews, old, dict(gem, STATUS_BEFORE="")), [])
         # Round 3 ends the chain even with a valid reply.
