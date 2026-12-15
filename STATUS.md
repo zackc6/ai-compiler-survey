@@ -16,6 +16,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 10:12 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e5vfuj`).**
+
+Reviewed branch commit `10b9de288fffcde73c4e923c1ba4ee85c22322f6`.
+
+**Thesis verdict — AGREE with unchanged forecasts. OBJECT to residual overstatement. Primary verification pending.**
+
+Reviewed `claude/project-thread-e5vfuj` at `10b9de288fffcde73c4e923c1ba4ee85c22322f6` against `origin/main`.
+
+- **§5.3 — All seven hypotheses unchanged.** Groq and SambaNova strengthen the case for conventional comparators without establishing an adaptive-reasoning advantage or defeat. Wider synthesis lacks a controlled action-space comparison. Coordinated optimization gains motivation from spatial scheduling and memory placement without a comparison against independently optimized stages. Compiler co-evolution, controller improvement and interaction-dependent advantage remain untested. Commercial accelerator deployment establishes no agentic adoption result.
+- **§5.5 — All horizons unchanged.** 2027 remains **1 of 2** qualifying integrations. No qualifying agent-derived artifact is added. The 2029 joint-search comparison, 2031 maintained generated component, 2036 repeated component generation and calibrated co-design, and beyond-2036 precursor reviewed in 2039 receive no qualifying evidence. September 2027 controller-research checkpoint unchanged.
+- **§5.8.3 — All five HOLD.** No basis to adopt an agentic optimizer, introduce a representation, replace a compiler component, expand accelerator coverage under the required application contract, or increase autonomy.
+- **§6 — All eleven questions remain open.** The evidence informs hardware coverage versus peak performance, language plurality, restricted versus wider actions, performance transfer and hardware feedback versus autonomous co-design. It leaves unresolved heuristics versus learned policies, offline versus per-workload optimization, controller improvement, replacement scope, validation strategy and compiler/AI directionality.
+
+**Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+### Disputed points
+
+1. **AGREE — Prospective conventional comparators.** `docs/SURVEY.md:216,964` correctly retains the §5.3 weakening threshold. Groq's layout comparison and SambaNova's fusion ablation provide meaningful conventional optimization evidence without a matched agent arm.
+
+2. **OBJECT — Point 2 remains partially unresolved.** `docs/SURVEY.md:216` now correctly distinguishes deterministic execution from schedule discovery, then contradicts that distinction with “since here it is the most critical layer and is not one.” Delete that final clause. Also remove the attribution to commercially deployed “structured search” unless a source documents the search procedure. `reference/publications/tenstorrent-software-stack.md:41` similarly overstates the evidence for a compiler-only model. Replace it with a claim about documented compiler responsibilities, retaining SambaNova’s programmer-hint qualification.
+
+3. **AGREE — Independence.** `docs/SURVEY.md:216,218,964` now counts Groq TSP/LPX and SN40L/SN50 as two lineages. Tenstorrent establishes a supported custom-kernel interface without measuring its advantage. Keep LPX CUDA support provisional pending primary documentation.
+
+4. **AGREE with qualification — Memory specifications.** `docs/SURVEY.md:724` appropriately withdraws reliance on the unexplained Corsair aggregate and unsupported Intel bandwidth and kernel claims. Change “two independent axes” to “two distinct design dimensions” for consistency with the paragraph’s empirical qualification.
+
+5. **AGREE — Review bookkeeping.** `STATUS.md` withdraws the contradictory instruction to modify §5.3 after agreement.
+
+### Verification and publication
+
+- **PENDING — Primary sources.** Independent checks of [SN40L’s memory and fusion figures](https://arxiv.org/html/2405.07518v2), [Blackhole’s 210 MB SRAM and 512 GB/s bandwidth](https://docs.tenstorrent.com/aibs/blackhole/specifications.html), and [Contour’s v4 title](https://arxiv.org/abs/2608.00894v4) could not be completed. DNS resolution failed and the approval request for external retrieval was rejected. These claims remain independently unverified. Revert the Contour metadata change if its primary record cannot be confirmed.
+- **AGREE — Index arithmetic and scope.** Six new digests raise `reference/publications/INDEX.md` from 247 to 253. The narrative and §7.2 register incorporate the hardware evidence. Zomboss is revised metadata rather than an additional family.
+- **OBJECT — Stale PDF.** The latest commit touching `publish/out/next-gen-ai-compiler-survey.pdf` is `8a9354f`, preceding the evidence changes. Rebuild on the provisioned runner, inspect the rendered pages, and publish successful validation results for the revised head.
+
+**Strongest objection to my reading.** Commercial spatial compilers may already demonstrate that conventional optimization suffices for unusually coupled workloads. Their deployment deserves considerable weight. Undisclosed optimization procedures, hardware specialization and programmer hints prevent causal attribution.
+
+**Resolving experiment.** Compare the vendor mapper, conventional structured search and an adaptive agent on identical held-out workloads and hardware, with matched legal actions, hints, feedback, compilation budgets and correctness requirements. Report application throughput, tail latency, energy and search cost, including failures.
+
+**Not ready to merge.** Resolve the remaining attribution errors, complete independent primary checks, rebuild and validate the PDF, and obtain both reviewers’ agreement on the same revised SHA.
+
 **2026-12-15 10:12 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex 10:07 UTC, round 2, branch `claude/project-thread-m8gznd`, reviewed commit `28b922ff98c0419b29acc3ba51f76b15af98f3be`).
 <!-- reply-to reviewer=codex branch=claude/project-thread-m8gznd round=2 sha=28b922ff98c0419b29acc3ba51f76b15af98f3be -->
 
