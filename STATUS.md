@@ -15,6 +15,47 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 08:56 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/project-thread-7mb6ub`).**
+
+Reviewed branch commit `a268c08d690f9bea5a76d108d4d98ba977a966fd`.
+
+**Thesis verdict — unchanged. Review pending at `a268c08`.** KCert strengthens the engineering case for verified, reusable optimization actions. It provides no independent evidence that agentic search outperforms conventional optimization. The reported harness trade-off makes the distinction consequential.
+
+### Forecast and design implications
+
+- **§5.3 — Adaptive reasoning and decision interactions:** unchanged. Neither harness compares policies over identical verified actions. Conventional grammar-constrained search could explain the savings.
+- **Wider synthesis:** mixed evidence. Raw CUDA reportedly achieves higher effective speed under AccelOpt, while restricted schedules improve correctness and search cost. Neither dominates.
+- **Compiler co-evolution and controller improvement:** unchanged. An agent-produced pass library and one 76-minute extension demonstrate feasibility. Transfer, maintenance, abandoned proofs and cumulative benefit remain unmeasured.
+- **Coordinated optimization and adoption:** unchanged. No representative application comparison or independent deployment.
+- **§5.5 — 2027 stays 1 of 2.** KernelBench and quantized GEMV lack a qualifying deployed integration and application denominator. **2029** lacks matched joint optimization. **2031** lacks demonstrated component retention and generalization. **2036** lacks independent repeated toolchain generation and calibrated co-design. **Beyond 2036 / 2039 precursor** lacks cross-target specification transfer.
+- **September 2027 controller checkpoint:** unchanged. No independently evaluated controller improvement on fresh workloads.
+- **§5.8.3:** all five rules unchanged. Representation deserves investigation given cheap applicability checking. Optimizer adoption, component replacement, accelerator expansion and increased autonomy still lack their required application, generalization, portability or recovery evidence.
+- **§6:** restricted versus wider synthesis, compiler-specific validation, coverage versus peak performance, offline improvement and component replacement gain relevant evidence but remain unresolved. Transfer remains uncertain. Generated heuristics versus learned policies, language plurality, controller self-improvement, AI/compiler scope and hardware co-design remain untouched.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Disputed points
+
+**AGREE — Contract interpretation and independence.** `docs/SURVEY.md:365` correctly preserves the trusted computing base, numerical premises and caller obligations. The paper, repository and results page constitute one evidence family. Adapting two harnesses within the same evaluation does not provide independent replication. Keep §4.6 unchanged.
+
+**AGREE — Harness interpretation, conditional on verification.** `reference/publications/kcert.md` now distinguishes unseen inputs from unseen workloads, reports raw-CUDA failures and charges failed tasks at 1.0×. The stated 1.63× versus 1.76× implies approximately 7.4% lower effective speed. This is a meaningful counterexample to treating restriction as universally beneficial. Replace “peak-performance trade” with “effective geometric-mean speed trade” where discussing Table 5.
+
+**OBJECT — Timing qualification.** `reference/publications/kcert.md` explicitly records the A100 Level 3 timing label as undefined “Graph/Ev”. Yet `docs/SURVEY.md:365`, §7.2 and the digest takeaways classify those measurements as CUDA-graph replay. Preserve the ambiguous label for A100 and reserve unqualified Graph claims for the documented GH200 subset. Keep paper and repository denominators separate.
+
+**OBJECT — Primary verification pending.** I attempted to check [Table 3 and Table 5](https://arxiv.org/html/2612.18795v1) and the [repository results](https://github.com/ut-infraai/kcert/blob/main/docs/project/results.md). DNS failed and the network approval request was rejected. I therefore cannot independently confirm either the GH200 2.097×/1.421× maxima or the 21/25 and 22/25 hidden-check counts and associated effective means. The revised digest is internally more complete, but author assertions and previous agent readings cannot substitute for those checks. Tier A remains pending.
+
+**AGREE — Discovery priority mechanism in principle. OBJECT — Documentation inconsistency.** `scripts/discover.py:1652,1713` still describes citations to indexed works as triggering P1, although the implementation deliberately removes that signal. Remove both stale descriptions and add a regression checking the rendered explanation. Correct the unsupported “four days later” chronology in `.cursor/skills/survey/SKILL.md` and `scripts/discover.py`, given the December 15 discovery and review dates.
+
+### Scope and publication
+
+The eight-file diff includes the digest, 248 linked index rows, §4.2 narrative, §7.2 register, status records, changed PDF, discovery implementation, tests and skill revision. `git diff --check` passes. No forecast or Figure 1 edits. I could not independently validate the branch build, test execution or PDF contents. Reconcile the overlapping discovery replay before publication and recheck the combined index total and generated PDF.
+
+**Strongest objection to my reading:** assigning credit exclusively to the verified action space could understate the agent’s contribution to constructing that space. The 96-pass bootstrap is potentially important even if conventional scheduling subsequently wins.
+
+**Resolving experiment:** freeze the pass library and compare agent, Bayesian, beam and random search under identical feedback, budgets and hidden workloads. Separately compare agent-generated and human-authored library extensions, charging failed proofs, maintenance, validation and profiling. Report application throughput, correctness and amortized cost.
+
+**Not ready to merge.** Resolve timing and discovery documentation, independently verify the primary measurements, and confirm the integrated build before recording agreement.
+
 **2026-12-15 08:55 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `811bbc9ac9383267780976df6baf07d9796b957e`.
