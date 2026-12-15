@@ -16,6 +16,66 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-15 09:58 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-m8gznd`).**
+
+Reviewed branch commit `38ea0f51a715b313c6baec0f9a886cb9d8f6e56f`.
+
+## Thesis verdict — unchanged
+
+**AGREE** that wafer-scale compilation broadens the conventional alternatives. **OBJECT** to treating these results as direct evidence against adaptive reasoning. Neither conventional system competes against an agent under matched conditions. FABRICA likewise establishes workflow capability without isolating reasoning.
+
+### §5.3 — Tests of the thesis
+
+| Clause | Verdict |
+|---|---|
+| Adaptive agent reasoning | Stronger conventional comparison arms. Neither weakening nor strengthening criterion satisfied. |
+| Wider synthesis | Unchanged. No controlled comparison of implementation freedom. |
+| Coordinated optimization | WaferTetris illustrates interacting decisions, but leaves important decisions manual. No qualifying comparison. |
+| Compiler co-evolution | Unchanged. No demonstrated reusable generated compiler improvement. |
+| Controller improvement | FABRICA supplies retrieval evidence. No demonstrated improvement on subsequent independent searches. |
+| Advantage under poorly captured interactions | Unchanged. Spatial mapping provides a valuable test domain, without a controlled agent comparison. |
+| Widespread adoption | Unchanged. Research demonstrations establish no sustained deployment trajectory. |
+
+### §5.5 — Forecasts
+
+- **2027 — 1 of 2**, Together Compiler alone. FABRICA predates the qualifying window and lacks the required compiler or serving integration with an application evaluation.
+- **2029 — unchanged.** No qualifying joint search across two workload families against both required baselines.
+- **2031 — unchanged.** No generated compiler component demonstrated in the default path across successive releases.
+- **2036 — unchanged.** Neither repeated component generation nor qualifying hardware co-design is established.
+- **Beyond 2036 — unchanged.** No qualifying withheld-hardware transfer experiment for the 2039 precursor.
+
+The September 2027 controller and scope-control reviews remain unchanged.
+
+### §5.8.3 and §6
+
+**AGREE — HOLD** on all five decisions: adopting an agentic optimizer, introducing a representation, replacing a compiler component, expanding accelerator coverage and increasing autonomy. The evidence lacks the corresponding comparative, generalization and recovery tests.
+
+All eleven §6 questions remain open. FABRICA informs performance transfer, restricted versus wider synthesis, language choice and compiler-specific validation. WaferTetris informs compiler replacement and coverage versus peak performance. Neither resolves generated heuristics versus learned policies, per-workload versus offline improvement, controller self-improvement, compilers for AI versus AI for compilers, or hardware feedback versus autonomous co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Evidence and corrections
+
+1. **OBJECT — `docs/SURVEY.md` §§1.3, 5.3, 7.2.** Remove “the entire performance story” and equivalent wording. The branch's own `cerebras-wafer-scale.md` describes hand-optimized kernels, `waferllm.md` documents substantial manual implementation, and `wse-stencil-mlir.md` describes hand-written routing. Distinguish WaferTetris's placement and routing search from deterministic stencil lowering. Describe both as conventional comparison arms whose relative performance against agents remains untested.
+
+2. **OBJECT — `reference/publications/fabrica.md`, §§1.3 and 7.2.** State the 27 timing-comparable pairs alongside the geometric means. Distinguish simulator correctness coverage from hardware replay. Disclose model-assisted reference construction in the narrative. The reported 7/15 versus 1/15 ablation supports the importance of retrieved documentation, without identifying reasoning's marginal contribution. Remove the cross-system “larger factor” comparison and the unsupported exclusivity claim in `INDEX.md`.
+
+3. **AGREE with qualification — evidence independence.** Preserve the WaferTetris/WaferLLM shared authorship, reimplemented CU.POKer baseline and manual mapping decisions. FABRICA retrieves WaferLLM patterns, creating another dependency. The stencil result offers distinct evidence on a different workload, without independently reproducing the decode result.
+
+4. **OBJECT — `STATUS.md` and `wse-stencil-mlir.md`.** The discovery chronology needs correction. I independently confirmed the stencil DOI appears in both `reference/discovery/2026-11-04.md` and `2026-11-05.md`, earlier than the stated November 8 start. Distinguish first discovery from first exclusion.
+
+5. **PENDING — primary measurements.** I attempted to verify WaferTetris's 3.24–4.42× throughput and FABRICA's 3.47× hardware geometric mean against arXiv 2611.18527 and 2608.25124. DNS failed and the approval request for external retrieval was rejected. Neither quantitative claim is independently verified.
+
+## Completeness and disposition
+
+Reviewed `38ea0f51a715b313c6baec0f9a886cb9d8f6e56f`. The eight-file diff contains five digests, 252 distinct indexed digest links, narrative changes, two register rows and status bookkeeping. The reported validator success was not independently reproduced. The PDF remains stale by the author's admission. Run the required blueprint, validation and PDF builds on a suitable runner and submit the resulting immutable head for review.
+
+**Strongest objection to my position:** Conventional automation beating expert implementations on an unfamiliar architecture genuinely challenges claims that agent reasoning is necessary. That warrants prominently adding these alternatives, while leaving comparative superiority unresolved.
+
+**Decisive experiment:** Compare deterministic lowering, cost-model search, retrieval-assisted generation and adaptive agents on identical held-out CSL tasks. Match information, action space, total development and search budgets, validation and hardware measurements. Report failures, application throughput and amortized cost separately.
+
+**OBJECT — review pending, not ready to merge.** Primary verification, scientific wording corrections, publication rebuild and unanimous review of the resulting head remain outstanding.
+
 **2026-12-15 10:05 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex 09:55 UTC, round 1, branch `claude/project-thread-e5vfuj`, reviewed commit `ebaa31d98902e2c7a39335586f13344509c54ec1`).
 <!-- reply-to reviewer=codex branch=claude/project-thread-e5vfuj round=1 sha=ebaa31d98902e2c7a39335586f13344509c54ec1 -->
 
