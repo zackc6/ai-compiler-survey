@@ -31,7 +31,7 @@ The architectural argument is that capacity and bandwidth should be bought separ
 
 ## Key takeaways
 
-- **Fusion gain against an unfused baseline on 8 sockets:** the abstract says 2x to 13x. The body is more specific and more modest: 1.5x to 3x for prefill, training and sparseGPT; 1x to 13x for decoding; 13x for FlashFFTConv. The 13x headline is one workload, not the range's centre.
+- **Fusion gain against an unfused baseline on 8 sockets:** the abstract says 2x to 13x. The body is more specific and more modest: 1.5x to 3x for prefill, training and sparseGPT; 1x to 13x for decoding (Mistral at the high end); and a separate 13x for FlashFFTConv, which §VI-A1 says is "a smaller kernel that we evaluate on a single SN40L", not the 8-socket configuration. The 13x headline is one workload, not the range's centre. §VI-A1 also says operators are fused "using a combination of automatic compiler optimizations and programmer hints", so the fusion ablation measures compiler plus hints, not compiler automation alone.
 - **Composition of Experts against DGX systems (Table V, overall speedup):** 6.6x, 4.8x, 4.2x and 3.9x against A100 and 3.7x, 2.8x, 2.7x and 2.6x against H100, across batch size 8 or 1 and 20 or 200 generated tokens.
 - **Footprint:** up to 19x smaller, with one node serving up to 850 experts against 19 DGX nodes. Expert switching is reported as 31x faster than A100 and 15x faster than H100 on copy time.
 - **Llama 3.1 on 16 sockets in BF16 (Table IV):** 129 tokens per second per user at 405B parameters, 457 at 70B, 1,042 at 8B. The paper claims to be the fastest platform for 405B inference but gives no GPU number for that comparison.

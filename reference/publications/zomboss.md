@@ -9,6 +9,7 @@
 | **Group** | HW codesign & accelerator bring-up |
 | **Link** | [https://arxiv.org/abs/2608.00894](https://arxiv.org/abs/2608.00894) |
 | **Also published as** | Retitled *Contour: Extensible Mapping Surfaces for Agentic Accelerator Kernel Generation* in arXiv v4 (same identifier 2608.00894); the filename and index title keep the v1 title under which this digest was written. |
+| **Version / reviewed** | **All measurements in this digest are from arXiv v1 (1 August 2026)** and have not been re-audited against v4 (18 November 2026). v4 changes the denominator and the baseline: its abstract reports a direct LLM workflow correct on 17 of 38 instances, Contour-Explore verified on every instance at 2.86x and 1.13x over KernelCraft where both succeed with 26.3% and 83.4% fewer tokens per verified kernel, and Contour-Ext search reaching 4.14x (VTA, XGBTuner) and 1.20x (PLENA, hill climbing). Do not blend the v1 and v4 figures or count them as two results; a full v4 audit is an open follow-up. v4 metadata checked 15 December 2026. |
 | **Evidence tier** | **A** — compiler-mediated mapping search; compile-once machine semantics vs per-workload native synthesis |
 
 ## Key contributions
@@ -16,7 +17,7 @@
 - Diagnoses **direct agentic kernel generation** (KernelCraft-class): each workload re-encodes workload-*invariant* ISA/memory/sync legality from docs — 85% of Gemmini tasks re-query docs; 60% cross-family re-retrieval.
 - **Zomboss:** compile machine semantics once (TensorLift → TAIDL → ACT backend) into a reusable **mapping surface**; the agent proposes only workload-dependent intents; the compiler completes, legalizes, and lowers.
 - Two interface shapes: Gemmini (agent *selects* from an enumerated legal catalog) vs PLENA (agent *constrains* a region; ACT completes a batch of legal plans).
-- All **56** instances (20 Gemmini + 36 PLENA) return a correct verified kernel vs 26/56 for direct neural. Geo-mean vs compiler default: **3.34×** Gemmini, **1.10×** PLENA. Token cut vs direct agentic: **71.2%** / **54.2%**.
+- (arXiv v1) All **56** instances (20 Gemmini + 36 PLENA) return a correct verified kernel vs 26/56 for direct neural. Geo-mean vs compiler default: **3.34×** Gemmini, **1.10×** PLENA. Token cut vs direct agentic: **71.2%** / **54.2%**.
 
 ## Summary
 
