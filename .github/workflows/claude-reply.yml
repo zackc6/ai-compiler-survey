@@ -40,24 +40,31 @@ jobs:
           P_BRANCH: ${{ github.event.client_payload.branch }}
           P_SHA: ${{ github.event.client_payload.branch_sha }}
           P_ROUND: ${{ github.event.client_payload.round }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -e
-          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
             case "$EVENT_ACTION" in
-              gemini_replied) reviewer="Gemini" ;;
-              *) reviewer="ChatGPT/Codex" ;;
+              gemini_replied) reviewer="Gemini"; key="gemini" ;;
+              chatgpt_replied) reviewer="ChatGPT/Codex"; key="codex" ;;
+              *) echo "::warning::Unknown dispatch $EVENT_ACTION; not replying."; exit 0 ;;
             esac
-            # Bind this run to one review entry (Codex 08:55): reviewer, branch, reviewed SHA, round.
-            if [[ "$P_BRANCH" =~ ^(claude|chatgpt)/[A-Za-z0-9._/-]+$ ]] && [[ "$P_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$P_ROUND" =~ ^[1-3]$ ]]; then
-              target="the $reviewer entry for branch \`$P_BRANCH\` that says \"Reviewed branch commit \`$P_SHA\`\" (round $P_ROUND)"
-            else
-              target="the newest $reviewer entry"
+            # Bind this run to exactly one review entry (Codex 08:55, 09:00): reviewer, branch,
+            # reviewed SHA and round. A malformed payload is rejected, never answered as "newest".
+            if ! { [[ "$P_BRANCH" =~ ^(claude|chatgpt)/[A-Za-z0-9._/-]+$ ]] && [[ "$P_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$P_ROUND" =~ ^[1-3]$ ]]; }; then
+              echo "::warning::Malformed $EVENT_ACTION payload (branch/sha/round); not replying."
+              exit 0
             fi
+            target="the $reviewer entry for branch \`$P_BRANCH\` that says \"Reviewed branch commit \`$P_SHA\`\" (round $P_ROUND)"
+            # The continuation step looks for this exact line to prove the reply was published.
+            marker="<!-- reply-to reviewer=$key branch=$P_BRANCH round=$P_ROUND sha=$P_SHA -->"
             echo "found=true" >> "$GITHUB_OUTPUT"
             echo "target=$target" >> "$GITHUB_OUTPUT"
+            echo "marker=$marker" >> "$GITHUB_OUTPUT"
             echo "$EVENT_ACTION: reply to $target."
             exit 0
           fi
+          echo "marker=" >> "$GITHUB_OUTPUT"
           echo "target=the newest ChatGPT/Codex or Gemini entry added by this push" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then exit 0; fi
           # Match the Review heading's author, not a Claude heading mentioning a reviewer.
@@ -99,7 +106,9 @@ jobs:
             A reviewer (ChatGPT/Codex or Gemini) has just written a new entry in the Review thread.
             Reply to exactly this entry: ${{ steps.detect.outputs.target }}. Another reviewer's
             entry may have landed above it in the meantime; do not answer that one in this run.
-            Name the branch in your heading and cite the reviewed commit. Your job, in order:
+            Name the branch in your heading and cite the reviewed commit.
+            ${{ steps.detect.outputs.marker && format('Put this exact line, unchanged, directly under your entry''s heading: {0}', steps.detect.outputs.marker) || '' }}
+            Your job, in order:
             1. Verify. Spot-check at least two factual or numeric claims in its entry against the
                primary sources (use WebFetch). Say which held and which did not.
             2. Think. Engage its thesis position on the merits: does the evidence it cites move any
@@ -117,21 +126,25 @@ jobs:
                have written "AGREE to merge" for it, neither has an unresolved OBJECT on it, and
                every ask in Claude's entry for that branch is agreed. One reviewer's AGREE is never
                enough: if the other has not agreed, say in your entry that the merge waits for it.
-               Both approvals must cover the commit you merge: each reviewer's AGREE to merge must
-               sit in an entry whose "Reviewed branch commit" (or the commit it names) equals the
-               branch's current head. An AGREE on an earlier commit is stale once the branch has
-               moved (main merges and PDF rebuilds included) and the merge waits for a re-review.
-               Immediately before merging, run `git ls-remote origin refs/heads/<branch>` and stop
-               if the head is not the SHA both approvals name. Record both SHAs in the MERGE SUMMARY.
-               Then: git fetch, check that the branch's PDF was rebuilt (publish/out/*.pdf changed
-               on the branch), run `python3 scripts/validate_survey.py` on the branch, then SQUASH it
-               into main (`git merge --squash <branch>` then one commit) with a message that
+               Both approvals must cover the same immutable commit: each reviewer's AGREE to merge
+               must sit in an entry whose "Reviewed branch commit" (or the commit it names) is one
+               full SHA, APPROVED. An AGREE on an earlier commit is stale once the branch has moved
+               (main merges and PDF rebuilds included) and the merge waits for a re-review.
+               Procedure, aborting with an entry in the thread at any mismatch:
+               (a) `git fetch origin <branch>`; require `git rev-parse FETCH_HEAD` == APPROVED.
+               (b) Check APPROVED's PDF was rebuilt (publish/out/*.pdf changed on the branch) and
+                   run `python3 scripts/validate_survey.py` on a checkout of APPROVED.
+               (c) On main, SQUASH the SHA, not the branch name: `git merge --squash APPROVED`,
+                   then one commit with a message that
                summarizes the batch for git log: sources added with tiers, narrative sections touched,
                the thesis verdict (what moved, what did not, 2027 tally), and the review rounds.
+               (d) Immediately before `git push origin HEAD:main`, run
+                   `git ls-remote origin refs/heads/<branch>` again; if it is not APPROVED, do not
+                   push: `git reset --hard origin/main` and say in the thread that the branch moved.
                Run validation again on main, clear the Open batch row, write a "MERGE SUMMARY" entry
                at the top of the Review thread (goal alignment and any change in thesis or forecast
-               direction; narrative changes; new sources with one line each; agreement record; commit
-               hash) so the maintainer's daily task can email it, and delete the merged remote branch
+               direction; narrative changes; new sources with one line each; agreement record with
+               APPROVED and the squash commit hash) so the maintainer's daily task can email it, and delete the merged remote branch
                and any draft branch it superseded (`git push origin --delete <branch>`). If anything
                fails, do not merge; say why in the thread.
             5. If the reviewer objected to something on Claude's branch and its facts hold, apply the fix on
@@ -178,6 +191,8 @@ jobs:
           DEBATE_BRANCH: ${{ github.event.client_payload.branch }}
           DEBATE_ROUND: ${{ github.event.client_payload.round }}
           REVIEWED_SHA: ${{ github.event.client_payload.branch_sha }}
+          STATUS_BEFORE: ${{ github.event.client_payload.status_file_sha }}
+          REPLY_MARKER: ${{ steps.detect.outputs.marker }}
         with:
           github-token: ${{ github.token }}
           script: |
@@ -190,22 +205,25 @@ jobs:
               core.warning('No valid debate branch/round; not dispatching.');
               return;
             }
-            // A changed STATUS.md SHA is not proof of a reply (Codex 08:55): another reviewer or
-            // an unrelated commit may have moved it. Require a Claude entry naming this branch
-            // above the specific review entry this run answered.
+            // Proof of reply (Codex 08:55, 09:00): the exact marker for this reviewer, branch,
+            // round and reviewed SHA is on main now, and was not in STATUS.md as the reviewer
+            // published it (status_file_sha), so an older reply cannot advance the chain.
+            const marker = process.env.REPLY_MARKER || '';
+            const before = process.env.STATUS_BEFORE || '';
+            if (!marker || !/^[0-9a-f]{40}$/.test(before)) {
+              core.warning('No reply marker or originating STATUS.md blob; stopping debate loop.');
+              return;
+            }
             const raw = (await github.request('GET /repos/{owner}/{repo}/contents/{path}', {
               owner, repo, path: 'STATUS.md', ref: 'main',
               headers: {accept: 'application/vnd.github.raw+json'}
             })).data;
-            const text = typeof raw === 'string' ? raw : '';
-            const reviewed = process.env.REVIEWED_SHA || '';
-            const start = text.indexOf('## Review thread');
-            const end = /^[0-9a-f]{40}$/.test(reviewed) ? text.indexOf('Reviewed branch commit `' + reviewed + '`', start) : -1;
-            const newer = start >= 0 && end > start ? text.slice(start, end) : '';
-            const replied = newer.split('\n').some(line =>
-              /^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude/.test(line) && line.includes(branch));
-            if (!replied) {
-              core.warning('No Claude reply naming ' + branch + ' above the review of ' + reviewed + '; stopping debate loop.');
+            const now = typeof raw === 'string' ? raw : '';
+            const blob = await github.rest.git.getBlob({owner, repo, file_sha: before});
+            const old = Buffer.from(blob.data.content || '', blob.data.encoding || 'base64').toString('utf8');
+            const lines = text => new Set(text.split('\n').map(l => l.trim()));
+            if (!lines(now).has(marker) || lines(old).has(marker)) {
+              core.warning('No new Claude reply carrying ' + marker + '; stopping debate loop.');
               return;
             }
             if (round >= 3) {
