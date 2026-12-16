@@ -13,19 +13,24 @@
 # Add a line when a new blog, forum or newsletter starts discussing agents and compilers.
 # A feed that fails is listed under "Channel diagnostics" in the ledger; fix or remove it there.
 
+# Checked 16 December 2026 by `python3 scripts/discover.py --check-feeds`: 7 of the 26 lines then
+# in this file were dead and had been failing silently, one diagnostics line per run. Four are
+# repaired below (MLC, TileFoundry, AMD ROCm and Hazy Research: their feed URLs 404, so three are
+# now read as HTML listings and AMD's real feed is /blog/atom.xml). Three are recorded as open rows
+# in feed_watch.txt with the status code seen: Anthropic news (404), Google DeepMind (feed parses to
+# no item) and maderix (403 to this user agent).
+
 # Compiler and kernel projects
 https://tvm.apache.org/feed.xml | Apache TVM blog | core
-https://blog.mlc.ai/feed.xml | MLC blog | core
+html:https://blog.mlc.ai/ | MLC blog | core
 https://blog.llvm.org/index.xml | LLVM blog | core
-https://tile-ai.github.io/TileFoundry.github.io/feed.xml | TileFoundry blog | core
+html:https://tile-ai.github.io/TileFoundry.github.io/ | TileFoundry blog | core
 https://pytorch.org/feed/ | PyTorch blog | theme
 https://www.modular.com/blog/rss.xml | Modular blog | theme
 https://developer.nvidia.com/blog/feed/ | NVIDIA technical blog | theme
-https://rocm.blogs.amd.com/feed.xml | AMD ROCm blogs | theme
-https://hazyresearch.stanford.edu/blog/feed.xml | Hazy Research blog | theme
+https://rocm.blogs.amd.com/blog/atom.xml | AMD ROCm blogs | theme
+html:https://hazyresearch.stanford.edu/blog | Hazy Research blog | theme
 https://research.google/blog/rss/ | Google Research blog | theme
-https://deepmind.google/blog/rss.xml | Google DeepMind blog | theme
-https://www.anthropic.com/news/rss.xml | Anthropic news | theme
 https://openai.com/news/rss.xml | OpenAI news | theme
 
 # Blogs of indexed organizations (scope org). Added 2 December 2026 after the UW SyFI VibeSys posts
@@ -46,7 +51,6 @@ https://discourse.llvm.org/latest.rss | LLVM Discourse: all | theme
 https://dev-discuss.pytorch.org/latest.rss | PyTorch dev-discuss | theme
 
 # Independent writers and newsletters
-https://maderix.substack.com/feed | maderix (Substack) | theme
 https://www.semianalysis.com/feed | SemiAnalysis | theme
 https://chipsandcheese.com/feed/ | Chips and Cheese | theme
 https://simonwillison.net/atom/everything/ | Simon Willison | theme

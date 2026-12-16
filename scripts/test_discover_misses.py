@@ -83,6 +83,34 @@ class Recall(unittest.TestCase):
         items = d.parse_listing(DATED_LISTING, base="https://syfi.cs.washington.edu/blog")
         self.assertEqual([i["date"] for i in items], ["2026-11-30", "2026-10-08"])
 
+    def test_the_repaired_listings_parse(self):
+        """The four feed URLs that were 404ing on 16 December, in their real link shapes.
+
+        --check-feeds found that 7 of 26 feeds were dead and had been failing one diagnostics line
+        at a time. MLC's, TileFoundry's, AMD's and Hazy Research's feed URLs 404, so three are now
+        read as HTML listings; these fixtures pin the two shapes those listings use."""
+        mlc = b"""<html><body>
+          <a href="https://blog.mlc.ai/2026/12/14/automated-checking-of-gpu-megakernels-with-task-decomposition">
+            Automated checking of GPU megakernels with task decomposition</a>
+          <a href="https://blog.mlc.ai/2026/09/29/tirx-harness-an-open-compiler-harness-for-agentic-gpu-programming">
+            TIRx Harness: an open compiler harness</a></body></html>"""
+        items = d.parse_listing(mlc, base="https://blog.mlc.ai/")
+        self.assertEqual([i["date"] for i in items], ["2026-12-14", "2026-09-29"])
+
+        hazy = b"""<html><body>
+          <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato's key</a>
+          <a href="https://hazyresearch.stanford.edu/blog/2026-10-12-ncm">NCM</a></body></html>"""
+        self.assertEqual([i["date"] for i in d.parse_listing(hazy, base="https://hazyresearch.stanford.edu/blog")],
+                         ["2026-11-25", "2026-10-12"])
+
+        tf = b"""<html><body>
+          <a href="https://tile-ai.github.io/TileFoundry.github.io/blog/AI-compilers-in-the-agentic-era/">
+            AI compilers in the agentic era</a>
+          <a href="https://tile-ai.github.io/TileFoundry.github.io/blog/schedule-built-for-agents-to-solve/">
+            A schedule built for agents to solve</a></body></html>"""
+        titles = [i["title"] for i in d.parse_listing(tf, base="https://tile-ai.github.io/TileFoundry.github.io/")]
+        self.assertIn("AI compilers in the agentic era", titles)
+
     def test_org_scope_keeps_a_post_with_no_compiler_vocabulary(self):
         # The post's title carries no CORE term, which is why only scope "org" can admit it.
         title = "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents"

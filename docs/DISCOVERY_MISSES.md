@@ -83,6 +83,31 @@ Fix: every ledger opens with a named top reading band — the highest-scoring le
 each with every point it was awarded, so the order can be argued with. The band is a reading order,
 not a decision: a row outside it is triaged like any other and is not excluded by being outside it.
 
+## 5. Seven of twenty-six feeds were dead — recall, found by the fix itself
+
+The first run of `--check-feeds` in CI (run 49704843891, 16 December 2026) reported **19 of 26 feeds
+healthy**. Six URLs returned HTTP 404 and one 403, and every one of them had been failing on every
+weekly sweep, one "feed failed" line in the channel diagnostics at a time:
+
+| Feed | Result | Now |
+|---|---|---|
+| `blog.mlc.ai/feed.xml` | 404 | read as the listing `https://blog.mlc.ai/` |
+| `tile-ai.github.io/TileFoundry.github.io/feed.xml` | 404 | read as the listing at the project root |
+| `rocm.blogs.amd.com/feed.xml` | 404 | the real feed is `/blog/atom.xml` |
+| `hazyresearch.stanford.edu/blog/feed.xml` | 404 | read as the dated listing `/blog` |
+| `anthropic.com/news/rss.xml` | 404 | open row in `feed_watch.txt`, no replacement found |
+| `deepmind.google/blog/rss.xml` | fetches, parses to no item | open row, shape not diagnosed |
+| `maderix.substack.com/feed` | 403 to this user agent | open row |
+
+The MLC one is the costliest. Its blog carries "Automated checking of GPU megakernels with task
+decomposition" (14 December), KCoral (5 October) and "TIRx Harness: an open compiler harness for
+agentic GPU programming" (29 September) — subjects the survey tracks by name — and none of them
+could reach the blogs channel. TileFoundry is the project the maintainer himself named on
+5 November when he asked for blog coverage.
+
+This is the same class as the Sakana miss and it was invisible for the same reason: a feed list that
+nothing checked. It is the first thing the new check found.
+
 ## What this does not fix
 
 - **`feed_watch.txt` has six open rows** (Cerebras, Groq, SambaNova, d-Matrix, Together AI and the
