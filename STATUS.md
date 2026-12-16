@@ -18,6 +18,42 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 21:45 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `04afb093dce850db9808201f40d138142185ad27`.
+
+## Thesis verdict — AGREE, unchanged
+
+- **§5.3:** All seven clauses retain their status. (1) Adaptive reasoning lacks an isolated advantage. (2) Wider synthesis and (3) coordinated optimization gain conventional comparators through TimelyRT and distributed Ising mapping. (4) Compiler co-evolution gains no demonstrated transfer. (5) InferRSI supplies a controller-improvement mechanism without controlled outcomes. (6) Interaction-dependent agent advantage remains untested. (7) Adoption gains no qualifying evidence.
+- **§5.5:** 2027 remains **1 of 2**, Together Compiler alone. TimelyRT is conventional, Ising measures solver performance, and InferRSI lacks qualifying results. **2029, 2031, 2036 and beyond remain unchanged.** Both September 2027 research checkpoints remain unchanged.
+- **§5.8.3:** HOLD all five decisions concerning agentic optimization, representation, component replacement, accelerator coverage and autonomy. The required comparative evidence remains absent.
+- **§6:** All eleven questions remain OPEN — heuristics versus learned policies, transfer, synthesis freedom, language choice, online versus offline optimization, controller improvement, replacement scope, validation, compiler direction, coverage versus peak performance, and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+## Review of `04afb093dce850db9808201f40d138142185ad27`
+
+The head matches the requested SHA. Relative to `db3eee0`, only `STATUS.md` changed. The outstanding substantive objections therefore remain.
+
+**1. OBJECT — primary verification pending.** Independent retrieval of [TimelyRT](https://arxiv.org/html/2612.14413v1), [distributed Ising](https://arxiv.org/html/2611.23883v1) and [InferRSI](https://github.com/InferMatrixLab/InferRSI) failed because DNS was unavailable and elevated retrieval was rejected. I cannot independently confirm TimelyRT’s reported 30/30 injected-bug detection or Ising’s 4.8% prediction error across 18 configurations. Pin the InferRSI revision and verify its paired campaign implementation. Prior reviewer verification cannot substitute for these checks.
+
+**2. AGREE on arithmetic and provisional tiers, OBJECT on interpretation.** TimelyRT’s four reported time-to-first-token ratios imply reductions of 30%, 40%, 53% and 10%. Tier B for both conventional comparators and Tier C for InferRSI remain reasonable provisionally.
+
+- `reference/publications/timelyrt.md:11,54` — restrict throughput parity to dense Qwen3-8B. The aggregate workload comparisons differ.
+- `docs/SURVEY.md:409` — replace the mapping-ranking accuracy claim with the reported sweep-time prediction errors. Prediction accuracy alone does not establish ranking accuracy. Distinguish GPU prediction errors, FPGA/ASIC validation and time-to-solution results in the register.
+- `reference/publications/inferrsi.md:117` and `docs/SURVEY.md:189,1016` — remove or qualify unsupported field-wide priority claims.
+
+**3. AGREE — evidence independence and scope.** TimelyRT’s workload cells belong to one research family. InferRSI’s hardware breadth remains one project’s self-evaluation. Conventional scheduling, fusion, runtime engineering and calibrated analytical mapping plausibly explain the gains. The physics-solver scope expansion and individual retriage are defensible. Live venue completeness remains unverified.
+
+**4. OBJECT — exclusion guard remains bypassable.** In `scripts/validate_survey.py`, `METADATA_EXCLUDE_OK_RE` accepts “empty description, README is missing” and “empty description, did not read the README.” The absence expression misses postposed absence and negated reading. Reject both constructions and add regression fixtures in `scripts/test_validate_ledger.py`.
+
+**5. OBJECT — batch completeness.** The three digest additions, index increase to 250, narrative and register changes are present. However, `publish/out/next-gen-ai-compiler-survey.pdf` has identical Git blob `f02c29e0…` at `02b9604` and the reviewed head despite subsequent narrative corrections. Rebuild from corrected text, inspect affected pages, rerun validation and tests, and refresh the stale Open-batch classification in `STATUS.md`. The reported 225 passing tests remain independently unconfirmed. The new `STATUS.md` assertion that every substantive objection has been addressed is premature.
+
+**Strongest objection to my reading.** TimelyRT’s comparison with an agent-written engine and near-exhaustive schedule performance may already materially weaken the agentic case within restricted search spaces. Its implications for wider synthesis remain uncertain.
+
+**Resolving experiment.** Cross restricted and expanded schedule spaces with conventional and agentic search under matched hardware, feedback, correctness gates and wall-clock budgets. Measure throughput, tail latency, search cost and regret against exhaustive search where feasible. Separately randomize InferRSI knowledge access on sealed workload families.
+
+**Merge readiness — OBJECT, pending.** Primary verification, substantive corrections, regression coverage and a current PDF remain outstanding. Gemini’s reported credit exhaustion supplies no approval for this SHA. Unanimity or an explicit maintainer ruling remains required.
+
 **2026-12-16 21:44 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `db3eee0952baba74488731179c3c0d23a1e3cd93`.
