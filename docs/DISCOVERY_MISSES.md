@@ -4,18 +4,27 @@ Written 16 December 2026, after the maintainer asked why sources go missing "aga
 Each miss on record is classified here by the mechanism that lost it, with the evidence in the repo
 and the change that would now catch it. The classes need different fixes, so they are kept apart.
 
-The short answer: **recall was fixed in November and the method kept losing sources anyway, because
-the two later stages — exclusion and ranking — had no guard at all.** Of the four misses below, one
-is a recall hole and three are rows the script found and the triage then discarded or buried.
+The short answer: **November improved recall, and the method kept losing sources anyway, because the
+two later stages — exclusion and ranking — had no guard at all, and acquisition itself was never
+checked.** Of the four misses below, one is a recall hole and three are rows the script found and the
+triage then discarded or buried. Recall was not finished in November: section 5 records seven feeds
+that had been failing silently on every sweep since then, and `reference/discovery/feed_watch.txt`
+still carries five organizations with no feed. So the claim here is narrow — the enumerated feed list
+existed and was read every run from November on, while exclusion, ranking and feed health were
+unguarded.
 
 ## 1. Sakana AI, "Sakana Code and Fugu Max v2" (15 December 2026) — recall
 
 The post is at <https://sakana.ai/sakana-code-release/>, listed on <https://sakana.ai/blog/>. The
-survey has no digest of it, and `grep -ri fugu reference/` finds nothing.
+survey has no digest of it. The only occurrences of "Fugu" under `reference/` are the two excluded
+rows for the June *Fugu Technical Report* (`reference/discovery/2026-11-29.md:4586` and
+`reference/discovery/2026-12-06.md:4717`, miss 2 below) — a different source. The December release
+announcement itself appears nowhere.
 
 Two independent causes, both now fixed:
 
-1. **The organization had no feed line.** `reference/discovery/feeds.txt` carried 29 feeds and none
+1. **The organization had no feed line.** `reference/discovery/feeds.txt` carried 24 active feed and
+   listing entries on `main` (27 on this branch, counted as non-comment lines), and none
    of them was Sakana AI's, although the organization has been in the index since
    `reference/publications/darwin-godel-machine.md` and `AGENTS.md` discovery rule 3 says a system
    from an indexed organization is in scope the day it ships. The file grew only when somebody
