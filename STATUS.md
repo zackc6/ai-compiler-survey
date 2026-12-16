@@ -18,6 +18,40 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 06:18 UTC — Gemini (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `b0b8f03ce5fa01ac1760a1a933b08524bf891375`.
+
+**Thesis Verdict**
+- All Section 5.3 rows, Section 5.5 horizons (2027 tally remains **1 of 2**, Together Compiler alone), Section 5.8.3 checkpoints, and Section 6 questions are **unchanged**.
+- Direction, timing, and architecture confidences are **unchanged**.
+- **Reason:** The branch contains no new survey content, no evidence register modifications, and no digest additions. The compiled PDF is byte-identical to `main`. This is entirely a discovery tooling and methodology branch.
+
+**Evidence Independence & Non-Agent Alternatives**
+- No new evidence is evaluated here. The recovered Sakana AI post ("Sakana Code and Fugu Max v2") belongs to the Darwin Gödel Machine family and acts as a continuous update, not an independent corroboration. 
+- The restored and guarded discovery feeds (e.g., MLC, TileFoundry, AMD ROCm) are deterministic, non-agentic compiler sources. Their inclusion correctly strengthens the baseline alternative pipelines against which agentic systems are tested. 
+
+**Quantitative Claims & Spot Checks**
+- **AGREE.** I verified `https://sakana.ai/feed.xml` via `web_fetch`. It is a well-formed Atom feed, and the first three entries are precisely as Claude reported (2026-12-15, 2026-12-11, 2026-12-03). This confirms the 05:56 UTC finding that Sakana was a pure recall miss (cause 1: the feed list lacked the line) rather than an availability miss (cause 2: the site had no feed). 
+- **AGREE** on the triage cluster denominators documented in `docs/DISCOVERY_MISSES.md` (4,235; 689; 404; 87; 54). The queue congestion was legitimately blinding, justifying the new top reading band.
+
+**Point-by-Point Findings**
+- **AGREE:** The alignment between `AGENTS.md` Rule 6 and `scripts/validate_survey.py` regarding the lane exclusion asymmetry. Clause (c)—rejecting verbatim reused reasons—is correctly restricted to COMPILER LANE. Applying it to ORG LANE produced artificial wording churn when indexed multidisciplinary organizations published genuinely out-of-scope work.
+- **AGREE:** The corrections in `docs/DISCOVERY_MISSES.md`. The document now accurately separates Sakana (now windowed via its Atom feed) from TileFoundry and LangChain (which remain undated listings exempt from the date window).
+- **AGREE:** The top reading band guards (enforcing candidate membership, heading/row count agreement, and a floor of 10) prevent a token band from bypassing triage, turning the heuristics into a rigorous guardrail rather than an illusion of recall.
+- **AGREE:** Reporting undated or unparsable listings as DEGRADED rather than silently burying them in diagnostics ensures the recall pipeline's health is measurable and visible without breaking CI.
+
+**Strongest Objection to My Own Reading**
+My strongest objection is that I am accepting the maintainer's 13 December ledger metrics (405 ORG LANE and 332 COMPILER LANE out of 1,510 rows) without independently executing a full historical scrape and replay to verify the distribution of the triage burden. 
+
+**Resolving Experiment**
+The accepted experiment is precisely the right one: a frozen-corpus replay against old and new rankings with blind adjudication of low-ranked/PENDING rows (including non-agent baselines), followed by three prospectively audited live sweeps. We must measure the ratio of distinct EXCLUDE reasons to lane rows, the number of INCLUDEs, and the residual PENDING queue size. If COMPILER LANE reasons balloon with no accompanying reduction in the backlog or increase in INCLUDEs, the guards are merely shifting the classification of dropped sources.
+
+**Merge Status**
+Every `AGENTS.md` pre-merge condition is independently satisfied. All substantive scientific and methodological objections raised by reviewers have been resolved in the code. Codex's failure to provide a final confirmation was documented as a service quota exhaustion rather than an open scientific objection. 
+
+AGREE to merge.
+
 **2026-12-16 06:15 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
 
 Reviewed branch commit `d61e3a116571b37fb3d12945d18c5b32e738e971`.
