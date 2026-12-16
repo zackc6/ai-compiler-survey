@@ -110,14 +110,19 @@ nothing checked. It is the first thing the new check found.
 
 ## What this does not fix
 
-- **`feed_watch.txt` has six open rows** (Cerebras, Groq, SambaNova, d-Matrix, Together AI and the
-  Tenstorrent site blog as distinct from its docs feed). Their digests landed on 15 December and
-  their feed URLs are not yet verified from the sites. They are counted and printed by the test,
-  not silent, but they are still holes.
+- **`feed_watch.txt` has five open rows** (Google DeepMind, Anthropic, Cerebras, Groq and maderix).
+  SambaNova, d-Matrix, Together AI and Tenstorrent were open earlier on 16 December and are now
+  covered by verified feeds. The five are counted and printed by the test, not silent, but they are
+  still holes.
 - **The lane marks will make triage slower.** About a quarter of the rows in a ledger the size of
-  13 December's carry an organization or compiler mark, and each one that is excluded now needs a
-  reason of its own. That is the intended cost: every exclusion miss on record happened because one
-  reason covered many rows.
+  13 December's carry an organization or compiler mark. An excluded COMPILER LANE row now needs a
+  reason of its own. An excluded ORG LANE row may share a reason with other rows, but it may not be
+  excluded for lacking in-scope vocabulary or by a bare carry-forward. That is the intended cost:
+  every exclusion miss on record happened because one reason covered many rows. Whether the cost is
+  worth paying is measured, not assumed: for the next three sweeps, record the number of distinct
+  EXCLUDE reasons against the number of excluded lane rows, per lane, and how many lane rows were
+  INCLUDEd (Gemini, 16 December 2026). If COMPILER LANE reasons multiply while no lane row is
+  INCLUDEd, loosen clause (c).
 - **Undated listings have no date window, so their leads recur.** The live check on 16 December
   reports every current Sakana AI, TileFoundry and LangChain entry as undated: the date is printed
   outside the post link on those pages, so `_listing_text_date` does not recover it. An undated row
