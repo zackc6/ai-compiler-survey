@@ -88,7 +88,9 @@ states none of them.
 Fix: COMPILER LANE. A row whose own title carries a compiler-specific term is marked, and on a
 marked row the validator rejects an EXCLUDE that (a) says the title has no in-scope term, (b) only
 carries an earlier ledger's decision forward without naming an owner, or (c) repeats, word for word,
-a reason another excluded row in the same ledger also uses.
+a reason another excluded row in the same ledger also uses — **unless the decision names an indexed
+digest that exists**, in which case it is exempt, because a row the index already owns needs no
+fresh argument (`scripts/validate_survey.py`: each clause is tested after `named_owner`).
 
 ## 4. The 15 December queue — ranking
 
