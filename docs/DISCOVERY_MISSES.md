@@ -1,0 +1,98 @@
+# Why the sweep kept missing sources
+
+Written 16 December 2026, after the maintainer asked why sources go missing "again and again".
+Each miss on record is classified here by the mechanism that lost it, with the evidence in the repo
+and the change that would now catch it. The classes need different fixes, so they are kept apart.
+
+The short answer: **recall was fixed in November and the method kept losing sources anyway, because
+the two later stages — exclusion and ranking — had no guard at all.** Of the four misses below, one
+is a recall hole and three are rows the script found and the triage then discarded or buried.
+
+## 1. Sakana AI, "Sakana Code and Fugu Max v2" (15 December 2026) — recall
+
+The post is at <https://sakana.ai/sakana-code-release/>, listed on <https://sakana.ai/blog/>. The
+survey has no digest of it, and `grep -ri fugu reference/` finds nothing.
+
+Two independent causes, both now fixed:
+
+1. **The organization had no feed line.** `reference/discovery/feeds.txt` carried 29 feeds and none
+   of them was Sakana AI's, although the organization has been in the index since
+   `reference/publications/darwin-godel-machine.md` and `AGENTS.md` discovery rule 3 says a system
+   from an indexed organization is in scope the day it ships. The file grew only when somebody
+   noticed a miss — the UW SyFI and LangChain lines each say which miss added them — and nothing
+   ever compared it against the index. No channel other than `blogs` could have caught the post:
+   it is not on arXiv, in a venue listing, in a GitHub organization the sweep watches, or in any
+   digest's references.
+2. **Even a feed line would have parsed to nothing.** sakana.ai publishes no RSS or Atom feed, and
+   `parse_listing` — added on 2 December for exactly this shape of blog — required a date in the
+   link path (`/blog/2026-11-30-megakernels/`). Sakana links its posts at the site root with no
+   date (`/sakana-code-release/`), so the dated pass returns zero items and the run would have
+   written one "feed empty or unparsable" line into the channel diagnostics, below a thousand rows.
+
+Fix: `parse_listing` falls back to an undated pass over same-host links in document order, bounded
+by `LISTING_UNDATED_CAP`, recovering the date printed beside the title where there is one;
+`feeds.txt` gains the Sakana and Tenstorrent lines; `feed_watch.txt` records which organization each
+feed covers, with a reason and a date for every organization that has none; and
+`scripts/discover.py --check-feeds` turns a feed that fetches nothing or parses to no item into a
+failure instead of a diagnostics line.
+
+## 2. Sakana AI, "Sakana Fugu Technical Report" (19 June 2026) — exclusion
+
+This one the script *did* find, through the `cites` channel, and it is still in the repository:
+
+> `reference/discovery/2026-11-29.md:4586` — **EXCLUDE** — no compiler, kernel,
+> optimization-search, verification or controller-mechanism term in the title; outside the survey's
+> scope by title.
+
+and again at `reference/discovery/2026-12-06.md:4717`, carried forward with "as in the 2026-11-29
+ledger triage (same URL)". The reason is a vocabulary rule applied to a row from an organization the
+index already carries, which is the one thing discovery rule 3 says not to do. Nothing checked for
+it: the validator's only triage guard covered §4.6 controller vocabulary.
+
+Fix: ORG LANE. A row naming an indexed organization is marked in the ledger, and an EXCLUDE on it
+must name the digest that owns the work or say why this work is outside that family.
+
+## 3. The ASPLOS 2026 MLIR stencil paper and `devitocodes/devito` — exclusion
+
+Recorded by the maintainer on 15 December: a paper with "MLIR lowering pipeline" in its title was
+EXCLUDEd by a family rule on every ledger since 8 November. The same thing is visible in the repo
+for devito, whose title reads "DSL and compiler framework for automated finite-differences and
+stencil computation":
+
+> `reference/discovery/2026-11-08.md:327` — **EXCLUDE** — compiler/runtime backend port, binding,
+> vendor stack component, tutorial, skill pack, awesome list, or empty/early repository without an
+> evaluated optimization method
+
+One reason, seven alternatives joined by "or", applied to many rows at once and then carried
+forward by URL to 15 November, 29 November and 13 December. A reason that lists seven grounds
+states none of them.
+
+Fix: COMPILER LANE. A row whose own title carries a compiler-specific term is marked, and on a
+marked row the validator rejects an EXCLUDE that (a) says the title has no in-scope term, (b) only
+carries an earlier ledger's decision forward without naming an owner, or (c) repeats, word for word,
+a reason another excluded row in the same ledger also uses.
+
+## 4. The 15 December queue — ranking
+
+The 15 December ledger held 5,761 automatic PENDING rows, each with the same template reason
+("Missing: a primary read of organization, baseline, hardware, denominator and search budget before
+a tier and a digest"), so a P0 paper and a kernel-statistics paper were indistinguishable and the
+queue went unread. Recall was not the problem: the sources were in the file.
+
+Fix: every ledger opens with a named top reading band — the highest-scoring leads by `lead_score`,
+each with every point it was awarded, so the order can be argued with. The band is a reading order,
+not a decision: a row outside it is triaged like any other and is not excluded by being outside it.
+
+## What this does not fix
+
+- **`feed_watch.txt` has six open rows** (Cerebras, Groq, SambaNova, d-Matrix, Together AI and the
+  Tenstorrent site blog as distinct from its docs feed). Their digests landed on 15 December and
+  their feed URLs are not yet verified from the sites. They are counted and printed by the test,
+  not silent, but they are still holes.
+- **The lane marks will make triage slower.** About a quarter of the rows in a ledger the size of
+  13 December's carry an organization or compiler mark, and each one that is excluded now needs a
+  reason of its own. That is the intended cost: every exclusion miss on record happened because one
+  reason covered many rows.
+- **Nothing here tests recall against sources nobody has noticed yet.** The known-positive list and
+  the frozen-corpus job measure recovery of sources the method once missed. A source no one has
+  named is still invisible, and the only defence is the feed and organization coverage above.

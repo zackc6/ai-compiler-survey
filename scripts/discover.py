@@ -110,6 +110,167 @@ def controller_hit(text: str) -> list[str]:
     return [k for k in CONTROLLER if k in low]
 
 
+# --------------------------------------------------------------------------- triage lanes (16 Dec 2026)
+# Two further lanes, added after the maintainer reported the same misses again on 15 and 16 December.
+# Both are *marks*, like CONTROLLER LANE: they admit nothing, they only forbid a family-level EXCLUDE
+# on a row the survey's own rules say must be read individually. scripts/validate_survey.py enforces
+# them on any ledger dated on or after COMPILER_RULE_DATE.
+#
+#   COMPILER LANE - the title itself carries a compiler-specific CORE term. The ASPLOS 2026 MLIR
+#       stencil paper and devitocodes/devito ("DSL and compiler framework ... stencil computation")
+#       were EXCLUDEd by one reused family reason on every ledger from 8 November on, although
+#       "MLIR lowering pipeline" and "compiler framework" are in their titles. The script had
+#       surfaced them; triage threw them away in bulk.
+#   ORG LANE - the row names an organization the index already carries. AGENTS.md discovery rule 3
+#       ("follow the organization, not the paper") makes such a row in scope the day it ships, so
+#       "no compiler term in the title" is not a disposition for it. The Sakana Fugu Technical
+#       Report was EXCLUDEd with exactly that reason on the 29 Nov and 6 Dec ledgers, and the
+#       organization's 15 Dec Sakana Code / Fugu Max v2 post was missed again.
+_WORD_START = r"(?<![0-9a-z])"  # Visuo-Tactile must not read as "tile" (maintainer, 15 Dec 2026)
+
+
+def strict_core_hits(text: str) -> list[str]:
+    """CORE terms that are compiler-specific on their own, matched at a left word boundary."""
+    low = (text or "").lower()
+    return [k for k in CORE
+            if k not in ("kernel", "cuda", "tile", "ptx")
+            and re.search(_WORD_START + re.escape(k), low)]
+
+
+def compiler_lane_mark(row: dict) -> str:
+    if row.get("channel") == "repoevent":
+        return ""
+    hits = strict_core_hits(row.get("title") or "")
+    return (f"**COMPILER LANE ({', '.join(hits[:3])}): decide on this title; no family-level or "
+            "reused EXCLUDE**; ") if hits else ""
+
+
+# Generic words that appear in many organization names and must never match on their own.
+_ORG_STOPWORDS = {"university", "universite", "universität", "institute", "institut", "research",
+                  "laboratory", "labs", "lab", "college", "school", "technology", "technologies",
+                  "science", "sciences", "computing", "computer", "national", "state", "academy",
+                  "center", "centre", "systems", "group", "inc", "corp", "corporation", "company",
+                  "ltd", "gmbh", "international", "global", "team", "project", "foundation",
+                  "engineering", "department", "faculty", "the", "and", "for", "ai", "of",
+                  # Words that reach the Org column through prose, a publisher name or a legend,
+                  # and would mark almost every row if treated as an organization.
+                  "abstract", "accessible", "affiliations", "advanced", "automation", "city",
+                  "cloud", "community", "ecosystem", "experimental", "heterogeneous", "independent",
+                  "math", "mode", "multi-institution", "news", "others", "primary", "services",
+                  "software", "solutions", "standard", "star", "tech", "verified", "comp.compilers",
+                  "hacker", "supercomputing", "math", "universit"}
+_INDEX_ORG_TOKENS: list[str] | None = None
+
+
+def index_org_tokens(index_text: str | None = None) -> list[str]:
+    """Distinctive organization tokens from the index's Org column (AGENTS.md discovery rule 3)."""
+    global _INDEX_ORG_TOKENS
+    if index_text is None:
+        if _INDEX_ORG_TOKENS is not None:
+            return _INDEX_ORG_TOKENS
+        try:
+            index_text = INDEX.read_text(encoding="utf-8")
+        except OSError:
+            _INDEX_ORG_TOKENS = []
+            return _INDEX_ORG_TOKENS
+        cache = True
+    else:
+        cache = False
+    tokens: set[str] = set()
+    for line in index_text.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or cells[0].lower() in ("year", "---"):
+            continue
+        # Parenthesised prose ("(among listed affiliations)") and "et al." are not organizations.
+        org_cell = re.sub(r"\([^)]*\)", " ", cells[3]).replace("et al.", " ")
+        for org in re.split(r"·|,| and ", org_cell):
+            for word in re.findall(r"[A-Za-z][A-Za-z0-9.\-]{3,}", org):
+                low = word.lower().strip(".-")
+                # A token that is itself survey vocabulary ("compiler", "kernel", "MLIR", "Triton",
+                # "LLVM") is not an organization signal: it would put every row in the org lane and
+                # tell triage nothing. The compiler lane already covers those titles.
+                if len(low) < 4 or low in _ORG_STOPWORDS:
+                    continue
+                if low in CORE or low in CONTROLLER_MARK:
+                    continue
+                tokens.add(low)
+    out = sorted(tokens)
+    if cache:
+        _INDEX_ORG_TOKENS = out
+    return out
+
+
+READING_BAND_SIZE = 25  # named top band per ledger; the rest of the queue stays as it is
+
+
+def lead_score(row: dict, tokens: list[str] | None = None) -> tuple[int, list[str]]:
+    """Score a source lead for the ledger's named reading band, with the reasons it scored.
+
+    The 15 December ledger held 5,761 automatic PENDING rows carrying one template reason, so a
+    P0 paper and a kernel-statistics paper were indistinguishable in the queue and the queue went
+    unread (maintainer, 15 December 2026). Recall was never the problem there: ranking was. The
+    score is deliberately crude and explainable - every point is printed next to the row - because
+    its only job is to put a readable band at the top of the file.
+    """
+    if row.get("channel") == "repoevent":
+        return 0, []
+    title = row.get("title") or ""
+    why = row.get("why") or ""
+    score, reasons = 0, []
+    cited = row.get("n", 0) or 0
+    if cited >= 2:
+        points = min(10, 2 * cited)
+        score += points
+        reasons.append(f"cited by {cited} digests (+{points})")
+    core = strict_core_hits(title)
+    if core:
+        score += 4
+        reasons.append(f"compiler term in title: {', '.join(core[:3])} (+4)")
+    ctrl = [k for k in CONTROLLER_MARK if k in title.lower()]
+    if ctrl:
+        score += 3
+        reasons.append(f"controller lane: {', '.join(ctrl[:2])} (+3)")
+    orgs = org_lane_mark(row, tokens)
+    if orgs:
+        score += 3
+        reasons.append("organization already in the index (+3)")
+    if row.get("channel") in ("venue", "blog"):
+        score += 2
+        reasons.append(f"{row['channel']} channel, first-party or peer-reviewed (+2)")
+    if "EVIDENCE SIGNAL" in why or event_signal(title):
+        score += 2
+        reasons.append("names new evidence (+2)")
+    if any(k in title.lower() for k in ("bench", "speedup", "evaluation", "ablation")):
+        score += 1
+        reasons.append("measurement vocabulary (+1)")
+    return score, reasons
+
+
+def reading_band(rows: list[dict], size: int = READING_BAND_SIZE) -> list[tuple[dict, int, list[str]]]:
+    """The top `size` source leads by lead_score, highest first; ties broken by date then title."""
+    scored = [(r, *lead_score(r)) for r in rows if r.get("channel") != "repoevent"]
+    scored = [s for s in scored if s[1] > 0]
+    scored.sort(key=lambda s: (s[0].get("date") or "", s[0].get("title") or ""), reverse=True)
+    scored.sort(key=lambda s: -s[1])  # stable: equal scores stay newest-first
+    return scored[:size]
+
+
+def org_lane_mark(row: dict, tokens: list[str] | None = None) -> str:
+    if row.get("channel") == "repoevent":
+        return ""
+    low = (row.get("title") or "").lower()
+    toks = index_org_tokens() if tokens is None else tokens
+    # Both boundaries here, unlike the compiler lane: an organization name is a whole word, so
+    # "Vector" must not match "Vectorizer", "Technica" must not match "Technical Report", and
+    # "Intel" must not match "Intelligence".
+    hits = [t for t in toks if re.search(_WORD_START + re.escape(t) + r"s?(?![0-9a-z])", low)]
+    return (f"**ORG LANE ({', '.join(hits[:2])}): organization already in the index (discovery rule 3); "
+            "EXCLUDE only by naming the indexed digest or why this work is outside its family**; "
+            ) if hits else ""
+
+
 CORE = [
     "compiler", "superoptim", "autotun", "auto-tun", "autoschedul", "kernel", "megakernel",
     "mega-kernel", "triton", "mlir", "llvm", "ptx", "tensor program", "tensor compiler",
@@ -1087,6 +1248,11 @@ KNOWN_POSITIVES = [
     # 3 December 2026: Harness² (Google Research) reached the 29 Nov ledger through cites (it cites
     # ADAS) and was lost in triage, not in discovery; kept here so every ledger reports it.
     ("Harness^2: Recursive Agent Harnessing for an Open World", "cites"),
+    # 16 December 2026: the maintainer reported the Sakana AI miss. The organization is in the index
+    # (Darwin Godel Machine) but had no feed line, so neither its 15 December post nor its June
+    # technical report could reach the blogs channel. Both stay here so every ledger reports them.
+    ("Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents", "blog"),
+    ("Sakana Fugu Technical Report", "cites"),
 ]
 
 
@@ -1684,6 +1850,39 @@ _LISTING_LINK = re.compile(r'<a\b[^>]*href=["\']([^"\'#?]+)["\'][^>]*>(.*?)</a>'
 _SLUG_DATE = re.compile(r"(\d{4})[-/](\d{2})[-/](\d{2})")
 
 
+LISTING_UNDATED_CAP = 25  # undated listing links kept per feed, in document order (newest first)
+# Link paths a blog index carries that are never posts. Checked as whole path segments.
+_LISTING_NAV = {"about", "careers", "jobs", "contact", "team", "privacy", "terms", "press", "legal",
+                "products", "pricing", "login", "signup", "search", "tags", "tag", "category",
+                "categories", "page", "index", "feed", "rss", "atom", "subscribe", "newsletter"}
+_LISTING_MIN_TITLE = 15  # an anchor shorter than this on an undated listing is navigation, not a post
+_MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+     "october", "november", "december"], 1)}
+# A date printed beside the title, as sakana.ai does ("December 15, 2026"), or an ISO one.
+_TEXT_DATE = re.compile(r"(" + "|".join(_MONTHS) + r")\s+(\d{1,2}),?\s+(\d{4})|(\d{4})-(\d{2})-(\d{2})", re.I)
+
+
+def _listing_title(inner: str) -> str:
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip())
+
+
+def _listing_text_date(text: str) -> tuple[str, str]:
+    """Split a date printed inside a listing anchor from the title text around it.
+
+    Returns (title, ISO date or ""). sakana.ai prints the date inside the post link, so without
+    this every Sakana row would be undated and sort to the bottom of the ledger."""
+    m = _TEXT_DATE.search(text)
+    if not m:
+        return text.strip(), ""
+    if m.group(1):
+        date = f"{int(m.group(3)):04d}-{_MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}"
+    else:
+        date = f"{m.group(4)}-{m.group(5)}-{m.group(6)}"
+    title = re.sub(r"\s+", " ", (text[:m.start()] + " " + text[m.end():])).strip(" ·–—-,|")
+    return title.strip(), date
+
+
 def parse_listing(data: bytes, base: str) -> list[dict]:
     """Posts from a blog index page that publishes no RSS/Atom feed (maintainer, 2 Dec 2026).
 
@@ -1691,9 +1890,18 @@ def parse_listing(data: bytes, base: str) -> list[dict]:
     blogs channel. A listing entry is a link under the listing URL's path whose path carries a
     date (`/blog/2026-11-30-megakernels/`, `/2026/11/30/slug`). The anchor text is the title;
     tags inside it are stripped; duplicate links keep the longest text.
+
+    Undated fallback (16 December 2026, the Sakana AI miss). `sakana.ai/blog/` publishes no feed
+    *and* links its posts at the site root with no date in the path (`/sakana-code-release/`), so
+    the dated pass above returns nothing and the whole organization was invisible to the channel.
+    When the dated pass finds no entry, a second pass keeps same-host links in document order
+    (a blog index lists newest first), with no date and therefore no window filter, bounded by
+    LISTING_UNDATED_CAP. Feeds that the dated pass already handles are untouched, so this adds no
+    rows for the UW SyFI or LangChain listings.
     """
     text = data.decode("utf-8", "replace")
-    base_path = urllib.parse.urlparse(base).path.rstrip("/")
+    parsed_base = urllib.parse.urlparse(base)
+    base_path = parsed_base.path.rstrip("/")
     best: dict[str, dict] = {}
     for href, inner in _LISTING_LINK.findall(text):
         url = urllib.parse.urljoin(base if base.endswith("/") else base + "/", href.strip())
@@ -1703,15 +1911,42 @@ def parse_listing(data: bytes, base: str) -> list[dict]:
         m = _SLUG_DATE.search(path[len(base_path):])
         if not m:
             continue
-        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip()
-        title = html.unescape(title)
+        title = _listing_title(inner)
         if not title:
             continue
         date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
         url = url.rstrip("/") + "/"
         if url not in best or len(title) > len(best[url]["title"]):
             best[url] = {"title": title, "url": url, "date": date, "summary": ""}
-    return sorted(best.values(), key=lambda r: r["date"], reverse=True)
+    if best:
+        return sorted(best.values(), key=lambda r: r["date"], reverse=True)
+    return _parse_listing_undated(text, base, parsed_base)
+
+
+def _parse_listing_undated(text: str, base: str, parsed_base) -> list[dict]:
+    """Second pass of parse_listing: same-host post links with no date in the path."""
+    out: list[dict] = []
+    seen: set[str] = set()
+    for href, inner in _LISTING_LINK.findall(text):
+        url = urllib.parse.urljoin(base if base.endswith("/") else base + "/", href.strip())
+        p = urllib.parse.urlparse(url)
+        if p.scheme not in ("http", "https") or p.netloc != parsed_base.netloc:
+            continue
+        segments = [s for s in p.path.split("/") if s]
+        if not segments or any(s.lower() in _LISTING_NAV for s in segments):
+            continue
+        title, date = _listing_text_date(_listing_title(inner))
+        if len(title) < _LISTING_MIN_TITLE:
+            continue
+        url = url.rstrip("/") + "/"
+        if url in seen or url.rstrip("/") == base.rstrip("/"):
+            continue
+        seen.add(url)
+        out.append({"title": title, "url": url, "date": date, "summary": ""})
+        if len(out) >= LISTING_UNDATED_CAP:
+            DIAG.append(f"listing undated: {base} capped at {LISTING_UNDATED_CAP} links in document order")
+            break
+    return out
 
 
 def load_feeds() -> list[tuple[str, str, str]]:
@@ -1760,9 +1995,11 @@ def blog_candidates(since: dt.date) -> list[dict]:
             hits = ["indexed org"] if scope == "org" else _theme_hit(it["title"] + " " + it["summary"], scope)
             if not hits:
                 continue
+            undated = " (undated listing entry: no date in the link path, so no window filter applied)" if (
+                listing and not it["date"]) else ""
             out.append({"channel": "blog", "id": it["url"], "title": f"{label}: {it['title']}"[:160],
                         "date": it["date"], "url": it["url"],
-                        "why": f"{scope} feed; terms: {', '.join(sorted(set(hits))[:5])}"})
+                        "why": f"{scope} feed; terms: {', '.join(sorted(set(hits))[:5])}{undated}"})
         time.sleep(0.2)
     # Hacker News stories (Algolia API) with discussion, for posts on sites no feed covers.
     ts = int(dt.datetime.combine(since, dt.time()).timestamp())
@@ -2164,6 +2401,43 @@ def ledger_date(out: Path, today: dt.date) -> str:
         return today.isoformat()
 
 
+def check_feeds() -> int:
+    """Health check for the blogs channel: every feed must fetch and parse to at least one item.
+
+    Until 16 December 2026 a feed that stopped parsing only added one line to the ledger's channel
+    diagnostics, below thousands of rows, so nobody read it; an organization could leave the sweep
+    silently. This is the check a scheduled job can fail on."""
+    feeds = load_feeds()
+    if not feeds:
+        print(f"FAIL: no feeds in {FEEDS}", file=sys.stderr)
+        return 1
+    bad = 0
+    for url, label, scope in feeds:
+        listing = url.startswith("html:")
+        target = url[len("html:"):] if listing else url
+        data = get(target, timeout=25, retries=1)
+        if not data:
+            print(f"FAIL  fetch   {label} <{target}>", file=sys.stderr)
+            bad += 1
+            continue
+        try:
+            items = parse_listing(data, base=target) if listing else parse_feed(data, base=target)
+        except Exception as exc:  # noqa: BLE001
+            print(f"FAIL  parse   {label} <{target}>: {exc}", file=sys.stderr)
+            bad += 1
+            continue
+        if not items:
+            print(f"FAIL  0 items {label} <{target}> ({'listing' if listing else 'feed'}, scope {scope})",
+                  file=sys.stderr)
+            bad += 1
+            continue
+        newest = max((i["date"] for i in items if i["date"]), default="undated")
+        print(f"ok    {len(items):3d} items  newest {newest}  {label} [{scope}]")
+        time.sleep(0.2)
+    print(f"{len(feeds) - bad}/{len(feeds)} feeds healthy")
+    return 1 if bad else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", help="YYYY-MM-DD; default: 21 days ago")
@@ -2173,7 +2447,13 @@ def main() -> int:
                     "(a git worktree of a historical SHA) instead of the working copy")
     ap.add_argument("--recall-against", help="with --corpus-root: a later tree whose extra digests form the "
                     "held-out set; report which of them the raw candidates recover, per channel")
+    ap.add_argument("--check-feeds", action="store_true",
+                    help="fetch every feed in reference/discovery/feeds.txt, report what each returned, and "
+                         "exit non-zero if any feed fails or parses to no item (a silently dead feed is a "
+                         "recall hole: the Sakana AI miss, 16 December 2026). No ledger is written.")
     args = ap.parse_args()
+    if args.check_feeds:
+        return check_feeds()
     global INDEX, REPOS, PUBS, FEEDS
     if args.corpus_root:
         # ChatGPT 13:49: freeze the whole discovery input corpus, not only INDEX. Every corpus read
@@ -2375,7 +2655,29 @@ def main() -> int:
              "on the batch branch; blank means the sweep is unfinished. A row marked EVIDENCE SIGNAL "
              "must be decided on its own title, never by a family-level rule. A row marked CONTROLLER LANE "
              "is governed by the survey skill's controller rule (25 Nov 2026): EXCLUDE only with a reason that "
-             "names why it bears on no §4.6 row; a bulk or title-level EXCLUDE is a triage error.", ""]
+             "names why it bears on no §4.6 row; a bulk or title-level EXCLUDE is a triage error. "
+             "A row marked COMPILER LANE carries a compiler-specific term in its own title and a row marked "
+             "ORG LANE names an organization the index already carries (discovery rule 3): on either, an "
+             "EXCLUDE must name the indexed digest that owns the work or give a reason specific to this row. "
+             "Reusing one reason across rows, or excluding by \"no term in the title\" when the title has one, "
+             "is a triage error (the ASPLOS MLIR stencil and Sakana Fugu misses, 15–16 December 2026).", ""]
+    band = reading_band([c for c in new if c["channel"] != "repoevent"])
+    lines += ["## Top reading band ({} of {} source leads)".format(len(band), source_count), ""]
+    if band:
+        lines += ["Highest-scoring leads by `lead_score` in `scripts/discover.py`, with every point it awarded. "
+                  "This is a reading order, not a decision: these rows are triaged in the tables below like any "
+                  "other, and a row outside the band is not excluded by being outside it. The band exists because "
+                  "a ledger of thousands of template PENDING rows was indistinguishable from an empty one "
+                  "(maintainer, 15 December 2026).", "",
+                  "| # | Score | Date | Candidate | Why it scored |", "|---|---|---|---|---|"]
+        for i, (c, score, reasons) in enumerate(band, 1):
+            t = c["title"].replace("|", "/")
+            lines.append(f"| {i} | {score} | {c['date'] or 'undated'} | [{t}]({c['url']}) | "
+                         f"{'; '.join(reasons)} |")
+    else:
+        lines.append("No source lead scored above zero this run." if source_count
+                     else "No source leads this run.")
+    lines.append("")
     for ch in ("refs", "repoevent", "blog", "github", "pypi", "arxiv", "venue", "cites"):
         rows = by.get(ch, [])
         if not rows:
@@ -2410,7 +2712,8 @@ def main() -> int:
             lines += ["| Date | Candidate | Why it surfaced | Decision |", "|---|---|---|---|"]
             for c in sorted(grp, key=lambda r: (r["date"], r["title"], r["url"]), reverse=True):
                 t = c["title"].replace("|", "/")
-                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {controller_lane_mark(c)}{c['why']} | |")
+                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {controller_lane_mark(c)}"
+                             f"{compiler_lane_mark(c)}{org_lane_mark(c)}{c['why']} | |")
             lines.append("")
     per = {}
     for c in cands:

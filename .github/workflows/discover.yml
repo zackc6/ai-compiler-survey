@@ -35,6 +35,17 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      # Feed health, before the sweep (16 December 2026). A feed that stops parsing used to add one
+      # line to the ledger's channel diagnostics, below thousands of rows, and nobody read it, so an
+      # organization could leave the blogs channel silently (the Sakana AI miss). This step annotates
+      # the run and does not stop it: a dead feed must not cost the week's ledger.
+      - name: Check discovery feeds
+        continue-on-error: true
+        run: |
+          python3 scripts/discover.py --check-feeds 2>&1 | tee "$RUNNER_TEMP/feeds.txt" || \
+            echo "::warning::a discovery feed failed or parsed to no item; see the feed check output"
+          { echo "## Feed health"; echo; echo '```'; cat "$RUNNER_TEMP/feeds.txt"; echo '```'; } \
+            >> "$GITHUB_STEP_SUMMARY"
       - name: Run discovery
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

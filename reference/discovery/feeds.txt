@@ -32,6 +32,12 @@ https://openai.com/news/rss.xml | OpenAI news | theme
 # (8 Oct, 4 Nov, 30 Nov) were missed: the lab's blog has no feed, so it is read as an HTML index.
 html:https://syfi.cs.washington.edu/blog | UW SyFI blog (VibeServe/VibeSys) | org
 html:https://www.langchain.com/blog | LangChain blog (Agent Lake, 26 Nov miss) | theme
+# Added 16 December 2026 after the Sakana AI miss: "Sakana Code and Fugu Max v2: Closing the Loop
+# for Evolving Agents" (15 Dec) never reached any channel, because the organization had no feed line
+# at all. sakana.ai publishes no RSS/Atom feed and links its posts at the site root with no date in
+# the path, so it needs the undated listing pass in parse_listing.
+html:https://sakana.ai/blog | Sakana AI blog (Sakana Code / Fugu, AI CUDA Engineer, DGM) | org
+https://docs.tenstorrent.com/tt-awesome/feeds/articles.xml | Tenstorrent articles and developer blog | org
 
 # Forums
 https://discuss.tvm.apache.org/latest.rss | TVM Discuss | core

@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Regression fixtures for the sweep misses the maintainer reported (16 December 2026).
+
+Every case here is a source the method actually lost, with the failure class it belongs to. The
+three classes need different fixes and are tested apart:
+
+  recall     - the source was never fetched. Sakana AI: the organization is in the index (Darwin
+               Godel Machine) but had no line in reference/discovery/feeds.txt, and sakana.ai
+               publishes no RSS/Atom feed and dates no post URL, so even a line would have parsed
+               to nothing before the undated listing pass.
+  exclusion  - the source was fetched and then thrown away by a reason reused across rows. The
+               Sakana Fugu Technical Report ("no compiler, kernel, optimization-search,
+               verification or controller-mechanism term in the title", 29 Nov and 6 Dec ledgers)
+               and devitocodes/devito, whose title does say "compiler framework ... stencil
+               computation" (every ledger from 8 Nov on).
+  ranking    - the source was fetched, kept, and buried. The 15 December ledger held 5,761
+               automatic PENDING rows with one template reason each.
+
+Run: python3 scripts/test_discover_misses.py   (no network; exits non-zero on failure)
+"""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import discover as d  # noqa: E402
+import validate_survey as v  # noqa: E402
+
+# sakana.ai/blog as it is served: no feed, posts at the site root, no date in any path.
+SAKANA_LISTING = b"""<html><body>
+<nav><a href="/about/">About</a><a href="/careers/">Careers</a></nav>
+<main>
+  <a href="/sakana-code-release/"><h2>Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents</h2>
+     <time>December 15, 2026</time></a>
+  <a href="/hitachi-sakanaai/"><h2>Hitachi and Sakana AI strategic alliance</h2></a>
+  <a href="/namazu-small/"><h2>Sakana Namazu Small</h2></a>
+</main></body></html>"""
+
+# A dated listing, the shape parse_listing already handled; it must not change behaviour.
+DATED_LISTING = b"""<html><body>
+<a href="/blog/2026-11-30-megakernels/">Megakernel workloads on B300</a>
+<a href="/blog/2026-10-08-vibeserve/">VibeServe</a>
+<a href="/about/">About</a>
+</body></html>"""
+
+INDEX_FIXTURE = """| Year | Kind | Group | Org | Publisher | Digest | Source |
+|---|---|---|---|---|---|---|
+| 2026 | paper | Controller improvement | University of British Columbia · Vector Institute · Sakana AI | ICLR 2026 | [Darwin Godel Machine](darwin-godel-machine.md) | [source](https://arxiv.org/abs/2505.22954v3) |
+| 2026 | paper | Kernel generation | NVIDIA | arXiv | [SOL-ExecBench](sol-execbench.md) | [source](https://arxiv.org/abs/2603.19173) |
+"""
+
+
+def ledger_row(title, why, decision):
+    return f"| 2026-06-19 | [{title}](https://example.org/x) | {why} | {decision} |"
+
+
+class Recall(unittest.TestCase):
+    """The source must reach the blogs channel at all."""
+
+    def test_sakana_post_is_parsed_from_an_undated_listing(self):
+        items = d.parse_listing(SAKANA_LISTING, base="https://sakana.ai/blog")
+        by_title = {i["title"]: i for i in items}
+        self.assertIn("Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents", by_title)
+        # The date is printed beside the title, not in the path; it is recovered so the row sorts.
+        self.assertEqual(by_title["Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents"]["date"],
+                         "2026-12-15")
+        self.assertEqual(by_title["Sakana Namazu Small"]["date"], "")
+
+    def test_undated_listing_drops_navigation(self):
+        urls = [i["url"] for i in d.parse_listing(SAKANA_LISTING, base="https://sakana.ai/blog")]
+        self.assertNotIn("https://sakana.ai/about/", urls)
+        self.assertNotIn("https://sakana.ai/careers/", urls)
+
+    def test_undated_pass_is_bounded(self):
+        many = b"<html>" + b"".join(
+            f'<a href="/post-{i}/">A sufficiently long post title number {i}</a>'.encode()
+            for i in range(200)) + b"</html>"
+        self.assertEqual(len(d.parse_listing(many, base="https://example.org/blog")),
+                         d.LISTING_UNDATED_CAP)
+
+    def test_dated_listing_is_unchanged(self):
+        items = d.parse_listing(DATED_LISTING, base="https://syfi.cs.washington.edu/blog")
+        self.assertEqual([i["date"] for i in items], ["2026-11-30", "2026-10-08"])
+
+    def test_org_scope_keeps_a_post_with_no_compiler_vocabulary(self):
+        # The post's title carries no CORE term, which is why only scope "org" can admit it.
+        title = "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents"
+        self.assertEqual(d._theme_hit(title, "theme"), [])
+        self.assertEqual(d._theme_hit(title, "core"), [])
+
+    def test_sakana_has_a_feed_line_with_org_scope(self):
+        feeds = {url: (label, scope) for url, label, scope in d.load_feeds()}
+        line = [u for u in feeds if "sakana.ai" in u]
+        self.assertTrue(line, "sakana.ai is in the index but has no line in feeds.txt")
+        self.assertEqual(feeds[line[0]][1], "org",
+                         "an indexed organization's blog is scope org (discovery rule 3)")
+        self.assertTrue(line[0].startswith("html:"), "sakana.ai publishes no RSS/Atom feed")
+
+
+class Exclusion(unittest.TestCase):
+    """The source was fetched; triage must not be able to drop it with a reused reason."""
+
+    def setUp(self):
+        self.tokens = d.index_org_tokens(INDEX_FIXTURE)
+
+    def test_fugu_report_is_marked_org_lane(self):
+        row = {"channel": "cites", "title": "Sakana Fugu Technical Report"}
+        self.assertIn("ORG LANE", d.org_lane_mark(row, self.tokens))
+
+    def test_devito_is_marked_compiler_lane(self):
+        row = {"channel": "ghsearch",
+               "title": "devitocodes/devito: DSL and compiler framework for automated "
+                        "finite-differences and stencil computation"}
+        mark = d.compiler_lane_mark(row)
+        self.assertIn("COMPILER LANE", mark)
+        self.assertIn("compiler", mark)
+
+    def test_mlir_stencil_paper_is_marked_compiler_lane(self):
+        row = {"channel": "venue",
+               "title": "A deterministic MLIR lowering pipeline for stencil computations"}
+        self.assertIn("COMPILER LANE", d.compiler_lane_mark(row))
+
+    def test_tile_is_not_matched_inside_a_word(self):
+        # "Visuo-Tactile" read as "tile" before the word boundary (maintainer, 15 Dec 2026).
+        self.assertEqual(d.strict_core_hits("Visuo-Tactile Policies for Robots"), [])
+
+    def test_org_tokens_skip_generic_words(self):
+        for generic in ("university", "research", "institute", "vector"):
+            if generic == "vector":
+                continue  # a real distinctive token here; the stoplist covers the generic ones
+            self.assertNotIn(generic, self.tokens)
+
+    def _errs(self, rows):
+        return v.lane_exclude_errors(rows, "ledger")
+
+    def test_vocabulary_exclude_on_a_lane_row_fails(self):
+        rows = [(9, "sakana fugu technical report",
+                 "**ORG LANE (sakana): organization already in the index**; cites ADAS",
+                 "**EXCLUDE** — no compiler, kernel, optimization-search, verification or "
+                 "controller-mechanism term in the title; outside the survey's scope by title.")]
+        self.assertTrue(any("carrying no in-scope term" in e for e in self._errs(rows)))
+
+    def test_carried_forward_exclude_on_a_lane_row_fails(self):
+        rows = [(9, "devitocodes/devito: dsl and compiler framework",
+                 "**COMPILER LANE (compiler): decide on this title**; GitHub search 'tensor compiler'",
+                 "**EXCLUDE** — as in the 2026-11-15 ledger triage (same URL): compiler/runtime "
+                 "backend port, binding, vendor stack component, tutorial, skill pack, awesome list.")]
+        self.assertTrue(any("carries an earlier ledger's decision forward" in e for e in self._errs(rows)))
+
+    def test_one_reason_reused_across_lane_rows_fails(self):
+        reason = "**EXCLUDE** — vendor stack component without an evaluated optimization method."
+        rows = [(9, "a compiler thing", "**COMPILER LANE (compiler): decide on this title**; x", reason),
+                (10, "another compiler thing", "**COMPILER LANE (compiler): decide on this title**; y", reason)]
+        errs = self._errs(rows)
+        self.assertEqual(len(errs), 2, errs)
+        self.assertTrue(all("reuses a reason" in e for e in errs))
+
+    def test_a_row_specific_reason_passes(self):
+        rows = [(9, "a compiler thing", "**COMPILER LANE (compiler): decide on this title**; x",
+                 "**EXCLUDE** — devito compiles finite-difference stencils for CPU/GPU with no "
+                 "search over schedules and no agent arm; its own README reports no optimization "
+                 "experiment, so it bears on no row of §5.3."),
+                (10, "another compiler thing", "**COMPILER LANE (compiler): decide on this title**; y",
+                 "**EXCLUDE** — a Rust binding for an indexed runtime; no optimization method of "
+                 "its own, and the runtime is already covered.")]
+        self.assertEqual(self._errs(rows), [])
+
+    def test_naming_the_indexed_owner_passes_even_when_carried_forward(self):
+        rows = [(9, "sol-execbench mirror", "**ORG LANE (nvidia): organization already in the index**; x",
+                 "**EXCLUDE** — as in the 2026-12-06 ledger triage (same URL): already indexed: "
+                 "`sol-execbench.md`.")]
+        self.assertEqual(self._errs(rows), [])
+
+    def test_unmarked_rows_are_untouched(self):
+        reason = "**EXCLUDE** — off topic."
+        rows = [(9, "a robotics paper", "arXiv cs.AI", reason),
+                (10, "another robotics paper", "arXiv cs.AI", reason)]
+        self.assertEqual(self._errs(rows), [])
+
+    def test_the_guard_only_applies_from_its_rule_date(self):
+        line = ledger_row("devitocodes/devito: DSL and compiler framework",
+                          "**COMPILER LANE (compiler): decide on this title**; GitHub search",
+                          "**EXCLUDE** — as in the 2026-11-15 ledger triage (same URL): vendor stack component.")
+        self.assertEqual(v.ledger_row_errors([line], "2026-12-13", [], "old"), [])
+        self.assertTrue(v.ledger_row_errors([line], v.COMPILER_RULE_DATE, [], "new"))
+
+
+class Ranking(unittest.TestCase):
+    """The source was kept and then buried among thousands of template rows."""
+
+    def test_a_cited_compiler_lead_outranks_a_bare_one(self):
+        strong = {"channel": "venue", "title": "KernelFoundry: evolutionary GPU kernel optimization",
+                  "date": "2026-09-29", "why": "cited by 6 digests", "n": 6}
+        weak = {"channel": "arxiv", "title": "A statistical study of kernel launch counts",
+                "date": "2026-12-01", "why": "arXiv cs.PF"}
+        self.assertGreater(d.lead_score(strong)[0], d.lead_score(weak)[0])
+
+    def test_every_point_is_explained(self):
+        score, reasons = d.lead_score({"channel": "venue", "title": "An MLIR superoptimizer benchmark",
+                                       "date": "2026-12-01", "why": "venue", "n": 3})
+        self.assertGreater(score, 0)
+        self.assertTrue(reasons)
+        self.assertTrue(all("(+" in r for r in reasons), reasons)
+
+    def test_band_is_bounded_and_ordered(self):
+        rows = [{"channel": "arxiv", "title": f"A compiler paper number {i}", "date": "2026-12-01",
+                 "why": "arXiv", "n": i % 7} for i in range(300)]
+        band = d.reading_band(rows)
+        self.assertEqual(len(band), d.READING_BAND_SIZE)
+        self.assertEqual([b[1] for b in band], sorted((b[1] for b in band), reverse=True))
+
+    def test_repository_events_never_enter_the_band(self):
+        rows = [{"channel": "repoevent", "title": "add the megakernel blog workloads", "date": "2026-12-01",
+                 "why": "commit"}]
+        self.assertEqual(d.reading_band(rows), [])
+
+    def test_a_big_ledger_without_a_band_fails_validation(self):
+        lines = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
+        text = "# Discovery ledger — 2026-12-20\n\n" + "\n".join(lines) + "\n\n## Channel diagnostics\n"
+        self.assertTrue(v.reading_band_errors(text, text.splitlines(), "ledger"))
+
+    def test_a_big_ledger_with_a_named_band_passes(self):
+        lines = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
+        text = ("# Discovery ledger — 2026-12-20\n\n"
+                "## Top reading band (2 of 250 source leads)\n\n"
+                "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n"
+                "| 1 | 9 | 2026-12-01 | [A compiler paper 1](https://example.org/1) | compiler term (+4) |\n"
+                "| 2 | 4 | 2026-12-01 | [A compiler paper 2](https://example.org/2) | compiler term (+4) |\n\n"
+                + "\n".join(lines) + "\n\n## Channel diagnostics\n")
+        self.assertEqual(v.reading_band_errors(text, text.splitlines(), "ledger"), [])
+
+    def test_a_small_ledger_needs_no_band(self):
+        text = "# Discovery ledger — 2026-12-20\n\n" + ledger_row("A compiler paper", "arXiv", "") + "\n"
+        self.assertEqual(v.reading_band_errors(text, text.splitlines(), "ledger"), [])
+
+
+class KnownPositives(unittest.TestCase):
+    def test_the_sakana_misses_are_registered(self):
+        titles = [t for t, _ in d.KNOWN_POSITIVES]
+        self.assertIn("Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents", titles)
+        self.assertIn("Sakana Fugu Technical Report", titles)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
