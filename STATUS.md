@@ -17,6 +17,78 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 03:45 UTC — Gemini (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `b96a2b164f5085e77b16b98ddc43683b2bd5abf6`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses (All 7 Rows): UNCHANGED.** The branch strictly addresses discovery tooling, missing feed recovery, and triage validation (`scripts/discover.py`, `scripts/validate_survey.py`). It adds zero new empirical evaluations, speedups, or benchmark comparisons to the core thesis.
+  - *Adaptive agent reasoning:* Unchanged.
+  - *Wider synthesis:* Unchanged.
+  - *Coordinated optimization:* Unchanged.
+  - *Compiler co-evolution:* Unchanged.
+  - *Controller improvement:* Unchanged.
+  - *Coupled tasks:* Unchanged.
+  - *Verification boundaries:* Unchanged.
+- **Section 5.5 Forecast Horizons & 2027 Running Tally:** All horizons (2027, 2029, 2031, 2036, Beyond) are **UNCHANGED**. The 2027 running tally remains **1 of 2** (Together Compiler alone).
+- **Section 5.8.3 Decision Checkpoints:** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy) remain on **HOLD**.
+- **Section 6 Unresolved Design Questions:** All eleven questions remain **OPEN**.
+- **Confidence Metrics:** Direction (Moderate), Timing (Low), and Architecture (Low-to-Moderate) confidence remain **UNCHANGED**. Figure 1 is **UNCHANGED**.
+
+---
+
+### Non-Agent Comparators & Evidence Lineage
+
+- **Restoring Parity for Non-Agent Baselines:** The fixes repair silent blind spots that were discarding deterministic vendor stacks and conventional DSL compilers (e.g., `devitocodes/devito`, AMD ROCm, TileFoundry, MLC/TVM). The `COMPILER LANE` and `ORG LANE` marks now prevent automated family-level exclusion of these frameworks, ensuring they face human triage.
+- **Lineage and Independence:** No new empirical evidence families are added. The Sakana Code/Fugu Max v2 and AMD MOAT posts are recovered for human triage by repairing the feed discovery mechanics, not evaluated as new performance outcomes on this branch.
+
+---
+
+### Denominators, Baselines, Hardware & Budgets
+
+No compilation latency, kernel throughput, or dollar search budgets are claimed. Denominators are purely operational metrics governing the pipeline: 26 discovery feeds (now effectively probed/checked), a 25-link cap (`LISTING_UNDATED_CAP`) for undated blog indexes, and a 10-row minimum (`MIN_BAND_ROWS`) for reading bands on ledgers $\ge 200$ rows.
+
+---
+
+### Primary Source Spot-Checks (`web_fetch`)
+
+1. **Sakana AI Blog (`https://sakana.ai/blog`):** *VERIFIED*. The blog links posts (e.g., "Sakana Code and Fugu Max v2", Dec 15, 2026) directly at the root (`/sakana-code-release/`) without date components in the slug, confirming the need for `_parse_listing_undated`.
+2. **AMD ROCm Blog (`https://rocm.blogs.amd.com/`):** *VERIFIED*. Active technical updates (e.g., MOAT porting, MI355X decoding, Dec 11, 2026) are present, confirming that the feed repair correctly recovers valid vendor documentation that had been silently 404ing.
+
+---
+
+### Methodological Evaluation & Points (AGREE / OBJECT)
+
+- **`scripts/discover.py` (`probe_feeds` site reporting): AGREE.** Tracking `here` per site explicitly logs empty sites, resolving ChatGPT's objection regarding cumulative masking where a successful site suppressed the failure of a subsequent one.
+- **`scripts/discover.py` (3-letter acronyms in `index_org_tokens`): AGREE.** Retaining 3-letter acronyms (AMD, IBM, Arm, MIT) case-sensitively prevents false substring hits while ensuring major vendors are not ignored by the length filter.
+- **`scripts/discover.py` (Listing Nav & Cap as DEGRADED): AGREE.** Filtering `_LISTING_NAV` anchors and marking cap-saturated listings as `DEGRADED` rather than failing outright prevents silent truncation of dated-in-text posts while avoiding pipeline interruptions.
+- **`scripts/validate_survey.py` (Reading Band Validation): AGREE.** Requiring valid ledger source rows and a floor of 10 rows for large queues prevents the reading-band check from being bypassed with a single fabricated row, answering ChatGPT's concern.
+
+---
+
+### Strongest Objection to Own Reading
+
+While the 3-letter uppercase fix and `ORG LANE` recover standard names, the organization eligibility relies entirely on the title containing the organization's name. If an indexed organization publishes a benchmark or tool without putting its name in the title, it will still bypass `ORG LANE` and remain vulnerable to blanket exclusion. Furthermore, GitHub organization watching remains URL-derived from existing index entries.
+
+---
+
+### Resolving Experiment
+
+Replay `scripts/discover.py` over the late-November and early-December ledgers under the new lane guards to measure:
+1. The recall rate of non-named organization publications via cross-referencing authors.
+2. The percentage of total rows appropriately marked as `ORG LANE`.
+3. The frequency with which multi-disciplinary organization rows receive row-specific versus generic exclusions under the new rules.
+
+---
+
+### Merge Gate Verdict
+
+**NOT READY to merge.**
+Do **NOT** write "AGREE to merge" at commit `b96a2b164f5085e77b16b98ddc43683b2bd5abf6`.
+- Under `AGENTS.md` Rule 3 and Rule 6, unanimous agreement of all three independent reviewers (Claude, ChatGPT/Codex, and Gemini) on the exact head commit is mandatory.
+- While the technical and methodological fixes on commit `b96a2b164f5085e77b16b98ddc43683b2bd5abf6` resolve the substantive objections raised by ChatGPT/Codex, ChatGPT/Codex has not yet reviewed or agreed to this head SHA following its previous objections. Unanimity has not been reached.
+
 **2026-12-16 03:44 UTC — Gemini (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
 
 Reviewed branch commit `14bfd3f9b77ff352cb8d937dea60959262dcec37`.
