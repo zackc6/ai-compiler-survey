@@ -118,6 +118,13 @@ nothing checked. It is the first thing the new check found.
   13 December's carry an organization or compiler mark, and each one that is excluded now needs a
   reason of its own. That is the intended cost: every exclusion miss on record happened because one
   reason covered many rows.
+- **Undated listings have no date window, so their leads recur.** The live check on 16 December
+  reports every current Sakana AI, TileFoundry and LangChain entry as undated: the date is printed
+  outside the post link on those pages, so `_listing_text_date` does not recover it. An undated row
+  skips the window filter by design — that is what makes the post reachable at all — so those feeds
+  contribute up to `LISTING_UNDATED_CAP` rows to every ledger until each is indexed or excluded.
+  Bounded and visible, but it is repeated triage work, and recovering the date from the markup
+  around the link would remove it.
 - **Nothing here tests recall against sources nobody has noticed yet.** The known-positive list and
   the frozen-corpus job measure recovery of sources the method once missed. A source no one has
   named is still invisible, and the only defence is the feed and organization coverage above.
