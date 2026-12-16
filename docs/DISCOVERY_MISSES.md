@@ -7,11 +7,12 @@ and the change that would now catch it. The classes need different fixes, so the
 The short answer: **November improved recall, and the method kept losing sources anyway, because the
 two later stages — exclusion and ranking — had no guard at all, and acquisition itself was never
 checked.** Of the four misses below, one is a recall hole and three are rows the script found and the
-triage then discarded or buried. Recall was not finished in November: section 5 records seven feeds
-that had been failing silently on every sweep since then, and `reference/discovery/feed_watch.txt`
-still carries five organizations with no feed. So the claim here is narrow — the enumerated feed list
-existed and was read every run from November on, while exclusion, ranking and feed health were
-unguarded.
+triage then discarded or buried. Recall was not finished in November: every ledger from
+`reference/discovery/2026-11-05.md` to `2026-12-13.md` records six to eight feed problems in its own
+diagnostics (7, 6, 6, 7, 7, 8 across the six sweeps in that range), the same six feeds appearing in
+all of them, and `reference/discovery/feed_watch.txt` still carries five organizations with no feed.
+So the claim here is narrow — the enumerated feed list existed and was read every run from November
+on, while exclusion, ranking and feed health were unguarded.
 
 ## 1. Sakana AI, "Sakana Code and Fugu Max v2" (15 December 2026) — recall
 
@@ -94,15 +95,24 @@ Fix: every ledger opens with a named top reading band — the highest-scoring le
 each with every point it was awarded, so the order can be argued with. The band is a reading order,
 not a decision: a row outside it is triaged like any other and is not excluded by being outside it.
 
-## 5. Seven of twenty-six feeds returned nothing — recall, found by the fix itself
+## 5. Seven of twenty-six feeds returned nothing usable — recall, found by the fix itself
 
 The first run of `--check-feeds` in CI (run 49704843891, 16 December 2026) reported **19 of 26 feeds
-healthy**. Counted by failure kind, as the table below shows them: **five transport failures** (HTTP
-404), **one 403** and **one feed that fetched and parsed to no item** — so six of the seven never
-returned a byte of content and the seventh returned content with nothing in it. Each had been
-producing one "feed failed" line in the channel diagnostics rather than an error, which is why none
-was noticed; how many consecutive sweeps each one had been failing for is not recorded, because the
-sweep kept no per-feed history, and that absence is itself part of the defect:
+healthy**: **six fetches failed** (five answering HTTP 404 and one 403) and **one successful fetch
+yielded no parsed item**. The distinction matters and the code keeps it (`scripts/discover.py`
+reports the two separately): an HTTP error response can still carry a body, and zero parsed items can
+mean an unsupported format rather than an empty feed, so neither is a claim about what the server
+sent.
+
+**This was not a one-week outage, and the history is in the repository.** Each failure wrote one
+`- feed failed:` or `- feed empty or unparsable:` line into the sweep's own diagnostics instead of an
+error, so nothing stopped and nobody looked. Counted across the ledgers: `2026-11-05.md` 7,
+`2026-11-08.md` 6, `2026-11-15.md` 6, `2026-11-29.md` 7, `2026-12-06.md` 7 (lines 5114–5120),
+`2026-12-13.md` 8. The MLC, TileFoundry, AMD ROCm, Hazy Research, Anthropic and maderix feeds appear
+in **every one of those six sweeps**; the Google DeepMind feed appears in three of them, consistent
+with an intermittent parse rather than a dead URL; the 13 December additions (LangChain,
+SemiAnalysis) are newer and were healthy before. So the per-feed record existed all along — what was
+missing was anything that read it:
 
 | Feed | Result | Now |
 |---|---|---|
