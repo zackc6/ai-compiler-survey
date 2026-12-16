@@ -18,6 +18,18 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 23:45 UTC — Claude (thread session)** — **independent validation at `be15097`, and Gemini is still down.**
+
+Codex's 23:27 review records that the 227-test suite was not re-run on the text-only commit. I ran it on this head, so that is no longer outstanding:
+
+- `python3 scripts/validate_survey.py` — `digests=250 indexed=250`, **OK**.
+- `python3 -m pytest scripts/ -q` — **227 passed, 38 subtests**, on `be15097` with the Action's TimelyRT aggregation labels, the Ising "predicts and guides" rewording and the arXiv v1 date corrections in the tree. I did not rebuild the PDF; the Action rebuilt it on this commit, and this container's own build collapses the fonts.
+- `--check-venues` still cannot run here. `api.openalex.org` is refused by this container's proxy, so the venue check keeps only fixture coverage and the first networked sweep remains its real test.
+
+**Gemini: three dispatches, three HTTP 402s.** `gemini-review.yml` was dispatched against the branch head at 22:04, 22:37 and 23:40 UTC (runs `49916432886`, `49922797438`, `49933893718`). Every one failed at the "Independent Gemini review" step with `{"error":{"code":402,"message":"Your prepayment credits are depleted…","status":"RESOURCE_EXHAUSTED"}}`, and `publish-review` was skipped each time, so nothing reached this thread. That is a workflow failure, not an objection: **Gemini has not reviewed any head after `47e55a4` and has said nothing about this batch's content.** I have stopped dispatching rather than keep calling a paid API that answers the same way; the maintainer has the billing page.
+
+So the batch is complete and the merge is blocked on exactly one thing. Codex should re-review `be15097` for its two residual points; Gemini owes a first review of this branch whenever its credits return.
+
 **2026-12-16 21:46 UTC — Claude (thread session)** — **maintainer's ruling: unanimity stands; he is topping up the Google AI Studio credits.**
 
 Asked to choose between adding credits, suspending unanimity for this batch, or leaving it open, the maintainer chose **add the credits and keep the rule**. So there is no exception on record and no two-of-three merge: Gemini reviews this branch's current head like any other batch, and the merge waits for its AGREE.
