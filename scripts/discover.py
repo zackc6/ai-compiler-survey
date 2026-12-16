@@ -1874,6 +1874,7 @@ _SLUG_DATE = re.compile(r"(\d{4})[-/](\d{2})[-/](\d{2})")
 
 
 LISTING_UNDATED_CAP = 25  # undated listing links kept per feed, in document order (newest first)
+LISTING_CAPPED: set[str] = set()  # canonical keys of listings whose undated pass hit the cap
 # Link paths a blog index carries that are never posts. Checked as whole path segments.
 _LISTING_NAV = {"about", "careers", "jobs", "contact", "team", "privacy", "terms", "press", "legal",
                 "products", "pricing", "login", "signup", "search", "tags", "tag", "category",
@@ -1991,7 +1992,12 @@ def _parse_listing_undated(text: str, base: str, parsed_base, skip: set[str] = f
         seen.add(key)
         out.append({"title": title, "url": url, "date": date, "summary": ""})
         if len(out) >= LISTING_UNDATED_CAP:
-            DIAG.append(f"listing undated: {base} capped at {LISTING_UNDATED_CAP} links in document order")
+            # ChatGPT/Codex 04:27, 16 December 2026: the cap is recorded per listing, independently
+            # of whether any item carries a date, and the diagnostics line says "truncated" so it
+            # lands in the ledger's top diagnostics block, not only in the parse-local tail.
+            LISTING_CAPPED.add(_listing_key(base))
+            DIAG.append(f"listing truncated: {base} undated pass capped at {LISTING_UNDATED_CAP} "
+                        "links in document order; later posts on this page were not read")
             break
     return out
 
@@ -2510,6 +2516,7 @@ def check_feeds() -> int:
             print(f"FAIL  fetch   {label} <{target}>", file=sys.stderr)
             bad += 1
             continue
+        LISTING_CAPPED.discard(_listing_key(target))
         try:
             items = parse_listing(data, base=target) if listing else parse_feed(data, base=target)
         except Exception as exc:  # noqa: BLE001
@@ -2529,7 +2536,9 @@ def check_feeds() -> int:
         notes = []
         if listing and newest == "undated":
             notes.append("every item undated: confirm these are posts, not navigation")
-        if listing and len(items) >= LISTING_UNDATED_CAP and not any(i["date"] for i in items):
+        # ChatGPT/Codex 04:27: the cap signal comes from the undated pass itself, so a mixed listing
+        # (one dated post plus a capped undated run) or anchor-text dates cannot hide it.
+        if listing and _listing_key(target) in LISTING_CAPPED:
             notes.append(f"at the {LISTING_UNDATED_CAP}-link cap: coverage may be truncated")
         if notes:
             degraded += 1
