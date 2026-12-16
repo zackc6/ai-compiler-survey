@@ -24,7 +24,7 @@ below) — a different source. The December release announcement itself appears 
 adds four further occurrences of the word, in `reference/discovery/feeds.txt` and
 `reference/discovery/feed_watch.txt`, so the count above is reproducible only at that revision.
 
-Two independent causes, both now fixed:
+One acquisition failure and one latent parser defect were identified and repaired:
 
 1. **The organization had no feed line.** `reference/discovery/feeds.txt` carried 24 active feed and
    listing entries on `main` (27 on this branch, counted as non-comment lines), and none
