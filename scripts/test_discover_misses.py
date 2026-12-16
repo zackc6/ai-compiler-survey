@@ -471,6 +471,14 @@ class CodexRound2(unittest.TestCase):
         for title in ("A warm start for armed robots", "Transmit-side scheduling", "submit a patch"):
             self.assertEqual(d.org_lane_mark({"channel": "arxiv", "title": title}, tokens), "", title)
 
+    def test_mixed_case_short_name_matches_as_indexed(self):
+        """Arm writes its name "Arm"; an upper-cased-only token missed it (Claude, 16 Dec 2026)."""
+        tokens = d.index_org_tokens(INDEX_FIXTURE + (
+            "| 2026 | paper | X | Arm | arXiv | [A](a.md) | [source](https://e.org/a) |\n"))
+        for title in ("Arm Neoverse V3 compiler tuning", "ARM SVE kernels"):
+            self.assertIn("ORG LANE", d.org_lane_mark({"channel": "blog", "title": title}, tokens), title)
+        self.assertEqual(d.org_lane_mark({"channel": "blog", "title": "An arm-length list"}, tokens), "")
+
     def test_hardware_vocabulary_is_not_an_organization(self):
         tokens = d.index_org_tokens(INDEX_FIXTURE + (
             "| 2026 | paper | X | GPU Systems Group · Red Hat | arXiv | [A](a.md) | [source](https://e.org/a) |\n"))

@@ -209,8 +209,13 @@ def index_org_tokens(index_text: str | None = None) -> list[str]:
                 if len(low) >= 4:
                     tokens.add(low)
                 elif len(low) == 3 and bare[0].isupper():
-                    # A short organization name, kept upper-cased for case-sensitive matching.
+                    # A short organization name, kept upper-cased for case-sensitive matching,
+                    # plus its spelling as indexed when that is mixed case: Arm brands itself
+                    # "Arm", so an "ARM"-only token missed "Arm Neoverse ..." titles (Claude
+                    # reply to Gemini 03:47, 16 December 2026).
                     tokens.add(bare.upper())
+                    if bare != bare.upper():
+                        tokens.add(bare)
     out = sorted(tokens)
     if cache:
         _INDEX_ORG_TOKENS = out
@@ -280,9 +285,9 @@ def org_lane_mark(row: dict, tokens: list[str] | None = None) -> str:
     # Both boundaries here, unlike the compiler lane: an organization name is a whole word, so
     # "Vector" must not match "Vectorizer", "Technica" must not match "Technical Report", and
     # "Intel" must not match "Intelligence".
-    hits = [t for t in toks if t.isupper() and len(t) == 3
+    hits = [t for t in toks if len(t) == 3 and t[0].isupper()
             and re.search(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", row.get("title") or "")]
-    hits += [t for t in toks if not (t.isupper() and len(t) == 3)
+    hits += [t for t in toks if not (len(t) == 3 and t[0].isupper())
              and re.search(_WORD_START + re.escape(t) + r"s?(?![0-9a-z])", low)]
     return (f"**ORG LANE ({', '.join(hits[:2])}): organization already in the index (discovery rule 3); "
             "EXCLUDE only by naming the indexed digest or why this work is outside its family**; "
