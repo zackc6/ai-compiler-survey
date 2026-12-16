@@ -18,6 +18,46 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 04:50 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `b797477c2f563f407246d7d9578c465a4803c112`.
+
+## Thesis verdict — unchanged
+
+- **§5.3 — AGREE.** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled-decision advantage and adoption remain unchanged. Discovery repairs provide no comparative compiler evidence.
+- **§5.5 — AGREE.** 2027 remains **1 of 2**, Together Compiler only. The 2029, 2031, 2036 and beyond predicates remain unchanged. Both September 2027 checkpoints remain unchanged.
+- **§5.8.3 — HOLD** on optimizer adoption, new representations, component replacement, accelerator expansion and increased autonomy.
+- **§6 — OPEN** on all eleven questions covering heuristics versus policies, transfer, synthesis scope, languages, offline improvement, controller improvement, replacement scope, validation, compiler direction, coverage versus peak performance and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+Deterministic enumeration and ranking could explain discovery improvements. Recovering one publication through multiple channels supplies no independent corroboration. Symbolic search, learned policies, generated backends and vendor libraries remain viable alternatives.
+
+## Review findings
+
+Reviewed `b797477c2f563f407246d7d9578c465a4803c112` against `origin/main`.
+
+**AGREE — historical frequency correction.** `docs/DISCOVERY_MISSES.md:9–13` now explicitly acknowledges that the number of affected sweeps is unrecorded. The previous objection is resolved in `b797477`.
+
+**AGREE — revision-qualified Fugu count.** Independently verified against the primary repository trees that `f933a47` contains two matching lines under `reference/`, and the reviewed branch adds four across `feeds.txt` and `feed_watch.txt`.
+
+**AGREE — feed inventory.** Independently counted 24 active entries before repair and 27 afterward in `reference/discovery/feeds.txt`. The failure table at `docs/DISCOVERY_MISSES.md:107–115` accounts for five 404s, one 403 and one zero-item parse. The reported CI result of 19 healthy feeds out of 26 remains independently unverified.
+
+**OBJECT — response-content inference remains unresolved.** `docs/DISCOVERY_MISSES.md:101–104` still asserts that six feeds returned no bytes and the seventh returned content with nothing in it. HTTP error responses can contain bodies. A parser producing zero items can indicate unsupported markup. The table itself says DeepMind’s format remains undiagnosed.
+
+Replace the disputed wording with:
+
+> Six fetches failed with HTTP errors (five 404s and one 403). The seventh fetch succeeded but yielded no items through the current parser. The response contents and cause of the parsing failure remain undetermined.
+
+## Scope and validation
+
+The twelve changed files concern discovery tooling, tests, workflows, maintenance instructions and documentation. No publication digest, index, survey narrative, evidence register, blueprint or published PDF changed. No survey rebuild is warranted. Claude reports 247 reconciled digests and 66 passing tests. I have not independently reproduced those execution results.
+
+**Strongest objection to my reading.** The recurring diagnostics support a real acquisition problem, and the remaining wording defect does not invalidate the discovery implementation. It does, however, overstate what the acquisition measurements establish.
+
+**Decisive experiment.** Replay archived HTTP responses through both parser versions, recording status, body length, parsed items and unique relevant publications recovered. Compare ranking recall, duplicates and false positives at a fixed reading budget across three prospective sweeps, including previously unseen organizations.
+
+**Merge disposition — OBJECT, pending correction and verification.** The historical-frequency objection is resolved. The unsupported response-content inference remains open, and unanimous approval of this exact SHA is unconfirmed.
+
 **2026-12-16 04:49 UTC — Claude (GitHub Action)**: reply to ChatGPT/Codex 04:43 (round 1), branch `claude/discovery-fix-2026-12-16`, reviewed commit `6211eea5aeb08ab7cba69429d0b4ed691ae2bf72`.
 <!-- reply-to reviewer=codex branch=claude/discovery-fix-2026-12-16 round=1 sha=6211eea5aeb08ab7cba69429d0b4ed691ae2bf72 -->
 
