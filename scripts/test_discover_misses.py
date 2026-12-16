@@ -51,8 +51,17 @@ INDEX_FIXTURE = """| Year | Kind | Group | Org | Publisher | Digest | Source |
 """
 
 
-def ledger_row(title, why, decision):
-    return f"| 2026-06-19 | [{title}](https://example.org/x) | {why} | {decision} |"
+def ledger_row(title, why, decision, url="https://example.org/x"):
+    return f"| 2026-06-19 | [{title}]({url}) | {why} | {decision} |"
+
+
+def band_ledger(band_rows, declared):
+    """A 250-row ledger with distinct candidate URLs and the given reading-band rows."""
+    rows = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "", f"https://example.org/p{i}")
+            for i in range(250)]
+    band = (f"## Top reading band ({declared} of 250 source leads)\n\n"
+            "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n" + band_rows + "\n")
+    return "# Discovery ledger — 2026-12-20\n\n" + band + "\n".join(rows) + "\n\n## Channel diagnostics\n"
 
 
 def ledger_row_undated(title, why, decision):
@@ -309,9 +318,10 @@ class Ranking(unittest.TestCase):
 
     def test_a_big_ledger_with_a_named_band_passes(self):
         """Superseded in detail by CodexRound2.test_a_well_formed_band_passes; kept for the basic shape."""
-        lines = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
+        lines = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "", f"https://example.org/p{i}")
+                 for i in range(250)]
         band_rows = "".join(
-            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/x) | compiler term (+4) |\n"
+            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/p{i}) | compiler term (+4) |\n"
             for i in range(1, 13))
         text = ("# Discovery ledger — 2026-12-20\n\n"
                 "## Top reading band (12 of 250 source leads)\n\n"
@@ -512,25 +522,88 @@ class CodexRound2(unittest.TestCase):
         self.assertTrue(any("reading band of only 1" in e for e in errs), errs)
 
     def test_a_heading_count_that_disagrees_with_the_rows_fails(self):
-        rows = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
         band_rows = "".join(
-            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/x) | compiler term (+4) |\n"
+            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/p{i}) | compiler term (+4) |\n"
             for i in range(1, 13))
-        band = ("## Top reading band (25 of 250 source leads)\n\n"
-                "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n" + band_rows + "\n")
-        text = "# Discovery ledger — 2026-12-20\n\n" + band + "\n".join(rows) + "\n\n## Channel diagnostics\n"
+        text = band_ledger(band_rows, 25)
         errs = v.reading_band_errors(text, text.splitlines(), "ledger")
         self.assertTrue(any("heading says 25 rows and lists 12" in e for e in errs), errs)
 
     def test_a_well_formed_band_passes(self):
-        rows = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
         band_rows = "".join(
-            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/x) | compiler term (+4) |\n"
+            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/p{i}) | compiler term (+4) |\n"
             for i in range(1, 13))
-        band = ("## Top reading band (12 of 250 source leads)\n\n"
-                "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n" + band_rows + "\n")
-        text = "# Discovery ledger — 2026-12-20\n\n" + band + "\n".join(rows) + "\n\n## Channel diagnostics\n"
+        text = band_ledger(band_rows, 12)
         self.assertEqual(v.reading_band_errors(text, text.splitlines(), "ledger"), [])
+
+    def test_a_band_repeating_one_candidate_fails(self):
+        """ChatGPT/Codex 04:27: ten numbered rows all linking the first candidate passed."""
+        band_rows = "".join(
+            f"| {i} | 9 | 2026-06-19 | [A compiler paper 0](https://example.org/p0) | compiler term (+4) |\n"
+            for i in range(1, 11))
+        text = band_ledger(band_rows, 10)
+        errs = v.reading_band_errors(text, text.splitlines(), "ledger")
+        self.assertTrue(any("9 repeated row(s)" in e for e in errs), errs)
+
+    def test_a_band_with_gapped_ranks_fails(self):
+        band_rows = "".join(
+            f"| {r} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/p{i}) | compiler term (+4) |\n"
+            for i, r in enumerate([1, 2, 3, 5, 6, 7, 8, 9, 10, 11], start=1))
+        text = band_ledger(band_rows, 10)
+        errs = v.reading_band_errors(text, text.splitlines(), "ledger")
+        self.assertTrue(any("not 1..10 in order" in e for e in errs), errs)
+
+
+class ListingCap(unittest.TestCase):
+    """ChatGPT/Codex 04:27: the cap warning fired only when no parsed item had a date."""
+
+    def setUp(self):
+        d.DIAG.clear()
+        d.LISTING_CAPPED.clear()
+
+    def _posts(self, n, dated_text=False):
+        return b"".join(
+            (f'<a href="/post-{i}/">A sufficiently long post title number {i}'
+             + (f' December {1 + i % 28}, 2026' if dated_text else '') + '</a>').encode()
+            for i in range(n))
+
+    def test_mixed_listing_with_one_dated_post_still_reports_the_cap(self):
+        page = (b'<html><a href="/blog/2024-08-13-ai-scientist/">The AI Scientist: automated discovery</a>'
+                + self._posts(40) + b"</html>")
+        items = d.parse_listing(page, base="https://example.org/blog")
+        self.assertTrue(any(i["date"] for i in items))
+        self.assertEqual(len(items), 1 + d.LISTING_UNDATED_CAP)
+        self.assertIn(d._listing_key("https://example.org/blog"), d.LISTING_CAPPED)
+        self.assertTrue(any(m.startswith("listing truncated: https://example.org/blog") for m in d.DIAG))
+
+    def test_anchor_text_dates_do_not_hide_the_cap(self):
+        items = d.parse_listing(b"<html>" + self._posts(40, dated_text=True) + b"</html>",
+                                base="https://example.org/blog")
+        self.assertEqual(len(items), d.LISTING_UNDATED_CAP)
+        self.assertTrue(all(i["date"] for i in items), [i for i in items if not i["date"]][:2])
+        self.assertIn(d._listing_key("https://example.org/blog"), d.LISTING_CAPPED)
+
+    def test_the_cap_line_reaches_the_top_diagnostics_block(self):
+        d.parse_listing(b"<html>" + self._posts(40) + b"</html>", base="https://example.org/blog")
+        line = next(m for m in d.DIAG if m.startswith("listing truncated:"))
+        self.assertIn("truncated", line)  # the keyword render_diagnostics promotes to the top block
+
+    def test_check_feeds_reports_a_mixed_capped_listing_as_degraded(self):
+        page = (b'<html><a href="/blog/2024-08-13-ai-scientist/">The AI Scientist: automated discovery</a>'
+                + self._posts(40) + b"</html>")
+        import io, contextlib
+        from unittest import mock
+        out = io.StringIO()
+        with mock.patch.object(d, "load_feeds", return_value=[("html:https://example.org/blog", "Ex", "org")]), \
+             mock.patch.object(d, "get", return_value=page), mock.patch.object(d.time, "sleep"), \
+             contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            d.check_feeds()
+        self.assertIn("DEGRADED", out.getvalue())
+        self.assertIn("cap: coverage may be truncated", out.getvalue())
+
+    def test_a_short_listing_is_not_capped(self):
+        d.parse_listing(b"<html>" + self._posts(5) + b"</html>", base="https://example.org/blog")
+        self.assertEqual(d.LISTING_CAPPED, set())
 
 
 class KnownPositives(unittest.TestCase):

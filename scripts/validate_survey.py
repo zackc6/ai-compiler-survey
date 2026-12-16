@@ -192,10 +192,20 @@ def reading_band_errors(text: str, lines: list[str], label: str) -> list[str]:
         return [f"{label}: {len(source_rows)} source rows and no \"## Top reading band\" section; "
                 "a queue this size with no named band is not a readable ledger"]
     heading, body = m.group(1), m.group(2)
-    band = re.findall(r"^\| \d+ \| \d+ \|[^|]*\|\s*\[[^\]]*\]\(([^)]+)\)", body, re.M)
+    ranked = re.findall(r"^\| (\d+) \| \d+ \|[^|]*\|\s*\[[^\]]*\]\(([^)]+)\)", body, re.M)
+    band = [u for _, u in ranked]
     errors: list[str] = []
     if not band:
         return [f"{label}: the \"## Top reading band\" section names no row"]
+    # ChatGPT/Codex 04:27, 16 December 2026: ten rows all linking one candidate passed membership
+    # and count. A band is an ordering over distinct candidates, ranked 1..n without gaps.
+    dupes = sorted({u for u in band if band.count(u) > 1})
+    if dupes:
+        errors.append(f"{label}: the reading band lists {len(band) - len(set(band))} repeated row(s), "
+                      f"starting with {dupes[0]}; each band row must be a distinct candidate")
+    ranks = [int(r) for r, _ in ranked]
+    if ranks != list(range(1, len(ranks) + 1)):
+        errors.append(f"{label}: the reading band's ranks are {ranks[:5]}…, not 1..{len(ranks)} in order")
     declared = re.search(r"\((\d+) of ", heading)
     if declared and int(declared.group(1)) != len(band):
         errors.append(f"{label}: the reading band's heading says {declared.group(1)} rows and lists {len(band)}")
