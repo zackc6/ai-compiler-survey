@@ -49,6 +49,19 @@ jobs:
           for t in scripts/test_discover_*.py; do python3 -m unittest -q "scripts.$(basename "${t%.py}")" || python3 "$t"; done
           python3 scripts/validate_survey.py
 
+  # Feed health as a job that can fail (16 December 2026). The unit job stays offline; this one is
+  # the network check the Sakana miss needed: a feed line that fetches nothing, or parses to no
+  # item, is a recall hole and must be visible as a red job, not as a diagnostics line.
+  feeds:
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/discover.py --check-feeds
+
   live:
     needs: unit
     runs-on: ubuntu-latest

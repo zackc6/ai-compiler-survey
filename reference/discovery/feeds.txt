@@ -13,25 +13,50 @@
 # Add a line when a new blog, forum or newsletter starts discussing agents and compilers.
 # A feed that fails is listed under "Channel diagnostics" in the ledger; fix or remove it there.
 
+# Checked 16 December 2026 by `python3 scripts/discover.py --check-feeds`: 7 of the 26 lines then
+# in this file were dead and had been failing silently, one diagnostics line per run. Four are
+# repaired below (MLC, TileFoundry, AMD ROCm and Hazy Research: their feed URLs 404, so three are
+# now read as HTML listings and AMD's real feed is /blog/atom.xml). Three are recorded as open rows
+# in feed_watch.txt with the status code seen: Anthropic news (404), Google DeepMind (feed parses to
+# no item) and maderix (403 to this user agent).
+
 # Compiler and kernel projects
 https://tvm.apache.org/feed.xml | Apache TVM blog | core
-https://blog.mlc.ai/feed.xml | MLC blog | core
+html:https://blog.mlc.ai/ | MLC blog | core
 https://blog.llvm.org/index.xml | LLVM blog | core
-https://tile-ai.github.io/TileFoundry.github.io/feed.xml | TileFoundry blog | core
+html:https://tile-ai.github.io/TileFoundry.github.io/ | TileFoundry blog | core
 https://pytorch.org/feed/ | PyTorch blog | theme
 https://www.modular.com/blog/rss.xml | Modular blog | theme
 https://developer.nvidia.com/blog/feed/ | NVIDIA technical blog | theme
-https://rocm.blogs.amd.com/feed.xml | AMD ROCm blogs | theme
-https://hazyresearch.stanford.edu/blog/feed.xml | Hazy Research blog | theme
+https://rocm.blogs.amd.com/blog/atom.xml | AMD ROCm blogs | theme
+html:https://hazyresearch.stanford.edu/blog | Hazy Research blog | theme
 https://research.google/blog/rss/ | Google Research blog | theme
-https://deepmind.google/blog/rss.xml | Google DeepMind blog | theme
-https://www.anthropic.com/news/rss.xml | Anthropic news | theme
 https://openai.com/news/rss.xml | OpenAI news | theme
 
 # Blogs of indexed organizations (scope org). Added 2 December 2026 after the UW SyFI VibeSys posts
 # (8 Oct, 4 Nov, 30 Nov) were missed: the lab's blog has no feed, so it is read as an HTML index.
 html:https://syfi.cs.washington.edu/blog | UW SyFI blog (VibeServe/VibeSys) | org
 html:https://www.langchain.com/blog | LangChain blog (Agent Lake, 26 Nov miss) | theme
+# Added 16 December 2026 after the Sakana AI miss: "Sakana Code and Fugu Max v2: Closing the Loop
+# for Evolving Agents" (15 Dec) never reached any channel, because the organization had no feed line
+# at all. Corrected 16 December 2026 (Claude reply to Gemini 05:34): sakana.ai does serve a dated
+# Jekyll Atom feed at /feed.xml, whose first entry is the 15 Dec post; the first version of this line
+# said it had none and read the undated /blog listing instead. The feed carries dates, so the window
+# filter applies; the undated listing pass stays for blogs that really have no feed.
+https://sakana.ai/feed.xml | Sakana AI blog (Sakana Code / Fugu, AI CUDA Engineer, DGM) | org
+https://docs.tenstorrent.com/tt-awesome/feeds/articles.xml | Tenstorrent articles and developer blog | org
+# Added 16 December 2026 on Gemini's round-1 point 3: Together Compiler is the only system in the
+# 2027 predicate's tally, and its blog had no line here. together.ai dates no post URL, so the blog
+# index is read as an undated listing; the research index links the same /blog/<slug> posts, so the
+# one listing line covers both. Correction (GitHub Action, 16 Dec): the page declares no feed, but
+# /blog/rss.xml exists and returns dated RSS 2.0 (94 items, newest 7 Dec 2026 under --check-feeds),
+# so it is read as well; it dates every post, which the undated listing pass cannot do.
+html:https://www.together.ai/blog | Together AI blog (Together Compiler, ThunderKittens) | org
+https://www.together.ai/blog/rss.xml | Together AI blog RSS (dated items) | org
+# SambaNova (SN40L) and d-Matrix (Corsair) have indexed digests; both RSS feeds verified 16 Dec 2026
+# under --check-feeds (10 items each, newest 15 Dec and 9 Dec). Groq and Cerebras stay open.
+https://sambanova.ai/blog/rss.xml | SambaNova blog (SN40L) | org
+https://www.d-matrix.ai/feed/ | d-Matrix blog (Corsair) | org
 
 # Forums
 https://discuss.tvm.apache.org/latest.rss | TVM Discuss | core
@@ -40,7 +65,6 @@ https://discourse.llvm.org/latest.rss | LLVM Discourse: all | theme
 https://dev-discuss.pytorch.org/latest.rss | PyTorch dev-discuss | theme
 
 # Independent writers and newsletters
-https://maderix.substack.com/feed | maderix (Substack) | theme
 https://www.semianalysis.com/feed | SemiAnalysis | theme
 https://chipsandcheese.com/feed/ | Chips and Cheese | theme
 https://simonwillison.net/atom/everything/ | Simon Willison | theme

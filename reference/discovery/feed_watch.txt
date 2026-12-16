@@ -1,0 +1,49 @@
+# Organization blog coverage for the blogs channel (AGENTS.md discovery rule 3, "follow the
+# organization, not the paper"). Created 16 December 2026 after the Sakana AI miss.
+#
+# Why this file exists. reference/discovery/feeds.txt is a flat list that grows only when somebody
+# notices a miss, and nothing ever checked it against the organizations the index already carries.
+# Sakana AI has been in the index since the Darwin Godel Machine digest; its blog was never in
+# feeds.txt, so "Sakana Code and Fugu Max v2" (15 December 2026) could not reach any channel. That
+# is a recall failure, and a list with no coverage check will keep producing them.
+#
+# Format: organization | feed URL exactly as it appears in feeds.txt, or "none" | note
+#   state is read from the note's first word:
+#     covered - the feed URL must appear in feeds.txt; scripts/test_discover_org_feeds.py fails if
+#               it does not. Every organization behind a recorded miss must be "covered".
+#     open    - no feed line yet, with the reason and the date. Allowed, counted, and printed by the
+#               test so a sweep can close it; never silent.
+#     nofeed  - the organization publishes nothing a feed could carry (no blog, papers only).
+# A "missed" tag in the note marks an organization whose blog produced a recorded miss. The test
+# fails if any of those is not "covered"; that is the regression guard.
+#
+# Before recording an organization as "open", probe for an undeclared feed:
+#     python3 scripts/discover.py --probe https://cerebras.ai https://groq.com
+# On 16 December 2026 Together AI, SambaNova and d-Matrix each served a live feed while their pages
+# declared none, so "the page declares no feed" is not evidence that no feed exists. The probe needs
+# network the thread container does not have for these hosts; run it on a GitHub runner
+# (workflow_dispatch on the discovery live test) or from a machine that can reach them.
+
+Sakana AI | https://sakana.ai/feed.xml | covered - missed 2026-12-15 (Sakana Code / Fugu Max v2); dated Atom feed at /feed.xml (first recorded here as "no RSS" and read as an undated listing; corrected 2026-12-16)
+UW SyFI | html:https://syfi.cs.washington.edu/blog | covered - missed 2026-11-30 (VibeServe/VibeSys megakernel posts); no RSS
+LangChain | html:https://www.langchain.com/blog | covered - missed 2026-11-26 (The Agent Lake)
+Apache TVM | https://tvm.apache.org/feed.xml | covered - maintainer named this blog on 2026-11-05
+MLC | html:https://blog.mlc.ai/ | covered - missed continuously: /feed.xml 404s, so TIRx Harness (29 Sep), KCoral (5 Oct) and the 14 Dec megakernel-checking post never reached the channel; read as a listing from 2026-12-16
+LLVM | https://blog.llvm.org/index.xml | covered
+TileFoundry | html:https://tile-ai.github.io/TileFoundry.github.io/ | covered - missed continuously: /feed.xml 404s although the maintainer named this project on 2026-11-05; read as a listing from 2026-12-16
+PyTorch | https://pytorch.org/feed/ | covered
+Modular | https://www.modular.com/blog/rss.xml | covered
+NVIDIA | https://developer.nvidia.com/blog/feed/ | covered
+AMD | https://rocm.blogs.amd.com/blog/atom.xml | covered - missed continuously: /feed.xml 404s; the real feed is /blog/atom.xml, corrected 2026-12-16
+Stanford Hazy Research | html:https://hazyresearch.stanford.edu/blog | covered - missed continuously: /blog/feed.xml 404s; read as a dated listing from 2026-12-16
+Google Research | https://research.google/blog/rss/ | covered
+Google DeepMind | none | open 2026-12-16 - /blog/rss.xml fetches but parses to no item; shape not yet diagnosed
+Anthropic | none | open 2026-12-16 - /news/rss.xml returns 404; no replacement feed found yet
+OpenAI | https://openai.com/news/rss.xml | covered
+Tenstorrent | https://docs.tenstorrent.com/tt-awesome/feeds/articles.xml | covered - added 2026-12-16 with the Sakana fix; tenstorrent.com/thinking has no feed
+Cerebras | none | open 2026-12-16 - no RSS feed declared, and the post links are not in the static markup this runner can read (only titles and dates render), so a listing line would parse to nothing; the blog does carry compiler posts ("High-level code, wafer-scale performance", 16 Nov 2026), so this hole is real
+Groq | none | open 2026-12-16 - LPX/TSP digests landed 2026-12-15; groq.com/feed/ returns 404, no replacement found yet
+SambaNova | https://sambanova.ai/blog/rss.xml | covered - added 2026-12-16 (GitHub Action, Gemini round 1 point 3); feed undeclared on the page but live, verified under --check-feeds
+d-Matrix | https://www.d-matrix.ai/feed/ | covered - added 2026-12-16 (GitHub Action, Gemini round 1 point 3); feed undeclared on the page but live, verified under --check-feeds
+Together AI | html:https://www.together.ai/blog | covered - added 2026-12-16 on Gemini round 1 point 3; no date in any post URL, read as an undated listing; /blog/rss.xml (undeclared on the page) is also read for dated items
+maderix | none | open 2026-12-16 - https://maderix.substack.com/feed returns 403 to the discovery user agent; an independent writer, not an indexed organization
