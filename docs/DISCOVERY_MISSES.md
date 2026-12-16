@@ -8,7 +8,8 @@ The short answer: **November improved recall, and the method kept losing sources
 two later stages — exclusion and ranking — had no guard at all, and acquisition itself was never
 checked.** Of the four misses below, one is a recall hole and three are rows the script found and the
 triage then discarded or buried. Recall was not finished in November: section 5 records seven feeds
-that had been failing silently on every sweep since then, and `reference/discovery/feed_watch.txt`
+that returned nothing on their first health check (16 December), each failing silently behind one
+diagnostics line for an unrecorded number of sweeps, and `reference/discovery/feed_watch.txt`
 still carries five organizations with no feed. So the claim here is narrow — the enumerated feed list
 existed and was read every run from November on, while exclusion, ranking and feed health were
 unguarded.
