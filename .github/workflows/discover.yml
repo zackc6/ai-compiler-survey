@@ -41,7 +41,11 @@ jobs:
       # the run and does not stop it: a dead feed must not cost the week's ledger.
       - name: Check discovery feeds
         continue-on-error: true
+        # Codex 02:55, 16 December: without pipefail, tee's success masks the checker's failure and
+        # the warning never fires, so the step would be as silent as the diagnostics line it replaces.
+        shell: bash
         run: |
+          set -o pipefail
           python3 scripts/discover.py --check-feeds 2>&1 | tee "$RUNNER_TEMP/feeds.txt" || \
             echo "::warning::a discovery feed failed or parsed to no item; see the feed check output"
           { echo "## Feed health"; echo; echo '```'; cat "$RUNNER_TEMP/feeds.txt"; echo '```'; } \

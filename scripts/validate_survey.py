@@ -94,6 +94,17 @@ VOCAB_EXCLUDE_RE = re.compile(r"no (?:compiler|in-scope|relevant)[^|]*?term[^|]*
 CARRIED_EXCLUDE_RE = re.compile(r"as in the \d{4}-\d{2}-\d{2} ledger triage", re.I)
 
 
+# A source row of a ledger table. The date cell is an ISO date or the literal "undated" (Codex
+# 02:55, 16 December 2026: an empty date cell used to make the row invisible to every guard below,
+# which is how an undated Sakana row could still take a vocabulary EXCLUDE). The reading band's own
+# rows start with "| <rank> |" and are not source rows.
+SOURCE_ROW_RE = re.compile(r"^\| (?:20\d\d-\d\d-\d\d|undated) \|")
+
+
+def is_source_row(line: str) -> bool:
+    return bool(SOURCE_ROW_RE.match(line))
+
+
 def _norm_reason(decision: str) -> str:
     """Decision text reduced to its reason, for detecting one reason reused across rows."""
     text = re.sub(r"^\*\*EXCLUDE\*\*\s*—?\s*", "", decision.strip())
@@ -138,7 +149,7 @@ def lane_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> li
 
 def reading_band_errors(text: str, lines: list[str], label: str) -> list[str]:
     """A ledger with a large queue must name a top reading band (maintainer, 15 December 2026)."""
-    source_rows = sum(1 for ln in lines if ln.startswith("| 20"))
+    source_rows = sum(1 for ln in lines if is_source_row(ln))
     if source_rows < 200:
         return []
     m = re.search(r"^## Top reading band[^\n]*\n(.*?)(?=^## )", text, re.M | re.S)
@@ -173,7 +184,7 @@ def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], l
     found: list[str] = []
     lane_rows: list[tuple[int, str, str, str]] = []
     for n, line in enumerate(lines, 1):
-        if not line.startswith("| 20"):
+        if not is_source_row(line):
             continue
         if ledger_date >= COMPILER_RULE_DATE:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]

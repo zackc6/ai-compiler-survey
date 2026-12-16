@@ -1918,9 +1918,14 @@ def parse_listing(data: bytes, base: str) -> list[dict]:
         url = url.rstrip("/") + "/"
         if url not in best or len(title) > len(best[url]["title"]):
             best[url] = {"title": title, "url": url, "date": date, "summary": ""}
-    if best:
-        return sorted(best.values(), key=lambda r: r["date"], reverse=True)
-    return _parse_listing_undated(text, base, parsed_base)
+    # Codex 02:55, 16 December: returning here as soon as one dated link exists loses the current
+    # posts of a listing that mixes formats (one archived `/blog/2026-01-01-x/` link beside several
+    # undated ones), and --check-feeds would still call that feed healthy. Both passes always run
+    # and are merged on the canonical URL, the dated entry winning because its date is certain.
+    undated = {r["url"]: r for r in _parse_listing_undated(text, base, parsed_base)}
+    for url, row in best.items():
+        undated[url] = row
+    return sorted(undated.values(), key=lambda r: r["date"], reverse=True)
 
 
 def _parse_listing_undated(text: str, base: str, parsed_base) -> list[dict]:
@@ -2712,7 +2717,10 @@ def main() -> int:
             lines += ["| Date | Candidate | Why it surfaced | Decision |", "|---|---|---|---|"]
             for c in sorted(grp, key=lambda r: (r["date"], r["title"], r["url"]), reverse=True):
                 t = c["title"].replace("|", "/")
-                lines.append(f"| {c['date']} | [{t}]({c['url']}) | {controller_lane_mark(c)}"
+                # Codex 02:55, 16 December: an empty date cell made the row invisible to every
+                # validator guard, which match a leading "| 20". Undated rows are labelled so they
+                # are parsed, counted and guarded like any other.
+                lines.append(f"| {c['date'] or 'undated'} | [{t}]({c['url']}) | {controller_lane_mark(c)}"
                              f"{compiler_lane_mark(c)}{org_lane_mark(c)}{c['why']} | |")
             lines.append("")
     per = {}

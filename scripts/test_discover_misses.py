@@ -55,6 +55,10 @@ def ledger_row(title, why, decision):
     return f"| 2026-06-19 | [{title}](https://example.org/x) | {why} | {decision} |"
 
 
+def ledger_row_undated(title, why, decision):
+    return f"| undated | [{title}](https://example.org/x) | {why} | {decision} |"
+
+
 class Recall(unittest.TestCase):
     """The source must reach the blogs channel at all."""
 
@@ -261,6 +265,89 @@ class Ranking(unittest.TestCase):
     def test_a_small_ledger_needs_no_band(self):
         text = "# Discovery ledger — 2026-12-20\n\n" + ledger_row("A compiler paper", "arXiv", "") + "\n"
         self.assertEqual(v.reading_band_errors(text, text.splitlines(), "ledger"), [])
+
+
+class UndatedRowsAreGuarded(unittest.TestCase):
+    """Codex 02:55, 16 December 2026: the fix must not leave the motivating row outside its guards.
+
+    An undated row rendered with an empty date cell matched none of the validator's row patterns, so
+    an undated Sakana entry could still take an ORG LANE vocabulary EXCLUDE and a queue of undated
+    rows could escape the reading-band rule."""
+
+    def test_an_undated_row_is_recognised_as_a_source_row(self):
+        self.assertTrue(v.is_source_row("| undated | [A post](https://sakana.ai/x/) | org feed | |"))
+        self.assertTrue(v.is_source_row("| 2026-12-15 | [A post](https://sakana.ai/x/) | org feed | |"))
+        # The reading band's rows are ranked, not dated, and are not source rows.
+        self.assertFalse(v.is_source_row("| 1 | 12 | 2026-12-02 | [X](https://e.org) | scored |"))
+
+    def test_an_undated_org_lane_exclude_fails(self):
+        line = ledger_row_undated(
+            "Sakana AI blog: Sakana Code and Fugu Max v2",
+            "**ORG LANE (sakana): organization already in the index**; org feed",
+            "**EXCLUDE** — no compiler, kernel or optimization-search term in the title.")
+        errs = v.ledger_row_errors([line], v.COMPILER_RULE_DATE, [], "ledger")
+        self.assertTrue(any("carrying no in-scope term" in e for e in errs), errs)
+
+    def test_repeated_reasons_on_undated_rows_fail(self):
+        reason = "**EXCLUDE** — vendor announcement with no optimization method."
+        lines = [ledger_row_undated(f"Sakana AI blog: post {i}",
+                                    "**ORG LANE (sakana): organization already in the index**; org feed",
+                                    reason) for i in range(2)]
+        errs = v.ledger_row_errors(lines, v.COMPILER_RULE_DATE, [], "ledger")
+        self.assertEqual(len(errs), 2, errs)
+        self.assertTrue(all("reuses a reason" in e for e in errs))
+
+    def test_a_queue_of_undated_rows_still_needs_a_band(self):
+        lines = [ledger_row_undated(f"A compiler post {i}", "org feed", "") for i in range(250)]
+        text = "# Discovery ledger — 2026-12-20\n\n" + "\n".join(lines) + "\n\n## Channel diagnostics\n"
+        self.assertTrue(v.reading_band_errors(text, text.splitlines(), "ledger"))
+
+    def test_the_ledger_renders_undated_rows_with_a_label(self):
+        """End to end: an undated blog lead must come out of the writer as a guarded row."""
+        import tempfile
+        from unittest import mock
+        rows = [{"channel": "blog", "id": "https://sakana.ai/sakana-code-release/",
+                 "title": "Sakana AI blog: Sakana Code and Fugu Max v2", "date": "",
+                 "url": "https://sakana.ai/sakana-code-release/", "why": "org feed; terms: indexed org"}]
+        out = Path(tempfile.mkdtemp()) / "l.md"
+        with mock.patch.object(sys, "argv", ["discover.py", "--channels", "blogs", "--since",
+                                             "2026-12-01", "--out", str(out)]), \
+                mock.patch.object(d, "blog_candidates", return_value=rows), \
+                mock.patch.object(d, "get", side_effect=AssertionError("no network in this test")):
+            d.main()
+        row = [ln for ln in out.read_text(encoding="utf-8").splitlines()
+               if "sakana-code-release" in ln and v.is_source_row(ln)]
+        self.assertTrue(row, "the undated row is not a guarded source row")
+        self.assertIn("ORG LANE", row[0])
+
+
+class MixedListings(unittest.TestCase):
+    """Codex 02:55: one archived dated link must not suppress the current undated posts."""
+
+    MIXED = b"""<html><body>
+      <a href="/blog/2024-01-01-an-archived-post/">An archived post from the dated era</a>
+      <a href="/blog/current-post-one/">A current post with no date in its path</a>
+      <a href="/blog/current-post-two/">Another current post with no date in its path</a>
+    </body></html>"""
+
+    def test_both_formats_are_recovered(self):
+        items = d.parse_listing(self.MIXED, base="https://example.org/blog")
+        urls = {i["url"] for i in items}
+        self.assertEqual(urls, {"https://example.org/blog/2024-01-01-an-archived-post/",
+                                "https://example.org/blog/current-post-one/",
+                                "https://example.org/blog/current-post-two/"})
+
+    def test_the_dated_entry_keeps_its_date(self):
+        by_url = {i["url"]: i for i in d.parse_listing(self.MIXED, base="https://example.org/blog")}
+        self.assertEqual(by_url["https://example.org/blog/2024-01-01-an-archived-post/"]["date"], "2024-01-01")
+        self.assertEqual(by_url["https://example.org/blog/current-post-one/"]["date"], "")
+
+    def test_one_post_is_not_counted_twice(self):
+        both = b"""<html><body>
+          <a href="/blog/2026-12-01-a-post/">A post with a date in its path</a>
+          <a href="/blog/2026-12-01-a-post/">A post with a date in its path</a>
+        </body></html>"""
+        self.assertEqual(len(d.parse_listing(both, base="https://example.org/blog")), 1)
 
 
 class KnownPositives(unittest.TestCase):
