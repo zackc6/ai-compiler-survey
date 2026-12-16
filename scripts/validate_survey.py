@@ -130,7 +130,13 @@ METADATA_EXCLUDE_OK_RE = re.compile(
 # the row should say what makes it a stub.
 METADATA_ABSENT_ARTIFACT_RE = re.compile(
     r"\b(?:no|without|missing|absent|lacks?|lacking|empty|blank)\s+(?:\w+\s+(?:or|and)\s+)?"
-    r"(?:readme|documentation|docs)\b", re.I)
+    r"(?:readme|documentation|docs)\b"
+    # Postfix negation too (Claude GitHub Action, 16 December 2026, replying to Codex round 1 on
+    # b92a529): "README is absent", "README is not available", "the README was never read" and
+    # "README unread" named the file and passed the affirmative hatch through its "README is/was".
+    r"|\b(?:readme|documentation|docs)\s+(?:(?:is|was|are|were|has been|had been)\s+)?"
+    r"(?:not|never|absent|missing|empty|blank|unavailable|unread|inaccessible|unreachable)\b"
+    r"|\b(?:unread|unopened|unavailable|inaccessible)\s+(?:readme|documentation|docs)\b", re.I)
 
 
 def metadata_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> list[str]:

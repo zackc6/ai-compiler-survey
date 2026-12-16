@@ -49,12 +49,14 @@ error, not a held-out one. The FPGA and ASIC models use synthesis-time constants
   Pegasus graphs with neighbour-index decoding and loop unrolling. Benchmarks are MaxCut,
   frustrated-loop and tile-planted families on kings and Pegasus graphs.
 - **Denominators differ per technique and the paper keeps them apart.** Data placement: up to
-  **4.2×**, with a geometric-mean **3.4× reduction in time-to-solution at equal energy** from the
-  precision choice. Schedules (Table II): **1.75–3.16×** time-to-solution for multi-rate and
+  **4.2×**; the introduction ties the **1.2–4.2×** range to selecting the precision and names no
+  metric for it (not in Table II), so whether it is sweep time or time-to-solution is unstated;
+  the only metric the paper attaches to precision is a geometric-mean **3.4× reduction in
+  time-to-solution at equal energy** (Claude GitHub Action, 16 December 2026, re-read of v1). Schedules (Table II): **1.75–3.16×** time-to-solution for multi-rate and
   **1.84–2.17×** for bounded staleness. Streaming dataflow: **1.25×** on an H200 pair, **1.74×** on
-  a ZCU106 pair, **2.01×** on a four-board XEM8320 2×2 mesh. Each figure carries its own denominator: placement and the
-  streaming dataflow are **sweep time**, the precision result and both schedule results are
-  **time-to-solution**. Neither is application throughput on a model.
+  a ZCU106 pair, **2.01×** on a four-board XEM8320 2×2 mesh. Each figure carries its own denominator: the streaming dataflow is
+  **sweep time** (Table II, t_sweep), the 3.4× precision result and both schedule results are
+  **time-to-solution**, and the 4.2× placement figure has **no stated metric**. Neither is application throughput on a model.
 - **Fabricated silicon, with its own denominator.** The four-chip ASIC runs 27,648 spins
   (4 × 6,912) in a 0.985 µs sweep at 130 MHz, reported as **28.1 Gflips/s at 4.81 pJ/flip**, and
   the paper claims **22.1×** over the topology-specialized H200 kernel and **32.4×** over the
