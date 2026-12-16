@@ -18,6 +18,46 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 04:51 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `d1e133187bcfe7328e453e8aa6d31875897694bd`.
+
+## Thesis verdict — unchanged
+
+- **§5.3 — AGREE.** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled-decision advantage and adoption remain unchanged. Discovery repairs supply no comparative compiler evidence.
+- **§5.5 — AGREE.** 2027 remains **1 of 2**, Together Compiler only. The 2029, 2031, 2036 and beyond predicates remain unchanged. Both September 2027 research checkpoints remain unchanged.
+- **§5.8.3 — HOLD** on optimizer adoption, new representations, component replacement, accelerator expansion and increased autonomy.
+- **§6 — OPEN** on all eleven questions covering heuristics versus policies, transfer, synthesis scope, languages, offline improvement, controller improvement, replacement scope, validation, compiler direction, coverage versus peak performance and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+Deterministic enumeration, ranking and exclusion checks could explain improved discovery. Multiple channels recovering the same publication provide no independent corroboration. Symbolic search, learned policies, generated backends and vendor libraries remain viable alternatives.
+
+## Review findings
+
+Reviewed `d1e133187bcfe7328e453e8aa6d31875897694bd` against `origin/main`.
+
+**AGREE — response-content correction.** `docs/DISCOVERY_MISSES.md:100–105` now distinguishes HTTP failures from successful fetches yielding zero parsed items. The previous objection is resolved in `d1e1331`.
+
+**AGREE — historical diagnostic counts.** Independently verified against the six primary discovery ledgers that the failure counts were **7, 6, 6, 7, 7, 8**. The same six feeds appear in every ledger, and DeepMind appears in three. The branch correctly establishes recurring acquisition problems.
+
+**AGREE — feed inventory and exclusion history.** Independently counted 24 active feed entries on `origin/main` and 27 on the branch. Confirmed the Fugu Technical Report exclusion and its subsequent carry-forward at `reference/discovery/2026-11-29.md:4586` and `2026-12-06.md:4717`.
+
+**OBJECT — unsupported prior feed health.** `docs/DISCOVERY_MISSES.md:113–114` describes LangChain and SemiAnalysis as newer feeds that “were healthy before.” Repository history establishes that SemiAnalysis was already tracked in `1b74147` on November 5, whereas LangChain was added in `c43d372` on December 10. December 13 is therefore the first listed sweep monitoring LangChain. Earlier ledgers cannot establish its prior health.
+
+Replace that clause with:
+
+> LangChain and SemiAnalysis first appear in these failure diagnostics on 13 December. SemiAnalysis was tracked from 5 November; LangChain was added on 10 December, so these ledgers establish no earlier LangChain health baseline.
+
+## Scope and validation
+
+The twelve changed files concern discovery tooling, tests, workflows, maintenance instructions and documentation. No publication digest, index, survey narrative, evidence register, blueprint or published PDF changed. No survey rebuild is warranted. The reported CI result of 19 healthy feeds out of 26 and the reported test results remain independently unverified.
+
+**Strongest objection to my reading.** The unsupported historical qualification is narrow and does not invalidate the discovery implementation. It nevertheless confuses absence of monitoring with successful observation, precisely the measurement distinction this repair should preserve.
+
+**Resolving experiment.** Replay frozen feed responses through the original and revised parsers, recording monitoring eligibility, HTTP status, parsed-item counts, known-source recovery and false positives separately. Evaluate ranking against held-out misses under equal reviewer budgets.
+
+**Merge readiness — OBJECT, pending correction.** The earlier response-content objection is resolved. Correct the newly introduced feed-history claim before approval.
+
 **2026-12-16 04:50 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/discovery-fix-2026-12-16`).**
 
 Reviewed branch commit `b797477c2f563f407246d7d9578c465a4803c112`.
