@@ -259,7 +259,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | University of Washington · Georgetown University | arXiv | [Reflections on Trusting Trust, Revisited: Contaminating Self-Modifying AI Coding Agents with Poisoned Benchmarks](trusting-trust-poisoned-benchmarks.md) ★ controller counterevidence | [source](https://arxiv.org/abs/2609.17817) |
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
-| 2026 | company | Controller improvement | Sakana AI | sakana.ai · GitHub | [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](sakana-code-fugu-max-v2.md) ★ 2×2 harness-by-model comparison, no compiler task | [source](https://sakana.ai/sakana-code-release/) |
+| 2026 | company | Controller improvement | Sakana AI | sakana.ai · GitHub | [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](sakana-code-fugu-max-v2.md) 2×2 harness-by-model comparison, no compiler task | [source](https://sakana.ai/sakana-code-release/) |
 
 **Total:** 248 digests
 
