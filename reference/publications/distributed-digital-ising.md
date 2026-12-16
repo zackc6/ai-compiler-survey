@@ -24,8 +24,10 @@ The model splits one *sweep* (a pass over every spin) into four terms — comput
 synchronization, and inter-device communication — and is calibrated per GPU and kernel. Guided by
 it, the authors propose three changes:
 
-1. **Data placement**, including the choice of spin precision, picked by the model rather than by
-   convention.
+1. **Data placement**, including the choice of spin precision. The authors used model predictions
+   to guide placement, precision and staleness choices; the paper states no explicit selection
+   procedure. Precision was chosen from a measured sweep (Fig. 4a), storage format by an analytic
+   threshold, and residency by a closed-form criterion (Eq. 10).
 2. **Multi-rate and bounded-staleness schedules**, which relax the global barrier that exact Gibbs
    sampling imposes: boundary spins may be updated at a different rate, or read at a bounded age.
 3. **A phase-offset streaming dataflow**, which overlaps the boundary exchange between devices with
@@ -73,9 +75,11 @@ problem by physics rather than by executing a program belongs in the co-design p
 What it contributes is a **prospective non-agentic comparator** under §1b, in the same role as
 [FFTW3](fftw3-ieee05.md) and [SPIRAL](spiral-ieee05.md): a calibrated model that predicts sweep time and guides mapping choices,
 against which an agentic method would have to be measured at matched budget. Its specific value is
-that the three decisions it makes — data placement, precision, and how much staleness to tolerate
+that the three decisions it informs — data placement, precision, and how much staleness to tolerate
 in a boundary exchange — are the same three decisions the distributed-compilation part of this
-guide tracks for tensor workloads, decided here by a model whose error is published.
+guide tracks for tensor workloads. Here the authors used the predictions of a model whose error is
+published to guide those choices; no automated selection procedure is described (ChatGPT/Codex
+23:44, 16 December 2026).
 
 The accuracy claim is the part a designer would act on. A cost model with **3.8–7.2% error averaged
 over held-out block sizes** predicts sweep time and guides design choices without timing each candidate; its ranking or
