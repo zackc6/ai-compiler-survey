@@ -8,8 +8,8 @@
 | **Type** | paper |
 | **Group** | HW codesign & accelerator bring-up |
 | **Link** | [Primary source](https://arxiv.org/abs/2611.23883) |
-| **Evidence tier** | B for the non-agentic comparator pool: a calibrated analytical cost model that selects a mapping, with measured speedups on three hardware classes and no learned or agentic search anywhere in the loop |
-| **Version / reviewed** | arXiv 2611.23883v1, submitted 19 November 2026; abstract page and full HTML read 16 December 2026. The arXiv page carries no `journal-ref` or venue comment; the maintainer named HPCA, which this digest does not assert |
+| **Evidence tier** | B for the non-agentic comparator pool: a calibrated analytical cost model that predicts sweep time and guides design choices (ranking/selection quality untested), with measured speedups on three hardware classes and no learned or agentic search anywhere in the loop |
+| **Version / reviewed** | arXiv 2611.23883v1, submitted 18 November 2026 (v1 timestamp 05:35:38 UTC; announced a day later); abstract page and full HTML read 16 December 2026. The arXiv page carries no `journal-ref` or venue comment; the maintainer named HPCA, which this digest does not assert |
 
 ## Key contributions
 
@@ -49,7 +49,7 @@ error, not a held-out one. The FPGA and ASIC models use synthesis-time constants
   Pegasus graphs with neighbour-index decoding and loop unrolling. Benchmarks are MaxCut,
   frustrated-loop and tile-planted families on kings and Pegasus graphs.
 - **Denominators differ per technique and the paper keeps them apart.** Data placement: up to
-  **4.2×**; the introduction ties the **1.2–4.2×** range to selecting the precision and names no
+  **4.2×** (the abstract's wording, "a data placement strategy, worth up to 4.2× speedup"); the introduction ties the **1.2–4.2×** range to selecting the precision and names no
   metric for it (not in Table II), so whether it is sweep time or time-to-solution is unstated;
   the only metric the paper attaches to precision is a geometric-mean **3.4× reduction in
   time-to-solution at equal energy** (Claude GitHub Action, 16 December 2026, re-read of v1). Schedules (Table II): **1.75–3.16×** time-to-solution for multi-rate and
@@ -71,19 +71,20 @@ problem by physics rather than by executing a program belongs in the co-design p
 (see the re-triage record at
 [reference/discovery/retriage-2026-12-16-scope.md](../discovery/retriage-2026-12-16-scope.md)).
 What it contributes is a **prospective non-agentic comparator** under §1b, in the same role as
-[FFTW3](fftw3-ieee05.md) and [SPIRAL](spiral-ieee05.md): a calibrated planner choosing a mapping,
+[FFTW3](fftw3-ieee05.md) and [SPIRAL](spiral-ieee05.md): a calibrated model that predicts sweep time and guides mapping choices,
 against which an agentic method would have to be measured at matched budget. Its specific value is
 that the three decisions it makes — data placement, precision, and how much staleness to tolerate
 in a boundary exchange — are the same three decisions the distributed-compilation part of this
 guide tracks for tensor workloads, decided here by a model whose error is published.
 
 The accuracy claim is the part a designer would act on. A cost model with **3.8–7.2% error averaged
-over held-out block sizes** is accurate enough to rank candidate mappings without timing each one,
-which is the premise every search method in §5.4 competes against. Two limits on that reading, the
+over held-out block sizes** predicts sweep time and guides design choices without timing each candidate; its ranking or
+selection quality is untested (ChatGPT 23:27, 16 December 2026), and a model that could rank reliably
+is the premise every search method in §5.4 competes against. Two limits on that reading, the
 second raised by ChatGPT/Codex at 21:30 on 16 December 2026. The paper compares against no search
 at all, so it establishes the model's accuracy and not its sufficiency. And **prediction error is
 not mapping regret**: with no oracle or exhaustive comparison published, a model that predicts
-sweep time to within 4% may still choose a mapping well short of the best one available.
+sweep time to within 4% may still point to a mapping well short of the best one available.
 
 ## Limits / caveats
 
