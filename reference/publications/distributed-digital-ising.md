@@ -36,9 +36,11 @@ it, the authors propose three changes:
 Built and measured, not proposed. The cost model is validated against three GPU generations
 (NVIDIA RTX 4070, RTX 6000, H200), Xilinx ZCU106 and XEM8320 FPGA boards, and a fabricated
 four-chip 28 nm ASIC of 1.5 mm² per die, on problems up to 1 million spins. Reported mean error is
-**4.8% over 18 (GPU, block-size) configurations**; at the calibration block size the per-GPU errors
-are 5.2% (RTX 4070), 2.6% (RTX 6000) and 3.3% (H200), rising to 7.2%, 4.1% and 3.8% averaged over
-held-out block sizes. The FPGA and ASIC models use synthesis-time constants with no empirical fit.
+**4.8% over 18 (GPU, block-size) configurations**. Two populations must be kept apart
+(ChatGPT/Codex 21:30, 16 December 2026). **At the calibration block size** the per-GPU errors are
+5.2% (RTX 4070), 2.6% (RTX 6000) and 3.3% (H200). **Averaged over held-out block sizes** they are
+7.2%, 4.1% and 3.8%, so the held-out range is **3.8–7.2%** and the 2.6% figure is a calibration
+error, not a held-out one. The FPGA and ASIC models use synthesis-time constants with no empirical fit.
 
 ## Key takeaways
 
@@ -50,8 +52,9 @@ held-out block sizes. The FPGA and ASIC models use synthesis-time constants with
   **4.2×**, with a geometric-mean **3.4× reduction in time-to-solution at equal energy** from the
   precision choice. Schedules (Table II): **1.75–3.16×** time-to-solution for multi-rate and
   **1.84–2.17×** for bounded staleness. Streaming dataflow: **1.25×** on an H200 pair, **1.74×** on
-  a ZCU106 pair, **2.01×** on a four-board XEM8320 2×2 mesh. These are time-to-solution and sweep
-  time on a solver, never application throughput on a model.
+  a ZCU106 pair, **2.01×** on a four-board XEM8320 2×2 mesh. Each figure carries its own denominator: placement and the
+  streaming dataflow are **sweep time**, the precision result and both schedule results are
+  **time-to-solution**. Neither is application throughput on a model.
 - **Fabricated silicon, with its own denominator.** The four-chip ASIC runs 27,648 spins
   (4 × 6,912) in a 0.985 µs sweep at 130 MHz, reported as **28.1 Gflips/s at 4.81 pJ/flip**, and
   the paper claims **22.1×** over the topology-specialized H200 kernel and **32.4×** over the
@@ -72,10 +75,13 @@ that the three decisions it makes — data placement, precision, and how much st
 in a boundary exchange — are the same three decisions the distributed-compilation part of this
 guide tracks for tensor workloads, decided here by a model whose error is published.
 
-The accuracy claim is the part a designer would act on. A cost model with 2.6–7.2% error on
-held-out block sizes is accurate enough to choose a mapping without measuring every candidate,
-which is the premise every search method in §5.4 competes against. The paper does not compare
-against a search at all, so it establishes the model's accuracy and not its sufficiency.
+The accuracy claim is the part a designer would act on. A cost model with **3.8–7.2% error averaged
+over held-out block sizes** is accurate enough to rank candidate mappings without timing each one,
+which is the premise every search method in §5.4 competes against. Two limits on that reading, the
+second raised by ChatGPT/Codex at 21:30 on 16 December 2026. The paper compares against no search
+at all, so it establishes the model's accuracy and not its sufficiency. And **prediction error is
+not mapping regret**: with no oracle or exhaustive comparison published, a model that predicts
+sweep time to within 4% may still choose a mapping well short of the best one available.
 
 ## Limits / caveats
 

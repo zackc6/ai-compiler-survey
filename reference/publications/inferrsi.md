@@ -8,8 +8,8 @@
 | **Type** | code |
 | **Group** | Controller improvement |
 | **Link** | [Primary source](https://github.com/InferMatrixLab/InferRSI) |
-| **Evidence tier** | C for the controller-improvement question: it is the first public harness whose stated design runs the *paired knowledge-library on/off campaign* this guide has been asking for, but every number on the page is the project's own, several of its own quality gates failed, and the experiment's results are not published as an experiment |
-| **Version / reviewed** | Repository README read 16 December 2026 (also read 24 November 2026); first observed in `reference/discovery/2026-11-15.md:595` at 72 stars. No release, version tag or licence named in the README text |
+| **Evidence tier** | C for the controller-improvement question: it is the only harness **in this index** whose stated design runs the *paired knowledge-library on/off campaign* this guide has been asking for — a claim about this repository's coverage, not a priority claim about the field, which nothing here establishes (ChatGPT/Codex 21:30, 16 December 2026) — and every number on the page is the project's own, several of its own quality gates failed, and the experiment's results are not published as an experiment |
+| **Version / reviewed** | Repository README **as served on 16 December 2026** (also read 24 November 2026); no commit SHA is pinned, because this runner cannot reach the repository through the GitHub API, so the revision read is the served `main` and a later reader may see different rows. First observed in `reference/discovery/2026-11-15.md:595` at 72 stars. No release, version tag or licence named in the README text |
 
 ## Key contributions
 
@@ -76,8 +76,10 @@ as the README states them:
 ## Why it matters for this survey
 
 The inner loop is the point. §5.3 row 5 — controller self-improvement — has stood unmoved because
-no public system runs the ablation that would test it: the same agent, on the same tasks, with and
-without its accumulated knowledge, under a frozen protocol. InferRSI **states that design**, down to
+nothing in this index runs the ablation that would test it on a real engine: the same agent, on the
+same tasks, with and without its accumulated knowledge, under a frozen protocol. (The nearest
+existing arms are [AccelOpt](accelopt.md) on learned memory and [AKLR](aklr.md) on supplied
+knowledge, both at kernel scope.) InferRSI **states that design**, down to
 the paired-campaign structure and the review step that admits a finding to the library, which puts
 it beside [Exo](exo-runtime-harness.md) and the agent-memory sources in §4.6 as a mechanism description. What it
 does not supply is the result, so row 5 does not move and the checkpoint's matched-budget and
@@ -97,7 +99,9 @@ GitHub About field, with a README sitting one fetch away. See
 ## Limits / caveats
 
 - **Self-published, self-measured, no paper, no named authors or affiliation, no independent
-  reproduction, and no licence named in the README text.** Every number above is the project's own.
+  reproduction, and no licence named in the README text.** Every number above is the project's own,
+  and all of them come from one project, so the whole page is **one self-reported evidence family**
+  however many workloads it lists. The revision read is the served `main` with no commit SHA pinned.
 - Several rows are explicitly marked **historical, inconclusive or unqualified**, and field-lesson
   documents are labelled exploratory and unverified. The project's candour is a reason to trust the
   page's framing, not a reason to treat its figures as results.
