@@ -1997,8 +1997,9 @@ def _parse_listing_undated(text: str, base: str, parsed_base, skip: set[str] = f
             # of whether any item carries a date, and the diagnostics line says "truncated" so it
             # lands in the ledger's top diagnostics block, not only in the parse-local tail.
             LISTING_CAPPED.add(_listing_key(base))
-            DIAG.append(f"listing truncated: {base} undated pass capped at {LISTING_UNDATED_CAP} "
-                        "links in document order; later posts on this page were not read")
+            # ChatGPT 05:27: reaching the cap shows possible truncation, not that later posts exist.
+            DIAG.append(f"listing possibly truncated: {base} undated pass reached the {LISTING_UNDATED_CAP}-link "
+                        "cap in document order; the pass may have omitted later posts on this page")
             break
     return out
 

@@ -587,7 +587,7 @@ class ListingCap(unittest.TestCase):
         self.assertTrue(any(i["date"] for i in items))
         self.assertEqual(len(items), 1 + d.LISTING_UNDATED_CAP)
         self.assertIn(d._listing_key("https://example.org/blog"), d.LISTING_CAPPED)
-        self.assertTrue(any(m.startswith("listing truncated: https://example.org/blog") for m in d.DIAG))
+        self.assertTrue(any(m.startswith("listing possibly truncated: https://example.org/blog") for m in d.DIAG))
 
     def test_anchor_text_dates_do_not_hide_the_cap(self):
         items = d.parse_listing(b"<html>" + self._posts(40, dated_text=True) + b"</html>",
@@ -598,8 +598,9 @@ class ListingCap(unittest.TestCase):
 
     def test_the_cap_line_reaches_the_top_diagnostics_block(self):
         d.parse_listing(b"<html>" + self._posts(40) + b"</html>", base="https://example.org/blog")
-        line = next(m for m in d.DIAG if m.startswith("listing truncated:"))
+        line = next(m for m in d.DIAG if m.startswith("listing possibly truncated:"))
         self.assertIn("truncated", line)  # the keyword render_diagnostics promotes to the top block
+        self.assertIn("may have omitted", line)  # ChatGPT 05:27: the cap shows possible, not proven, omission
 
     def test_check_feeds_reports_a_mixed_capped_listing_as_degraded(self):
         page = (b'<html><a href="/blog/2024-08-13-ai-scientist/">The AI Scientist: automated discovery</a>'
