@@ -1,0 +1,44 @@
+# OpenAlex source ids for the venue channel, one row per tracked venue.
+#
+# Why this file exists (maintainer, 16 December 2026). Until today the venue channel resolved each
+# venue to its OpenAlex source id at run time with one `/sources?search=` call per venue. A search
+# costs $0.001 against the keyless daily budget and a list request $0.0001, so the seventeen
+# resolution searches alone spent a fifth of the $0.08 soft cap. On the 16 December sweep the cap
+# was reached at the tenth venue: the last eight venues (PPoPP, HPCA, SOSP, OOPSLA, ICML, NeurIPS,
+# ICLR, EMNLP) were never asked for, and each was logged as "source unresolved", which reads as
+# "OpenAlex does not have this venue". Every one of the eight does have a source. Pinning the ids
+# removes seventeen searches per sweep and removes that failure mode with them.
+#
+# The run-time search also mis-resolved. It kept any source whose display name contained the first
+# three words of the search term, so "International Symposium on Computer Architecture" (ISCA) kept
+# HPCA, SBAC-PAD, SBAC-PADW and CADS as well, and "International Conference on Machine Learning"
+# (ICML) kept ICMLA and ICMLC. HPCA's papers therefore arrived in the ledger labelled "ISCA", and
+# the ICMLC paper *Unmasking AI-Written Content* arrived labelled "ICML 2025". Conversely CGO kept
+# only "Symposium on Code Generation and Optimization" (30 works) and dropped "Proceedings of the
+# CGO" (799 works), so almost the whole venue was invisible.
+#
+# Format: VENUE | source ids, comma-separated | OpenAlex display name of each id | verified
+# `python3 scripts/discover.py --check-venues` re-resolves every row against OpenAlex and fails when
+# a pinned id is gone, renamed, or no longer the best match. `scripts/test_discover_openalex.py`
+# fails, with no network, when a venue in OPENALEX_VENUES has no row here.
+#
+# Ids were read from https://api.openalex.org/sources?search=... on 16 December 2026; works_count at
+# that date is in the note for size, not as a gate.
+
+ASPLOS  | S7407086669 | International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS) | 2026-12-16 (1893 works)
+PLDI    | S4393917474 | ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI) | 2026-12-16 (1460 works)
+CGO     | S4393918247,S4306420966 | Proceedings of the CGO/Proceedings of the ... CGO (799 works); Symposium on Code Generation and Optimization (30 works) | 2026-12-16 (the first id was dropped by the old filter, which cost ~96% of the venue)
+CC      | S4306417924,S7407106430,S7407086238 | Compiler Construction (84); ACM SIGPLAN Symposium on Compiler Construction (119); ACM SIGPLAN International Conference on Compiler Construction (CC) (112) | 2026-12-16 (three ids for one venue across renames)
+MLSys   | S4306523471 | Proceedings of Machine Learning and Systems (36 works) | 2026-12-16 (the old filter also kept EuroMLSys, ICMLAS, MLISE and PCEMS)
+ISCA    | S4393916863 | Proceedings - International Symposium on Computer Architecture/Proceedings (2649 works) | 2026-12-16 (the old filter also kept HPCA, SBAC-PAD, SBAC-PADW and CADS under this term)
+MICRO   | S4210171338 | IEEE/ACM International Symposium on Microarchitecture (MICRO) (2330 works) | 2026-12-16
+EuroSys | S4306418317 | European Conference on Computer Systems (921 works) | 2026-12-16 (the old filter also kept ECBS-EERC and CompEuro)
+SC      | S4363608557 | International Conference for High Performance Computing, Networking, Storage and Analysis (SC) (2917 works) | 2026-12-16
+PPoPP   | S4306417578 | ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (1196 works) | 2026-12-16 (never asked for on 16 December: search cap)
+HPCA    | S4210184388 | IEEE International Symposium on High-Performance Computer Architecture (HPCA) (1717 works) | 2026-12-16 (never asked for on 16 December: search cap; its works arrived under the ISCA term instead)
+SOSP    | S7407089168,S4306420989 | ACM SIGOPS Symposium on Operating Systems Principles (SOSP) (894); Symposium on Operating Systems Principles (34) | 2026-12-16 (never asked for on 16 December: search cap)
+OOPSLA  | S4210216081 | Proceedings of the ACM on Programming Languages (2552 works) | 2026-12-16 (never asked for on 16 December: search cap; the journal carries OOPSLA, POPL, ICFP and PLDI issues, so its rows need the issue checked before a venue is claimed)
+ICML    | S4306419644 | International Conference on Machine Learning (21736 works) | 2026-12-16 (never asked for on 16 December: search cap; the old filter also kept ICMLA and ICMLC)
+NeurIPS | S4363606243 | neural information processing systems (31174 works) | 2026-12-16 (never asked for on 16 December: search cap; the old filter also kept LXAI)
+ICLR    | S4306419637 | International Conference on Learning Representations (15458 works) | 2026-12-16 (never asked for on 16 December: search cap)
+EMNLP   | S4363608991 | Conference on Empirical Methods in Natural Language Processing (EMNLP) (13537 works) | 2026-12-16 (never asked for on 16 December: search cap; the System Demonstrations source S7407087688 is deliberately left out)

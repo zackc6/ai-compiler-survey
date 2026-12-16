@@ -361,9 +361,129 @@ class OpenAlexBudget(unittest.TestCase):
     def test_venue_unresolved_source_is_recorded(self):
         # ChatGPT 12:50: an unresolved venue source must not vanish silently.
         d.VENUE_INCOMPLETE.clear()
-        with mock.patch.object(d, "_openalex_sources", lambda t: []), mock.patch.dict(d.OA, {"breaker": ""}):
+        with mock.patch.object(d, "_openalex_sources", lambda t: []), \
+                mock.patch.object(d, "load_venue_sources", lambda path=None: {}), \
+                mock.patch.dict(d.OA, {"breaker": ""}):
             self.assertEqual(d._openalex_venue("CC", "Compiler Construction", 2026), [])
         self.assertEqual(d.VENUE_INCOMPLETE, ["CC 2026 source unresolved"])
+
+    # --- 16 December 2026: the venue channel's two silent failures -------------------------------
+    # Sixteen venue-year listings were reported as "source unresolved" on the 16 December sweep.
+    # Eight venues had never been asked for (the keyless search budget was spent at the tenth venue
+    # of the run), and of the nine that were asked for, ISCA's term had also kept HPCA, SBAC-PAD,
+    # SBAC-PADW and CADS, so HPCA's papers entered the ledger labelled ISCA.
+
+    def test_every_tracked_venue_has_a_pinned_source_id(self):
+        """No network. A venue with no pin falls back to a search, and a search can be skipped."""
+        pins = d.load_venue_sources()
+        self.assertTrue(pins, f"{d.VENUE_SOURCES} is missing or empty")
+        self.assertEqual(sorted(pins), sorted(d.OPENALEX_VENUES),
+                         "every venue in OPENALEX_VENUES needs a row in venue_sources.txt and vice versa")
+        for venue, ids in pins.items():
+            for sid in ids:
+                self.assertRegex(sid, r"^S\d+$", f"{venue}: {sid} is not an OpenAlex source id")
+
+    def test_pinned_venue_spends_no_search_and_survives_the_cap(self):
+        """The cap must not be able to lose a pinned venue, which is what happened to PPoPP,
+        HPCA, SOSP, OOPSLA, ICML, NeurIPS, ICLR and EMNLP."""
+        searched = []
+        with mock.patch.object(d, "_openalex_sources", lambda t: searched.append(t) or []), \
+                mock.patch.dict(d.OA, {"breaker": "", "capped": True}):
+            ids, how = d.venue_source_ids("HPCA", d.OPENALEX_VENUES["HPCA"])
+        self.assertEqual(how, "pinned")
+        self.assertEqual(ids, ["S4210184388"])
+        self.assertEqual(searched, [], "a pinned venue must not spend a $0.001 search")
+
+    def test_capped_resolution_is_reported_as_skipped_not_unresolved(self):
+        """"source unresolved" and "never asked for" are opposite facts and had one wording."""
+        d.VENUE_INCOMPLETE.clear()
+        d.VENUE_SOURCE_SKIPPED.clear()
+        with mock.patch.object(d, "load_venue_sources", lambda path=None: {}), \
+                mock.patch.object(d, "_openalex_sources", lambda t: self.fail("no request may be made")), \
+                mock.patch.dict(d.OA, {"breaker": "", "capped": True}):
+            self.assertEqual(d._openalex_venue("HPCA", d.OPENALEX_VENUES["HPCA"], 2026), [])
+        self.assertEqual(d.VENUE_SOURCE_SKIPPED, ["HPCA"])
+        self.assertEqual(len(d.VENUE_INCOMPLETE), 1)
+        self.assertIn("not asked for", d.VENUE_INCOMPLETE[0])
+        self.assertNotIn("source unresolved", d.VENUE_INCOMPLETE[0])
+
+    def test_source_search_keeps_only_names_carrying_the_whole_term(self):
+        """ISCA's term kept HPCA, SBAC-PAD, SBAC-PADW and CADS, because a name carrying the term's
+        first three words ("international symposium on") was kept."""
+        results = {"results": [
+            {"id": "https://openalex.org/S4393916863",
+             "display_name": "Proceedings - International Symposium on Computer Architecture/Proceedings"},
+            {"id": "https://openalex.org/S4210184388",
+             "display_name": "IEEE International Symposium on High-Performance Computer Architecture (HPCA)"},
+            {"id": "https://openalex.org/S4210215238",
+             "display_name": "International Symposium on Computer Architecture and High Performance Computing (SBAC-PAD)"},
+            {"id": "https://openalex.org/S7407106601",
+             "display_name": "CSI International Symposium on Computer Architecture and Digital Systems (CADS)"},
+        ]}
+        d._SRC_CACHE.clear()
+        with mock.patch.object(d, "get", lambda *a, **k: json.dumps(results).encode()):
+            ids = d._openalex_sources(d.OPENALEX_VENUES["ISCA"])
+        self.assertIn("S4393916863", ids)
+        self.assertNotIn("S4210184388", ids, "HPCA must not resolve under the ISCA term")
+        # SBAC-PAD and CADS carry the whole phrase inside longer names ("… Symposium on Computer
+        # Architecture and High Performance Computing", "… and Digital Systems"), so no name test
+        # can separate them from ISCA. That is the reason the ids are pinned rather than searched
+        # for, and the pin for ISCA is the single id asserted below.
+        self.assertEqual(ids, ["S4393916863", "S4210215238", "S7407106601"])
+        self.assertEqual(d.load_venue_sources()["ISCA"], ["S4393916863"])
+
+    def test_source_search_miss_is_not_answered_with_the_top_hit(self):
+        """`ids = keep or ids[:1]` turned "no source carries this name" into a confident wrong id."""
+        results = {"results": [{"id": "https://openalex.org/S999", "display_name": "Something Else"}]}
+        d._SRC_CACHE.clear()
+        with mock.patch.object(d, "get", lambda *a, **k: json.dumps(results).encode()):
+            self.assertEqual(d._openalex_sources("Principles and Practice of Parallel Programming"), [])
+
+    def test_no_response_is_not_cached_as_a_missing_venue(self):
+        """A skipped or failed request used to be cached, so one cap hit removed the venue for the
+        rest of the run even after the budget state changed."""
+        d._SRC_CACHE.clear()
+        with mock.patch.object(d, "get", lambda *a, **k: None):
+            self.assertEqual(d._openalex_sources("Symposium on Operating Systems Principles"), [])
+        self.assertNotIn("Symposium on Operating Systems Principles", d._SRC_CACHE)
+
+    def test_venue_audit_section_lists_every_gap_uncapped(self):
+        """The gaps used to live only in the capped fetch log, under thousands of rows."""
+        d.VENUE_INCOMPLETE.clear()
+        d.VENUE_SOURCE_PINNED.clear()
+        d.VENUE_SOURCE_SKIPPED.clear()
+        d.VENUE_SOURCE_PINNED.append("HPCA")
+        d.VENUE_SOURCE_SKIPPED.append("PPoPP")
+        d.VENUE_INCOMPLETE.extend([f"X {i} source resolution skipped" for i in range(30)])
+        out = "\n".join(d.render_fetch_log(refs_ran=False))
+        self.assertIn("### venue source audit (complete)", out)
+        self.assertIn("HPCA: S4210184388", out)
+        self.assertIn("- PPoPP", out)
+        for i in range(30):
+            self.assertIn(f"X {i} source resolution skipped", out)
+
+    def test_check_venues_fails_on_a_missing_pin_and_on_a_dead_source(self):
+        with mock.patch.object(d, "load_venue_sources", lambda path=None: {"HPCA": ["S4210184388"]}), \
+                mock.patch.object(d, "get", lambda *a, **k: json.dumps(
+                    {"id": "x", "display_name": "IEEE International Symposium on "
+                     "High-Performance Computer Architecture (HPCA)", "works_count": 1717}).encode()):
+            self.assertEqual(d.check_venues(), 1, "the other sixteen venues have no pin")
+        with mock.patch.object(d, "load_venue_sources", lambda path=None: dict.fromkeys(d.OPENALEX_VENUES, ["S1"])), \
+                mock.patch.object(d, "get", lambda *a, **k: json.dumps(
+                    {"id": "S1", "display_name": "Journal of Something", "works_count": 0}).encode()):
+            self.assertEqual(d.check_venues(), 1, "a source with no works is a dead pin")
+
+    def test_check_venues_passes_on_the_real_pins_with_fixture_answers(self):
+        pins = d.load_venue_sources()
+        names = {sid: dn for venue, ids in pins.items()
+                 for sid, dn in zip(ids, [d.OPENALEX_VENUES[venue]] * len(ids))}
+
+        def fake_get(url, timeout=0, retries=0):
+            sid = url.split("/sources/")[1].split("?")[0]
+            return json.dumps({"id": sid, "display_name": names[sid], "works_count": 100}).encode()
+
+        with mock.patch.object(d, "get", fake_get):
+            self.assertEqual(d.check_venues(), 0)
 
     def test_venue_page_size_is_supported_maximum_and_cap_is_derived(self):
         # ChatGPT 19:24: help.openalex.org/api/paging documents 100 as the supported maximum and

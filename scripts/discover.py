@@ -819,36 +819,80 @@ OPENALEX_VENUES = {  # display-name search terms for OpenAlex sources
 }
 MAILTO = "&mailto=survey-discovery@users.noreply.github.com"
 
+# Pinned OpenAlex source ids, one row per venue (see the header of the file for the two failures
+# that made pinning necessary: the search cap silently dropped the last eight venues of every run,
+# and the run-time name filter mixed venues up).
+VENUE_SOURCES = Path(__file__).resolve().parent.parent / "reference" / "discovery" / "venue_sources.txt"
+
+
+def load_venue_sources(path: Path | None = None) -> dict[str, list[str]]:
+    """{venue: [source id, ...]} from reference/discovery/venue_sources.txt. Missing file: {}."""
+    out: dict[str, list[str]] = {}
+    p = path or VENUE_SOURCES
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return out
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [c.strip() for c in line.split("|")]
+        if len(parts) < 2 or not parts[0]:
+            continue
+        ids = [i.strip() for i in parts[1].split(",") if i.strip()]
+        if ids:
+            out[parts[0]] = ids
+    return out
+
 
 _SRC_CACHE: dict[str, list[str]] = {}
+# Venues whose source ids were pinned rather than searched for, and venues whose resolution was
+# skipped by the budget before a request was made. Kept apart because they are opposite facts.
+VENUE_SOURCE_PINNED: list[str] = []
+VENUE_SOURCE_SKIPPED: list[str] = []
 
 
 def _openalex_sources(term: str) -> list[str]:
+    """Resolve a venue's OpenAlex source ids by display-name search. Fallback only: a venue with a
+    row in reference/discovery/venue_sources.txt never reaches this, because every search spends
+    $0.001 of the keyless daily budget and the seventeen venue searches used to exhaust it."""
     if term in _SRC_CACHE:
         return _SRC_CACHE[term]
     data = get(f"https://api.openalex.org/sources?search={urllib.parse.quote(term)}&per-page=5&select=id,display_name{MAILTO}", timeout=40, retries=1)
     ids = []
     if data:
+        # Keep only sources whose display name contains the whole search phrase. Until 16 December
+        # 2026 a name carrying the term's first three words was kept too, so "International
+        # Symposium on Computer Architecture" kept HPCA, SBAC-PAD, SBAC-PADW and CADS, and HPCA's
+        # papers entered the ledger labelled ISCA; and when nothing matched, the top hit was taken
+        # anyway (`ids = keep or ids[:1]`), which turned a miss into a wrong answer.
         try:
             for r in json.loads(data).get("results", []):
-                ids.append(r["id"].rsplit("/", 1)[-1])
+                if term.lower() in (r.get("display_name") or "").lower():
+                    ids.append(r["id"].rsplit("/", 1)[-1])
         except Exception as e:  # noqa: BLE001
             log(f"  openalex sources parse failed for {term}: {e}")
-    # keep only sources whose name contains the key phrase (drops ICMLA for ICML, etc.)
-    if data:
-        try:
-            keep = []
-            for r in json.loads(data).get("results", []):
-                dn = (r.get("display_name") or "").lower()
-                if term.lower() in dn or all(w in dn for w in term.lower().split()[:3]):
-                    keep.append(r["id"].rsplit("/", 1)[-1])
-            ids = keep or ids[:1]
-        except Exception:  # noqa: BLE001
-            pass
-    log(f"  openalex sources '{term[:40]}': {ids}")
-    _SRC_CACHE[term] = ids
+    log(f"  openalex sources '{term[:40]}': {ids}"
+        + ("" if data else " (no response: cap, breaker or fetch failure)"))
+    if data:  # a skipped or failed request must not be cached as "this venue does not exist"
+        _SRC_CACHE[term] = ids
     time.sleep(1.2)
     return ids
+
+
+def venue_source_ids(name: str, term: str) -> tuple[list[str], str]:
+    """(source ids, how they were obtained). Pinned ids cost nothing and cannot be lost to the
+    budget; a venue with no pinned row falls back to one search."""
+    pinned = load_venue_sources().get(name)
+    if pinned:
+        if name not in VENUE_SOURCE_PINNED:
+            VENUE_SOURCE_PINNED.append(name)
+            log(f"  openalex sources {name}: {pinned} (pinned, no search spent)")
+        return pinned, "pinned"
+    if OA["breaker"] or OA.get("capped"):
+        return [], "skipped"
+    return _openalex_sources(term), "searched"
 
 
 VENUE_TERMS = ["compiler", "superoptim", "autotun", "kernel", "megakernel", "triton", "mlir", "llvm",
@@ -877,12 +921,26 @@ def _openalex_venue(name: str, term: str, y: int) -> list[dict]:
     page= paging costs $0.0001 per list call of up to OA_PAGE_SIZE (100) works and needs no key (cursor paging answered 401). A
     venue-year larger than VENUE_MAX_PAGES pages (the 10,000-work basic-paging limit) is logged as
     truncated and DEGRADED; a keyed cursor option or publisher fallback is a separate question."""
-    ids = _openalex_sources(term)
+    ids, how = venue_source_ids(name, term)
     if not ids:
         # ChatGPT 12:50: an unresolved venue source used to return [] silently, so a whole
         # venue-year vanished without a trace. Record it (breaker skips are counted separately).
-        if not OA["breaker"]:
-            log(f"  openalex venue {name} {y}: source unresolved for '{term[:40]}'")
+        #
+        # 16 December 2026: "source unresolved" used to cover two opposite facts. On that sweep all
+        # eight of PPoPP, HPCA, SOSP, OOPSLA, ICML, NeurIPS, ICLR and EMNLP were logged unresolved
+        # although every one of them has an OpenAlex source: the $0.08 search cap had been reached
+        # at the tenth venue, so no request was made. The breaker test alone did not catch it,
+        # because the cap is a separate state. Say which happened.
+        if how == "skipped" or OA.get("capped"):
+            if name not in VENUE_SOURCE_SKIPPED:
+                VENUE_SOURCE_SKIPPED.append(name)
+            log(f"  openalex venue {name} {y}: source resolution skipped before any request "
+                f"({'breaker' if OA['breaker'] else 'search cap'}); pin its id in {VENUE_SOURCES.name}")
+            VENUE_INCOMPLETE.append(f"{name} {y} source resolution skipped (search cap or breaker), "
+                                    f"not asked for")
+        elif not OA["breaker"]:
+            log(f"  openalex venue {name} {y}: source unresolved for '{term[:40]}' "
+                f"(request made, no source whose name contains the term)")
             VENUE_INCOMPLETE.append(f"{name} {y} source unresolved")
         return []
     res: list[dict] = []
@@ -2169,6 +2227,23 @@ def render_fetch_log(refs_ran: bool) -> list[str]:
                       f"({len(REFS_SEED_EMPTY)}; identity resolved, not DEGRADED):", ""]
         lines += [f"- {s}" for s in REFS_SEED_EMPTY] or ["- none"]
         lines.append("")
+    # 16 December 2026: the venue channel's gaps used to live only in the capped fetch log and in
+    # six of them quoted on the status line, which is how sixteen venue-year listings could read as
+    # "HPCA 2026 source unresolved" while HPCA had an OpenAlex source all along. The venue channel
+    # now gets the same complete, uncapped audit the refs seeds got.
+    if VENUE_SOURCE_PINNED or VENUE_SOURCE_SKIPPED or VENUE_INCOMPLETE:
+        lines += ["### venue source audit (complete)", "",
+                  f"Venues whose OpenAlex source ids are pinned in {VENUE_SOURCES.name}, so no search was "
+                  f"spent and no budget state could lose them ({len(VENUE_SOURCE_PINNED)}):", ""]
+        lines += [f"- {v}: {', '.join(load_venue_sources().get(v, []))}" for v in VENUE_SOURCE_PINNED] or ["- none"]
+        lines += ["", f"Venues whose source resolution was skipped before any request was made, by the "
+                      f"search cap or the breaker ({len(VENUE_SOURCE_SKIPPED)}; each needs a pinned id, and "
+                      f"none of them is evidence that OpenAlex lacks the venue):", ""]
+        lines += [f"- {v}" for v in VENUE_SOURCE_SKIPPED] or ["- none"]
+        lines += ["", f"Venue-year listings that are incomplete for any reason "
+                      f"({len(VENUE_INCOMPLETE)}; any entry marks the venue channel DEGRADED):", ""]
+        lines += [f"- {g}" for g in VENUE_INCOMPLETE] or ["- none"]
+        lines.append("")
     lines += ["Fetch log (failures and venue page sizes):", ""]
     top = [d for d in DIAG if any(k in d for k in ("timing ", "refs:", "refs seeds", "cites:", "proceedings ", "truncated",
                                                    "openalex venue", "openalex budget", "openalex breaker",
@@ -2503,6 +2578,68 @@ def probe_feeds(sites: list[str]) -> int:
     return 0 if total else 1
 
 
+def check_venues() -> int:
+    """Health check for the venue channel: every tracked venue must have a pinned OpenAlex source
+    id, and every pinned id must still exist, still carry the venue's name, and still hold works.
+
+    This is the venue channel's equivalent of --check-feeds, and it exists for the same reason. On
+    16 December 2026 sixteen venue-year listings were reported as "source unresolved" and the line
+    sat under four thousand ledger rows, so nobody read it; eight venues had in fact never been
+    asked for, because the keyless search budget ran out at the tenth venue of the run. A pinned id
+    cannot be lost that way, and this check is what a scheduled job can fail on when a pin rots.
+
+    One list request per venue ($0.0001 each), so the whole check costs about a fifth of a cent and
+    spends no search."""
+    pins = load_venue_sources()
+    if not pins:
+        print(f"FAIL: no venue source ids in {VENUE_SOURCES}", file=sys.stderr)
+        return 1
+    bad = 0
+    missing = [v for v in OPENALEX_VENUES if v not in pins]
+    for v in missing:
+        print(f"FAIL  no pin  {v} is tracked in OPENALEX_VENUES but has no row in {VENUE_SOURCES.name}",
+              file=sys.stderr)
+        bad += 1
+    extra = [v for v in pins if v not in OPENALEX_VENUES]
+    for v in extra:
+        print(f"FAIL  stale   {v} has a pinned row but is not in OPENALEX_VENUES", file=sys.stderr)
+        bad += 1
+    for venue, ids in pins.items():
+        term = OPENALEX_VENUES.get(venue, "")
+        for sid in ids:
+            data = get(f"https://api.openalex.org/sources/{sid}?select=id,display_name,works_count{MAILTO}",
+                       timeout=30, retries=1)
+            if not data:
+                print(f"FAIL  fetch   {venue} <{sid}> did not answer", file=sys.stderr)
+                bad += 1
+                continue
+            try:
+                rec = json.loads(data)
+                dn, works = rec.get("display_name") or "", int(rec.get("works_count") or 0)
+            except Exception as exc:  # noqa: BLE001
+                print(f"FAIL  parse   {venue} <{sid}>: {exc}", file=sys.stderr)
+                bad += 1
+                continue
+            if not works:
+                print(f"FAIL  0 works {venue} <{sid}> \"{dn}\"", file=sys.stderr)
+                bad += 1
+                continue
+            # The pin is wrong if the source no longer carries the venue's own name. CC, CGO and
+            # SOSP each have ids whose names differ in wording, so the test is a token overlap with
+            # the search term, not the whole phrase.
+            want = [w for w in term.lower().replace(",", " ").split() if len(w) > 3]
+            hit = sum(1 for w in want if w in dn.lower())
+            if want and hit < max(1, len(want) // 2):
+                print(f"FAIL  renamed {venue} <{sid}> is now \"{dn}\", which does not match "
+                      f"\"{term}\"", file=sys.stderr)
+                bad += 1
+                continue
+            print(f"OK    {works:6d} works  {venue:8s} {sid}  \"{dn}\"")
+            time.sleep(0.2)
+    print(f"{len(pins)} venue(s) pinned, {bad} problem(s)")
+    return 1 if bad else 0
+
+
 def check_feeds() -> int:
     """Health check for the blogs channel: every feed must fetch and parse to at least one item.
 
@@ -2571,6 +2708,12 @@ def main() -> int:
                     help="fetch every feed in reference/discovery/feeds.txt, report what each returned, and "
                          "exit non-zero if any feed fails or parses to no item (a silently dead feed is a "
                          "recall hole: the Sakana AI miss, 16 December 2026). No ledger is written.")
+    ap.add_argument("--check-venues", action="store_true",
+                    help="check every pinned OpenAlex source id in reference/discovery/venue_sources.txt "
+                         "against OpenAlex, and exit non-zero if a tracked venue has no pin or a pinned "
+                         "source is gone, renamed or empty (a venue silently dropped by the search budget "
+                         "is a recall hole: the HPCA/PPoPP/SOSP failure, 16 December 2026). No ledger is "
+                         "written.")
     ap.add_argument("--probe", nargs="+", metavar="SITE",
                     help="try the usual feed paths under each site root and report any that parses, for closing "
                          "an open row in reference/discovery/feed_watch.txt. Together AI, SambaNova and d-Matrix "
@@ -2580,6 +2723,8 @@ def main() -> int:
         return probe_feeds(args.probe)
     if args.check_feeds:
         return check_feeds()
+    if args.check_venues:
+        return check_venues()
     global INDEX, REPOS, PUBS, FEEDS
     if args.corpus_root:
         # ChatGPT 13:49: freeze the whole discovery input corpus, not only INDEX. Every corpus read
