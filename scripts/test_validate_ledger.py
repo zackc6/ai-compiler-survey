@@ -89,6 +89,38 @@ class LedgerGuard(unittest.TestCase):
         line = row("StarHarness", "**EXCLUDE** — generic")
         self.assertEqual(self.errs([line], date="2026-11-15"), [])
 
+    # The fourth exclusion mode, 16 December 2026: InferMatrixLab/InferRSI was excluded with
+    # "empty description, no documentation to assess (72 stars)" on a blank GitHub About field,
+    # while its README described the controller ablation §5.3 row 5 is waiting for.
+
+    def test_exclude_on_empty_description_fails(self):
+        line = row("InferMatrixLab/InferRSI: ", "**EXCLUDE** — empty description, no documentation to assess (72 stars)")
+        errs = self.errs([line], date="2026-12-16")
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("absent metadata", errs[0])
+
+    def test_exclude_on_missing_about_field_fails(self):
+        for reason in ("**EXCLUDE** — no description in the watched org, nothing to judge",
+                       "EXCLUDE — the About field is empty",
+                       "**EXCLUDE** — blank description; skipping"):
+            with self.subTest(reason=reason):
+                self.assertEqual(len(self.errs([row("org/thing: ", reason)], date="2026-12-16")), 1)
+
+    def test_exclude_that_read_the_readme_passes(self):
+        # The escape hatch: an empty About field is fine as context once somebody read the artifact.
+        line = row("org/thing: ", "**EXCLUDE** — empty description, but the README is a three-line "
+                                  "wrapper around torch.compile with no evaluation")
+        self.assertEqual(self.errs([line], date="2026-12-16"), [])
+
+    def test_pending_on_empty_description_passes(self):
+        # How the same situation was handled correctly: ucb-bar/atlas-kernels and tile-ai/TileSight.
+        line = row("ucb-bar/atlas-kernels: ", "**PENDING** — empty description; read the README")
+        self.assertEqual(self.errs([line], date="2026-12-16"), [])
+
+    def test_metadata_guard_does_not_apply_before_the_rule_date(self):
+        line = row("InferMatrixLab/InferRSI: ", "**EXCLUDE** — empty description, no documentation to assess (72 stars)")
+        self.assertEqual(self.errs([line], date="2026-11-15"), [])
+
     def test_repo_event_rows_not_source_rows(self):
         # Indexed-repo event rows begin with a date too, but use IGNORE/NOTE-IN-REPOS/UPDATE-DIGEST.
         line = "| 2026-11-20 | uw-syfi/vibesys #4354 add the megakernel blog workloads | commit | **IGNORE** — maintenance |"

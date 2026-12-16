@@ -6,8 +6,12 @@ and the change that would now catch it. The classes need different fixes, so the
 
 The short answer: **November improved recall, and the method kept losing sources anyway, because the
 two later stages — exclusion and ranking — had no guard at all, and acquisition itself was never
-checked.** Of the four misses below, one is a recall hole and three are rows the script found and the
-triage then discarded or buried. Recall was not finished in November: every ledger from
+checked.** Of the first four misses below, one is a recall hole and three are rows the script found
+and the triage then discarded or buried. Misses 6 to 8 were added later the same day, after the
+maintainer read the first post-fix ledger: they add a **fourth exclusion mode** (a row dropped on
+what its metadata omits rather than on what it is), and they show that the feed repair fixed one
+channel while the venue channel had been failing the same way, under a diagnostic line that
+asserted the opposite of what had happened. Recall was not finished in November: every ledger from
 `reference/discovery/2026-11-05.md` to `2026-12-13.md` records six to eight feed problems in its own
 diagnostics (7, 6, 6, 7, 7, 8 across the six sweeps in that range), the same six feeds appearing in
 all of them, and `reference/discovery/feed_watch.txt` still carries five organizations with no feed.
@@ -156,6 +160,112 @@ could reach the blogs channel. TileFoundry is the project the maintainer himself
 
 This is the same class as the Sakana miss and it was invisible for the same reason: a feed list that
 nothing checked. It is the first thing the new check found.
+
+## 6. Sixteen venue-year listings reported "source unresolved" — recall, and a diagnostic that lied
+
+Found 16 December 2026 by the maintainer, hours after the fixes above merged, in a channel they did
+not touch. The 16 December ledger's status line reads `HPCA 2026 source unresolved; HPCA 2025 source
+unresolved; PPoPP 2026/2025 source unresolved; SOSP 2026/2025 source unresolved …`, sixteen
+venue-year listings in all. His question was the right one: HPCA is nominally tracked, so why has it
+never returned anything?
+
+It had. Two separate defects, and neither matches what the diagnostic said.
+
+1. **Eight venues were never asked for.** `_openalex_sources` resolved each venue to its OpenAlex
+   source id with one `/sources?search=` call at run time. A search costs $0.001 against the keyless
+   daily budget and a list request $0.0001, the soft cap is $0.08, and the seventeen resolution
+   searches ran in `OPENALEX_VENUES` order. The cap was reached at the tenth venue:
+   `reference/discovery/2026-12-16.md:4915` logs `openalex search cap: estimated spend $0.0799
+   reached the $0.08 soft cap`, and lines 4998–5005 then show `[]` for PPoPP, HPCA, SOSP, OOPSLA,
+   ICML, NeurIPS, ICLR and EMNLP in that exact order. Every one of those eight venues has an
+   OpenAlex source — all eight were resolved by hand on 16 December and are now pinned in
+   `reference/discovery/venue_sources.txt`. The guard against the misleading wording tested
+   `OA["breaker"]`, and the cap is a different state, so a request that was never made was reported
+   as a venue that does not exist. **This is the only miss on record where the sweep's own
+   diagnostics asserted the opposite of what happened.**
+2. **Of the nine venues that were asked for, several resolved to the wrong source.** The filter kept
+   any source whose display name contained the search term's first three words, so "International
+   Symposium on Computer Architecture" (ISCA) also kept HPCA, SBAC-PAD, SBAC-PADW and CADS. **So
+   HPCA's papers were in the ledger all along, labelled ISCA** —
+   `reference/discovery/2026-12-16.md:1464–1468` lists five HPCA 2026 papers with
+   `10.1109/hpca68181.2026…` DOIs under `ISCA 2026 via OpenAlex`. The same rule made the ICML term
+   keep ICMLA and ICMLC, which is how the ICMLC paper *Unmasking AI-Written Content* entered four
+   ledgers as "ICML 2025". In the other direction CGO kept only "Symposium on Code Generation and
+   Optimization" (30 works) and dropped "Proceedings of the CGO" (799 works), so about 96% of the
+   venue was invisible; `STATUS.md:13039` recorded "six OpenAlex venues 0 works (PLDI, CGO, …)" on
+   15 November and the cause was never found. And when nothing matched, `ids = keep or ids[:1]`
+   took the top hit anyway, turning a miss into a confident wrong answer.
+
+So this is a recall hole *and* a provenance corruption, under a diagnostic line that said neither.
+The fixes are in `reference/discovery/venue_sources.txt` (a pinned source id per venue, which also
+removes seventeen searches per run from a budget that was exhausting itself), a skipped resolution
+reported as "not asked for" rather than "unresolved", a complete uncapped venue audit section in
+every ledger, `discover.py --check-venues`, and nine tests.
+
+**The pattern to take from it.** The blog-feed repair of 15 December gave the blogs channel a
+coverage file and a check that fails the build. The venue channel had neither, and it had been
+degraded in the same way for at least five weeks. Every channel that resolves a name to an external
+identifier needs its own coverage file and its own failing check; `arxiv`, `refs`, `cites`,
+`github` and `ghsearch` still have neither, and the 16 December ledger reports 19 refs seeds and 8
+cites seeds incomplete.
+
+## 7. `InferMatrixLab/InferRSI` excluded on a blank GitHub About field — exclusion, a fourth mode
+
+`reference/discovery/2026-11-15.md:595` excluded <https://github.com/InferMatrixLab/InferRSI> with
+the reason **"empty description, no documentation to assess (72 stars)"**. The repository has a
+substantial README: a CLI workbench that runs coding agents against inference engines under a frozen
+protocol, with quality gates, and — the part that matters here — a stated **paired campaign with the
+knowledge library enabled and disabled**, which is the ablation §5.3 row 5 has been waiting for. It
+is now digested at [reference/publications/inferrsi.md](../reference/publications/inferrsi.md).
+
+The reason is false on its face: the GitHub About field was empty, the documentation was not. This
+is a distinct failure mode from the three above, because the row was neither buried nor judged on
+its subject — **it was judged on the absence of metadata, when the artifact itself was one fetch
+away**. It is a pattern, not one row. The 15 November ledger carries three such exclusions
+(`:595` InferRSI, `:1285` `anthropics/single-agent-loop-kit`, `:1286` `flagos-ai/kaldi-triton`) and
+two rows where the same situation was handled correctly (`:1288` `ucb-bar/atlas-kernels` and, on
+6 December, `:740` `tile-ai/TileSight`, both PENDING with "read the README" as the next step). Two of
+the three exclusions also sit inside watched organizations, which rule 3 says are in scope the day
+they ship.
+
+The rule this adds: **an EXCLUDE may not rest on what a source's metadata omits.** If the
+description is empty, the decision is PENDING with "read the README" until someone has, exactly as
+the two correctly handled rows did. The absence of a description is a reason to look, not a reason
+to drop. This is stated in `AGENTS.md` rule 6 under **Exclusion** and checked by
+`scripts/validate_survey.py`.
+
+## 8. InferGen, "No More Engine Support Required" (11 December 2026) — recall, first miss after the fix
+
+Found by the maintainer on 16 December, the day after the three-class repair, and it is the account
+rather than the digest that matters. arXiv [2612.18018](https://arxiv.org/abs/2612.18018), submitted
+11 December 2026, cs.DC primary with cs.LG and cs.PL — InferGen, "a compiler and runtime" that turns
+a model's training-time forward computation into incremental inference and lowers it to vLLM,
+SGLang, HuggingFace Transformers or a native runtime. **No ledger holds a row for it**, including
+`reference/discovery/2026-12-13.md`, whose window and category set both cover it.
+
+Which channel should have caught it: `arxiv`. `ARXIV_CATS` includes cs.DC and the 13 December sweep
+ran four days after submission. The admission rule in `arxiv_candidates` is a CORE term in the
+title, or at least two CORE terms in the first 1,500 characters of the abstract together with at
+least three keyword hits, or a controller-lane hit. The **title gate demonstrably did not fire**:
+`No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference` contains no
+CORE term — no "compiler", "kernel", "lowering", "tile", "triton", nothing — and
+`keyword_hit` and `controller_hit` on it both return empty, which is reproducible offline. Whether
+the abstract gate also failed could not be settled on 16 December: `arxiv.org/html` was rate-limited
+on five attempts, `export.arxiv.org` is unreachable from the runner, and no verbatim abstract text
+could be obtained, so the two-CORE-plus-three-keyword test was not evaluated against the real
+abstract. That is stated as unresolved rather than guessed. The title is recorded in
+`KNOWN_POSITIVES` against the `arxiv` channel, so every ledger from now on reports which channel
+recovers it and the next sweep with network access settles it.
+
+The general lesson is the one the title makes plainly: **a compiler paper need not use compiler
+vocabulary in its title**, and this one deliberately does not — its selling point is that no engine
+support is required, so the title is written in the language of the problem, not the method. A
+title-term gate is a recall rule disguised as a relevance rule. The same is true of
+*Accelerating Distributed Digital Ising Machines* (arXiv 2611.23883, 19 November), the maintainer's
+other find of the day, which has no ledger row either and whose title carries no CORE term; it is
+now digested at
+[reference/publications/distributed-digital-ising.md](../reference/publications/distributed-digital-ising.md)
+and listed in `KNOWN_POSITIVES` beside InferGen.
 
 ## What this does not fix
 

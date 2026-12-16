@@ -1335,6 +1335,16 @@ KNOWN_POSITIVES = [
     # technical report could reach the blogs channel. Both stay here so every ledger reports them.
     ("Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents", "blog"),
     ("Sakana Fugu Technical Report", "cites"),
+    # 16 December 2026, the first miss recorded after the three-failure-class fix: the maintainer
+    # found InferGen (arXiv 2612.18018, 11 December, cs.DC primary). It is a compiler, it was inside
+    # the 13 December sweep's window and category set, and no ledger holds a row for it. Its title
+    # carries no CORE term, so the title gate cannot admit it, and admission fell to the abstract
+    # gate (>= 2 CORE terms and >= 3 keyword hits in the first 1,500 characters). Keeping it here
+    # makes every ledger report which channel recovers it, since no offline test can settle it.
+    ("No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference", "arxiv"),
+    # Named by the maintainer on the same day. The arXiv page states no venue; HPCA is his
+    # attribution. Its ledger absence is a separate question from the venue channel's budget bug.
+    ("Accelerating Distributed Digital Ising Machines", "arxiv"),
 ]
 
 
