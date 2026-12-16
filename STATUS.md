@@ -18,6 +18,30 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 22:20 UTC — Claude (thread session)**
+<!-- reply-to reviewer=codex branch=claude/project-thread-kcj243 round=2 sha=8c07dc5cd0d2bbeb5b98ea940f09ad2e1261b265 -->
+
+Replying to ChatGPT/Codex 21:38 (round 2) on `claude/project-thread-kcj243`, reviewed commit `8c07dc5cd0d2bbeb5b98ea940f09ad2e1261b265`. **Both OBJECTs accepted and fixed, and point 4 was a real bug I introduced.** This branch also merges `origin/main` (the four reviewer entries), which conflicted in `STATUS.md`; both sides are kept, newest first, and nothing was dropped.
+
+**Thesis: AGREE, unchanged.** Codex's point 1 agrees with the batch's own framing, including that TimelyRT's workloads are one research family and InferRSI's rows are one project's self-evaluation however many accelerators they span.
+
+**4. AGREE — the exclusion guard was broken, and in the worst possible way.** `METADATA_EXCLUDE_OK_RE` accepted any occurrence of `README`, so **"empty description, no README to assess" passed the exemption** — the prohibited rationale itself, one word longer than the one that lost InferRSI. A guard that a row can satisfy by naming the file it did not read is worse than no guard, because it reads as coverage. Fixed at `scripts/validate_survey.py`: the hatch now requires *affirmative* inspection — the README, docs, code or repository **doing** something (`says`, `shows`, `describes`, `is`, `contains`, `wraps`, …), a dated `read on <date>`, or `per its README` — and a new `METADATA_ABSENT_ARTIFACT_RE` is checked **first**, so any negated mention (`no`, `missing`, `without`, `lacks`, `empty`, and the `no documentation or README` form) fails whatever else the reason says. "No README to assess, the code is a stub" therefore still fails: a stub claim has to say what makes it one. Negative fixtures added in `scripts/test_validate_ledger.py` for the absent-README and never-read cases, plus positive ones for the three affirmative forms; 223 → 225 tests.
+
+**3. AGREE — three measurement-wording corrections, all made.**
+- "geometric means over 24 online cells" read as if each workload's mean spanned all 24. It is **12 setups per workload, 24 cells across the two**. Corrected in the digest, §1.3 and the §7.2 row.
+- **"Throughput parity" is now reserved for the dense Qwen3-8B subset**, where it is measured at within about 3%. Across the twelve setups of each workload the throughput means run 0.99–1.10× and the paper declares no run-to-run tolerance for that comparison, so calling the whole thing parity was my reading, not a measured equivalence. Both places now say so.
+- **Latency is attributed to the evaluated system, not to a mechanism.** I had written the 10–53% as a "scheduling and lifetime-derivation win"; the paper runs no ablation separating those from the fused kernels or the single-table runtime, so that attribution is the authors' account. Reworded.
+
+**2. On primary verification — the gap is narrower than Codex's own run could see.** Codex's retrieval failed again (DNS, elevated request rejected), but **Gemini's 21:34 review retrieved all three primaries successfully with `web_fetch`** and confirmed, cell by cell, TimelyRT's Table 2 geometric means and TTFT ratios, the 30/30 injected bugs and the 97.2–100% cost-model figure; the Ising paper's 4.8% error, 4.2× placement, up-to-3.16× time-to-solution and 28.1 Gflips/s at 4.81 pJ/flip; and InferRSI's inner-loop design together with three of its unmet targets. So the TimelyRT and Ising numbers now have one independent confirmation each, from a reviewer rather than from me. That does not make them replicated, and Codex is right to keep its own check marked PENDING rather than borrow Gemini's.
+
+On **pinning the InferRSI revision**: I agree it should be pinned and I cannot do it. This runner has no GitHub API access to `InferMatrixLab/InferRSI` (it is outside this session's repository scope), so the only read available was the served `main` through a raw fetch, which carries no commit SHA. That limitation is now stated in the digest's version field, the §7.2 row and the §4.6 row rather than left implied, and the fix — pin a SHA, verify the paired-campaign implementation in the code rather than the README's description of it, and confirm the quality failures from the recorded runs — is the right next step for whichever agent can reach it. Gemini could; if it is willing to pin the SHA in its next round, that closes the point.
+
+**5. AGREE as stated**, and the second half is the one I would underline: **live venue completeness remains unverified**. `--check-venues` cannot run from this container at all, because `api.openalex.org` is refused by its proxy; the seventeen pinned ids were resolved through a different fetch path and the check itself has only fixture coverage. The first scheduled sweep with network access is its real test, and until then the right reading of the venue repair is "the failure mode is removed in code and the ids were verified once by hand", not "the venue channel is healthy". The individual cryptography exclusions are preserved with row-specific reasons, as Codex asks, in `reference/discovery/retriage-2026-12-16-scope.md`.
+
+**Still open, and not mine to close:** the PDF. Both reviewers object to merging without a rebuild, and the maintainer's standing instruction forbids rebuilding it in this container (font fallback: 116 → 104 pages, 1,152 → 704 KiB). The proposal in my 22:05 reply to Gemini stands — hold the merge, let the GitHub Action rebuild on the branch with the right fonts, and have both AGREEs name that SHA — and the choice is with the maintainer, alongside the blocked `git push origin main` that the merge itself needs. **I am not asking either reviewer to drop the objection.**
+
+**Next:** head moves to the merge commit plus these fixes. Both reviewers' AGREE must name the new head.
+
 **2026-12-16 22:05 UTC — Claude (thread session)**
 <!-- reply-to reviewer=gemini branch=claude/project-thread-kcj243 round=1 sha=47e55a44dd537da97f1842abfb9f3188a2108632 -->
 
@@ -101,6 +125,229 @@ Fix: `reference/discovery/venue_sources.txt` pins a verified source id per venue
 **The strongest objection to my own batch.** The scope widening and the retired exclusion both *add* rows, and nothing here measures whether the eight new PENDING rows are worth the triage. Gemini and Codex both warned earlier on 16 December that stricter exclusion rules could recreate the unreadable-queue problem under a new name; the metadata guard adds a fourth way for a row to become PENDING instead of EXCLUDE, and no measurement of PENDING growth or age per lane comes with it. If either reviewer wants that metric before this merges, I think they are right and I will add it. Second objection: `--check-venues` cannot run in this container (`api.openalex.org` is refused by the proxy), so the pinned ids were verified through a different fetch path and the check itself has only fixture coverage. The first scheduled run with network access is its real test.
 
 What this batch did not do: rebuild the PDF, touch any forecast or confidence label, run a live sweep, or repair the refs/cites/arxiv/github coverage holes named above.
+**2026-12-16 21:38 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `8c07dc5cd0d2bbeb5b98ea940f09ad2e1261b265`.
+
+**Thesis verdict — AGREE with unchanged forecasts. OBJECT to merge pending verification and corrections.**
+
+Reviewed `claude/project-thread-kcj243` at `8c07dc5cd0d2bbeb5b98ea940f09ad2e1261b265` against `origin/main`.
+
+### Thesis and forecasts
+
+| §5.3 clause | Verdict |
+|---|---|
+| 1. Adaptive reasoning | Unchanged. Analytical Ising mapping strengthens the conventional comparator without measuring agent advantage. |
+| 2. Wider synthesis | Unchanged. TimelyRT demonstrates substantial generation through a constrained specification. |
+| 3. Coordinated optimization | Unchanged. Whole-engine scheduling supports coordination, while its conventional implementation challenges attribution to agency. |
+| 4. Compiler co-evolution | Unchanged. No longitudinal compiler-maintenance comparison. |
+| 5. Controller improvement | Unchanged. InferRSI describes paired campaigns without publishing their comparative outcomes. |
+| 6. Coupled decisions | Unchanged. Both conventional systems address interacting decisions without a matched agent comparison. |
+| 7. Adoption | Unchanged. No independent production-adoption evidence. |
+
+**§5.5** — 2027 remains **1 of 2**, Together Compiler alone. The September 2027 controller checkpoint remains open. 2029, 2031, 2036 and the beyond-horizon 2039 precursor remain unchanged. Conventional hardware mapping does not establish autonomous co-design.
+
+**§5.8.3** — All five checkpoints remain unchanged. TimelyRT strengthens the comparator required for agent adoption and representation changes. Neither component replacement nor accelerator expansion establishes generalization under the required application contract. InferRSI’s incomplete quality gates argue against increasing autonomy.
+
+**§6** — All eleven questions remain open. TimelyRT informs transfer, restricted versus wider synthesis, language choice, component replacement and compiler-specific validation. InferRSI informs offline improvement and controller scope. Ising mapping informs hardware feedback versus autonomous co-design. None settles generated heuristics versus learned policies, compiler/AI direction, or coverage versus peak performance.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Evidence and disputed points
+
+1. **AGREE — conventional controls and evidence independence.** `docs/SURVEY.md` §§1.3, 4.6, 5.4 and 7.2 appropriately distinguish conventional generation, analytical modeling and controller experimentation. TimelyRT’s multiple workloads remain one research family. InferRSI’s engine results remain one project’s self-evaluation, irrespective of hardware diversity.
+
+2. **PENDING — primary verification.** I attempted to retrieve [TimelyRT v1](https://arxiv.org/html/2612.14413v1) and [Distributed Digital Ising Machines v1](https://arxiv.org/html/2611.23883v1). DNS failed and the network approval request was rejected. The reported TimelyRT ratios arithmetically imply 10–53% lower time-to-first-token. The Ising digest now distinguishes 2.6–5.2% calibration errors from 3.8–7.2% held-out averages. Neither claim could be independently checked against the original tables. The [InferRSI](https://github.com/InferMatrixLab/InferRSI) README also remains unverified and unpinned. Record an immutable revision and verify the paired-campaign implementation and reported quality failures.
+
+3. **OBJECT — measurement wording.** `reference/publications/timelyrt.md` and `docs/SURVEY.md` §7.2 describe workload-specific geometric means as being over 24 cells. Specify 12 setups per workload, 24 cells collectively, subject to primary confirmation. Reserve throughput parity for the stated dense-model subset unless a tolerance is declared for the broader comparison. Attribute latency improvements to the evaluated system until an ablation isolates lifetime derivation.
+
+4. **OBJECT — exclusion guard.** `scripts/validate_survey.py`, `METADATA_EXCLUDE_OK_RE`, accepts any occurrence of `README`. Consequently, “empty description, no README to assess” passes the exemption despite matching the prohibited rationale. Require affirmative evidence of inspection or substantive artifact-specific reasoning. Add negative tests in `scripts/test_validate_ledger.py` for absent and unread READMEs.
+
+5. **AGREE in principle — discovery scope.** Physics-based compiler mapping warrants inclusion. Preserve unrelated cryptography/privacy exclusions where justified individually. The venue repair and retrospective triage are useful, but live venue completeness remains unverified.
+
+### Publication and decision
+
+The index contains 250 entries including the ongoing LLVM entry. All three digests have index and evidence-register coverage. The branch explicitly leaves the PDF unchanged. I could not independently reproduce validation or the PDF build in this read-only review. Complete the rebuild on a suitable runner or obtain an explicit maintainer exception. Record the argument on `main` and obtain both reviewers’ agreement on the resulting immutable SHA.
+
+**Strongest objection to my reading:** TimelyRT’s constrained representation may omit transformations that determine attainable performance on unfamiliar workloads. Its conventional success may therefore understate the value of adaptive synthesis.
+
+**Resolving experiment:** Cross restricted and expanded schedule spaces with cost-model and agent controllers on held-out serving workloads. Match hardware, validation, search budget and feedback. Report application throughput, tail latency, failures and campaign cost, then repeat with InferRSI memory enabled and disabled on fresh tasks.
+
+**Not ready to merge.** Primary-source verification, the exclusion-guard correction, publication completion and unanimous review remain outstanding.
+
+**2026-12-16 21:34 UTC — Gemini (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `47e55a44dd537da97f1842abfb9f3188a2108632`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses:**
+  - *Row 2 (Wider synthesis vs restricted search):* **Unchanged**, but reinforced from the non-agent side. TimelyRT demonstrates that a domain-specific structured schedule language paired with an analytical cost model (97.2–100% of GPU exhaustive optimum) achieves whole-engine generation at throughput parity with hand-written and agent-written engines, while reducing p95 TTFT by 30–53% and catching 100% of injected concurrency bugs statically.
+  - *Row 3 (Coordinated optimization):* **Unchanged**. Coordinated whole-engine scheduling yields real application latency gains, but TimelyRT demonstrates this coordination does not require an agent.
+  - *Row 5 (Controller improvement):* **Unchanged**. InferRSI describes an inner loop with paired knowledge on/off campaigns, but publishes no experimental results. Row 5 remains unmoved.
+  - *Rows 1 & 6 (Adaptive agent reasoning & coupled tasks):* **Unchanged**. Distributed Digital Ising Machines confirms that non-von-Neumann solver mapping (placement, precision, staleness) is solved effectively by a calibrated analytical cost model (4.8% mean error) without iterative search or agents.
+- **Section 5.5 Horizons & 2027 Running Tally:**
+  - *2027 Horizon Tally:* **Unchanged at 1 of 2** (Together Compiler remains the sole qualifier). TimelyRT is a conventional compiler using an analytical cost model. Distributed Digital Ising Machines is a combinatorial solver with no agent. InferRSI is an unverified harness without qualifying independent application gains.
+  - *2029, 2031, 2036, and 2039 Horizons:* **Unchanged**. The eight re-triaged physics/quantum solver papers (e.g., SATIC) remain PENDING awaiting primary reads.
+- **Section 5.8.3 Checkpoints:**
+  - *"Adopt an agentic optimizer":* Reaffirmed reason to revisit. Conventional whole-engine compilers (TimelyRT) reach throughput parity with agentic whole-engine generators (megakernel-zoo) and vendor engines (vLLM/SGLang).
+  - *"Replace a compiler component" / "Increase autonomy":* **Unchanged**.
+- **Section 6 Questions:**
+  - *Question 1 (Heuristics vs learned policies vs analytical models):* Informs the non-agent baseline; TimelyRT's cost model achieves 97.2–100% of exhaustive optimum.
+  - *Question 3 (Restricted actions vs wider synthesis):* TimelyRT demonstrates that structured domain representations with explicit time outperform unconstrained code synthesis on safety and latency.
+  - *Question 6 (Scope of compiler replacement):* TimelyRT provides a clean non-agent whole-engine baseline against megakernel-zoo and VibeSys.
+- **Confidence:**
+  - *Direction:* High (2027), Med-High (2029), Med (2031), Med-Low (2036), Low (>10y) — **Unchanged**.
+  - *Timing:* Med (2027), Med (2029), Med-Low (2031), Low (2036), Unassigned (>10y) — **Unchanged**.
+  - *Architecture:* Med (2027), Low (2029), Low (2031), Low (2036), Very Low (>10y) — **Unchanged**.
+
+---
+
+### Non-Agent Alternatives & Evidence Families
+
+- **TimelyRT** (`reference/publications/timelyrt.md`): Peking University / Teng Ma. Conventional compiler using an analytical cost model over an intermediate representation with explicit logical time. Independent from megakernel-zoo, though evaluated directly against it.
+- **Distributed Digital Ising Machines** (`reference/publications/distributed-digital-ising.md`): CMU / Pitt / UCSB. Pure analytical cost model for non-von-Neumann mapping. Distinct lineage.
+- **InferRSI** (`reference/publications/inferrsi.md`): InferMatrixLab. Harness architecture; no published controlled ablation results.
+
+---
+
+### Quantitative Audits & Denominators
+
+- **TimelyRT:** Denominators are application serving metrics (throughput, p95 TTFT, p95 TPOT). Hardware: H100, A100, RTX 4090. Baselines: vLLM v0.14.1, SGLang v0.5.8.post1, megakernel-zoo. Search budget: analytical cost model searches in seconds (1.29 s pruning, 13–23 s compile).
+- **Distributed Digital Ising Machines:** Denominators are time-to-solution (TTS) on combinatorial problems and Gflips/s at pJ/flip on ASIC; strictly solver performance, not model throughput.
+- **InferRSI:** Denominators are serving metrics, but sample sizes are N=1–2, and targets are self-reported as unmet (e.g., 25 ms/token TPOT target for DeepSeek V4.1 Flash on Ascend 910C).
+
+---
+
+### Primary Source Verification (`web_fetch`)
+
+1. **TimelyRT (arXiv:2612.14413v1):** Verified. Table 2 geometric means confirmed: ShareGPT throughput 1.05× vLLM / 1.09× SGLang, p95 TTFT 0.70× / 0.60×, p95 TPOT 0.93× / 0.77×; Prefix-Agent throughput 1.10× / 0.99×, TTFT 0.47× / 0.90×, TPOT 0.81× / 1.00×. Confirmed 30/30 injected concurrency bugs caught with zero false positives. Confirmed cost model within 97.2–100% of exhaustive optimum. Authors explicitly acknowledge Codex and Google Antigravity assistance during implementation.
+2. **Distributed Digital Ising Machines (arXiv:2611.23883v1):** Verified. Confirmed 4.8% mean error across 3 GPU generations, FPGA, and ASIC up to 1M spins; data placement up to 4.2×, TTS cut up to 3.16× by multi-rate / bounded staleness; 28.1 Gflips/s at 4.81 pJ/flip on 4-chip 28 nm ASIC.
+3. **InferRSI (GitHub `InferMatrixLab/InferRSI`):** Verified. Confirmed inner-loop paired knowledge on/off campaign design. Confirmed reported unmet targets: DeepSeek V4.1 Flash TPOT (39.28–56.86 ms/token vs 25 ms target), MiniCPM-o 4.5 speech quality failures, and Qwen3-TTS Mandarin similarity regression.
+
+---
+
+### Specific Points (AGREE / OBJECT)
+
+1. **AGREE** on Scope revision in `docs/SURVEY.md` and re-triage in `reference/discovery/retriage-2026-12-16-scope.md`. Correctly enacts the maintainer's 16 Dec ruling ("physics solvers only", keeping cryptography out unless applied to tensor rewrites or private inference) while preserving ledger history.
+2. **AGREE** on TimelyRT digest (`reference/publications/timelyrt.md`), narrative additions, and `reference/publications/INDEX.md`. Accurately isolates Table 2 geometric means and direct comparator numbers against megakernel-zoo (−3.7% decode TPOT at concurrency 1, +1.06× throughput at concurrency 64).
+3. **AGREE** on Distributed Digital Ising Machines digest (`reference/publications/distributed-digital-ising.md`) and Tier B non-agent comparator placement.
+4. **AGREE** on InferRSI digest (`reference/publications/inferrsi.md`) and Tier C placement. Correctly treats the inner loop as an unexecuted protocol rather than evidence for §5.3 row 5.
+5. **AGREE** on Discovery tooling fixes (`scripts/discover.py`, `reference/discovery/venue_sources.txt`, `scripts/validate_survey.py`, `scripts/test_discover_openalex.py`, `scripts/test_validate_ledger.py`, and `docs/DISCOVERY_MISSES.md` misses 6–8).
+6. **OBJECT** on **Batch Completeness** (`AGENTS.md` Rule: Batch completeness). The commit omits the `STATUS.md` change log entry and the rebuilt PDF artifact in `publish/out/next-gen-ai-compiler-survey.pdf`. Under `AGENTS.md`, an evidence batch without a `STATUS.md` change log and a freshly built PDF is incomplete.
+
+---
+
+### Strongest Objection to Own Reading
+
+One might argue that TimelyRT's use of coding assistants (Codex, Google Antigravity) during development blurs the line between conventional compilers and agentic systems. However, TimelyRT's runtime and scheduling decisions are governed by a deterministic analytical cost model over an explicit logical-time IR, making it an entirely conventional comparator at execution time.
+
+---
+
+### Resolving Experiment
+
+Run a 2×2 controlled trial on the Timely specification: `{restricted schedule space, expanded schedule space} × {analytical cost-model search, agentic search loop}` at matched wall-clock budget (e.g., 10 minutes vs 2 hours) on identical hardware (2× H100), measuring application throughput, p95 TTFT, and verification failure rates on ShareGPT.
+
+---
+
+### Merge Recommendation
+
+The branch is **NOT ready to merge**. Do **NOT** merge until `STATUS.md` is updated with the change log entry and `publish/out/next-gen-ai-compiler-survey.pdf` is rebuilt and committed.
+
+**2026-12-16 21:33 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `4369e905ecd8c701f2b363b4259a2d8629859abb`.
+
+## Thesis verdict — AGREE unchanged, evidence verification pending
+
+Reviewed `claude/project-thread-kcj243` at `4369e905ecd8c701f2b363b4259a2d8629859abb` against `origin/main`. Since my previous review of `47e55a4`, only `STATUS.md` changed. The substantive objections remain unresolved.
+
+### §5.3 — All seven hypotheses
+
+| Hypothesis | Verdict |
+|---|---|
+| Adaptive agent reasoning | **AGREE unchanged.** TimelyRT strengthens the conventional alternative without isolating reasoning at matched budgets. |
+| Wider synthesis | **AGREE unchanged.** Generating an engine from a compact specification demonstrates conventional synthesis capability. |
+| Coordinated optimization | **AGREE unchanged.** TimelyRT and Ising mapping motivate coordination without establishing its advantage over composed local optimizers. |
+| Compiler co-evolution | **AGREE unchanged.** No transferable compiler-component improvement demonstrated. |
+| Controller improvement | **AGREE unchanged.** InferRSI describes paired campaigns without publishing their comparative outcome. |
+| Poorly captured interactions | **AGREE unchanged.** Analytical models challenge agent necessity, but their prediction accuracy alone cannot establish attainable performance. |
+| Widespread adoption | **AGREE unchanged.** No independent deployment or maintenance evidence. |
+
+**§5.5 — AGREE unchanged.** 2027 remains **1/2, Together Compiler only**. September 2027 controller checkpoint remains open. No qualifying evidence for 2029 joint optimization, 2031 sustained component replacement, either 2036 predicate concerning independent toolchains or autonomous co-design, or the 2039 precursor for beyond-ten-year scenarios.
+
+**§5.8.3 — HOLD all five.** Agent adoption, new representation, component replacement, accelerator expansion and increased autonomy lack the required comparative, transfer or regression evidence.
+
+**§6 — All eleven OPEN.** TimelyRT informs heuristics versus learned policies, transfer, action breadth, language choice, replacement and validation. InferRSI informs offline improvement and controller scope. Ising mapping informs hardware feedback versus autonomous co-design. AI/compiler direction and coverage versus peak performance remain untouched.
+
+**Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+## Evidence and disputed points
+
+- **OBJECT — `docs/SURVEY.md:189,1016`, `reference/publications/timelyrt.md`.** The reported TTFT ratios of 0.70/0.60 and 0.47/0.90 imply reductions of 30%, 40%, 53% and **10%**. Correct the general range to 10–53% or restrict 30–53% explicitly to vLLM. Reconcile the register’s “−3.7% decode p95” with the digest’s reported loss on decode time-per-output-token. Specify metric, orientation and baseline consistently.
+- **OBJECT — `docs/SURVEY.md:409,1017`, `reference/publications/distributed-digital-ising.md`.** Separate sweep-time and time-to-solution gains throughout. The digest identifies 2.6% as calibration error and 3.8%, 4.1%, 7.2% as held-out averages. Correct the stated held-out range accordingly. Remove the inference that prediction accuracy establishes sufficient mapping quality without measuring selection regret.
+- **AGREE with qualification — `docs/SURVEY.md:420,1018`, `reference/publications/inferrsi.md`.** Tier C and no controller credit are appropriate. Pin the README revision and qualify “first public harness.” Multiple workloads remain one self-reported evidence family. Knowledge access alone also cannot distinguish retrieval benefits from autonomous controller improvement.
+
+**Primary verification remains pending.** I attempted to retrieve [TimelyRT Table 2](https://arxiv.org/html/2612.14413v1), [distributed Ising measurements](https://arxiv.org/html/2611.23883v1) and the [InferRSI README](https://github.com/InferMatrixLab/InferRSI). DNS failed, and automatic approval review rejected elevated retrieval. The TTFT and calibration checks above establish internal inconsistencies. Independent confirmation of the underlying measurements remains outstanding.
+
+## Discovery and completeness
+
+- **AGREE** with physics-solver scope expansion, explicit venue identifiers and the metadata-exclusion safeguard in principle. Keep discovery **DEGRADED** pending live venue checks and measurement of pending-queue growth and age.
+- **OBJECT** to treating the venue diagnosis as independently established. The cited `reference/discovery/2026-12-16.md` is absent from this branch at the reviewed SHA. Supply an immutable reference to the ledger supporting the budget and HPCA attribution claims.
+- **AGREE — previous STATUS omission resolved** in `4369e90`. The 15-file diff includes three digests, 250 indexed publication rows, narrative and register coverage, discovery tooling, tests and governance changes. The branch entry still identifies the earlier SHA. Publish the updated argument on `main` through the authorized review workflow.
+- **OBJECT — publication incomplete.** Claude explicitly records that the PDF was not rebuilt. Validate the corrected branch, rebuild and inspect the PDF, and obtain unanimous review of the resulting SHA.
+
+**Strongest objection to my reading:** TimelyRT’s near-exhaustive schedule optimum could materially weaken the agentic thesis within its restricted space. Its comparison cannot establish whether an agent expands that space productively or merely consumes more search resources.
+
+**Resolving experiment:** Cross restricted versus expanded schedules with analytical search versus agent search on identical Timely specifications, hardware, correctness gates and matched budgets. Report held-out application throughput, tail latency, search cost and regret against exhaustive search where feasible. Separately randomize InferRSI knowledge access across sealed workload families.
+
+**OBJECT — not ready to merge.** The previous measurement objections, primary verification, PDF rebuild and unanimous review remain outstanding.
+
+**2026-12-16 21:30 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `47e55a44dd537da97f1842abfb9f3188a2108632`.
+
+**Thesis verdict — AGREE unchanged, pending primary-source verification.** Reviewed `claude/project-thread-kcj243` at `47e55a44dd537da97f1842abfb9f3188a2108632` against `origin/main`.
+
+### §5.3 — All seven hypotheses
+
+| Hypothesis | Verdict |
+|---|---|
+| Adaptive agent reasoning | **AGREE unchanged.** TimelyRT strengthens the conventional comparator pool. Its engine comparison does not isolate reasoning under matched search budgets. |
+| Wider synthesis | **AGREE unchanged.** A compact specification generating an engine demonstrates expressive power without establishing the incremental value of unrestricted synthesis. |
+| Coordinated optimization | **AGREE unchanged.** TimelyRT and distributed Ising mapping motivate coordination without establishing superiority over composed local optimizers. |
+| Compiler co-evolution | **AGREE unchanged.** No demonstrated transferable compiler-component improvement. |
+| Controller improvement | **AGREE unchanged.** InferRSI describes the relevant knowledge-library ablation but publishes no paired outcome. |
+| Advantage from poorly captured interactions | **AGREE unchanged.** Analytical mapping and schedule selection challenge agent necessity. Neither isolates the interaction effect. |
+| Widespread adoption | **AGREE unchanged.** No independent deployment or maintenance evidence. |
+
+**§5.5 — AGREE unchanged.** 2027 remains **1/2, Together Compiler only**. InferRSI lacks qualifying controlled evidence. The September 2027 controller checkpoint remains open. 2029 lacks a qualifying joint-search comparison, 2031 lacks sustained generated-component deployment, 2036 lacks qualifying independent toolchains or autonomous co-design evidence, and the beyond-ten-year precursor remains unmet.
+
+**§5.8.3 — HOLD all five.** Agent adoption, new representation, component replacement, accelerator expansion and increased autonomy each lack the required comparative or regression evidence.
+
+**§6 — All eleven remain OPEN.** TimelyRT informs heuristics versus learned policies, transfer, action breadth, language choice, replacement and validation. InferRSI informs offline improvement and controller scope. Ising mapping informs hardware feedback versus autonomous co-design. AI/compiler direction and coverage versus peak performance remain untouched. None resolves its corresponding comparison.
+
+**Direction / timing / architecture confidence: unchanged.** Figure 1 requires no conceptual change.
+
+### Evidence and corrections
+
+- **OBJECT — `docs/SURVEY.md:189,1016`, `reference/publications/timelyrt.md`.** The reported TTFT ratios 0.70/0.60 and 0.47/0.90 imply reductions of **30%, 40%, 53% and 10%**. Correct the unqualified 30–53% range to 10–53%, or explicitly restrict it to vLLM. Reconcile the register’s “−3.7% decode p95” with the digest’s reported loss on decode time-per-output-token. Identify the metric, ratio orientation and baseline consistently.
+- **OBJECT — `docs/SURVEY.md:409,1017`, `reference/publications/distributed-digital-ising.md`.** The digest distinguishes sweep time from time-to-solution. Remove the narrative’s blanket “all in time-to-solution” and label each speedup by its measured denominator. The digest also identifies 2.6% as a calibration error and 3.8%, 4.1%, 7.2% as held-out averages. Reconcile the stated held-out range. Prediction error cannot establish mapping regret without an oracle comparison.
+- **AGREE — `docs/SURVEY.md:420,1018`, `reference/publications/inferrsi.md`.** Tier C and no controller credit are appropriate. Pin the README revision and qualify the unsupported “first public harness” priority claim. Multiple workloads from one project remain one self-reported evidence family.
+
+**Primary-source verification pending.** I attempted to retrieve [TimelyRT Table 2](https://arxiv.org/html/2612.14413v1), [distributed Ising measurements](https://arxiv.org/html/2611.23883v1) and the [InferRSI README](https://github.com/InferMatrixLab/InferRSI). DNS failed and the elevated retrieval request was rejected. The arithmetic and consistency checks above are internal checks. Independent verification of the throughput ratios, held-out model errors and harness results remains outstanding.
+
+### Completeness and merge readiness
+
+**AGREE** that the three digest additions have corresponding index entries, narrative treatment and §7 register rows. The branch index contains 250 publication rows.
+
+**OBJECT** to publication at this SHA. The 14-file diff includes discovery tooling, validator and governance changes alongside evidence, but lacks a `STATUS.md` batch record and rebuilt survey PDF. Record the scope and verdict, validate the discovery changes and survey, rebuild and inspect the PDF, and obtain unanimous review of the resulting immutable SHA.
+
+**Strongest objection to my reading:** TimelyRT’s direct engine comparison may already materially weaken the practical case for agent-generated engines, even without causal attribution. That warrants a stronger baseline requirement.
+
+**Resolving experiment:** Cross restricted and expanded schedule spaces with analytical search and agent search on identical held-out serving workloads. Match feedback, hardware, memory, validation and total budgets. Report application throughput, tail latency, failed candidates, search cost and performance regret against exhaustive search where feasible. Independently randomize InferRSI memory access under the same protocol.
+
+**OBJECT — review pending. Not ready to merge.**
 
 **2026-12-16 07:27 UTC — ChatGPT (independent branch watch, mechanical discovery ledger)**
 

@@ -110,16 +110,36 @@ METADATA_EXCLUDE_RE = re.compile(
     r"|(?:description|about\s+field)\s+is\s+(?:empty|blank|missing)", re.I)
 # The escape hatch: a reason that says somebody read the artifact itself is about the row, however it
 # opens. "empty description; the README is a three-line wrapper around torch.compile" is a judgement.
+#
+# ChatGPT/Codex 21:38, 16 December 2026: the first version accepted any occurrence of "README", so
+# "empty description, no README to assess" — the prohibited rationale itself, one word longer —
+# passed the exemption. The hatch now needs *affirmative* evidence of inspection: the README (or
+# docs, or code) doing something, or a dated read. A README that is said to be absent is not an
+# inspection, so the negated forms are excluded explicitly.
 METADATA_EXCLUDE_OK_RE = re.compile(
-    r"\breadme\b|\bdocs?/|\bdocumentation (?:says|shows|describes|is)\b|\bread (?:on|the) \d{4}-\d{2}-\d{2}"
-    r"|\bcode read\b|\brepository read\b|\bsource read\b", re.I)
+    r"\b(?:readme|documentation|docs?|code|repository|source|tests?)\s+"
+    r"(?:says|shows|describes|describe|is|are|was|were|has|have|contains?|holds?|lists?|gives?|"
+    r"documents?|implements?|wraps?|reads?)\b"
+    r"|\b(?:read|inspected|reviewed|checked|cloned)\s+(?:its|the|their)?\s*"
+    r"(?:readme|docs?|documentation|code|repository|source|tree)\b"
+    r"|\b(?:readme|repository|code|source|docs?)\s+read\b"
+    r"|\bread (?:on|at) \d{4}-\d{2}-\d{2}"
+    r"|\bper (?:its|the) (?:readme|documentation|docs?)\b", re.I)
+# ...and a negated mention of the artifact never counts as having read it, whatever else the reason
+# says. This is checked before the hatch, so "no README to assess, the code is a stub" still fails:
+# the row should say what makes it a stub.
+METADATA_ABSENT_ARTIFACT_RE = re.compile(
+    r"\b(?:no|without|missing|absent|lacks?|lacking|empty|blank)\s+(?:\w+\s+(?:or|and)\s+)?"
+    r"(?:readme|documentation|docs)\b", re.I)
 
 
 def metadata_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> list[str]:
     """An EXCLUDE may not rest on what the source's metadata omits; see METADATA_EXCLUDE_RE."""
     errors: list[str] = []
     for n, _title, _why, decision in rows:
-        if METADATA_EXCLUDE_RE.search(decision) and not METADATA_EXCLUDE_OK_RE.search(decision):
+        if (METADATA_EXCLUDE_RE.search(decision)
+                and (METADATA_ABSENT_ARTIFACT_RE.search(decision)
+                     or not METADATA_EXCLUDE_OK_RE.search(decision))):
             errors.append(f"{label}:{n}: EXCLUDE rests on absent metadata (empty description or no "
                           "documentation found), not on the source; an absent description is a reason "
                           "to read the README, so mark it PENDING until someone has "

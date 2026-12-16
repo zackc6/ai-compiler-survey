@@ -42,12 +42,16 @@ greedy decoding.
 - **Read the table, not the abstract.** The abstract claims "up to 1.85× higher throughput and 7.6×
   lower p95 latency". The body ties the 1.85× to **one cell**: Qwen3-0.6B at concurrency 32
   (1.69× against SGLang), and the 7.6× to decode p95 inter-token latency against a *colocated*
-  SGLang in a 2×A100 prefill/decode split. **Table 2's geometric means over 24 online cells**
-  (12 setups × 2 workloads) are the honest headline: on ShareGPT, throughput **1.05×** vLLM and
+  SGLang in a 2×A100 prefill/decode split. **Table 2's geometric means** are the honest headline. Each workload's mean is over **12 setups**,
+  and the two workloads together make the 24 online cells (ChatGPT/Codex 21:38, 16 December 2026:
+  the first wording read as if each workload's mean spanned all 24): on ShareGPT, throughput **1.05×** vLLM and
   **1.09×** SGLang, p95 time-to-first-token 0.70× / 0.60×, p95 time-per-output-token 0.93× / 0.77×;
   on Prefix-Agent, throughput **1.10×** vLLM and **0.99×** SGLang, TTFT 0.47× / 0.90×, TPOT
-  0.81× / 1.00×. On dense Qwen3-8B, throughput is within about 3% of both: parity.
-- **The latency result is the real one.** The four Table 2 time-to-first-token ratios are 0.70 and 0.60 (ShareGPT, against vLLM and SGLang) and 0.47 and 0.90 (Prefix-Agent), which is a **10–53% reduction** depending on the cell — 30% and 53% against vLLM, 40% and 10% against SGLang (ChatGPT/Codex 21:30, 16 December 2026: the first wording said 30–53% and dropped the 10% cell). At throughput parity that is a scheduling and lifetime-derivation win, and it is what explicit time should buy. The throughput claim is not.
+  0.81× / 1.00×. On dense Qwen3-8B, throughput is within about 3% of both, which is where the word **parity** is
+  earned; across the twelve setups of each workload the throughput means run 0.99–1.10× and no
+  run-to-run tolerance is declared for that comparison, so "parity" there is a reading rather than
+  a measured equivalence (ChatGPT/Codex 21:38).
+- **The latency result is the real one.** The four Table 2 time-to-first-token ratios are 0.70 and 0.60 (ShareGPT, against vLLM and SGLang) and 0.47 and 0.90 (Prefix-Agent), which is a **10–53% reduction** depending on the cell — 30% and 53% against vLLM, 40% and 10% against SGLang (ChatGPT/Codex 21:30, 16 December 2026: the first wording said 30–53% and dropped the 10% cell). At throughput parity that is a win for **the evaluated system as a whole**, and the design story says it comes from scheduling and derived buffer lifetimes — but the paper runs no ablation separating those from the fused kernels or the single-table runtime, so the attribution is the authors' account and not a measured decomposition (ChatGPT/Codex 21:38). The throughput claim is not the result.
 - **Specification cost, which is the engineering claim.** 113–150 lines of Timely per deployment
   across 20 deployments, generating 6.8K–16.2K lines of C++20 and Triton; build time 13.2–22.5 s
   warm and 23.7–50.1 s cold; porting code reduced 23–55× across four tasks.

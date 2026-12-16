@@ -106,6 +106,25 @@ class LedgerGuard(unittest.TestCase):
             with self.subTest(reason=reason):
                 self.assertEqual(len(self.errs([row("org/thing: ", reason)], date="2026-12-16")), 1)
 
+    def test_exclude_claiming_the_readme_is_absent_still_fails(self):
+        # ChatGPT/Codex 21:38, 16 December 2026: the first escape hatch accepted any occurrence of
+        # "README", so the prohibited rationale passed the exemption by naming the file it lacked.
+        for reason in ("**EXCLUDE** — empty description, no README to assess",
+                       "**EXCLUDE** — empty description, no documentation or README found",
+                       "**EXCLUDE** — blank description; missing README, nothing to judge",
+                       "**EXCLUDE** — no README to assess, the code is a stub"):
+            with self.subTest(reason=reason):
+                errs = self.errs([row("org/thing: ", reason)], date="2026-12-16")
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn("absent metadata", errs[0])
+
+    def test_exclude_with_affirmative_inspection_passes(self):
+        for reason in ("**EXCLUDE** — empty description; read the README on 2026-12-16: a fork of vLLM, no changes",
+                       "**EXCLUDE** — blank about field; per its README this is a dataset mirror",
+                       "**EXCLUDE** — no description; the code is a thin wrapper, repository read at `a1b2c3d`"):
+            with self.subTest(reason=reason):
+                self.assertEqual(self.errs([row("org/thing: ", reason)], date="2026-12-16"), [])
+
     def test_exclude_that_read_the_readme_passes(self):
         # The escape hatch: an empty About field is fine as context once somebody read the artifact.
         line = row("org/thing: ", "**EXCLUDE** — empty description, but the README is a three-line "
