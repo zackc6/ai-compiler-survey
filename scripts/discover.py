@@ -248,10 +248,10 @@ def lead_score(row: dict, tokens: list[str] | None = None) -> tuple[int, list[st
     if core:
         score += 4
         reasons.append(f"compiler term in title: {', '.join(core[:3])} (+4)")
-    ctrl = [k for k in CONTROLLER_MARK if k in title.lower()]
-    if ctrl:
-        score += 3
-        reasons.append(f"controller lane: {', '.join(ctrl[:2])} (+3)")
+    # No points for controller or agent vocabulary. A +3 here ranked an agentic kernel paper above a
+    # non-agent autotuning or cost-model paper with an equally compiler-specific title, which tilts
+    # reading order toward the evidence the thesis predicts (ChatGPT/Codex 04:55 and 05:01, Claude
+    # 05:01, 16 December 2026). The CONTROLLER LANE mark and its exclusion rule are unchanged.
     orgs = org_lane_mark(row, tokens)
     if orgs:
         score += 3

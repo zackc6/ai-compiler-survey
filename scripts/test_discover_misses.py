@@ -292,6 +292,18 @@ class Ranking(unittest.TestCase):
                 "date": "2026-12-01", "why": "arXiv cs.PF"}
         self.assertGreater(d.lead_score(strong)[0], d.lead_score(weak)[0])
 
+    def test_agentic_and_non_agent_titles_rank_level(self):
+        """Matched compiler specificity, citations, organization and channel: equal scores
+        (ChatGPT/Codex 05:01, 16 December 2026). Non-agent alternatives must not wait behind agents."""
+        agentic = {"channel": "arxiv", "title": "A self-evolving agent harness for CUDA kernel autotuning",
+                   "date": "2026-12-01", "why": "arXiv cs.PL", "n": 2}
+        non_agent = {"channel": "arxiv", "title": "Learned policies for CUDA kernel autotuning",
+                     "date": "2026-12-01", "why": "arXiv cs.PL", "n": 2}
+        a, ra = d.lead_score(agentic, [])
+        b, rb = d.lead_score(non_agent, [])
+        self.assertEqual(a, b, (ra, rb))
+        self.assertFalse(any("controller" in r for r in ra), ra)
+
     def test_every_point_is_explained(self):
         score, reasons = d.lead_score({"channel": "venue", "title": "An MLIR superoptimizer benchmark",
                                        "date": "2026-12-01", "why": "venue", "n": 3})

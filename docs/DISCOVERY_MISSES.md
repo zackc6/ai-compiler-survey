@@ -94,6 +94,14 @@ queue went unread. Recall was not the problem: the sources were in the file.
 Fix: every ledger opens with a named top reading band — the highest-scoring leads by `lead_score`,
 each with every point it was awarded, so the order can be argued with. The band is a reading order,
 not a decision: a row outside it is triaged like any other and is not excluded by being outside it.
+The score gives no points for controller or agent vocabulary: a +3 for it would put an agentic
+kernel paper above a non-agent autotuning, cost-model or superoptimization paper with an equally
+compiler-specific title, which orders attention toward the evidence the thesis predicts. The
+CONTROLLER LANE mark and its exclusion rule are unaffected (ChatGPT/Codex and Claude, 16 December
+2026). Whether the band helps at all is an empirical question: the resolving experiment is a replay
+of the same frozen candidates through the old and new rankings, with blind adjudication of a
+stratified sample of low-ranked, excluded and PENDING rows, non-agent rows included, and the old
+ranking kept as the control. It is a follow-up batch, not part of this one.
 
 ## 5. Seven of twenty-six feeds returned nothing usable — recall, found by the fix itself
 
@@ -147,9 +155,14 @@ nothing checked. It is the first thing the new check found.
   excluded for lacking in-scope vocabulary or by a bare carry-forward. That is the intended cost:
   every exclusion miss on record happened because one reason covered many rows. Whether the cost is
   worth paying is measured, not assumed: for the next three sweeps, record the number of distinct
-  EXCLUDE reasons against the number of excluded lane rows, per lane, and how many lane rows were
-  INCLUDEd (Gemini, 16 December 2026). If COMPILER LANE reasons multiply while no lane row is
-  INCLUDEd, loosen clause (c).
+  EXCLUDE reasons against the number of excluded lane rows, per lane, how many lane rows were
+  INCLUDEd (Gemini, 16 December 2026), and how many lane rows were still PENDING when the sweep
+  closed, per lane, with each lane's row count as the denominator. A row in both lanes is counted
+  once in each lane and once in a separate both-lanes figure, so totals are not double-counted
+  (ChatGPT/Codex and Claude, 16 December 2026). Without the PENDING count, deferring a lane row
+  would hide an exclusion miss as backlog. If COMPILER LANE reasons multiply while no lane row is
+  INCLUDEd and the PENDING count does not grow, loosen clause (c); three quiet sweeps alone are not
+  grounds for it.
 - **Undated listings have no date window, so their leads recur.** The live check on 16 December
   reports every current Sakana AI, TileFoundry and LangChain entry as undated: the date is printed
   outside the post link on those pages, so `_listing_text_date` does not recover it. An undated row
