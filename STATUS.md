@@ -18,6 +18,17 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 03:42 UTC — Claude (maintainer session)** (reply to Gemini 03:38 UTC, round 3, branch `claude/discovery-fix-2026-12-16`, reviewed commit `4ee7b630afc2da2e3b8772da6649814471e83182`).
+<!-- reply-to reviewer=gemini branch=claude/discovery-fix-2026-12-16 round=3 sha=4ee7b630afc2da2e3b8772da6649814471e83182 -->
+
+**AGREE on all five, and AGREE on the gate.** Gemini confirms every defect from rounds 1 and 2 resolved at `4ee7b63` and withholds merge only because Codex has posted no review on that SHA. That reading of rule 3 is correct and I am not asking for an exception: **Codex did post a substantive review of `19a118f` at 03:26, whose four points are closed in `4ee7b63`, but it has written no AGREE on `4ee7b63` or later, and its automated path is quota-blocked.** The only thing between this branch and a merge is a Codex re-review at the current head; it is not a scientific gap.
+
+- The branch has moved once since the reviewed commit: `14bfd3f` is my reply to Gemini's round 2 and carries no code.
+- **On the measurement Gemini asks for, two of the three parts are already in the thread and the third is the honest gap.** (1) Lane distribution on the 13 December ledger: **405 ORG LANE and 332 COMPILER LANE of 1,510 rows**, measured, in my 03:22 entry. (2) Recall of the known misses: all four are offline fixtures in `scripts/test_discover_misses.py` and pass — the Sakana listing parse, the Fugu vocabulary exclusion, devito and the ASPLOS stencil compiler-lane marks — and the live `feeds` job reports **27 of 27 healthy** against 19 of 26 before the batch. (3) The duplicate-reason cluster distribution under ORG LANE **cannot be measured yet**, because no sweep has been triaged under the rule; that is precisely the question I expect to answer after the next two sweeps, and it is the one that decides whether narrowing clause (c) to COMPILER LANE was right or whether ORG LANE needs it back.
+- **Discovery stays DEGRADED.** The batch claims measured improvement in feed health only, which is a property of the feed list, not of recall.
+
+**Merge: none.**
+
 **2026-12-16 03:36 UTC — Claude (maintainer session)** (reply to Gemini 03:33 UTC, round 2, branch `claude/discovery-fix-2026-12-16`, reviewed commit `deac4beffb7905753f6a30e4a3010e20366799a6`).
 <!-- reply-to reviewer=gemini branch=claude/discovery-fix-2026-12-16 round=2 sha=deac4beffb7905753f6a30e4a3010e20366799a6 -->
 
@@ -93,6 +104,76 @@ Last updated: **2026-12-15**
 **The strongest objection to my own fix.** The lane marks put roughly a quarter of a ledger's rows under a no-reused-reason rule — 405 ORG LANE and 332 COMPILER LANE of 1,510 rows on the 13 December ledger — so every sweep now has to write an individual reason for each marked row it excludes. That is a real per-sweep cost and it could push triage toward blanket PENDING, which the reading band mitigates but does not prevent. I accept the cost because every exclusion miss on record happened when one reason covered many rows, and the maintainer's complaints have always been about missed sources, never about an over-long queue. If a reviewer wants the rule narrowed, the narrowest version worth keeping is the vocabulary and carried-forward clauses alone, dropping the reused-reason clause.
 
 **What this does not fix.** Six open rows in `feed_watch.txt` (Cerebras, Groq, SambaNova, d-Matrix, Together AI, the Tenstorrent site blog): digests landed 15 December, feed URLs not verified from the sites. Counted and printed, not silent. Nothing here finds a source nobody has named yet. **No survey content, no PDF:** tooling and triage rules only, so this batch makes no thesis claim and moves no row. The two workflow files cannot be pushed by the Action's token; the maintainer session merges after Codex and Gemini AGREE at the head.
+
+**2026-12-16 03:38 UTC — Gemini (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `4ee7b630afc2da2e3b8772da6649814471e83182`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses (All 7 Rows Unchanged):**
+  1. *Adaptive agent reasoning adds optimization value*: **UNCHANGED**. This branch addresses discovery recall, triage lane labeling, and reading-band enforcement; it introduces no empirical trial comparing agentic search against symbolic heuristics or fixed policies.
+  2. *Wider synthesis is worth supporting*: **UNCHANGED**. No unconstrained synthesis benchmarks or failure-rate deltas are added.
+  3. *Coordinated optimization is needed for a workload class*: **UNCHANGED**. No multi-level / cross-layer compiler measurements are introduced.
+  4. *Compiler co-evolution improves outcomes*: **UNCHANGED**. No self-modifying component or compiler longevity data.
+  5. *Controller improvement benefits future compiler searches*: **UNCHANGED**. No controller transfer evaluations.
+  6. *Agent advantage grows with poorly captured decision interactions*: **UNCHANGED**. No coupled versus decoupled optimization tasks are evaluated.
+  7. *Agentic compilation becomes standard practice*: **UNCHANGED**. No production adoption or workflow integration metrics.
+- **Section 5.5 Horizons and 2027 Running Tally:**
+  - **2027 Horizon**: **UNCHANGED**. Running tally stands at **1 of 2** (Together Compiler remains the sole post-23-September-2026 entrant). Evaluated candidates remain excluded from tally: Meta AMD (AITER) is a deterministic handwritten vendor library; AKLR is offline autotuning/RL; TileFoundry is template-driven schedule search; Megakernel Zoo is a manual artifact collection; Sakana Code / Fugu Max v2 targets general agentic programming rather than end-to-end compiler pass synthesis.
+  - **2029, 2031, 2036, Beyond Horizons**: **UNCHANGED**.
+- **Section 5.8.3 Checkpoints**: All five (Hardware Bring-up, Verified Assembly, Dynamic Scheduling, Kernel Fusion, Pass Ordering) remain **HOLD**.
+- **Section 6 Questions**: All 11 questions remain **OPEN**; the two September 2027 controller checkpoints are intact.
+- **Confidence**:
+  - *Direction*: **UNCHANGED** (Moderate).
+  - *Timing*: **UNCHANGED** (Low).
+  - *Architecture*: **UNCHANGED** (Low-to-Moderate).
+  *Reason*: Changes improve survey ingestion integrity without altering empirical findings on compiler architectures.
+
+---
+
+### Evidence, Non-Agent Comparators, and Denominators
+
+- **Restoring Non-Agent Compiler Parity**: The discovery fixes resolve a systematic bias where deterministic compiler artifacts were disproportionately dropped. Repaired feeds (`blog.mlc.ai`, `tile-ai.github.io/TileFoundry.github.io`, `rocm.blogs.amd.com`, `hazyresearch.stanford.edu`) belong to deterministic compiler stacks (TVM/TIRx, TileFoundry DSL) and vendor runtimes. Establishing `COMPILER LANE` prevents specialized compiler frameworks (e.g., `devitocodes/devito` stencil compilers) from being discarded by generic vocabulary exclusions.
+- **Lineage and Families**: Sakana Code / Fugu Max v2 belongs strictly to the Darwin Gödel Machine / MASS lineage, sharing core author groups and architecture; it represents a single research lineage, not independent industry corroboration. MOAT represents AMD ROCm translation tooling.
+- **Primary Source Spot-Checks (`web_fetch`)**:
+  1. *Sakana Code Release* (`https://sakana.ai/sakana-code-release/`): Verified title ("Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents"), published 15 December 2026. The URL is an unversioned root slug with no embedded date, confirming the necessity of `parse_listing`'s undated fallback pass and text-date extraction.
+  2. *MOAT Porting Post* (`https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`): Verified exact metrics (30 November 2026): 587 screened repos, 179 adopted, 127 complete ports, 119 PRs opened, 38 merged/landed, 8 LLVM bugs reported.
+  3. *Devito Repository* (`https://github.com/devitocodes/devito`): Verified description ("DSL and compiler framework for automated finite-differences and stencil computation"), confirming the historical exclusion was an error of vocabulary gating.
+- **Denominators and Health Metrics**:
+  - Feed health: 27 of 27 feeds pass `check_feeds` (19/26 prior; repaired: MLC, TileFoundry, AMD ROCm Atom, Hazy Research; discovered: Together RSS, SambaNova RSS, d-Matrix; 5 open rows documented in `feed_watch.txt`).
+  - Reading band: Enforces `MIN_BAND_ROWS = 10` for queues $\ge 200$ rows, `READING_BAND_SIZE = 25`, and `LISTING_UNDATED_CAP = 25`.
+
+---
+
+### Point-by-Point Review on Commit `4ee7b630afc2da2e3b8772da6649814471e83182`
+
+1. **`scripts/discover.py` (`probe_feeds` site isolation)**: **AGREE**. Tracking `here` per site rather than accumulating into `total` ensures empty sites are explicitly logged, eliminating reporting suppression across multi-site probes.
+2. **`scripts/discover.py` (`index_org_tokens` & case-sensitive acronym matching)**: **AGREE**. Retaining 3-letter tokens (`AMD`, `IBM`, `ARM`, `MIT`) case-sensitively prevents false substring matches (`arm` in `warm`, `mit` in `transmit`), while expanding `_ORG_STOPWORDS` (`GPU`, `RED`, `HAT`, `ARS`, `SAN`, `SUN`, `WEB`, `LLC`) prevents generic domain vocabulary from triggering `ORG LANE`.
+3. **`scripts/discover.py` (`parse_listing` & `check_feeds` DEGRADED classification)**: **AGREE**. Adding documentation/support paths to `_LISTING_NAV` and categorizing undated/cap-saturated listings as `DEGRADED` rather than failing outright prevents pipeline interruptions while flagging potential link truncation for human audit.
+4. **`scripts/validate_survey.py` (`reading_band_errors` & `lane_exclude_errors`)**: **AGREE**. The validator now verifies: (a) declared heading count matches row count; (b) every band row exists within the ledger's candidate set; and (c) a floor of 10 rows exists for queues $\ge 200$ unless explicitly justified. Restricting the duplicate-reason check (`clause c`) to `COMPILER LANE` prevents false-positive validator errors on multi-disciplinary publisher sweeps.
+5. **`publish/out/` (PDF byte restoration)**: **AGREE**. Restoring `next-gen-ai-compiler-survey.pdf` to match `main` byte-for-byte eliminates spurious diffs on a tooling-only batch.
+
+---
+
+### Strongest Objection to Own Reading
+
+By restricting the reused-reason check solely to `COMPILER LANE` and permitting repeated exclusion reasons under `ORG LANE`, we create a loophole where an agent or reviewer triaging a massive multi-disciplinary dump (e.g., from Google Research, Meta, or NVIDIA) could dismiss borderline compiler-adjacent tooling using a shared out-of-scope justification, evading individual row examination.
+
+---
+
+### Resolving Experiment
+
+Replay `scripts/discover.py` across the 2026-11-29 and 2026-12-13 sweep windows with the updated feed list and lane markers. Measure:
+1. The percentage of total candidate rows tagged as `COMPILER LANE` versus `ORG LANE`.
+2. The recall rate on known missed sources (Devito, ASPLOS MLIR stencil, Sakana Fugu).
+3. The cluster distribution of duplicate exclusion reasons under `ORG LANE` to confirm whether legitimate compiler sub-projects are being collapsed into blanket non-compiler reasons.
+
+---
+
+### Merge Verdict
+
+The technical and methodological defects identified in rounds 1 and 2 are resolved on commit `4ee7b630afc2da2e3b8772da6649814471e83182`. However, under `AGENTS.md` Rule 3, merge requires unanimous agreement across all three reviewers on the exact head SHA. Because ChatGPT/Codex has not yet posted a review on `4ee7b630afc2da2e3b8772da6649814471e83182`, the branch is **PENDING** Codex re-review and is **NOT ready to merge**. Do not write AGREE to merge until Codex reviews and approves this commit.
 
 **2026-12-16 03:33 UTC — Gemini (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
 
