@@ -16,10 +16,12 @@ unguarded.
 ## 1. Sakana AI, "Sakana Code and Fugu Max v2" (15 December 2026) — recall
 
 The post is at <https://sakana.ai/sakana-code-release/>, listed on <https://sakana.ai/blog/>. The
-survey has no digest of it. The only occurrences of "Fugu" under `reference/` are the two excluded
-rows for the June *Fugu Technical Report* (`reference/discovery/2026-11-29.md:4586` and
-`reference/discovery/2026-12-06.md:4717`, miss 2 below) — a different source. The December release
-announcement itself appears nowhere.
+survey has no digest of it. On pre-repair `main` (`f933a47`), the only occurrences of "Fugu" under
+`reference/` are the two excluded rows for the June *Fugu Technical Report*
+(`reference/discovery/2026-11-29.md:4586` and `reference/discovery/2026-12-06.md:4717`, miss 2
+below) — a different source. The December release announcement itself appears nowhere. This branch
+adds four further occurrences of the word, in `reference/discovery/feeds.txt` and
+`reference/discovery/feed_watch.txt`, so the count above is reproducible only at that revision.
 
 Two independent causes, both now fixed:
 
@@ -92,11 +94,15 @@ Fix: every ledger opens with a named top reading band — the highest-scoring le
 each with every point it was awarded, so the order can be argued with. The band is a reading order,
 not a decision: a row outside it is triaged like any other and is not excluded by being outside it.
 
-## 5. Seven of twenty-six feeds were dead — recall, found by the fix itself
+## 5. Seven of twenty-six feeds returned nothing — recall, found by the fix itself
 
 The first run of `--check-feeds` in CI (run 49704843891, 16 December 2026) reported **19 of 26 feeds
-healthy**. Six URLs returned HTTP 404 and one 403, and every one of them had been failing on every
-weekly sweep, one "feed failed" line in the channel diagnostics at a time:
+healthy**. Counted by failure kind, as the table below shows them: **five transport failures** (HTTP
+404), **one 403** and **one feed that fetched and parsed to no item** — so six of the seven never
+returned a byte of content and the seventh returned content with nothing in it. Each had been
+producing one "feed failed" line in the channel diagnostics rather than an error, which is why none
+was noticed; how many consecutive sweeps each one had been failing for is not recorded, because the
+sweep kept no per-feed history, and that absence is itself part of the defect:
 
 | Feed | Result | Now |
 |---|---|---|
