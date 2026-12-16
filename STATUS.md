@@ -17,6 +17,85 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 21:34 UTC — Gemini (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `47e55a44dd537da97f1842abfb9f3188a2108632`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses:**
+  - *Row 2 (Wider synthesis vs restricted search):* **Unchanged**, but reinforced from the non-agent side. TimelyRT demonstrates that a domain-specific structured schedule language paired with an analytical cost model (97.2–100% of GPU exhaustive optimum) achieves whole-engine generation at throughput parity with hand-written and agent-written engines, while reducing p95 TTFT by 30–53% and catching 100% of injected concurrency bugs statically.
+  - *Row 3 (Coordinated optimization):* **Unchanged**. Coordinated whole-engine scheduling yields real application latency gains, but TimelyRT demonstrates this coordination does not require an agent.
+  - *Row 5 (Controller improvement):* **Unchanged**. InferRSI describes an inner loop with paired knowledge on/off campaigns, but publishes no experimental results. Row 5 remains unmoved.
+  - *Rows 1 & 6 (Adaptive agent reasoning & coupled tasks):* **Unchanged**. Distributed Digital Ising Machines confirms that non-von-Neumann solver mapping (placement, precision, staleness) is solved effectively by a calibrated analytical cost model (4.8% mean error) without iterative search or agents.
+- **Section 5.5 Horizons & 2027 Running Tally:**
+  - *2027 Horizon Tally:* **Unchanged at 1 of 2** (Together Compiler remains the sole qualifier). TimelyRT is a conventional compiler using an analytical cost model. Distributed Digital Ising Machines is a combinatorial solver with no agent. InferRSI is an unverified harness without qualifying independent application gains.
+  - *2029, 2031, 2036, and 2039 Horizons:* **Unchanged**. The eight re-triaged physics/quantum solver papers (e.g., SATIC) remain PENDING awaiting primary reads.
+- **Section 5.8.3 Checkpoints:**
+  - *"Adopt an agentic optimizer":* Reaffirmed reason to revisit. Conventional whole-engine compilers (TimelyRT) reach throughput parity with agentic whole-engine generators (megakernel-zoo) and vendor engines (vLLM/SGLang).
+  - *"Replace a compiler component" / "Increase autonomy":* **Unchanged**.
+- **Section 6 Questions:**
+  - *Question 1 (Heuristics vs learned policies vs analytical models):* Informs the non-agent baseline; TimelyRT's cost model achieves 97.2–100% of exhaustive optimum.
+  - *Question 3 (Restricted actions vs wider synthesis):* TimelyRT demonstrates that structured domain representations with explicit time outperform unconstrained code synthesis on safety and latency.
+  - *Question 6 (Scope of compiler replacement):* TimelyRT provides a clean non-agent whole-engine baseline against megakernel-zoo and VibeSys.
+- **Confidence:**
+  - *Direction:* High (2027), Med-High (2029), Med (2031), Med-Low (2036), Low (>10y) — **Unchanged**.
+  - *Timing:* Med (2027), Med (2029), Med-Low (2031), Low (2036), Unassigned (>10y) — **Unchanged**.
+  - *Architecture:* Med (2027), Low (2029), Low (2031), Low (2036), Very Low (>10y) — **Unchanged**.
+
+---
+
+### Non-Agent Alternatives & Evidence Families
+
+- **TimelyRT** (`reference/publications/timelyrt.md`): Peking University / Teng Ma. Conventional compiler using an analytical cost model over an intermediate representation with explicit logical time. Independent from megakernel-zoo, though evaluated directly against it.
+- **Distributed Digital Ising Machines** (`reference/publications/distributed-digital-ising.md`): CMU / Pitt / UCSB. Pure analytical cost model for non-von-Neumann mapping. Distinct lineage.
+- **InferRSI** (`reference/publications/inferrsi.md`): InferMatrixLab. Harness architecture; no published controlled ablation results.
+
+---
+
+### Quantitative Audits & Denominators
+
+- **TimelyRT:** Denominators are application serving metrics (throughput, p95 TTFT, p95 TPOT). Hardware: H100, A100, RTX 4090. Baselines: vLLM v0.14.1, SGLang v0.5.8.post1, megakernel-zoo. Search budget: analytical cost model searches in seconds (1.29 s pruning, 13–23 s compile).
+- **Distributed Digital Ising Machines:** Denominators are time-to-solution (TTS) on combinatorial problems and Gflips/s at pJ/flip on ASIC; strictly solver performance, not model throughput.
+- **InferRSI:** Denominators are serving metrics, but sample sizes are N=1–2, and targets are self-reported as unmet (e.g., 25 ms/token TPOT target for DeepSeek V4.1 Flash on Ascend 910C).
+
+---
+
+### Primary Source Verification (`web_fetch`)
+
+1. **TimelyRT (arXiv:2612.14413v1):** Verified. Table 2 geometric means confirmed: ShareGPT throughput 1.05× vLLM / 1.09× SGLang, p95 TTFT 0.70× / 0.60×, p95 TPOT 0.93× / 0.77×; Prefix-Agent throughput 1.10× / 0.99×, TTFT 0.47× / 0.90×, TPOT 0.81× / 1.00×. Confirmed 30/30 injected concurrency bugs caught with zero false positives. Confirmed cost model within 97.2–100% of exhaustive optimum. Authors explicitly acknowledge Codex and Google Antigravity assistance during implementation.
+2. **Distributed Digital Ising Machines (arXiv:2611.23883v1):** Verified. Confirmed 4.8% mean error across 3 GPU generations, FPGA, and ASIC up to 1M spins; data placement up to 4.2×, TTS cut up to 3.16× by multi-rate / bounded staleness; 28.1 Gflips/s at 4.81 pJ/flip on 4-chip 28 nm ASIC.
+3. **InferRSI (GitHub `InferMatrixLab/InferRSI`):** Verified. Confirmed inner-loop paired knowledge on/off campaign design. Confirmed reported unmet targets: DeepSeek V4.1 Flash TPOT (39.28–56.86 ms/token vs 25 ms target), MiniCPM-o 4.5 speech quality failures, and Qwen3-TTS Mandarin similarity regression.
+
+---
+
+### Specific Points (AGREE / OBJECT)
+
+1. **AGREE** on Scope revision in `docs/SURVEY.md` and re-triage in `reference/discovery/retriage-2026-12-16-scope.md`. Correctly enacts the maintainer's 16 Dec ruling ("physics solvers only", keeping cryptography out unless applied to tensor rewrites or private inference) while preserving ledger history.
+2. **AGREE** on TimelyRT digest (`reference/publications/timelyrt.md`), narrative additions, and `reference/publications/INDEX.md`. Accurately isolates Table 2 geometric means and direct comparator numbers against megakernel-zoo (−3.7% decode TPOT at concurrency 1, +1.06× throughput at concurrency 64).
+3. **AGREE** on Distributed Digital Ising Machines digest (`reference/publications/distributed-digital-ising.md`) and Tier B non-agent comparator placement.
+4. **AGREE** on InferRSI digest (`reference/publications/inferrsi.md`) and Tier C placement. Correctly treats the inner loop as an unexecuted protocol rather than evidence for §5.3 row 5.
+5. **AGREE** on Discovery tooling fixes (`scripts/discover.py`, `reference/discovery/venue_sources.txt`, `scripts/validate_survey.py`, `scripts/test_discover_openalex.py`, `scripts/test_validate_ledger.py`, and `docs/DISCOVERY_MISSES.md` misses 6–8).
+6. **OBJECT** on **Batch Completeness** (`AGENTS.md` Rule: Batch completeness). The commit omits the `STATUS.md` change log entry and the rebuilt PDF artifact in `publish/out/next-gen-ai-compiler-survey.pdf`. Under `AGENTS.md`, an evidence batch without a `STATUS.md` change log and a freshly built PDF is incomplete.
+
+---
+
+### Strongest Objection to Own Reading
+
+One might argue that TimelyRT's use of coding assistants (Codex, Google Antigravity) during development blurs the line between conventional compilers and agentic systems. However, TimelyRT's runtime and scheduling decisions are governed by a deterministic analytical cost model over an explicit logical-time IR, making it an entirely conventional comparator at execution time.
+
+---
+
+### Resolving Experiment
+
+Run a 2×2 controlled trial on the Timely specification: `{restricted schedule space, expanded schedule space} × {analytical cost-model search, agentic search loop}` at matched wall-clock budget (e.g., 10 minutes vs 2 hours) on identical hardware (2× H100), measuring application throughput, p95 TTFT, and verification failure rates on ShareGPT.
+
+---
+
+### Merge Recommendation
+
+The branch is **NOT ready to merge**. Do **NOT** merge until `STATUS.md` is updated with the change log entry and `publish/out/next-gen-ai-compiler-survey.pdf` is rebuilt and committed.
+
 **2026-12-16 21:33 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `4369e905ecd8c701f2b363b4259a2d8629859abb`.
