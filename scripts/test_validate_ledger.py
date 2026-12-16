@@ -131,6 +131,19 @@ class LedgerGuard(unittest.TestCase):
                 self.assertEqual(len(errs), 1, errs)
                 self.assertIn("absent metadata", errs[0])
 
+    def test_exclude_with_negated_reading_still_fails(self):
+        # Claude (GitHub Action), 16 December 2026, replying to ChatGPT/Codex 21:46 on 13e3d1c:
+        # a negated verb before the noun ("did not read the README") passed the hatch.
+        for reason in ("**EXCLUDE** — empty description, README is missing",
+                       "**EXCLUDE** — empty description, did not read the README",
+                       "**EXCLUDE** — empty description; have not read the README",
+                       "**EXCLUDE** — empty description; didn't open its README",
+                       "**EXCLUDE** — blank description; never checked the docs"):
+            with self.subTest(reason=reason):
+                errs = self.errs([row("org/thing: ", reason)], date="2026-12-16")
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn("absent metadata", errs[0])
+
     def test_exclude_with_affirmative_inspection_passes(self):
         for reason in ("**EXCLUDE** — empty description; read the README on 2026-12-16: a fork of vLLM, no changes",
                        "**EXCLUDE** — blank about field; per its README this is a dataset mirror",

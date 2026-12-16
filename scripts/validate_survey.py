@@ -136,7 +136,12 @@ METADATA_ABSENT_ARTIFACT_RE = re.compile(
     # "README unread" named the file and passed the affirmative hatch through its "README is/was".
     r"|\b(?:readme|documentation|docs)\s+(?:(?:is|was|are|were|has been|had been)\s+)?"
     r"(?:not|never|absent|missing|empty|blank|unavailable|unread|inaccessible|unreachable)\b"
-    r"|\b(?:unread|unopened|unavailable|inaccessible)\s+(?:readme|documentation|docs)\b", re.I)
+    r"|\b(?:unread|unopened|unavailable|inaccessible)\s+(?:readme|documentation|docs)\b"
+    # Negated reading before the noun (Claude GitHub Action, 16 December 2026, replying to
+    # ChatGPT/Codex 21:46 on 13e3d1c): "did not read the README", "have not read the README",
+    # "didn't open its README", "never checked the docs".
+    r"|(?:\bnot|\bnever|n't)\s+(?:yet\s+)?(?:read|open(?:ed)?|checked|inspected|reviewed|looked\s+at)\s+"
+    r"(?:(?:the|its|a|any)\s+)?(?:readme|documentation|docs)\b", re.I)
 
 
 def metadata_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> list[str]:

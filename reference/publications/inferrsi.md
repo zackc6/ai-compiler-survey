@@ -114,5 +114,5 @@ GitHub About field, with a README sitting one fetch away. See
 - **What would change the reading.** Publish the inner loop's paired campaigns as an experiment:
   the same tasks under knowledge-on and knowledge-off arms, matched on agent actions, feedback and
   wall-clock budget, on held-out workloads, with the accepted-change rate and the application result
-  for each arm. That single table would be the first direct public test of §5.3 row 5. Until it
+  for each arm. That single table would be a direct public test of §5.3 row 5, which no source in this index yet supplies. Until it
   exists, this is a well-built harness with an unfinished experiment inside it.

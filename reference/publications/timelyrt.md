@@ -8,7 +8,7 @@
 | **Type** | paper |
 | **Group** | Structured and distributed compilation |
 | **Link** | [Primary source](https://arxiv.org/abs/2612.14413) |
-| **Evidence tier** | B for whole-engine compilation: a serving engine generated from a 113–150 line specification, with a static checker and a cost model in place of an agent, measured against vLLM and SGLang — but the paper's own table shows parity, not the abstract's "up to 1.85×" |
+| **Evidence tier** | B for whole-engine compilation: a serving engine generated from a 113–150 line specification, with a static checker and a cost model in place of an agent, measured against vLLM and SGLang — but the paper's own table shows throughput parity only on dense Qwen3-8B (within 3%), per-workload means of 0.99–1.10× elsewhere with no declared tolerance, not the abstract's "up to 1.85×" |
 | **Version / reviewed** | arXiv 2612.14413v1, submitted 10 December 2026; abstract page and full HTML read 16 December 2026. Sat as a PENDING row at `reference/discovery/2026-12-13.md:1003` awaiting this read |
 
 ## Key contributions
@@ -67,7 +67,7 @@ This is the strongest recent **conventional comparison arm** for the whole-engin
 [A Megakernel per Model](megakernel-zoo.md) and [vibesys](vibesys.md) approach with agents, and it
 lands on §5.3 row 2 (wider synthesis matched against restricted search) and row 3 (coordinated
 whole-step decisions compared against a strong conventional optimizer) from the non-agent side. The
-comparison is unusually direct: megakernel-zoo is one of its baselines, and **megakernel-zoo is 3.7% better on decode time-per-output-token at concurrency 1** while TimelyRT is 1.06× higher in throughput at concurrency 64. Both are the paper's own figures and both are decode time-per-output-token and throughput respectively, not p95 latency. Two methods at the same scope, measured against each other on the same hardware, is
+comparison is unusually direct: megakernel-zoo is one of its baselines, and **megakernel-zoo is 3.7% better on decode time-per-output-token at concurrency 1** while TimelyRT is 1.06× higher in throughput at concurrency 64. Both are the paper's own figures and both are decode time-per-output-token and throughput respectively, not p95 latency. The paper itself calls this baseline "megakernel-zoo's handwritten Hopper megakernel" (§7.2) and never says an agent wrote it; the agent authorship is the megakernel-zoo repository's own account (Claude GitHub Action, 16 December 2026, re-read of v1 for ChatGPT/Codex 21:46). Two methods at the same scope, measured against each other on the same hardware, is
 exactly what the §5.8.4 experiment asks for and almost never exists.
 
 Its 97.2–100%-of-optimum cost model matters for the same reason the
