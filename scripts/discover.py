@@ -2420,6 +2420,45 @@ def ledger_date(out: Path, today: dt.date) -> str:
         return today.isoformat()
 
 
+# Common paths at which a site serves a feed it does not declare in its markup. Three of the five
+# organizations that were "open" on 16 December 2026 — Together AI, SambaNova, d-Matrix — turned out
+# to serve a live feed at one of these while declaring none, so "the page declares no feed" is not
+# evidence that no feed exists. Probe before recording an organization as uncovered.
+PROBE_PATHS = ["/feed", "/feed/", "/feed.xml", "/rss", "/rss.xml", "/atom.xml", "/index.xml",
+               "/blog/feed", "/blog/feed.xml", "/blog/rss.xml", "/blog/atom.xml", "/blog/index.xml",
+               "/news/rss.xml", "/news/feed.xml", "/research/rss.xml"]
+
+
+def probe_feeds(sites: list[str]) -> int:
+    """Try PROBE_PATHS under each site root and report every path that parses to at least one item.
+
+    For closing an open row in reference/discovery/feed_watch.txt. Exits non-zero only when no site
+    yielded a feed, so a run that finds something is a success even if most paths 404."""
+    found = 0
+    for site in sites:
+        root = site.rstrip("/")
+        if not root.startswith(("http://", "https://")):
+            root = "https://" + root
+        print(f"# {root}")
+        for path in PROBE_PATHS:
+            url = root + path
+            data = get(url, timeout=20, retries=1)
+            if not data:
+                continue
+            try:
+                items = parse_feed(data, base=url)
+            except Exception:  # noqa: BLE001
+                continue
+            if items:
+                newest = max((i["date"] for i in items if i["date"]), default="undated")
+                print(f"  FEED  {len(items):3d} items  newest {newest}  {url}")
+                found += 1
+            time.sleep(0.2)
+        print(f"  (no feed found under {root})" if not found else "")
+    print(f"{found} candidate feed(s) found")
+    return 0 if found else 1
+
+
 def check_feeds() -> int:
     """Health check for the blogs channel: every feed must fetch and parse to at least one item.
 
@@ -2470,7 +2509,13 @@ def main() -> int:
                     help="fetch every feed in reference/discovery/feeds.txt, report what each returned, and "
                          "exit non-zero if any feed fails or parses to no item (a silently dead feed is a "
                          "recall hole: the Sakana AI miss, 16 December 2026). No ledger is written.")
+    ap.add_argument("--probe", nargs="+", metavar="SITE",
+                    help="try the usual feed paths under each site root and report any that parses, for closing "
+                         "an open row in reference/discovery/feed_watch.txt. Together AI, SambaNova and d-Matrix "
+                         "all served a live feed while declaring none. No ledger is written.")
     args = ap.parse_args()
+    if args.probe:
+        return probe_feeds(args.probe)
     if args.check_feeds:
         return check_feeds()
     global INDEX, REPOS, PUBS, FEEDS
