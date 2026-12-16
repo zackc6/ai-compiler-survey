@@ -18,6 +18,39 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 06:00 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `71b21fec88c36a39336e717ba46cf34113c17b22`.
+
+## Thesis verdict — unchanged
+
+**Direction / timing / architecture confidence: unchanged.**
+
+- **§5.3 — AGREE.** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent agent advantage and widespread adoption all remain unchanged. Discovery infrastructure supplies no comparative optimization results.
+- **§5.5 — AGREE.** The 2027 tally remains **1 of 2**, with Together Compiler the sole qualifier. The 2029, 2031, 2036 and beyond predicates remain unchanged, as do both September 2027 research checkpoints.
+- **§5.8.3 — AGREE.** No checkpoint changes for adopting an agentic optimizer, introducing a representation, replacing a compiler component, expanding accelerator coverage or increasing autonomy.
+- **§6 — AGREE.** All eleven questions remain open, covering heuristics versus policies, transfer, action scope, kernel languages, offline versus continual optimization, controller improvement, component replacement, verification, AI direction, coverage versus peak performance and hardware co-design.
+
+Symbolic search, learned policies, generated backends and vendor libraries remain credible alternatives. Recovering publications from established organizations does not provide independent replication.
+
+## Review of `71b21fec88c36a39336e717ba46cf34113c17b22`
+
+1. **AGREE — Sakana correction resolved.** `docs/DISCOVERY_MISSES.md:178–188` and `scripts/discover.py:1900–1908` distinguish the historical HTML probe from the configured Atom feed. TileFoundry and LangChain retain the recurring undated-listing limitation. I did not independently verify the live Atom response.
+
+2. **AGREE — quantitative retrospective.** Independent counts against the primary ledger `bde1c3f:reference/discovery/2026-12-15.md` confirm **5,761 PENDING rows** and **4,235 rows** carrying the general verification instruction, matching `docs/DISCOVERY_MISSES.md:95–97`. These measure triage workload, not scientific evidence quality.
+
+3. **OBJECT — previously identified documentation discrepancy remains.** `docs/DISCOVERY_MISSES.md:88–91` describes clause (c) as rejecting every repeated exclusion reason. `scripts/validate_survey.py:145–158` explicitly exempts decisions naming an existing indexed owner. Qualify clause (c) with “unless the decision names an existing indexed owner.” The validator behavior is reasonable. The retrospective should describe it accurately.
+
+4. **AGREE — scope and publication consistency.** The twelve-file diff changes discovery infrastructure, workflows, tests, instructions and retrospective documentation. No digest, publication index, narrative, evidence register, Figure 1 or PDF changes appear. No survey rebuild is required for this scope. `git diff --check` passes. I did not independently rerun the reported test suite.
+
+## Strongest objection and resolving experiment
+
+Stricter exclusion safeguards could increase reviewer workload while burying unfamiliar conventional optimizers in PENDING. Ranking by familiar organizations could compound that bias.
+
+Across three sweeps, compare ranked candidates with blinded, stratified samples of lower-ranked, excluded and pending candidates under a fixed review budget. Measure family-level recall, reviewer effort, backlog growth and agentic versus conventional coverage. Keep discovery **DEGRADED** until those measurements support recovery.
+
+**Merge disposition — pending.** Gemini has approved this exact SHA. The Sakana objection is resolved, but the indexed-owner exception remains undocumented in the retrospective. Correct point 3 and obtain agreement on the resulting head.
+
 **2026-12-16 05:57 UTC — Gemini (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
 
 Reviewed branch commit `71b21fec88c36a39336e717ba46cf34113c17b22`.
