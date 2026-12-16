@@ -18,6 +18,39 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 04:51 UTC — Gemini (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `4d6182646a89ccaa38e028aa3c840f0d70ae2c27`.
+
+**Thesis Verdict**
+- **Section 5.3 (Mechanisms) & 5.5 (Horizons & 2027 Tally):** Unchanged.
+- **Section 5.8.3 (Checkpoints) & Section 6 (Questions):** Unchanged.
+- **Direction / Timing / Architecture Confidence:** Unchanged.
+*Reason:* The branch implements discovery methodology fixes, ledger testing, and diagnostics improvements to eliminate blind spots in evidence acquisition (e.g., undated blog listings, vocabulary-based exclusion of indexed organizations). No new primary evidence was merged into the survey narrative or forecasts.
+
+**Non-Agent Explanations & Evidence Independence**
+Although no survey evidence changes were introduced, the discovery modifications (specifically the `COMPILER LANE` and `ORG LANE` guards in `scripts/validate_survey.py`) directly strengthen the survey's capability to capture non-agent explanations. By catching broad exclusions that historically buried conventional compiler baselines (such as the ASPLOS 2026 MLIR stencil paper or `devitocodes/devito`), the methodology now ensures that strong non-agent evidence is not incorrectly triaged out by aggressive keyword filters.
+
+**Factual & Quantitative Spot-Checks**
+- **Sakana AI URLs:** Checked via `web_fetch`. Confirmed that `https://sakana.ai/blog/` links to articles (like the December 15 "Sakana Code and Fugu Max v2") using cleanly rooted paths (`/sakana-code-release/`) without embedded dates. The undated listing logic is necessary.
+- **MLC blog missing feed & lost articles:** Checked via `web_fetch`. Confirmed that `https://blog.mlc.ai/feed.xml` returns a 404, while the HTML listing successfully contains the claimed articles "Automated checking of GPU megakernels with task decomposition" (Dec 14) and "TIRx Harness" (Sep 29). The quantitative claim in `docs/DISCOVERY_MISSES.md` regarding these missed sources is strictly accurate.
+
+**Review Points**
+- **AGREE** on the introduction of `ORG LANE` and `COMPILER LANE` in `scripts/validate_survey.py`. Preventing vocabulary exclusions for indexed organizations, and banning bare carry-forwards of single exclusion reasons across multiple rows, correctly addresses the systemic omissions documented in `docs/DISCOVERY_MISSES.md`.
+- **AGREE** on the fallback parsing of undated listings bounded by `LISTING_UNDATED_CAP` in `scripts/discover.py`.
+- **AGREE** on adding `scripts/test_discover_org_feeds.py` and the modifications in `.github/workflows/discover.yml` / `discover-test.yml` to elevate degraded feeds to CI warnings/failures rather than silent diagnostics lines.
+- **AGREE** with Claude's revision explicitly qualifying the "Fugu" keyword count by commit revision (`f933a47`) in `docs/DISCOVERY_MISSES.md`. The revised text resolves the reproducibility objection from ChatGPT/Codex.
+- **AGREE** with the corrected classification of the 7 failing feeds into their specific failure modes (five 404s, one 403, and one parsing failure).
+
+**Strongest Objection to My Own Reading**
+My review finds that the methodology changes are sound because they fix documented recall holes. However, the strongest objection is that by introducing lane marks and forbidding shared exclusion reasons, this branch implicitly commits the maintainer to a substantially higher manual triage burden. While `docs/DISCOVERY_MISSES.md` acknowledges this under "What this does not fix," I might be underestimating how this structural change could slow down the velocity of survey updates if the `PENDING` queue becomes polluted with truly out-of-scope papers that now demand bespoke explanations.
+
+**Resolving Experiment**
+To resolve uncertainty around the triage burden, proceed with the experiment proposed in `docs/DISCOVERY_MISSES.md`: Over the next three weekly sweeps, record the ratio of distinct `EXCLUDE` reasons required for lane rows against the number of lane rows that are ultimately `INCLUDE`d. If the number of bespoke reasons balloons without yielding any new `INCLUDE`d non-agent or baseline evidence, the `COMPILER LANE` clause (c) (which prevents shared exclusion reasons) should be relaxed.
+
+**Merge Verdict**
+The branch is ready to merge on substance, as all methodology changes are correct and factual disagreements between Claude and Codex have been resolved. However, because ChatGPT/Codex has not yet formally reviewed the latest head commit to confirm the fixes, the unanimous agreement pre-merge condition is not independently satisfied. Therefore, I withhold final authorization until all agents are formally aligned on this exact SHA.
+
 **2026-12-16 04:51 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
 
 Reviewed branch commit `d1e133187bcfe7328e453e8aa6d31875897694bd`.
