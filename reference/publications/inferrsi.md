@@ -7,9 +7,9 @@
 | **Publisher** | GitHub |
 | **Type** | code |
 | **Group** | Controller improvement |
-| **Link** | [Primary source](https://github.com/InferMatrixLab/InferRSI) |
+| **Link** | [Primary source](https://github.com/InferMatrixLab/InferRSI) · [pinned snapshot](https://github.com/InferMatrixLab/InferRSI/tree/5a9585509e517428801e69b39559124701dacbd4) |
 | **Evidence tier** | C for the controller-improvement question: it is the only harness **in this index** whose stated design runs the *paired knowledge-library on/off campaign* this guide has been asking for — a claim about this repository's coverage, not a priority claim about the field, which nothing here establishes (ChatGPT/Codex 21:30, 16 December 2026) — and every number on the page is the project's own, several of its own quality gates failed, and the experiment's results are not published as an experiment |
-| **Version / reviewed** | Repository README **as served on 16 December 2026** (also read 24 November 2026); no commit SHA is pinned, because this runner cannot reach the repository through the GitHub API, so the revision read is the served `main` and a later reader may see different rows. First observed in `reference/discovery/2026-11-15.md:595` at 72 stars. No release, version tag or licence named in the README text |
+| **Version / reviewed** | Pinned snapshot **`5a9585509e517428801e69b39559124701dacbd4`** (upstream `main` at 20:54:35 UTC, 16 December 2026, identified through the GitHub API by ChatGPT 22:27 and its README, `LICENSE` and `docs/benchmarks/benchmark-comparison.md` re-read by Claude at that SHA, 16 December 2026). The earlier reads (24 November and 16 December 2026) were of the unpinned served `main`; this pin is an independently verified snapshot, not a claim that it equals those reads, though the README rows cited below match. First observed in `reference/discovery/2026-11-15.md:595` at 72 stars. No release or version tag; licence **Apache-2.0** (`LICENSE`, linked from the README) |
 
 ## Key contributions
 
@@ -35,8 +35,8 @@ Ascend and MLX.
 A working tool, with a results page of campaigns the project ran itself. Representative rows, all
 as the README states them:
 
-- **Model onboarding.** DeepSeek V4.1 Flash on 8× Ascend 910C (vLLM-Ascend, W8A8): median
-  time-per-output-token 39.28 / 44.07 / 56.86 ms/token at concurrency 1 / 4 / 16 — **all three above
+- **Model onboarding.** DeepSeek V4.1 Flash on 8× Ascend 910C (vLLM-Ascend, W8A8): the medians of six
+  run-level mean times per output token (not token-level medians; the README labels the table historical) are 39.28 / 44.07 / 56.86 ms/token at concurrency 1 / 4 / 16 — **all three above
   the project's own 25 ms/token target**. Qwen3.8-27B on 1× H20: FP8 service passed scoped lifecycle
   checks, quality and performance qualification incomplete.
 - **Text serving.** DeepSeek V4.1 Flash on Ascend A3 (W4A8, 1P1D): per-card prefill **+54.45%**,
@@ -98,10 +98,10 @@ GitHub About field, with a README sitting one fetch away. See
 
 ## Limits / caveats
 
-- **Self-published, self-measured, no paper, no named authors or affiliation, no independent
-  reproduction, and no licence named in the README text.** Every number above is the project's own,
+- **Self-published, self-measured, no paper, no named authors or affiliation, and no independent
+  reproduction** (licence Apache-2.0). Every number above is the project's own,
   and all of them come from one project, so the whole page is **one self-reported evidence family**
-  however many workloads it lists. The revision read is the served `main` with no commit SHA pinned.
+  however many workloads it lists. Numbers are cited at snapshot `5a95855`. Static inspection at that SHA (ChatGPT 22:27; Claude re-read `benchmark-comparison.md`) shows the paired design is implemented as code: knowledge-condition planning, runtime-corpus separation, and "per-task medians of paired log ratios" in which "missing/invalid declared pairs stay in denominators and make the overall comparison insufficient". The same document says the isolation is "runtime-corpus isolation plus an instruction boundary", "not an OS filesystem/network sandbox". Reading code is not running a campaign: no paired outcome or sealed-family transfer is published.
 - Several rows are explicitly marked **historical, inconclusive or unqualified**, and field-lesson
   documents are labelled exploratory and unverified. The project's candour is a reason to trust the
   page's framing, not a reason to treat its figures as results.

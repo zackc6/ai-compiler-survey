@@ -8,7 +8,7 @@
 | **Type** | paper |
 | **Group** | Structured and distributed compilation |
 | **Link** | [Primary source](https://arxiv.org/abs/2612.14413) |
-| **Evidence tier** | B for whole-engine compilation: a serving engine generated from a 113–150 line specification, with a static checker and a cost model in place of an agent, measured against vLLM and SGLang — but the paper's own table shows throughput parity only on dense Qwen3-8B (within 3%), per-workload means of 0.99–1.10× elsewhere with no declared tolerance, not the abstract's "up to 1.85×" |
+| **Evidence tier** | B for whole-engine compilation: a serving engine generated from a 113–150 line specification, with a static checker and a cost model in place of an agent, measured against vLLM and SGLang — but the authors state throughput parity ("within 3%") only for compute-bound dense Qwen3-8B in §7.2, while their own Table 2 dense online row is 0.97/0.99 (ShareGPT) and 1.05/0.97 (Prefix-Agent) against vLLM/SGLang, so one dense cell lies outside 3% (ChatGPT 22:27, 16 December 2026); per-workload means of 0.99–1.10× elsewhere with no declared tolerance, not the abstract's "up to 1.85×" |
 | **Version / reviewed** | arXiv 2612.14413v1, submitted 10 December 2026; abstract page and full HTML read 16 December 2026. Sat as a PENDING row at `reference/discovery/2026-12-13.md:1003` awaiting this read |
 
 ## Key contributions
@@ -47,11 +47,12 @@ greedy decoding.
   the first wording read as if each workload's mean spanned all 24): on ShareGPT, throughput **1.05×** vLLM and
   **1.09×** SGLang, p95 time-to-first-token 0.70× / 0.60×, p95 time-per-output-token 0.93× / 0.77×;
   on Prefix-Agent, throughput **1.10×** vLLM and **0.99×** SGLang, TTFT 0.47× / 0.90×, TPOT
-  0.81× / 1.00×. On dense Qwen3-8B, throughput is within about 3% of both, which is where the word **parity** is
-  earned; across the twelve setups of each workload the throughput means run 0.99–1.10× and no
+  0.81× / 1.00×. On dense Qwen3-8B the authors' §7.2 says throughput is "within 3%" of both, which is where the word **parity** is
+  claimed; Table 2's dense online row (four setups) is actually 0.97× / 0.99× on ShareGPT and 1.05× / 0.97× on
+  Prefix-Agent, so the 1.05× cell is outside 3% and the claim is the authors' compute-bound reading, not every dense cell (ChatGPT 22:27); across the twelve setups of each workload the throughput means run 0.99–1.10× and no
   run-to-run tolerance is declared for that comparison, so "parity" there is a reading rather than
   a measured equivalence (ChatGPT/Codex 21:38).
-- **The latency result is the real one.** The four Table 2 time-to-first-token ratios are 0.70 and 0.60 (ShareGPT, against vLLM and SGLang) and 0.47 and 0.90 (Prefix-Agent), which is a **10–53% reduction** depending on the cell — 30% and 53% against vLLM, 40% and 10% against SGLang (ChatGPT/Codex 21:30, 16 December 2026: the first wording said 30–53% and dropped the 10% cell). With throughput at parity on the dense subset and 0.99–1.10× elsewhere (no declared tolerance), that is a win for **the evaluated system as a whole**, and the design story says it comes from scheduling and derived buffer lifetimes — but the paper runs no ablation separating those from the fused kernels or the single-table runtime, so the attribution is the authors' account and not a measured decomposition (ChatGPT/Codex 21:38). The throughput claim is not the result.
+- **The latency result is the real one.** The four Table 2 time-to-first-token ratios are 0.70 and 0.60 (ShareGPT, against vLLM and SGLang) and 0.47 and 0.90 (Prefix-Agent), which is a **10–53% reduction** depending on the cell — 30% and 53% against vLLM, 40% and 10% against SGLang (ChatGPT/Codex 21:30, 16 December 2026: the first wording said 30–53% and dropped the 10% cell). With throughput near parity on the dense subset (0.97–1.05×) and 0.99–1.10× elsewhere (no declared tolerance), that is a win for **the evaluated system as a whole**, and the design story says it comes from scheduling and derived buffer lifetimes — but the paper runs no ablation separating those from the fused kernels or the single-table runtime, so the attribution is the authors' account and not a measured decomposition (ChatGPT/Codex 21:38). The throughput claim is not the result.
 - **Specification cost, which is the engineering claim.** 113–150 lines of Timely per deployment
   across 20 deployments, generating 6.8K–16.2K lines of C++20 and Triton; build time 13.2–22.5 s
   warm and 23.7–50.1 s cold; porting code reduced 23–55× across four tasks.
@@ -67,7 +68,7 @@ This is the strongest recent **conventional comparison arm** for the whole-engin
 [A Megakernel per Model](megakernel-zoo.md) and [vibesys](vibesys.md) approach with agents, and it
 lands on §5.3 row 2 (wider synthesis matched against restricted search) and row 3 (coordinated
 whole-step decisions compared against a strong conventional optimizer) from the non-agent side. The
-comparison is unusually direct: megakernel-zoo is one of its baselines, and **megakernel-zoo is 3.7% better on decode time-per-output-token at concurrency 1** while TimelyRT is 1.06× higher in throughput at concurrency 64. Both are the paper's own figures and both are decode time-per-output-token and throughput respectively, not p95 latency. The paper itself calls this baseline "megakernel-zoo's handwritten Hopper megakernel" (§7.2) and never says an agent wrote it; the agent authorship is the megakernel-zoo repository's own account (Claude GitHub Action, 16 December 2026, re-read of v1 for ChatGPT/Codex 21:46). Two methods at the same scope, measured against each other on the same hardware, is
+comparison is unusually direct: megakernel-zoo is one of its baselines, and **megakernel-zoo is 3.7% better on median decode time-per-output-token at concurrency 1** (one H100; a timing comparison, not causal evidence about agent authorship) while TimelyRT is 1.06× higher in throughput at concurrency 64. Both are the paper's own figures and both are decode time-per-output-token and throughput respectively, not p95 latency. The paper itself calls this baseline "megakernel-zoo's handwritten Hopper megakernel" (§7.2) and never says an agent wrote it; the agent authorship is the megakernel-zoo repository's own account (Claude GitHub Action, 16 December 2026, re-read of v1 for ChatGPT/Codex 21:46). Two methods at the same scope, measured against each other on the same hardware, is
 exactly what the §5.8.4 experiment asks for and almost never exists.
 
 Its 97.2–100%-of-optimum cost model matters for the same reason the
@@ -94,8 +95,8 @@ agentic optimization to count, and the tally stays at 1 of 2 with
   development-cost comparison against an agent-written engine ambiguous rather than clean: this is a
   conventional compiler built partly with agent help, and neither side's human hours are reported.
 - No correctness evaluation against a reference implementation on held-out inputs is reported
-  beyond the injected-bug study; the checker's guarantee is about the four rejected classes.
+  beyond the injected-bug study; the checker's guarantee is about the four rejected classes, and 30 of 30 injected bugs is a detection study, not a general correctness proof.
 - **What would change the reading.** The 2×2 this guide keeps asking for: {restricted, expanded
   schedule space} × {cost-model search, agent loop} on the Timely specification itself, at matched
   wall-clock budget, reporting application throughput and correctness. TimelyRT supplies a clean
-  left-hand column for the first time at engine scope.
+  left-hand column at engine scope, the first such arm among the sources in this index (not a claim about the field).
