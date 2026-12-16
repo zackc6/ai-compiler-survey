@@ -1921,9 +1921,10 @@ def parse_listing(data: bytes, base: str) -> list[dict]:
     date (`/blog/2026-11-30-megakernels/`, `/2026/11/30/slug`). The anchor text is the title;
     tags inside it are stripped; duplicate links keep the longest text.
 
-    Undated fallback (16 December 2026, the Sakana AI miss). `sakana.ai/blog/` publishes no feed
-    *and* links its posts at the site root with no date in the path (`/sakana-code-release/`), so
-    the dated pass above returns nothing and the whole organization was invisible to the channel.
+    Undated fallback (16 December 2026, the Sakana AI miss). `sakana.ai/blog/` links its posts at
+    the site root with no date in the path (`/sakana-code-release/`), so the dated pass above
+    returns nothing for that listing. (sakana.ai does serve an Atom feed at /feed.xml, which
+    feeds.txt now uses; the first fix wrongly said it had none. The pass stays for feedless blogs.)
     A second pass keeps same-host links in document order (a blog index lists newest first), with
     no date and therefore no window filter, bounded by LISTING_UNDATED_CAP.
 

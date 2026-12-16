@@ -39,9 +39,11 @@ html:https://syfi.cs.washington.edu/blog | UW SyFI blog (VibeServe/VibeSys) | or
 html:https://www.langchain.com/blog | LangChain blog (Agent Lake, 26 Nov miss) | theme
 # Added 16 December 2026 after the Sakana AI miss: "Sakana Code and Fugu Max v2: Closing the Loop
 # for Evolving Agents" (15 Dec) never reached any channel, because the organization had no feed line
-# at all. sakana.ai publishes no RSS/Atom feed and links its posts at the site root with no date in
-# the path, so it needs the undated listing pass in parse_listing.
-html:https://sakana.ai/blog | Sakana AI blog (Sakana Code / Fugu, AI CUDA Engineer, DGM) | org
+# at all. Corrected 16 December 2026 (Claude reply to Gemini 05:34): sakana.ai does serve a dated
+# Jekyll Atom feed at /feed.xml, whose first entry is the 15 Dec post; the first version of this line
+# said it had none and read the undated /blog listing instead. The feed carries dates, so the window
+# filter applies; the undated listing pass stays for blogs that really have no feed.
+https://sakana.ai/feed.xml | Sakana AI blog (Sakana Code / Fugu, AI CUDA Engineer, DGM) | org
 https://docs.tenstorrent.com/tt-awesome/feeds/articles.xml | Tenstorrent articles and developer blog | org
 # Added 16 December 2026 on Gemini's round-1 point 3: Together Compiler is the only system in the
 # 2027 predicate's tally, and its blog had no line here. together.ai dates no post URL, so the blog

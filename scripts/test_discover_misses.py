@@ -5,9 +5,10 @@ Every case here is a source the method actually lost, with the failure class it 
 three classes need different fixes and are tested apart:
 
   recall     - the source was never fetched. Sakana AI: the organization is in the index (Darwin
-               Godel Machine) but had no line in reference/discovery/feeds.txt, and sakana.ai
-               publishes no RSS/Atom feed and dates no post URL, so even a line would have parsed
-               to nothing before the undated listing pass.
+               Godel Machine) but had no line in reference/discovery/feeds.txt. sakana.ai serves a
+               dated Atom feed at /feed.xml (corrected 16 December 2026; the first fix wrongly said
+               it had none). Its /blog listing dates no post URL, so a listing line would have
+               parsed to nothing before the undated listing pass.
   exclusion  - the source was fetched and then thrown away by a reason reused across rows. The
                Sakana Fugu Technical Report ("no compiler, kernel, optimization-search,
                verification or controller-mechanism term in the title", 29 Nov and 6 Dec ledgers)
@@ -28,7 +29,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import discover as d  # noqa: E402
 import validate_survey as v  # noqa: E402
 
-# sakana.ai/blog as it is served: no feed, posts at the site root, no date in any path.
+# sakana.ai/blog as it is served: posts at the site root, no date in any path. (The site also has
+# an Atom feed at /feed.xml, which feeds.txt uses; this fixture tests the undated listing pass.)
 SAKANA_LISTING = b"""<html><body>
 <nav><a href="/about/">About</a><a href="/careers/">Careers</a></nav>
 <main>
@@ -137,7 +139,8 @@ class Recall(unittest.TestCase):
         self.assertTrue(line, "sakana.ai is in the index but has no line in feeds.txt")
         self.assertEqual(feeds[line[0]][1], "org",
                          "an indexed organization's blog is scope org (discovery rule 3)")
-        self.assertTrue(line[0].startswith("html:"), "sakana.ai publishes no RSS/Atom feed")
+        self.assertEqual(line[0], "https://sakana.ai/feed.xml",
+                         "sakana.ai serves a dated Atom feed; prefer it to the undated /blog listing")
 
 
     def test_mixed_listing_keeps_dated_and_undated_posts(self):

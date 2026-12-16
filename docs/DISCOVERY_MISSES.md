@@ -35,15 +35,21 @@ Two independent causes, both now fixed:
    ever compared it against the index. No channel other than `blogs` could have caught the post:
    it is not on arXiv, in a venue listing, in a GitHub organization the sweep watches, or in any
    digest's references.
-2. **Even a feed line would have parsed to nothing.** sakana.ai publishes no RSS or Atom feed, and
-   `parse_listing` — added on 2 December for exactly this shape of blog — required a date in the
-   link path (`/blog/2026-11-30-megakernels/`). Sakana links its posts at the site root with no
-   date (`/sakana-code-release/`), so the dated pass returns zero items and the run would have
-   written one "feed empty or unparsable" line into the channel diagnostics, below a thousand rows.
+2. **A listing line would have parsed to nothing; a feed line would not.** The first version of
+   this account said sakana.ai publishes no RSS or Atom feed. That was wrong (corrected 16 December
+   2026, Claude's reply to Gemini 05:34): <https://sakana.ai/feed.xml> is a dated Jekyll Atom feed,
+   and the existing `parse_feed` reads 10 entries from it, the newest being the 15 December post.
+   What is true is narrower. Had someone added the *listing* `html:https://sakana.ai/blog`,
+   `parse_listing` — added on 2 December for blogs with no feed — required a date in the link path
+   (`/blog/2026-11-30-megakernels/`). Sakana links its posts at the site root with no date
+   (`/sakana-code-release/`), so the dated pass returns zero items, and the run would have written
+   one "feed empty or unparsable" line into the channel diagnostics, below a thousand rows. So the
+   miss had one cause, the missing line (cause 1). The second is a latent defect that the first
+   fix on this branch would have hit, because it chose the listing over the feed.
 
 Fix: `parse_listing` falls back to an undated pass over same-host links in document order, bounded
-by `LISTING_UNDATED_CAP`, recovering the date printed beside the title where there is one;
-`feeds.txt` gains the Sakana and Tenstorrent lines; `feed_watch.txt` records which organization each
+by `LISTING_UNDATED_CAP`, recovering the date printed beside the title where there is one (kept for
+blogs that really have no feed); `feeds.txt` gains the Sakana Atom feed and the Tenstorrent line; `feed_watch.txt` records which organization each
 feed covers, with a reason and a date for every organization that has none; and
 `scripts/discover.py --check-feeds` turns a feed that fetches nothing or parses to no item into a
 failure instead of a diagnostics line.

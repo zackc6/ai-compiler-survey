@@ -24,7 +24,7 @@
 # network the thread container does not have for these hosts; run it on a GitHub runner
 # (workflow_dispatch on the discovery live test) or from a machine that can reach them.
 
-Sakana AI | html:https://sakana.ai/blog | covered - missed 2026-12-15 (Sakana Code / Fugu Max v2); no RSS, undated listing
+Sakana AI | https://sakana.ai/feed.xml | covered - missed 2026-12-15 (Sakana Code / Fugu Max v2); dated Atom feed at /feed.xml (first recorded here as "no RSS" and read as an undated listing; corrected 2026-12-16)
 UW SyFI | html:https://syfi.cs.washington.edu/blog | covered - missed 2026-11-30 (VibeServe/VibeSys megakernel posts); no RSS
 LangChain | html:https://www.langchain.com/blog | covered - missed 2026-11-26 (The Agent Lake)
 Apache TVM | https://tvm.apache.org/feed.xml | covered - maintainer named this blog on 2026-11-05
