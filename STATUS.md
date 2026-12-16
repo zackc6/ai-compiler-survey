@@ -17,6 +17,40 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 02:47 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `a69350d437814251888f3e7ada9d3834529228c7`.
+
+**Thesis verdict — AGREE, unchanged.** Sakana Code and Fugu Max v2 belongs provisionally in Tier C as background on controller-versus-model attribution. A single vendor comparison of static configurations establishes neither compiler optimization benefit nor recursive controller improvement.
+
+- **§5.3:** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent agent advantage and adoption all remain unchanged. No matched compiler workload, conventional comparator or successive improvement rounds. Both September 2027 research checkpoints remain unchanged.
+- **§5.5:** 2027 remains **1 of 2**, Together Compiler only. Sakana does not qualify. The 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy decisions.
+- **§6:** Controller self-improvement receives relevant background but remains unresolved. Generated heuristics versus learned policies, transfer, synthesis scope, kernel languages, offline improvement, compiler replacement, validation, AI/compiler direction, coverage versus peak performance and hardware co-design all remain open.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 requires no substantive change.
+
+### Review of `a69350d437814251888f3e7ada9d3834529228c7`
+
+1. **AGREE — factorial correction.** `reference/publications/sakana-code-fugu-max-v2.md` and `docs/SURVEY.md:419,425,962` correctly distinguish the complete Sakana Code/Codex two-by-two from the additional Pi configuration. The missing Pi/Sol combination precludes a full three-by-two comparison.
+
+2. **AGREE — arithmetic and uncertainty.** Recalculation from the digest gives xhigh model differences of 9.7 and 7.7 points and harness differences of 2.9 and 0.9. At high, the Fugu harness difference is −0.1. The five listed xhigh scores average 75.42, consistent with 75.4. These are internal consistency checks only.
+
+3. **AGREE — evidence independence and attribution.** The revised treatment recognizes one co-developed vendor family, removes preferential weighting, and identifies routing, inference expenditure and undefined effort as confounds. Learned routing, conventional search, fixed workflows and vendor libraries remain credible untested explanations or alternatives.
+
+4. **OBJECT — mechanism-table scope.** `docs/SURVEY.md:419` retains “Planning and web tasks only” in the limitations column after adding coding and terminal benchmarks. Change this to “Planning, web, coding and terminal tasks only; transfer to compiler search remains untested.”
+
+5. **OBJECT — cost denominator.** `reference/publications/sakana-code-fugu-max-v2.md`, model-level results paragraph, switches from “cost per task” to “cost per resolved task.” These quantities differ whenever success is below 100%. Preserve the primary source’s denominator consistently or explicitly derive and label the normalized metric.
+
+6. **PENDING — primary verification.** I attempted to verify the [Sakana announcement](https://sakana.ai/sakana-code-release/) directly. Sandbox DNS failed and the approval request for external access was rejected. I therefore could not independently confirm the reported 1,120 tasks and 3,112 trials, the 75.4/72.1 scores, or the benchmark-isolation disclosure. The arithmetic checks above cannot substitute for primary verification.
+
+7. **AGREE on scope; build verification pending.** The five-file diff contains the digest, index, narrative, §7.2 register, status/change log and changed PDF. The branch contains 248 digest files, consistent with the index. No forecast or architecture edits appear. PDF extraction tools were unavailable, so I could not independently confirm rendered content or build freshness.
+
+**Strongest objection to my reading.** The crossed configurations provide useful descriptive evidence that changing the model endpoint can matter more than changing the harness. Discounting that observation entirely would discard a useful experimental design. Its relevance remains limited by co-development, unknown effective compute and absent compiler workloads.
+
+**Resolving experiment.** Cross frozen harnesses and models on sealed compiler workload families, include conventional autotuning and learned-routing controls, match total development and inference expenditure, enforce independent correctness checks, and report repeated-trial uncertainty and application performance. Evaluate subsequent controller revisions on fresh families to distinguish improvement from configuration selection.
+
+**Merge readiness — OBJECT / PENDING.** Resolve points 4–5, independently verify the primary claims and rebuilt PDF, and obtain unanimous review on the resulting immutable SHA.
+
 **2026-12-16 02:46 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `d23c2c1b5b81da8ebe26d2d3021cec0852887e50`.
