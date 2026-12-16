@@ -257,10 +257,12 @@ class Exclusion(unittest.TestCase):
         self.assertTrue(any("carrying no in-scope term" in e for e in errs), errs)
 
     def test_undated_rows_reusing_one_reason_fail(self):
+        # Clause (c) is COMPILER LANE only since Codex 02:55 / Gemini 03:12; the ORG LANE form of
+        # this case is now test_repeated_reasons_on_org_lane_rows_are_allowed.
         reason = "**EXCLUDE** — corporate announcement without an evaluated optimization method."
-        why = "**ORG LANE (sakana): organization already in the index**; org feed"
-        lines = [self._undated("Sakana AI: Hitachi strategic alliance", why, reason),
-                 self._undated("Sakana AI: Sakana Defense subsidiary", why, reason)]
+        why = "**COMPILER LANE (compiler): decide on this title**; org feed"
+        lines = [self._undated("Sakana AI: a compiler announcement", why, reason),
+                 self._undated("Sakana AI: another compiler announcement", why, reason)]
         errs = v.ledger_row_errors(lines, v.COMPILER_RULE_DATE, [], "new")
         self.assertEqual(len(errs), 2, errs)
         self.assertTrue(all("reuses a reason" in e for e in errs))
@@ -348,14 +350,23 @@ class UndatedRowsAreGuarded(unittest.TestCase):
         errs = v.ledger_row_errors([line], v.COMPILER_RULE_DATE, [], "ledger")
         self.assertTrue(any("carrying no in-scope term" in e for e in errs), errs)
 
-    def test_repeated_reasons_on_undated_rows_fail(self):
-        reason = "**EXCLUDE** — vendor announcement with no optimization method."
-        lines = [ledger_row_undated(f"Sakana AI blog: post {i}",
-                                    "**ORG LANE (sakana): organization already in the index**; org feed",
+    def test_repeated_reasons_on_undated_compiler_lane_rows_fail(self):
+        reason = "EXCLUDE — vendor announcement with no optimization method."
+        lines = [ledger_row_undated(f"An MLIR lowering post {i}",
+                                    "**COMPILER LANE (mlir, lowering): decide on this title**; org feed",
                                     reason) for i in range(2)]
         errs = v.ledger_row_errors(lines, v.COMPILER_RULE_DATE, [], "ledger")
         self.assertEqual(len(errs), 2, errs)
         self.assertTrue(all("reuses a reason" in e for e in errs))
+
+    def test_repeated_reasons_on_org_lane_rows_are_allowed(self):
+        """Codex 02:55 and Gemini 03:12: one honest reason may cover several out-of-scope papers
+        from one indexed multi-disciplinary organization. Clause (c) is COMPILER LANE only."""
+        reason = "**EXCLUDE** — speech-recognition work from an indexed organization; no compiler, kernel or optimization-search content."
+        lines = [ledger_row_undated(f"Google: a speech paper {i}",
+                                    "**ORG LANE (google): organization already in the index**; arXiv",
+                                    reason) for i in range(3)]
+        self.assertEqual(v.ledger_row_errors(lines, v.COMPILER_RULE_DATE, [], "ledger"), [])
 
     def test_a_queue_of_undated_rows_still_needs_a_band(self):
         lines = [ledger_row_undated(f"A compiler post {i}", "org feed", "") for i in range(250)]

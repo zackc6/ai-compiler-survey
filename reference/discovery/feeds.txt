@@ -43,6 +43,11 @@ html:https://www.langchain.com/blog | LangChain blog (Agent Lake, 26 Nov miss) |
 # the path, so it needs the undated listing pass in parse_listing.
 html:https://sakana.ai/blog | Sakana AI blog (Sakana Code / Fugu, AI CUDA Engineer, DGM) | org
 https://docs.tenstorrent.com/tt-awesome/feeds/articles.xml | Tenstorrent articles and developer blog | org
+# Added 16 December 2026 on Gemini's round-1 point 3: Together Compiler is the only system in the
+# 2027 predicate's tally, and its blog had no line here. together.ai declares no RSS/Atom feed and
+# dates no post URL, so it is read as an undated listing. The research index links the same
+# /blog/<slug> posts, so the one line covers both.
+html:https://www.together.ai/blog | Together AI blog (Together Compiler, ThunderKittens) | org
 
 # Forums
 https://discuss.tvm.apache.org/latest.rss | TVM Discuss | core

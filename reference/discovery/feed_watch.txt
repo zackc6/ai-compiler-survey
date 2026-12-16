@@ -34,9 +34,9 @@ Google DeepMind | none | open 2026-12-16 - /blog/rss.xml fetches but parses to n
 Anthropic | none | open 2026-12-16 - /news/rss.xml returns 404; no replacement feed found yet
 OpenAI | https://openai.com/news/rss.xml | covered
 Tenstorrent | https://docs.tenstorrent.com/tt-awesome/feeds/articles.xml | covered - added 2026-12-16 with the Sakana fix; tenstorrent.com/thinking has no feed
-Cerebras | none | open 2026-12-16 - wafer-scale digests landed 2026-12-15; feed URL not yet verified from the site
+Cerebras | none | open 2026-12-16 - no RSS feed declared, and the post links are not in the static markup this runner can read (only titles and dates render), so a listing line would parse to nothing; the blog does carry compiler posts ("High-level code, wafer-scale performance", 16 Nov 2026), so this hole is real
 Groq | none | open 2026-12-16 - LPX/TSP digests landed 2026-12-15; feed URL not yet verified from the site
 SambaNova | none | open 2026-12-16 - SN40L digest; feed URL not yet verified from the site
 d-Matrix | none | open 2026-12-16 - Corsair digest; feed URL not yet verified from the site
-Together AI | none | open 2026-12-16 - Together Compiler is the only 2027-predicate candidate; feed URL not yet verified
+Together AI | html:https://www.together.ai/blog | covered - added 2026-12-16 on Gemini round 1 point 3; no RSS feed and no date in any post URL, read as an undated listing
 maderix | none | open 2026-12-16 - https://maderix.substack.com/feed returns 403 to the discovery user agent; an independent writer, not an indexed organization

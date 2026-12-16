@@ -94,9 +94,19 @@ VOCAB_EXCLUDE_RE = re.compile(r"no (?:compiler|in-scope|relevant)[^|]*?term[^|]*
 CARRIED_EXCLUDE_RE = re.compile(r"as in the \d{4}-\d{2}-\d{2} ledger triage", re.I)
 
 
+# Gemini 03:12, 16 December 2026: both guards tested `startswith("**EXCLUDE")`, so a decision written
+# without markdown bold — `| EXCLUDE — ... |`, the form 143 rows of the 13 December ledger already use —
+# bypassed them entirely. Match the verdict word itself, bold or not.
+EXCLUDE_RE = re.compile(r"^\*{0,2}EXCLUDE\b", re.I)
+
+
+def is_exclude(decision: str) -> bool:
+    return bool(EXCLUDE_RE.match(decision.strip()))
+
+
 def _norm_reason(decision: str) -> str:
     """Decision text reduced to its reason, for detecting one reason reused across rows."""
-    text = re.sub(r"^\*\*EXCLUDE\*\*\s*—?\s*", "", decision.strip())
+    text = re.sub(r"^\*{0,2}EXCLUDE\*{0,2}\s*—?\s*", "", decision.strip(), flags=re.I)
     text = re.sub(r"`[^`]*`", "", text)                      # digest names differ legitimately
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"\d{4}-\d{2}-\d{2}", "", text)
@@ -111,7 +121,15 @@ def lane_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> li
     the lane mark proves it does, (b) only carries a previous ledger's decision forward without
     naming an owner, or (c) reuses, word for word, a reason another excluded row in the same ledger
     also uses. Those three are how every exclusion miss on record actually happened: no rule fired
-    loudly and wrongly, one reason was applied to many rows at once."""
+    loudly and wrongly, one reason was applied to many rows at once.
+
+    Clause (c) applies to COMPILER LANE only (ChatGPT/Codex 02:55 and Gemini 03:12, 16 December 2026,
+    both independently). An indexed multi-disciplinary organization — Google, Meta, NVIDIA — publishes
+    several genuinely out-of-scope papers in one sweep, and one honest reason covering a speech paper
+    and a robotics paper is correct, not bulk triage; requiring unique prose there buys wording
+    variation rather than judgement. The miss that motivated ORG LANE, the Sakana Fugu Technical
+    Report, was a vocabulary exclusion, so clause (a) still catches it. A title carrying a compiler
+    term is different: devito and the ASPLOS stencil paper were lost to exactly a shared reason."""
     errors: list[str] = []
     counts: dict[str, int] = {}
     for _, _, _, decision in rows:
@@ -130,7 +148,8 @@ def lane_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> li
         elif CARRIED_EXCLUDE_RE.search(decision) and not named_owner:
             errors.append(f"{label}:{n}: {lane} EXCLUDE only carries an earlier ledger's decision forward; "
                           "name the indexed digest that owns it or decide it again")
-        elif not named_owner and counts.get(_norm_reason(decision), 0) > 1:
+        elif ("COMPILER LANE" in lanes and not named_owner
+              and counts.get(_norm_reason(decision), 0) > 1):
             errors.append(f"{label}:{n}: {lane} EXCLUDE reuses a reason given to "
                           f"{counts[_norm_reason(decision)]} rows in this ledger; decide it on its own title")
     return errors
@@ -193,7 +212,7 @@ def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], l
             continue
         if ledger_date >= COMPILER_RULE_DATE:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) >= 4 and cells[-1].startswith("**EXCLUDE"):
+            if len(cells) >= 4 and is_exclude(cells[-1]):
                 lane_rows.append((n, cells[1], cells[2], cells[-1]))
         if "| **EXCLUDE (title-level)**" in line:
             found.append(f"{label}:{n}: bulk title-level EXCLUDE; decide the row under the controller rule")
@@ -204,7 +223,7 @@ def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], l
         if len(cells) < 4:
             continue
         title, decision = cells[1].lower(), cells[-1]
-        if not decision.startswith("**EXCLUDE"):
+        if not is_exclude(decision):
             continue
         if any(k in title for k in keywords) and not controller_exclude_ok(decision):
             found.append(f"{label}:{n}: generic EXCLUDE on a controller-lane title; name the §4.6 row it bears on no part of, or the indexed owner")
