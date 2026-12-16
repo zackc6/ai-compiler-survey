@@ -94,17 +94,6 @@ VOCAB_EXCLUDE_RE = re.compile(r"no (?:compiler|in-scope|relevant)[^|]*?term[^|]*
 CARRIED_EXCLUDE_RE = re.compile(r"as in the \d{4}-\d{2}-\d{2} ledger triage", re.I)
 
 
-# A source row of a ledger table. The date cell is an ISO date or the literal "undated" (Codex
-# 02:55, 16 December 2026: an empty date cell used to make the row invisible to every guard below,
-# which is how an undated Sakana row could still take a vocabulary EXCLUDE). The reading band's own
-# rows start with "| <rank> |" and are not source rows.
-SOURCE_ROW_RE = re.compile(r"^\| (?:20\d\d-\d\d-\d\d|undated) \|")
-
-
-def is_source_row(line: str) -> bool:
-    return bool(SOURCE_ROW_RE.match(line))
-
-
 def _norm_reason(decision: str) -> str:
     """Decision text reduced to its reason, for detecting one reason reused across rows."""
     text = re.sub(r"^\*\*EXCLUDE\*\*\s*—?\s*", "", decision.strip())
@@ -145,6 +134,22 @@ def lane_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> li
             errors.append(f"{label}:{n}: {lane} EXCLUDE reuses a reason given to "
                           f"{counts[_norm_reason(decision)]} rows in this ledger; decide it on its own title")
     return errors
+
+
+def is_source_row(line: str) -> bool:
+    """A ledger source row: `| Date | [Candidate](url) | Why | Decision |`, dated or undated.
+
+    The first guards matched `| 20` only, so a row from an undated blog listing (rendered with an
+    empty date cell) escaped every triage guard and the reading-band count, including the ORG LANE
+    guard written for the Sakana miss, whose blog dates no post (ChatGPT/Codex round 1, 16 Dec 2026).
+    Undated rows are recognized by structure: an empty or literal "undated" date cell followed by a
+    linked candidate, in a row of at least four cells."""
+    if line.startswith("| 20"):
+        return True
+    if not line.startswith("|"):
+        return False
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    return len(cells) >= 4 and cells[0] in ("", "undated") and cells[1].startswith("[")
 
 
 def reading_band_errors(text: str, lines: list[str], label: str) -> list[str]:
