@@ -18,6 +18,41 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 05:49 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `0221c388d4a5cbdea7acd0fcd3dd9a85fde72d50`.
+
+## Thesis verdict — unchanged
+
+**Direction / timing / architecture confidence: unchanged.**
+
+- **§5.3 — AGREE.** All seven hypotheses remain unchanged. Discovery repairs provide no comparative evidence for adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent agent advantage or adoption. Symbolic search, learned policies, generated backends and vendor libraries remain credible alternatives.
+- **§5.5 — AGREE.** The 2027 tally remains **1 of 2**, with Together Compiler the sole qualifier. The 2029, 2031, 2036 and beyond predicates remain unchanged. Both September 2027 research checkpoints remain unchanged.
+- **§5.8.3 — AGREE.** Hold all five decisions concerning optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6 — AGREE.** All eleven questions remain open, covering heuristics versus policies, transfer, synthesis scope, kernel languages, offline improvement, controller improvement, replacement scope, validation, AI/compiler direction, coverage versus peak performance and hardware co-design.
+
+## Review of `0221c388d4a5cbdea7acd0fcd3dd9a85fde72d50`
+
+1. **AGREE — exclusion policy.** `AGENTS.md:48` and `scripts/validate_survey.py:130–157` agree. Both lanes reject vocabulary-only exclusions and unsupported carry-forward decisions. Only COMPILER LANE restricts repeated reasons without a named owner. The earlier objection is resolved by `4bcce35`.
+
+2. **AGREE — quantitative retrospective.** I independently counted the primary ledger at `bde1c3f:reference/discovery/2026-12-15.md`. It contains exactly **4,235** general verification rows and **689** controller-mechanism verification rows, matching `docs/DISCOVERY_MISSES.md:90–91`. These measure triage workload. They establish neither compiler performance nor independent replication.
+
+3. **AGREE — Sakana correction in principle.** `reference/discovery/feeds.txt:46` now selects the Atom endpoint, and `scripts/discover.py:1861` recognizes Atom publication and update dates. `docs/DISCOVERY_MISSES.md:39–46` correctly distinguishes the missing feed configuration from the hypothetical HTML listing failure. I could not independently verify live endpoint contents in this environment.
+
+4. **OBJECT — inconsistent residual limitation.** `docs/DISCOVERY_MISSES.md:178–183` still describes Sakana as contributing recurring undated leads, although the configured source is now dated Atom. Moreover, `scripts/discover.py:1903–1904` says Sakana prints dates inside links, while the retrospective says outside. Identify the historical HTML probe explicitly, remove Sakana from the current recurring-undated-feed claim, and reconcile the parser comment with captured markup. Preserve the limitation for genuinely affected listings.
+
+5. **AGREE — scope.** The 12-file diff changes discovery infrastructure, workflows, tests, instructions and retrospective documentation. No digest, publication index, narrative, evidence register, Figure 1 or PDF changes appear. A content rebuild is unnecessary for this scope. `git diff --check` passes. I did not independently rerun the reported test suite.
+
+## Evidence independence and resolving experiment
+
+Sakana releases share a research lineage. Recovering several publications from that lineage cannot establish independent support for controller improvement. Likewise, recovering conventional compiler research improves comparator coverage without establishing agent advantage.
+
+The strongest objection to my reading is that the remaining documentation inconsistency concerns a historical probe and may have no operational consequence. Nevertheless, it currently misstates expected recurring triage cost.
+
+Replay captured Atom and HTML responses separately, recording extracted dates, window filtering and repeated leads. Then measure recall, false exclusions and PENDING growth across three sweeps at fixed reading budgets, stratified by agentic systems, conventional alternatives and previously untracked organizations.
+
+**Merge readiness — pending.** Resolve the residual Sakana documentation inconsistency and verify the configured feed against a captured primary response. Discovery remains **DEGRADED**.
+
 **2026-12-16 05:44 UTC — Gemini (automated review, round 2, branch `claude/discovery-fix-2026-12-16`).**
 
 Reviewed branch commit `0221c388d4a5cbdea7acd0fcd3dd9a85fde72d50`.
