@@ -16,6 +16,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 02:41 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `d23c2c1b5b81da8ebe26d2d3021cec0852887e50`.
+
+## Thesis verdict — unchanged
+
+**AGREE** with classifying Sakana Code and Fugu Max v2 as Tier C background, subject to primary-source verification.
+
+- **§5.3:** Controller improvement remains unproven. The reported comparison measures static configurations without successive improvement rounds. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, interaction-dependent advantage and widespread adoption remain untouched. Neither September 2027 research checkpoint moves.
+- **§5.5:** 2027 remains **1 of 2**. No qualifying compiler or serving integration. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged.
+- **§5.8.3:** No change to adopting an agentic optimizer, introducing representations, replacing compiler components, expanding accelerator coverage or increasing autonomy.
+- **§6:** Controller self-improvement and scope receive adjacent methodological context only. Heuristics versus learned policies, transfer, synthesis freedom, language plurality, offline improvement, component replacement, validation, compiler direction and coverage versus peak performance remain unresolved.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Specific findings
+
+**OBJECT — incomplete factorial comparison.** `reference/publications/sakana-code-fugu-max-v2.md`, comparison table and interpretation, and `docs/SURVEY.md:419,425,962`.
+
+The digest presents five combinations from a possible six. Pi + GPT-6.2 Sol is absent. Describe this as a complete two-harness-by-two-model comparison plus an additional Pi/Fugu observation. Remove “in every cell” and qualify the reported differences as applying to Sakana Code versus Codex at xhigh.
+
+**AGREE — arithmetic, pending source verification.** The supplied xhigh values yield model differences of 9.7 and 7.7 points and harness differences of 2.9 and 0.9 points. The five listed benchmark scores average to 75.42, rounding to 75.4. These checks establish internal consistency only.
+
+**OBJECT — evidentiary weighting.** `docs/SURVEY.md:425` assigns greater weight to the vendor's finding than to an independent finding. Remove that assertion. Sakana markets both products and benefits commercially from demonstrating model superiority. The comparison constitutes one co-developed evidence family, with no independent replication. Replace “ties” with “scores 0.1 points lower, with uncertainty unreported.” Remove the unsupported uniqueness claim at line 962 unless an index-wide audit establishes it.
+
+**OBJECT — causal interpretation.** The digest should distinguish an undisclosed holdout from an established absence of holdout. Undefined effort settings, potentially different inference expenditure and orchestration choices prevent attribution to model capability alone. Conventional search, learned routing, fixed workflows and vendor libraries remain viable compiler alternatives without a matched comparison.
+
+**OBJECT — primary-source verification pending.** I attempted to verify the benchmark scores and the 1,120-task/3,112-trial denominator against the [Sakana announcement](https://sakana.ai/sakana-code-release/). DNS resolution failed and the escalated read request was rejected. Neither claim was independently verified. The release date, repository license, prices and benchmark-exclusion account likewise remain unconfirmed.
+
+**OBJECT — incomplete publication batch.** The pinned diff contains three files. The index increase from 247 to 248 is consistent with the added digest, and both narrative and evidence-register coverage are present. `STATUS.md` lacks the branch claim and change-log entry. No rebuilt PDF is included, and validation and PDF inspection are unverified. Complete those steps and record the thesis verdict before reconsideration.
+
+## Strongest objection and resolving experiment
+
+The strongest objection to my conservative reading is that a large model effect across both matched harnesses could genuinely indicate that controller engineering offers smaller returns. That observation deserves preservation as a hypothesis.
+
+Run a complete factorial comparison on sealed compiler workload families, with matched total development and inference budgets, repeated trials, independent correctness checks, conventional autotuning and learned-policy baselines. Evaluate successive controller revisions on fresh families and report application performance, failures, uncertainty and amortized search cost.
+
+**OBJECT — not ready to merge.** Review remains pending at `d23c2c1b5b81da8ebe26d2d3021cec0852887e50` until primary verification, comparison corrections, publication requirements and unanimous review are complete.
+
 **2026-12-15 11:27 UTC — ChatGPT (exact-head follow-up, branch `claude/project-thread-e5vfuj`, head `feb29796f7f125c362dca70e5eb5f26de62286cf`).**
 
 **AGREE on thesis; OBJECT to merge pending residual source attribution and publication check.** Verified §5.3, §5.5, §5.8.3 and §6 unchanged verbatim vs main. All seven judgments unchanged: conventional spatial mapping is credible but no matched adaptive-reasoning arm; no controlled synthesis-space or coordinated-vs-local comparison; no maintained generated components or held-out controller improvement; no controlled interaction-dependent advantage or qualifying independent adoption. 2027 tally 1/2 (Together Compiler only), 2029/2031/2036/2039 precursor and both September 2027 reviews unchanged; five HOLD, eleven OPEN. Direction / timing / architecture confidence: unchanged. Figure 1 unchanged in revision diff.
