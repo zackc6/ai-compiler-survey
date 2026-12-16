@@ -136,9 +136,25 @@ def lane_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> li
     return errors
 
 
+def is_source_row(line: str) -> bool:
+    """A ledger source row: `| Date | [Candidate](url) | Why | Decision |`, dated or undated.
+
+    The first guards matched `| 20` only, so a row from an undated blog listing (rendered with an
+    empty date cell) escaped every triage guard and the reading-band count, including the ORG LANE
+    guard written for the Sakana miss, whose blog dates no post (ChatGPT/Codex round 1, 16 Dec 2026).
+    Undated rows are recognized by structure: an empty or literal "undated" date cell followed by a
+    linked candidate, in a row of at least four cells."""
+    if line.startswith("| 20"):
+        return True
+    if not line.startswith("|"):
+        return False
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    return len(cells) >= 4 and cells[0] in ("", "undated") and cells[1].startswith("[")
+
+
 def reading_band_errors(text: str, lines: list[str], label: str) -> list[str]:
     """A ledger with a large queue must name a top reading band (maintainer, 15 December 2026)."""
-    source_rows = sum(1 for ln in lines if ln.startswith("| 20"))
+    source_rows = sum(1 for ln in lines if is_source_row(ln))
     if source_rows < 200:
         return []
     m = re.search(r"^## Top reading band[^\n]*\n(.*?)(?=^## )", text, re.M | re.S)
@@ -173,7 +189,7 @@ def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], l
     found: list[str] = []
     lane_rows: list[tuple[int, str, str, str]] = []
     for n, line in enumerate(lines, 1):
-        if not line.startswith("| 20"):
+        if not is_source_row(line):
             continue
         if ledger_date >= COMPILER_RULE_DATE:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]

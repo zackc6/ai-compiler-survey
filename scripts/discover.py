@@ -1894,10 +1894,16 @@ def parse_listing(data: bytes, base: str) -> list[dict]:
     Undated fallback (16 December 2026, the Sakana AI miss). `sakana.ai/blog/` publishes no feed
     *and* links its posts at the site root with no date in the path (`/sakana-code-release/`), so
     the dated pass above returns nothing and the whole organization was invisible to the channel.
-    When the dated pass finds no entry, a second pass keeps same-host links in document order
-    (a blog index lists newest first), with no date and therefore no window filter, bounded by
-    LISTING_UNDATED_CAP. Feeds that the dated pass already handles are untouched, so this adds no
-    rows for the UW SyFI or LangChain listings.
+    A second pass keeps same-host links in document order (a blog index lists newest first), with
+    no date and therefore no window filter, bounded by LISTING_UNDATED_CAP.
+
+    Both passes always run (ChatGPT/Codex round 1, 16 December 2026). The first version ran the
+    undated pass only when the dated pass found nothing, so a listing with one historical dated
+    link and several current undated posts kept the old link, lost the new posts, and still passed
+    --check-feeds. The two results are merged by canonical URL (scheme, host, path without the
+    trailing slash); a dated entry wins, and a link whose path carries a date is never re-admitted
+    as undated, since the dated pass rejected it for lying outside the listing path. A listing
+    that yields both kinds writes one "listing mixed" diagnostics line.
     """
     text = data.decode("utf-8", "replace")
     parsed_base = urllib.parse.urlparse(base)
@@ -1918,20 +1924,32 @@ def parse_listing(data: bytes, base: str) -> list[dict]:
         url = url.rstrip("/") + "/"
         if url not in best or len(title) > len(best[url]["title"]):
             best[url] = {"title": title, "url": url, "date": date, "summary": ""}
-    if best:
-        return sorted(best.values(), key=lambda r: r["date"], reverse=True)
-    return _parse_listing_undated(text, base, parsed_base)
+    dated = sorted(best.values(), key=lambda r: r["date"], reverse=True)
+    undated = _parse_listing_undated(text, base, parsed_base, {_listing_key(u) for u in best})
+    if dated and undated:
+        DIAG.append(f"listing mixed: {base} {len(dated)} dated and {len(undated)} undated links")
+    return dated + undated
 
 
-def _parse_listing_undated(text: str, base: str, parsed_base) -> list[dict]:
-    """Second pass of parse_listing: same-host post links with no date in the path."""
+def _listing_key(url: str) -> str:
+    """Canonical identity of a listing link: scheme and host lowercased, path without trailing slash."""
+    p = urllib.parse.urlparse(url)
+    return f"{p.scheme.lower()}://{p.netloc.lower()}{p.path.rstrip('/')}"
+
+
+def _parse_listing_undated(text: str, base: str, parsed_base, skip: set[str] = frozenset()) -> list[dict]:
+    """Second pass of parse_listing: same-host post links with no date in the path.
+
+    `skip` holds the canonical keys the dated pass already returned."""
     out: list[dict] = []
-    seen: set[str] = set()
+    seen: set[str] = set(skip)
     for href, inner in _LISTING_LINK.findall(text):
         url = urllib.parse.urljoin(base if base.endswith("/") else base + "/", href.strip())
         p = urllib.parse.urlparse(url)
         if p.scheme not in ("http", "https") or p.netloc != parsed_base.netloc:
             continue
+        if _SLUG_DATE.search(p.path):
+            continue  # a dated path is the dated pass's to accept or reject
         segments = [s for s in p.path.split("/") if s]
         if not segments or any(s.lower() in _LISTING_NAV for s in segments):
             continue
@@ -1939,9 +1957,10 @@ def _parse_listing_undated(text: str, base: str, parsed_base) -> list[dict]:
         if len(title) < _LISTING_MIN_TITLE:
             continue
         url = url.rstrip("/") + "/"
-        if url in seen or url.rstrip("/") == base.rstrip("/"):
+        key = _listing_key(url)
+        if key in seen or key == _listing_key(base):
             continue
-        seen.add(url)
+        seen.add(key)
         out.append({"title": title, "url": url, "date": date, "summary": ""})
         if len(out) >= LISTING_UNDATED_CAP:
             DIAG.append(f"listing undated: {base} capped at {LISTING_UNDATED_CAP} links in document order")

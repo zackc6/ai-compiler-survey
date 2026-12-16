@@ -126,6 +126,31 @@ class Recall(unittest.TestCase):
         self.assertTrue(line[0].startswith("html:"), "sakana.ai publishes no RSS/Atom feed")
 
 
+    def test_mixed_listing_keeps_dated_and_undated_posts(self):
+        """ChatGPT/Codex round 1: one historical dated link must not hide current undated posts."""
+        mixed = b"""<html><body>
+          <a href="/sakana-code-release/"><h2>Sakana Code and Fugu Max v2: Closing the Loop</h2></a>
+          <a href="/namazu-small/"><h2>Sakana Namazu Small release notes</h2></a>
+          <a href="/blog/2024-08-13-ai-scientist/">The AI Scientist: towards automated discovery</a>
+          <a href="https://sakana.ai/blog/2024-08-13-ai-scientist">The AI Scientist (duplicate link)</a>
+          <a href="/about/">About Sakana AI and its people</a>
+        </body></html>"""
+        items = d.parse_listing(mixed, base="https://sakana.ai/blog")
+        urls = [i["url"] for i in items]
+        self.assertEqual(urls, ["https://sakana.ai/blog/2024-08-13-ai-scientist/",
+                                "https://sakana.ai/sakana-code-release/",
+                                "https://sakana.ai/namazu-small/"])
+        self.assertEqual(items[0]["date"], "2024-08-13")
+        self.assertTrue(any(m.startswith("listing mixed: https://sakana.ai/blog") for m in d.DIAG))
+
+    def test_dated_link_outside_the_listing_path_is_not_readmitted_as_undated(self):
+        page = b"""<html><body>
+          <a href="/blog/2026-11-30-megakernels/">Megakernel workloads on B300</a>
+          <a href="/news/2026-11-01-award/">A best paper award for the group</a></body></html>"""
+        urls = [i["url"] for i in d.parse_listing(page, base="https://syfi.cs.washington.edu/blog")]
+        self.assertEqual(urls, ["https://syfi.cs.washington.edu/blog/2026-11-30-megakernels/"])
+
+
 class Exclusion(unittest.TestCase):
     """The source was fetched; triage must not be able to drop it with a reused reason."""
 
@@ -214,6 +239,34 @@ class Exclusion(unittest.TestCase):
         self.assertTrue(v.ledger_row_errors([line], v.COMPILER_RULE_DATE, [], "new"))
 
 
+    # Undated rows (ChatGPT/Codex round 1, 16 December 2026). An undated blog-listing row renders with
+    # an empty date cell; the first guards matched "| 20" only, so these rows escaped every check.
+    @staticmethod
+    def _undated(title, why, decision):
+        return f"|  | [{title}](https://sakana.ai/x) | {why} | {decision} |"
+
+    def test_undated_org_lane_vocabulary_exclude_fails(self):
+        line = self._undated("Sakana AI: Sakana Code and Fugu Max v2",
+                             "**ORG LANE (sakana): organization already in the index**; org feed",
+                             "**EXCLUDE** — no compiler, kernel or controller-mechanism term in the title.")
+        errs = v.ledger_row_errors([line], v.COMPILER_RULE_DATE, [], "new")
+        self.assertTrue(any("carrying no in-scope term" in e for e in errs), errs)
+
+    def test_undated_rows_reusing_one_reason_fail(self):
+        reason = "**EXCLUDE** — corporate announcement without an evaluated optimization method."
+        why = "**ORG LANE (sakana): organization already in the index**; org feed"
+        lines = [self._undated("Sakana AI: Hitachi strategic alliance", why, reason),
+                 self._undated("Sakana AI: Sakana Defense subsidiary", why, reason)]
+        errs = v.ledger_row_errors(lines, v.COMPILER_RULE_DATE, [], "new")
+        self.assertEqual(len(errs), 2, errs)
+        self.assertTrue(all("reuses a reason" in e for e in errs))
+
+    def test_literal_undated_date_cell_is_a_source_row(self):
+        self.assertTrue(v.is_source_row("| undated | [A post](https://x.org/a) | org feed | |"))
+        self.assertFalse(v.is_source_row("| Date | Candidate | Why it surfaced | Decision |"))
+        self.assertFalse(v.is_source_row("| 1 | 9 | undated | [A post](https://x.org/a) | score |"))
+
+
 class Ranking(unittest.TestCase):
     """The source was kept and then buried among thousands of template rows."""
 
@@ -257,6 +310,13 @@ class Ranking(unittest.TestCase):
                 "| 2 | 4 | 2026-12-01 | [A compiler paper 2](https://example.org/2) | compiler term (+4) |\n\n"
                 + "\n".join(lines) + "\n\n## Channel diagnostics\n")
         self.assertEqual(v.reading_band_errors(text, text.splitlines(), "ledger"), [])
+
+    def test_a_big_undated_queue_without_a_band_fails_validation(self):
+        """200+ undated rows count toward the band threshold (ChatGPT/Codex round 1)."""
+        lines = [f"|  | [Undated post {i}](https://example.org/{i}) | org feed | |" for i in range(200)]
+        text = "# Discovery ledger — 2026-12-20\n\n" + "\n".join(lines) + "\n\n## Channel diagnostics\n"
+        errs = v.reading_band_errors(text, text.splitlines(), "ledger")
+        self.assertTrue(errs and "200 source rows" in errs[0], errs)
 
     def test_a_small_ledger_needs_no_band(self):
         text = "# Discovery ledger — 2026-12-20\n\n" + ledger_row("A compiler paper", "arXiv", "") + "\n"
