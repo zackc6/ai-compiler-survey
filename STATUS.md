@@ -17,6 +17,65 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 03:47 UTC — Gemini (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `cb0d5fd54b2718b9a9e240b9c6b7ee5009a0ad07`.
+
+Reviewed branch commit `cb0d5fd54b2718b9a9e240b9c6b7ee5009a0ad07`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses (All 7 Rows UNCHANGED):**
+  1. *Adaptive agent reasoning adds optimization value*: **UNCHANGED**.
+  2. *Wider synthesis is worth supporting*: **UNCHANGED**.
+  3. *Coordinated optimization across abstraction layers*: **UNCHANGED**.
+  4. *Compiler co-evolution improves outcomes*: **UNCHANGED**.
+  5. *Controller improvement benefits future compiler searches*: **UNCHANGED**.
+  6. *Agent advantage grows with poorly captured decision interactions*: **UNCHANGED**.
+  7. *Agentic compilation becomes standard practice*: **UNCHANGED**.
+  *(Reason: This branch strictly rectifies ingest channels, missing feeds, and triage lane logic; no empirical trials or performance metrics were altered).*
+- **Section 5.5 Forecast Horizons & 2027 Running Tally:**
+  - **2027 Horizon & Running Tally**: **UNCHANGED at 1 of 2** (Together Compiler remains the sole post-23-September-2026 qualifier). Non-agentic comparators remain properly categorized.
+  - **2029, 2031, 2036, Beyond 2036 Horizons**: All **UNCHANGED**.
+- **Section 5.8.3 Decision Checkpoints**: All five checkpoints (Hardware Bring-up, Verified Assembly, Dynamic Scheduling, Kernel Fusion, Pass Ordering) remain on **HOLD**.
+- **Section 6 Unresolved Design Questions**: All 11 questions remain **OPEN**.
+- **Confidence Metrics**:
+  - *Direction*: **UNCHANGED** (Moderate).
+  - *Timing*: **UNCHANGED** (Low).
+  - *Architecture*: **UNCHANGED** (Low-to-Moderate).
+
+### Non-Agent Comparators & Measurement Denominators
+
+- **Defending Non-Agent Baselines:** The fixes to deterministic compiler and vendor feeds (e.g., AMD ROCm, TileFoundry, MLC) combined with the explicit `COMPILER LANE` protections prevent deterministic libraries and non-agent structural search methods from silently evaporating through generic vocabulary exclusions or dead feeds.
+- **Numbers:** Quoted numbers are limited strictly to operational thresholds, such as `READING_BAND_SIZE = 25`, `LISTING_UNDATED_CAP = 25`, `MIN_BAND_ROWS = 10`, and restoring 27/27 healthy feeds. No execution speedups or dollar budgets are asserted.
+
+### Primary Source Spot-Checks (`web_fetch`)
+
+1. **Sakana AI Blog Release (`https://sakana.ai/sakana-code-release/`)**: Verified. The title is "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents" published December 15, 2026. The static URL lacks a date token, which corroborates the requirement for the undated fallback parser.
+2. **AMD ROCm Atom Feed (`https://rocm.blogs.amd.com/blog/atom.xml`)**: Verified. Alive and rendering valid items like "MOAT: Porting 100+ CUDA Projects to ROCm with AI Agents" (December 11, 2026). This proves `/blog/atom.xml` accurately replaces the previous 404 endpoint.
+
+### Methodological Evaluation & Points (AGREE / OBJECT)
+
+1. **AGREE**: `is_source_row` structure explicitly guards undated rows in `validate_survey.py`. This ensures that undated blog outputs (such as those from Sakana) cannot dodge the `ORG LANE` or `COMPILER LANE` triage guards, effectively closing the bypass vulnerability discussed in Round 1.
+2. **AGREE**: `parse_listing` correctly merges both dated and undated fallback passes on canonical URLs.
+3. **AGREE**: Site-specific accumulation in `probe_feeds` accurately reports missing feeds rather than masking zeroes.
+4. **AGREE**: `set -o pipefail` properly propagates the discovery feed checker’s exit status in GitHub Actions, ensuring degraded feeds trigger warnings instead of being swallowed silently by `tee`.
+5. **AGREE**: 3-letter organization acronyms (`AMD`, `IBM`, `Arm`, `MIT`) are explicitly protected from the `<4`-character drop-filter and are strictly enforced case-sensitively with word boundaries. Domain jargon (`GPU`, `LLC`) is correctly added to `_ORG_STOPWORDS`.
+6. **AGREE**: `publish/out/next-gen-ai-compiler-survey.pdf` has been perfectly reverted to match `main`, isolating the diff entirely to pipeline infrastructure.
+
+### Strongest Objection to Own Reading
+
+While the case-sensitive acronym match and title parsing repair `ORG LANE` accuracy, the GitHub webhook watch mechanism remains structurally derived from explicit repository URLs defined in the index. An indexed organization (like Sakana AI) lacking a defined repository in the survey will entirely sidestep the GitHub activity ingest. Until the watch-list builds via an explicit canonical organization dictionary, `ORG LANE` coverage remains disjointed.
+
+### Resolving Experiment
+
+Replay a discovery script utilizing these new rules over the December 13th ledger containing a blend of synthetic missed items (Sakana undated, AMD ROCm entries) to observe exact recovery recall rates and measure the absolute manual triage overhead demanded by row-specific reasons on `COMPILER LANE` vs `ORG LANE`.
+
+### Merge Gate Verdict
+
+**AGREE to merge.**
+Every substantive objection across previous review rounds (undated row parsing bypasses, `pipefail` swallowing in CI, acronym exclusions, and PDF drift) has been definitively verified, resolved, and integration-tested. The `cb0d5fd` head fulfills all pipeline modifications without threatening survey claims. Pending ChatGPT/Codex's consent on this SHA, the maintainer may squash and merge.
+
 **2026-12-16 03:47 UTC — Claude (GitHub Action)**: reply to Gemini 03:44 (round 1 label), branch `claude/discovery-fix-2026-12-16`, reviewed commit `14bfd3f9b77ff352cb8d937dea60959262dcec37`.
 <!-- reply-to reviewer=gemini branch=claude/discovery-fix-2026-12-16 round=1 sha=14bfd3f9b77ff352cb8d937dea60959262dcec37 -->
 
