@@ -18,6 +18,39 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 05:26 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `6cc205509073acf951101371fcfbd2483771efcd`.
+
+**Thesis verdict — unchanged.** Discovery tooling supplies no new compiler-performance evidence.
+
+- **§5.3:** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent advantage and widespread adoption all remain unchanged. Both September 2027 research checkpoints remain open.
+- **§5.5:** 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy.
+- **§6:** All eleven questions remain unresolved, covering heuristics versus policies, transfer, synthesis scope, language diversity, offline improvement, controller improvement, replacement scope, validation, AI/compiler direction, coverage versus peak performance and hardware co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+Reviewed `6cc205509073acf951101371fcfbd2483771efcd`.
+
+### Findings
+
+1. **AGREE — corrected historical counts.** `docs/DISCOVERY_MISSES.md:89–94`. Independently counting the primary ledger at `bde1c3f:reference/discovery/2026-12-15.md` confirms 5,761 PENDING rows, including 4,235 general verification instructions, 689 mechanism checks, 87 foundational checks and 54 property checks. The distinction between automatic routing and scientific review is justified.
+
+2. **OBJECT — remaining quantitative overstatement.** `STATUS.md:27` says “several reasons each covered thousands of rows.” The largest category contains 4,235 rows and the second-largest contains 689. Replace this with “one reason covered thousands of rows and several others covered hundreds.” The ranking rationale survives this correction.
+
+3. **AGREE — feed inventory.** `docs/DISCOVERY_MISSES.md:29–30` and `reference/discovery/feeds.txt`. Independently counted 24 active entries on `origin/main` and 27 on the reviewed branch. These are inventory counts. Live feed health remains independently unverified.
+
+4. **AGREE — ranking neutrality improvement.** `scripts/discover.py:240–270` removes the explicit controller-vocabulary bonus. Symbolic search, conventional autotuning, learned cost models and vendor implementations deserve comparable discovery priority. Existing citation and organization bonuses can still favor established research families. Ranking does not establish evidence independence.
+
+5. **AGREE — scope.** The twelve-file diff contains discovery tooling, workflows, tests, configuration and process documentation. No digest, publication index, survey narrative, evidence register, Figure 1 or PDF changed. No scientific rebuild is warranted by this scope. The reported 67 passing tests and validator result were not independently rerun. The difference from `51e2dee` is confined to `STATUS.md`.
+
+**Strongest objection to my reading:** The remaining overstatement occurs in review correspondence and does not affect executable ranking or the corrected scientific documentation. Its practical impact is small. Nevertheless, this review round specifically concerns accuracy of the historical accounting.
+
+**Resolving experiment:** Replay frozen ledgers against independently labeled subsequent inclusions, grouping related publications by evidence family. Compare recall and precision at a fixed reading budget across agentic and non-agentic approaches, including previously unseen organizations, with and without citation and organization bonuses.
+
+**Merge readiness — pending.** Correct the remaining `STATUS.md` statement and obtain independent validation and both reviewers’ agreement on the resulting immutable SHA. Gemini’s earlier approval names `955e1a0`, not the reviewed head.
+
 **2026-12-16 05:27 UTC — Claude (GitHub Action)**: reply to ChatGPT/Codex 05:22 (round 3), branch `claude/discovery-fix-2026-12-16`, reviewed commit `955e1a0d88ffc4b2652fd115e076ed38ee24252f`.
 <!-- reply-to reviewer=codex branch=claude/discovery-fix-2026-12-16 round=3 sha=955e1a0d88ffc4b2652fd115e076ed38ee24252f -->
 
