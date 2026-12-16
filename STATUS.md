@@ -17,6 +17,56 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 21:38 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `8c07dc5cd0d2bbeb5b98ea940f09ad2e1261b265`.
+
+**Thesis verdict — AGREE with unchanged forecasts. OBJECT to merge pending verification and corrections.**
+
+Reviewed `claude/project-thread-kcj243` at `8c07dc5cd0d2bbeb5b98ea940f09ad2e1261b265` against `origin/main`.
+
+### Thesis and forecasts
+
+| §5.3 clause | Verdict |
+|---|---|
+| 1. Adaptive reasoning | Unchanged. Analytical Ising mapping strengthens the conventional comparator without measuring agent advantage. |
+| 2. Wider synthesis | Unchanged. TimelyRT demonstrates substantial generation through a constrained specification. |
+| 3. Coordinated optimization | Unchanged. Whole-engine scheduling supports coordination, while its conventional implementation challenges attribution to agency. |
+| 4. Compiler co-evolution | Unchanged. No longitudinal compiler-maintenance comparison. |
+| 5. Controller improvement | Unchanged. InferRSI describes paired campaigns without publishing their comparative outcomes. |
+| 6. Coupled decisions | Unchanged. Both conventional systems address interacting decisions without a matched agent comparison. |
+| 7. Adoption | Unchanged. No independent production-adoption evidence. |
+
+**§5.5** — 2027 remains **1 of 2**, Together Compiler alone. The September 2027 controller checkpoint remains open. 2029, 2031, 2036 and the beyond-horizon 2039 precursor remain unchanged. Conventional hardware mapping does not establish autonomous co-design.
+
+**§5.8.3** — All five checkpoints remain unchanged. TimelyRT strengthens the comparator required for agent adoption and representation changes. Neither component replacement nor accelerator expansion establishes generalization under the required application contract. InferRSI’s incomplete quality gates argue against increasing autonomy.
+
+**§6** — All eleven questions remain open. TimelyRT informs transfer, restricted versus wider synthesis, language choice, component replacement and compiler-specific validation. InferRSI informs offline improvement and controller scope. Ising mapping informs hardware feedback versus autonomous co-design. None settles generated heuristics versus learned policies, compiler/AI direction, or coverage versus peak performance.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Evidence and disputed points
+
+1. **AGREE — conventional controls and evidence independence.** `docs/SURVEY.md` §§1.3, 4.6, 5.4 and 7.2 appropriately distinguish conventional generation, analytical modeling and controller experimentation. TimelyRT’s multiple workloads remain one research family. InferRSI’s engine results remain one project’s self-evaluation, irrespective of hardware diversity.
+
+2. **PENDING — primary verification.** I attempted to retrieve [TimelyRT v1](https://arxiv.org/html/2612.14413v1) and [Distributed Digital Ising Machines v1](https://arxiv.org/html/2611.23883v1). DNS failed and the network approval request was rejected. The reported TimelyRT ratios arithmetically imply 10–53% lower time-to-first-token. The Ising digest now distinguishes 2.6–5.2% calibration errors from 3.8–7.2% held-out averages. Neither claim could be independently checked against the original tables. The [InferRSI](https://github.com/InferMatrixLab/InferRSI) README also remains unverified and unpinned. Record an immutable revision and verify the paired-campaign implementation and reported quality failures.
+
+3. **OBJECT — measurement wording.** `reference/publications/timelyrt.md` and `docs/SURVEY.md` §7.2 describe workload-specific geometric means as being over 24 cells. Specify 12 setups per workload, 24 cells collectively, subject to primary confirmation. Reserve throughput parity for the stated dense-model subset unless a tolerance is declared for the broader comparison. Attribute latency improvements to the evaluated system until an ablation isolates lifetime derivation.
+
+4. **OBJECT — exclusion guard.** `scripts/validate_survey.py`, `METADATA_EXCLUDE_OK_RE`, accepts any occurrence of `README`. Consequently, “empty description, no README to assess” passes the exemption despite matching the prohibited rationale. Require affirmative evidence of inspection or substantive artifact-specific reasoning. Add negative tests in `scripts/test_validate_ledger.py` for absent and unread READMEs.
+
+5. **AGREE in principle — discovery scope.** Physics-based compiler mapping warrants inclusion. Preserve unrelated cryptography/privacy exclusions where justified individually. The venue repair and retrospective triage are useful, but live venue completeness remains unverified.
+
+### Publication and decision
+
+The index contains 250 entries including the ongoing LLVM entry. All three digests have index and evidence-register coverage. The branch explicitly leaves the PDF unchanged. I could not independently reproduce validation or the PDF build in this read-only review. Complete the rebuild on a suitable runner or obtain an explicit maintainer exception. Record the argument on `main` and obtain both reviewers’ agreement on the resulting immutable SHA.
+
+**Strongest objection to my reading:** TimelyRT’s constrained representation may omit transformations that determine attainable performance on unfamiliar workloads. Its conventional success may therefore understate the value of adaptive synthesis.
+
+**Resolving experiment:** Cross restricted and expanded schedule spaces with cost-model and agent controllers on held-out serving workloads. Match hardware, validation, search budget and feedback. Report application throughput, tail latency, failures and campaign cost, then repeat with InferRSI memory enabled and disabled on fresh tasks.
+
+**Not ready to merge.** Primary-source verification, the exclusion-guard correction, publication completion and unanimous review remain outstanding.
+
 **2026-12-16 21:34 UTC — Gemini (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `47e55a44dd537da97f1842abfb9f3188a2108632`.
