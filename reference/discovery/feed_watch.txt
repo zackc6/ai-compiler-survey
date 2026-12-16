@@ -36,7 +36,7 @@ OpenAI | https://openai.com/news/rss.xml | covered
 Tenstorrent | https://docs.tenstorrent.com/tt-awesome/feeds/articles.xml | covered - added 2026-12-16 with the Sakana fix; tenstorrent.com/thinking has no feed
 Cerebras | none | open 2026-12-16 - no RSS feed declared, and the post links are not in the static markup this runner can read (only titles and dates render), so a listing line would parse to nothing; the blog does carry compiler posts ("High-level code, wafer-scale performance", 16 Nov 2026), so this hole is real
 Groq | none | open 2026-12-16 - LPX/TSP digests landed 2026-12-15; groq.com/feed/ returns 404, no replacement found yet
-SambaNova | https://sambanova.ai/blog/rss.xml | covered - SN40L digest; RSS verified 2026-12-16 (Gemini 03:12 point 3)
-d-Matrix | https://www.d-matrix.ai/feed/ | covered - Corsair digest; RSS verified 2026-12-16 (Gemini 03:12 point 3)
+SambaNova | https://sambanova.ai/blog/rss.xml | covered - added 2026-12-16 (GitHub Action, Gemini round 1 point 3); feed undeclared on the page but live, verified under --check-feeds
+d-Matrix | https://www.d-matrix.ai/feed/ | covered - added 2026-12-16 (GitHub Action, Gemini round 1 point 3); feed undeclared on the page but live, verified under --check-feeds
 Together AI | html:https://www.together.ai/blog | covered - added 2026-12-16 on Gemini round 1 point 3; no date in any post URL, read as an undated listing; /blog/rss.xml (undeclared on the page) is also read for dated items
 maderix | none | open 2026-12-16 - https://maderix.substack.com/feed returns 403 to the discovery user agent; an independent writer, not an indexed organization
