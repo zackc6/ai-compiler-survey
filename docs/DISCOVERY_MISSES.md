@@ -110,8 +110,10 @@ error, so nothing stopped and nobody looked. Counted across the ledgers: `2026-1
 `2026-11-08.md` 6, `2026-11-15.md` 6, `2026-11-29.md` 7, `2026-12-06.md` 7 (lines 5114–5120),
 `2026-12-13.md` 8. The MLC, TileFoundry, AMD ROCm, Hazy Research, Anthropic and maderix feeds appear
 in **every one of those six sweeps**; the Google DeepMind feed appears in three of them, consistent
-with an intermittent parse rather than a dead URL; the 13 December additions (LangChain,
-SemiAnalysis) are newer and were healthy before. So the per-feed record existed all along — what was
+with an intermittent parse rather than a dead URL. The two lines found only in `2026-12-13.md` have
+different histories: the LangChain blog was added to `feeds.txt` on 10 December, so 13 December was
+its first sweep; SemiAnalysis has been listed since 5 November and logged no failure before
+13 December. So the per-feed record existed all along — what was
 missing was anything that read it:
 
 | Feed | Result | Now |
