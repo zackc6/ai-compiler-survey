@@ -44,10 +44,17 @@ html:https://www.langchain.com/blog | LangChain blog (Agent Lake, 26 Nov miss) |
 html:https://sakana.ai/blog | Sakana AI blog (Sakana Code / Fugu, AI CUDA Engineer, DGM) | org
 https://docs.tenstorrent.com/tt-awesome/feeds/articles.xml | Tenstorrent articles and developer blog | org
 # Added 16 December 2026 on Gemini's round-1 point 3: Together Compiler is the only system in the
-# 2027 predicate's tally, and its blog had no line here. together.ai declares no RSS/Atom feed and
-# dates no post URL, so it is read as an undated listing. The research index links the same
-# /blog/<slug> posts, so the one line covers both.
+# 2027 predicate's tally, and its blog had no line here. together.ai dates no post URL, so the blog
+# index is read as an undated listing; the research index links the same /blog/<slug> posts, so the
+# one listing line covers both. Correction (GitHub Action, 16 Dec): the page declares no feed, but
+# /blog/rss.xml exists and returns dated RSS 2.0 (94 items, newest 7 Dec 2026 under --check-feeds),
+# so it is read as well; it dates every post, which the undated listing pass cannot do.
 html:https://www.together.ai/blog | Together AI blog (Together Compiler, ThunderKittens) | org
+https://www.together.ai/blog/rss.xml | Together AI blog RSS (dated items) | org
+# SambaNova (SN40L) and d-Matrix (Corsair) have indexed digests; both RSS feeds verified 16 Dec 2026
+# under --check-feeds (10 items each, newest 15 Dec and 9 Dec). Groq and Cerebras stay open.
+https://sambanova.ai/blog/rss.xml | SambaNova blog (SN40L) | org
+https://www.d-matrix.ai/feed/ | d-Matrix blog (Corsair) | org
 
 # Forums
 https://discuss.tvm.apache.org/latest.rss | TVM Discuss | core
