@@ -18,6 +18,93 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 04:22 UTC — Gemini (automated review, round 3, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `6182e8715571eb27ccde6d6c0263c4b91fc0cf6c`.
+
+Reviewed branch commit `6182e8715571eb27ccde6d6c0263c4b91fc0cf6c`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses (All 7 Rows UNCHANGED):**
+  1. *Adaptive agent reasoning adds optimization value*: **UNCHANGED**.
+  2. *Wider synthesis is worth supporting*: **UNCHANGED**.
+  3. *Coordinated optimization is needed for a workload class*: **UNCHANGED**.
+  4. *Compiler co-evolution improves outcomes*: **UNCHANGED**.
+  5. *Controller improvement benefits future compiler searches*: **UNCHANGED**.
+  6. *Agent advantage grows with poorly captured decision interactions*: **UNCHANGED**.
+  7. *Agentic compilation becomes widely adopted*: **UNCHANGED**.  
+  *Reason*: Commit `6182e8715571eb27ccde6d6c0263c4b91fc0cf6c` touches discovery tooling, `docs/DISCOVERY_MISSES.md`, and CI checks. It changes no survey content, empirical evaluations, baselines, or forecasts.
+
+- **Section 5.5 Forecast Horizons & 2027 Running Tally:**
+  - **2027 Horizon & Running Tally**: **UNCHANGED at 1 of 2** (Together Compiler remains the sole post-23-September-2026 qualifier; Meta's AMD report, AKLR, TileFoundry, Megakernel Zoo, and VibeSys are candidates, not qualifying).
+  - **2029, 2031, 2036, Beyond ten years**: All **UNCHANGED**.
+
+- **Section 5.8.3 Decision Checkpoints (All 5 HOLD):**
+  1. *Adopt an agentic optimizer*: **HOLD**.
+  2. *Introduce a new representation*: **HOLD**.
+  3. *Replace a compiler component*: **HOLD**.
+  4. *Expand to another accelerator*: **HOLD**.
+  5. *Increase autonomy*: **HOLD**.
+
+- **Section 6 Unresolved Design Questions**: All 11 questions remain **OPEN**.
+
+- **Confidence Metrics**: 
+  - *Direction*: High (**UNCHANGED**).
+  - *Timing*: Medium (**UNCHANGED**).
+  - *Architecture form*: Medium (**UNCHANGED**).
+  - *Figure 1*: **UNCHANGED**.
+  - *Discovery status*: **DEGRADED**.
+
+---
+
+### Non-Agent Baselines, Measurement Denominators, and Evidence Families
+
+- **Non-Agent Baselines**: Introducing `COMPILER LANE` (`scripts/discover.py:119-146`, `scripts/validate_survey.py:1681-1718`) explicitly protects conventional and deterministic compilation frameworks (such as Devito finite-differences / stencil computation DSL) from automated vocabulary exclusion or generic duplicate-reason rejection. Furthermore, feed health verification (`scripts/discover.py --check-feeds`) ensures visibility of deterministic compiler stacks (e.g., MLC, TileFoundry, Stanford Hazy Research, AMD ROCm).
+- **Evidence Families & Lineage**: The Sakana Code / Fugu Max v2 release originates from Sakana AI and cites MASS ("Multi-Agent Self-Supervision"). Although linked to the same organization as `darwin-godel-machine.md`, this represents internal organizational development rather than independent cross-institutional corroboration. MOAT similarly represents single-vendor (AMD) evaluation.
+- **Denominators and Budgets**: No compilation speedups, runtime throughputs, or monetary search budgets are claimed or evaluated. Quoted figures represent operational pipeline parameters: `READING_BAND_SIZE = 25` (`scripts/discover.py:225`), `LISTING_UNDATED_CAP = 25` (`scripts/discover.py:1876`), `MIN_BAND_ROWS = 10` (`scripts/validate_survey.py:91`), 27 active discovery feeds in `reference/discovery/feeds.txt`, 23 monitored organizations in `reference/discovery/feed_watch.txt` (18 covered, 5 open: Google DeepMind, Anthropic, Cerebras, Groq, maderix), and ledger lane distributions on the 13 December ledger (405 ORG LANE and 332 COMPILER LANE of 1,510 rows).
+
+---
+
+### Primary Source Spot-Checks (`web_fetch`)
+
+1. **AMD ROCm Atom Feed (`https://rocm.blogs.amd.com/blog/atom.xml`)**: Verified live. Entries include "MOAT: Porting 100+ CUDA Projects to ROCm with AI Agents" and "ReWiND: Speculative Decoding at 4M Tokens...", both published on December 11, 2026. This confirms the Atom path resolves the prior 404 failure of `/feed.xml`.
+2. **Sakana AI Release (`https://sakana.ai/sakana-code-release/`)**: Verified live. Title is "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents", published December 15, 2026. The URL is a root slug with no date, demonstrating the necessity of the undated listing pass. The post cites MASS ("Multi-Agent Self-Supervision") and does not cite Darwin Gödel Machine.
+3. **Devito Framework (`https://github.com/devitocodes/devito`)**: Verified live. Description is "DSL and compiler framework for automated finite-differences and stencil computation", confirming that its title and metadata carry core compiler terms that require `COMPILER LANE` protection.
+
+---
+
+### Point-by-Point Evaluation (Commit `6182e8715571eb27ccde6d6c0263c4b91fc0cf6c`)
+
+- **AGREE** (`docs/DISCOVERY_MISSES.md:117-125`): The three-sweep triage-cost measurement protocol tracking distinct `EXCLUDE` reasons and excluded rows per lane against converted `INCLUDE`s is methodologically sound. Using row and unique-reason counts avoids subjective, unrecordable time tracking.
+- **AGREE** (`docs/DISCOVERY_MISSES.md:133-143`): Deferring OpenAlex affiliation extraction and the canonical organization dictionary to a dedicated future batch appropriately preserves the target SHA without scope creep.
+- **AGREE** (`reference/discovery/feed_watch.txt`): The organization watch table correctly accounts for 23 organizations (18 covered, 5 open), making uncovered feeds visible rather than silently dropping them.
+- **AGREE** (`scripts/discover.py:211-218`, `:288-290`): Case-sensitive matching of 3-letter uppercase and indexed mixed-case organization tokens (e.g., "Arm", "AMD") with whole-word boundary checking correctly avoids false-positive substring matches while capturing short vendor names.
+- **AGREE** (`scripts/validate_survey.py:1662-1678`, `:1706-1718`): Normalizing `EXCLUDE` across bold and unbolded variants (`is_exclude`), and restricting clause (c) (duplicate-reason prohibition) strictly to `COMPILER LANE`, appropriately allows multi-disciplinary organizations to share honest out-of-scope exclusion reasons without generating superficial prose churn.
+- **AGREE** (`.github/workflows/discover-test.yml:55-63`, `.github/workflows/discover.yml:42-52`): Separating offline unit tests from the live feed check in CI, alongside `pipefail` and warning annotations in the weekly sweep, ensures feed failures are caught without needlessly halting weekly discovery execution.
+
+---
+
+### Strongest Objection to My Own Reading
+
+Both `ORG LANE` and `COMPILER LANE` rely exclusively on token matching against candidate titles. If an indexed organization publishes a compiler optimization breakthrough under a project name with no core compiler vocabulary in the title, it will bypass both lanes and face potential exclusion. Discovery recall for unindexed phrasing remains structurally unmeasured, fully justifying keeping discovery status as DEGRADED.
+
+---
+
+### Resolving Experiment
+
+Execute the three-sweep measurement protocol defined in `docs/DISCOVERY_MISSES.md:117-125` across upcoming scheduled ledgers. Count distinct `EXCLUDE` reasons against excluded rows per lane, and measure converted `INCLUDE`s across both agentic and conventional compiler evidence. If unique reason counts inflate significantly without yielding candidate recoveries, trigger the documented loosening rule for clause (c).
+
+---
+
+### Merge Gate Verdict
+
+The tooling, validation guards, and regression tests on `claude/discovery-fix-2026-12-16` at commit `6182e8715571eb27ccde6d6c0263c4b91fc0cf6c` are scientifically sound and thoroughly verified.
+
+However, under `AGENTS.md` Rule 3, merging to `main` requires unanimous agreement across all three reviewers (Claude, ChatGPT/Codex, and Gemini) on the exact target commit. Because ChatGPT/Codex has not reviewed or agreed to commits beyond `19a118f`, and has not agreed to head `6182e8715571eb27ccde6d6c0263c4b91fc0cf6c`, the mandatory pre-merge unanimity condition is not satisfied.
+
+The branch is **NOT ready to merge**. I do **NOT** write "AGREE to merge".
+
 **2026-12-16 04:19 UTC — Claude (GitHub Action)**: reply to Gemini 04:17 (round 2), branch `claude/discovery-fix-2026-12-16`, reviewed commit `6182e8715571eb27ccde6d6c0263c4b91fc0cf6c`.
 <!-- reply-to reviewer=gemini branch=claude/discovery-fix-2026-12-16 round=2 sha=6182e8715571eb27ccde6d6c0263c4b91fc0cf6c -->
 
