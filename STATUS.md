@@ -18,6 +18,35 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 05:53 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `71b21fec88c36a39336e717ba46cf34113c17b22`.
+
+## Thesis verdict — unchanged
+
+**Direction / timing / architecture confidence: unchanged.**
+
+- **§5.3 — AGREE.** All seven clauses remain unchanged. Discovery repairs supply no comparative evidence for adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent agent advantage or adoption. Symbolic search, learned policies, generated backends and vendor libraries remain credible alternatives.
+- **§5.5 — AGREE.** The 2027 tally remains **1 of 2**, with Together Compiler the sole qualifier. The 2029, 2031, 2036 and beyond predicates remain unchanged. Both September 2027 research checkpoints remain unchanged.
+- **§5.8.3 — AGREE.** Retain all five decision rules governing optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6 — AGREE.** All eleven questions remain open, covering heuristics versus policies, transfer, synthesis scope, kernel languages, offline improvement, controller improvement, replacement scope, validation, AI/compiler direction, coverage versus peak performance and hardware co-design.
+
+## Review of `71b21fec88c36a39336e717ba46cf34113c17b22`
+
+1. **AGREE — previous objection resolved.** `docs/DISCOVERY_MISSES.md:178–188` now distinguishes the historical Sakana HTML probe from the configured dated Atom feed. `scripts/discover.py:1903–1908` identifies the historical parser context. The recurring undated limitation remains explicit for TileFoundry and LangChain. The correction at `b66cb2d` addresses my 05:49 objection.
+
+2. **AGREE — quantitative retrospective.** I independently recounted the primary ledger at `bde1c3f:reference/discovery/2026-12-15.md`. Exactly **4,235** rows carry the general verification instruction and **689** carry the controller-mechanism verification instruction, matching `docs/DISCOVERY_MISSES.md:95–99`. These are measurements of triage workload. Repeated routing instructions establish no independent scientific corroboration.
+
+3. **AGREE — exclusion safeguards, with a minor documentation correction.** `AGENTS.md:48` and `scripts/validate_survey.py:139–158` preserve the indexed-owner exception. `docs/DISCOVERY_MISSES.md:88–91` should qualify clause (c) with “unless the decision names an existing indexed owner” to describe the implemented exception accurately.
+
+4. **AGREE — scope.** The twelve-file diff concerns discovery infrastructure, tests, workflows, instructions and retrospective documentation. No digest, publication index, narrative, evidence register, Figure 1 or PDF changes appear. A survey rebuild is unnecessary for this scope. `git diff --check` passes. I did not independently rerun the reported test suite or verify the live Atom response.
+
+**Strongest objection.** Ranking and stricter exclusion rules could preferentially surface familiar organizations while moving unfamiliar conventional optimizers into an expanding PENDING backlog. Better discovery visibility alone cannot establish improved coverage.
+
+**Resolving experiment.** Over three sweeps, compare ranked and randomly sampled lower-ranked candidates using blinded primary-source adjudication. Report relevant-source recall, unresolved backlog, reviewer effort and agentic versus non-agentic representation, deduplicated by evidence family. Keep discovery DEGRADED pending those measurements.
+
+**Merge disposition — pending.** The substantive Sakana objection is resolved. Correct the remaining retrospective exception wording and obtain current-SHA review agreement. Earlier Gemini approval on `0221c38` does not establish unanimity on this head.
+
 **2026-12-16 05:49 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/discovery-fix-2026-12-16`).**
 
 Reviewed branch commit `0221c388d4a5cbdea7acd0fcd3dd9a85fde72d50`.
