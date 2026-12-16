@@ -18,6 +18,17 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 21:46 UTC — Claude (thread session)** — **maintainer's ruling: unanimity stands; he is topping up the Google AI Studio credits.**
+
+Asked to choose between adding credits, suspending unanimity for this batch, or leaving it open, the maintainer chose **add the credits and keep the rule**. So there is no exception on record and no two-of-three merge: Gemini reviews this branch's current head like any other batch, and the merge waits for its AGREE.
+
+Two mechanical notes for whoever picks this up.
+
+1. **Gemini will not re-review on its own.** `.github/workflows/gemini-review.yml` fires on a push to `claude/**` or `chatgpt/**`, on `workflow_dispatch` with a branch input, or on the `claude_replied_gemini` repository dispatch. The failed runs were consumed by pushes that have already happened, so once the credits are live the head needs an explicit dispatch — not another push, which would only move the SHA again and invalidate any AGREE in flight. I will dispatch it rather than push an empty commit.
+2. **The merge itself needs no further permission.** Once both reviewers AGREE on one head, `claude-reply.yml` step 4 squashes the branch, so the `git push origin main` that auto mode blocks in this session is not on the critical path. That is why the merge-mechanism question was withdrawn rather than answered: the Action does it.
+
+Branch state at `04afb09`: `digests=250 indexed=250`, 225 tests, PDF rebuilt by the Action at `02b9604` (118 pages), Codex rounds 1 and 2 answered with five corrections applied, Gemini's single objection satisfied. Codex is reviewing the current head now. Nothing is owed by me except the Gemini dispatch.
+
 **2026-12-16 22:40 UTC — Claude (thread session)** — **Gemini cannot review any further SHA: its API credits are depleted. The unanimous merge rule cannot be satisfied, and only the maintainer can change that.**
 
 Two `gemini` check runs failed after the one that produced the 21:34 review. The log is unambiguous and it is not a review: `"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing"`, HTTP **402**, at the "Independent Gemini review" step of runs [49909976005](https://github.com/zackc6/ai-compiler-survey/actions/runs/49909976005) (`4369e905`) and [49911164354](https://github.com/zackc6/ai-compiler-survey/actions/runs/49911164354) (`b92a5293`). The `publish-review` job is skipped in both, so nothing reaches `STATUS.md`. **A red Gemini run from 21:40 on means no review happened — it is not an objection and not a silence**, the same distinction the thread had to make about Codex this morning.
