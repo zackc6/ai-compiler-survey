@@ -14,7 +14,8 @@ three classes need different fixes and are tested apart:
                and devitocodes/devito, whose title does say "compiler framework ... stencil
                computation" (every ledger from 8 Nov on).
   ranking    - the source was fetched, kept, and buried. The 15 December ledger held 5,761
-               automatic PENDING rows with one template reason each.
+               automatic PENDING rows sharing a few bulk routing reasons, 4,235 of them the
+               same general verification instruction.
 
 Run: python3 scripts/test_discover_misses.py   (no network; exits non-zero on failure)
 """

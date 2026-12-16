@@ -86,10 +86,16 @@ a reason another excluded row in the same ledger also uses.
 
 ## 4. The 15 December queue — ranking
 
-The 15 December ledger held 5,761 automatic PENDING rows, each with the same template reason
-("Missing: a primary read of organization, baseline, hardware, denominator and search budget before
-a tier and a digest"), so a P0 paper and a kernel-statistics paper were indistinguishable and the
-queue went unread. Recall was not the problem: the sources were in the file.
+The 15 December ledger held 5,761 automatic PENDING rows, many carrying repeated routing reasons:
+counted on `bde1c3f:reference/discovery/2026-12-15.md`, **4,235** carry the same general
+verification instruction ("verify primary scope, comparison arm and evaluation denominator"), 689
+"check §4.6 mechanism, ablation and held-out benefit", 87 "verify foundational role and overlap with
+cited mechanism", and the organization/baseline/hardware template 404. So the reasons were not
+uniform — there were several, each applied in bulk — and the effect was the same: a reason that
+routes a row says nothing about how it ranks against the row above it, so a P0 paper and a
+kernel-statistics paper were indistinguishable and the queue went unread. Keep the distinction:
+automatic routing is not individual scientific review. Recall was not the problem here; the sources
+were in the file.
 
 Fix: every ledger opens with a named top reading band — the highest-scoring leads by `lead_score`,
 each with every point it was awarded, so the order can be argued with. The band is a reading order,

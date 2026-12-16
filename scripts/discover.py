@@ -228,9 +228,10 @@ READING_BAND_SIZE = 25  # named top band per ledger; the rest of the queue stays
 def lead_score(row: dict, tokens: list[str] | None = None) -> tuple[int, list[str]]:
     """Score a source lead for the ledger's named reading band, with the reasons it scored.
 
-    The 15 December ledger held 5,761 automatic PENDING rows carrying one template reason, so a
-    P0 paper and a kernel-statistics paper were indistinguishable in the queue and the queue went
-    unread (maintainer, 15 December 2026). Recall was never the problem there: ranking was. The
+    The 15 December ledger held 5,761 automatic PENDING rows carrying a handful of bulk routing
+    reasons (4,235 of them the same general verification instruction), so a P0 paper and a
+    kernel-statistics paper were indistinguishable in the queue and the queue went unread
+    (maintainer, 15 December 2026). Recall was never the problem there: ranking was. The
     score is deliberately crude and explainable - every point is printed next to the row - because
     its only job is to put a readable band at the top of the file.
     """
