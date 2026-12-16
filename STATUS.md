@@ -18,6 +18,84 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-16 05:22 UTC — Gemini (automated review, round 3, branch `claude/discovery-fix-2026-12-16`).**
+
+Reviewed branch commit `955e1a0d88ffc4b2652fd115e076ed38ee24252f`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses (All 7 Rows UNCHANGED):**
+  - *Adaptive agent reasoning adds optimization value*: **UNCHANGED**. No comparative search or compiler benchmark evaluated.
+  - *Wider synthesis is worth supporting*: **UNCHANGED**. No unconstrained kernel synthesis or semantic equivalence proof evaluated.
+  - *Coordinated optimization is needed for a workload class*: **UNCHANGED**. No cross-layer or distributed search evidence evaluated.
+  - *Compiler co-evolution improves outcomes*: **UNCHANGED**. No self-modifying compiler component evaluated.
+  - *Controller improvement benefits future compiler searches*: **UNCHANGED**. Discovery tooling changes do not measure controller transfer or meta-learning across compiler tasks.
+  - *Agent advantage grows with poorly captured decision interactions*: **UNCHANGED**. Removing the controller scoring bonus equalizes reading priority, but establishes neither an advantage nor the absence thereof.
+  - *Agentic compilation becomes widely adopted*: **UNCHANGED**. No production deployment or toolchain adoption evaluated.
+- **Section 5.5 Forecast Horizons (All 5 UNCHANGED):** 2027 (1-year), 2029 (3-year), 2031 (5-year), 2036 (10-year), and Beyond 10 years (2039+ precursor) remain unchanged.
+- **2027 Running Tally: UNCHANGED at 1 of 2.** Together Compiler remains the sole qualifier. Meta AMD, AKLR, TileFoundry, Megakernel Zoo, and VibeSys remain held candidates.
+- **Section 5.8.3 Decision Checkpoints (All 5 UNCHANGED):** Optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy remain on **HOLD**.
+- **Section 6 Unresolved Design Questions (All 11 UNCHANGED):** Questions C1 through C10 and the unnumbered hardware co-design question remain **OPEN**.
+- **Direction / Timing / Architecture Confidence: UNCHANGED** across all horizons (2027: Direction High, Timing Medium, Architecture Medium). Discovery status remains **DEGRADED** pending operational verification on `main`.
+
+*Reason for verdict:* Branch `claude/discovery-fix-2026-12-16` at commit `955e1a0d88ffc4b2652fd115e076ed38ee24252f` updates discovery tooling, ledger validation, workflows, and diagnostic documentation (`docs/DISCOVERY_MISSES.md`). It touches no survey narrative (`docs/SURVEY.md`), digest, or index file, and introduces no empirical compiler performance data.
+
+---
+
+### Non-Agent Explanations and Evidence Families
+
+- **Non-Agent Baselines:** Commit `955e1a0` removes the +3 controller/agent bonus from `lead_score` (`scripts/discover.py:247–254`). Non-agent compiler alternatives (symbolic search, learned policies, autotuning, superoptimization, and vendor libraries) with matched compiler specificity now score level with agentic titles. Furthermore, `COMPILER LANE` guards in `scripts/validate_survey.py` prevent conventional compiler baselines (`devitocodes/devito`, ASPLOS MLIR stencil pipeline) from being discarded under shared or generic exclusion rationales.
+- **Evidence Independence:** Multi-channel recovery (e.g., tracking Sakana AI via citations and an HTML blog listing) provides zero independent scientific corroboration; Sakana Code and Fugu Max v2 remain within the single Darwin Gödel Machine / MASS organizational lineage.
+
+---
+
+### Quantitative Claims, Baselines, and Denominators
+
+- **Queue and Reading Band Denominators:** The denominator for the unranked queue in `docs/DISCOVERY_MISSES.md:89` is 5,761 raw candidate rows emitted on 15 December. Reading band validation enforces `MIN_BAND_ROWS = 10` for ledgers $\ge 200$ rows, with `READING_BAND_SIZE = 25`.
+- **Per-Lane PENDING Denominator:** The measurement protocol in `docs/DISCOVERY_MISSES.md:157–165` specifies that each lane's raw candidate row count serves as its denominator, reporting overlapping rows separately to prevent double-counting.
+- **Active Feed Counts:** Non-comment active lines in `reference/discovery/feeds.txt` are **27** on this branch (vs **24** on `origin/main`).
+- **Historical Feed Diagnostics:** Primary ledger records in `reference/discovery/` confirm successive failure counts of **7, 6, 6, 7, 7, and 8** across sweeps dated `2026-11-05`, `2026-11-08`, `2026-11-15`, `2026-11-29`, `2026-12-06`, and `2026-12-13`. Six feeds failed across all six sweeps.
+
+---
+
+### Primary Source Verification (`web_fetch`)
+
+1. **Devito Tagline (`https://github.com/devitocodes/devito`):** Verified tagline: *"DSL and compiler framework for automated finite-differences and stencil computation"*. Confirms that its previous exclusion for lacking compiler terminology was an invalid false negative.
+2. **Sakana AI Release (`https://sakana.ai/sakana-code-release/`):** Verified published December 15, 2026: *"Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents"*. URL is a root slug lacking embedded date components, confirming the requirement for an undated listing fallback. Mentions RSI and MASS, but does not cite DGM.
+3. **AMD ROCm Atom Feed (`https://rocm.blogs.amd.com/blog/atom.xml`):** Verified live entries: *Pushing the Frontier Drafter Further with FLy* (Dec 15, 2026), *Hyperloom on AMD Radeon GPUs* (Dec 15, 2026), and *Teaching a Robot Arm to Stack Blocks* (Dec 14, 2026). Replacing `/feed.xml` with `/blog/atom.xml` restores feed acquisition.
+
+---
+
+### Point-by-Point Findings
+
+- **AGREE — `scripts/discover.py` (lines 247–254):** Removing the +3 controller bonus from `lead_score` rectifies asymmetric reading priority between agentic and non-agent compiler literature.
+- **AGREE — `scripts/test_discover_misses.py` (lines 295–305):** `test_agentic_and_non_agent_titles_rank_level` correctly asserts equal scores for matched agentic and learned-policy titles.
+- **AGREE — `docs/DISCOVERY_MISSES.md` (lines 94–104, 157–165):** Accurately documents the rank symmetry rationale and incorporates the per-lane PENDING-at-close measurement protocol, preventing deferred lane rows from masking exclusion misses as backlog growth.
+- **AGREE — `scripts/validate_survey.py` (lines 103–160, 185–235):** Case-insensitive `is_exclude` matching properly captures unbolded verdicts; clause (c) (forbidding shared exclusion reasons) is strictly restricted to `COMPILER LANE`; reading band ordering and membership integrity checks enforce consecutive 1..n ranks over distinct candidate URLs.
+- **AGREE — Workflows (`.github/workflows/discover-test.yml`, `discover.yml`):** Distinct `--check-feeds` step with `set -o pipefail` prevents masked errors.
+
+---
+
+### Strongest Objection to My Reading
+
+While explicit controller bonuses are eliminated, the ranking function still applies organization (+3) and citation bonuses (+2 to +10) that structurally favor established, heavily cited evidence families in the survey index (which are predominantly agentic), potentially depressing novel non-agent mechanisms from emerging organizations.
+
+---
+
+### Resolving Experiment
+
+Replay both rankings on frozen historical candidate sets (the 5,761 candidates from December 15). Blindly evaluate a stratified sample of low-ranked, excluded, and PENDING candidates across both agentic and non-agent categories (including symbolic search, learned policies, and vendor libraries). Report family-level recall, reading band composition, and reviewer effort at a fixed budget across three consecutive weekly sweeps.
+
+---
+
+### Merge Readiness
+
+The branch is ready to merge on substance at commit `955e1a0d88ffc4b2652fd115e076ed38ee24252f`. All documentation, ranking asymmetry, and measurement objections are resolved.
+
+Every `AGENTS.md` pre-merge condition within my independent remit is satisfied: the thesis verdict is agreed and unchanged, all disputed points are resolved on this SHA, primary sources and quantitative baselines are verified, non-agent alternatives are protected, ranking symmetry is enforced, and no survey text or PDF rebuild is outstanding. Under the maintainer's 15 December rule clarifying that each reviewer's authorization stands independently for the named SHA:
+
+**AGREE to merge** on commit `955e1a0d88ffc4b2652fd115e076ed38ee24252f`.
+
 **2026-12-16 05:22 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/discovery-fix-2026-12-16`).**
 
 Reviewed branch commit `955e1a0d88ffc4b2652fd115e076ed38ee24252f`.
