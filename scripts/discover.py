@@ -1900,8 +1900,11 @@ def _listing_title(inner: str) -> str:
 def _listing_text_date(text: str) -> tuple[str, str]:
     """Split a date printed inside a listing anchor from the title text around it.
 
-    Returns (title, ISO date or ""). sakana.ai prints the date inside the post link, so without
-    this every Sakana row would be undated and sort to the bottom of the ledger."""
+    Returns (title, ISO date or ""). Some listings print the date inside the post anchor, next to
+    the title; without this those rows would be undated and sort to the bottom of the ledger. It was
+    written for the historical `html:https://sakana.ai/blog` probe, whose anchors carried the date
+    that way. That probe has been replaced by the dated Atom feed `https://sakana.ai/feed.xml`, so
+    this path no longer runs for Sakana; it still runs for any listing shaped the same way."""
     m = _TEXT_DATE.search(text)
     if not m:
         return text.strip(), ""

@@ -175,13 +175,17 @@ nothing checked. It is the first thing the new check found.
   would hide an exclusion miss as backlog. If COMPILER LANE reasons multiply while no lane row is
   INCLUDEd and the PENDING count does not grow, loosen clause (c); three quiet sweeps alone are not
   grounds for it.
-- **Undated listings have no date window, so their leads recur.** The live check on 16 December
-  reports every current Sakana AI, TileFoundry and LangChain entry as undated: the date is printed
-  outside the post link on those pages, so `_listing_text_date` does not recover it. An undated row
-  skips the window filter by design — that is what makes the post reachable at all — so those feeds
-  contribute up to `LISTING_UNDATED_CAP` rows to every ledger until each is indexed or excluded.
-  Bounded and visible, but it is repeated triage work, and recovering the date from the markup
-  around the link would remove it.
+- **Undated listings have no date window, so their leads recur.** This applies to the `html:`
+  listing lines only, and **Sakana AI is no longer one of them**: its configured source is the dated
+  Atom feed `https://sakana.ai/feed.xml` (10 dated entries, newest 2026-12-15), so the window filter
+  applies to it normally. The claim was measured against the *historical* `html:https://sakana.ai/blog`
+  probe this batch first configured and has since replaced; it is kept here only as the record of
+  that probe. The listings still affected are **TileFoundry and LangChain**, where the date is
+  printed outside the post link, so `_listing_text_date` does not recover it. An undated row skips
+  the window filter by design — that is what makes the post reachable at all — so each such listing
+  contributes up to `LISTING_UNDATED_CAP` rows to every ledger until the rows are indexed or
+  excluded. Bounded and visible, but it is repeated triage work, and recovering the date from the
+  markup around the link would remove it.
 - **Organization eligibility is still URL-derived, and this batch does not repair it**
   (ChatGPT/Codex, 16 December 2026). `scripts/discover.py` builds the GitHub organization watch set
   from `github.com/<org>/<repo>` strings scraped out of the index, so an organization the index
