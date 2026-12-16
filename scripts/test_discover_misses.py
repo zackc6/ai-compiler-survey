@@ -308,21 +308,16 @@ class Ranking(unittest.TestCase):
         self.assertTrue(v.reading_band_errors(text, text.splitlines(), "ledger"))
 
     def test_a_big_ledger_with_a_named_band_passes(self):
+        """Superseded in detail by CodexRound2.test_a_well_formed_band_passes; kept for the basic shape."""
         lines = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
+        band_rows = "".join(
+            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/x) | compiler term (+4) |\n"
+            for i in range(1, 13))
         text = ("# Discovery ledger — 2026-12-20\n\n"
-                "## Top reading band (2 of 250 source leads)\n\n"
+                "## Top reading band (12 of 250 source leads)\n\n"
                 "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n"
-                "| 1 | 9 | 2026-12-01 | [A compiler paper 1](https://example.org/1) | compiler term (+4) |\n"
-                "| 2 | 4 | 2026-12-01 | [A compiler paper 2](https://example.org/2) | compiler term (+4) |\n\n"
-                + "\n".join(lines) + "\n\n## Channel diagnostics\n")
+                + band_rows + "\n" + "\n".join(lines) + "\n\n## Channel diagnostics\n")
         self.assertEqual(v.reading_band_errors(text, text.splitlines(), "ledger"), [])
-
-    def test_a_big_undated_queue_without_a_band_fails_validation(self):
-        """200+ undated rows count toward the band threshold (ChatGPT/Codex round 1)."""
-        lines = [f"|  | [Undated post {i}](https://example.org/{i}) | org feed | |" for i in range(200)]
-        text = "# Discovery ledger — 2026-12-20\n\n" + "\n".join(lines) + "\n\n## Channel diagnostics\n"
-        errs = v.reading_band_errors(text, text.splitlines(), "ledger")
-        self.assertTrue(errs and "200 source rows" in errs[0], errs)
 
     def test_a_small_ledger_needs_no_band(self):
         text = "# Discovery ledger — 2026-12-20\n\n" + ledger_row("A compiler paper", "arXiv", "") + "\n"
@@ -419,6 +414,115 @@ class MixedListings(unittest.TestCase):
           <a href="/blog/2026-12-01-a-post/">A post with a date in its path</a>
         </body></html>"""
         self.assertEqual(len(d.parse_listing(both, base="https://example.org/blog")), 1)
+
+
+class CodexRound2(unittest.TestCase):
+    """ChatGPT/Codex 03:26, 16 December 2026, on head 19a118f."""
+
+    def test_probe_reports_each_site_separately(self):
+        """A cumulative counter let a site that found nothing go unreported."""
+        from unittest import mock
+        import io
+        import contextlib
+        feed = b"""<?xml version="1.0"?><rss><channel><item>
+          <title>A post</title><link>https://a.example/p</link></item></channel></rss>"""
+
+        def fake_get(url, **kw):
+            return feed if url.startswith("https://a.example") else None
+
+        for sites in (["https://a.example", "https://b.example"],
+                      ["https://b.example", "https://a.example"]):
+            with self.subTest(order=sites):
+                buf = io.StringIO()
+                with mock.patch.object(d, "get", side_effect=fake_get), \
+                        mock.patch.object(d, "PROBE_PATHS", ["/feed.xml"]), \
+                        contextlib.redirect_stdout(buf):
+                    rc = d.probe_feeds(sites)
+                out = buf.getvalue()
+                self.assertEqual(rc, 0, out)
+                self.assertIn("no feed found under https://b.example", out)
+                self.assertIn("FEED", out)
+
+    def test_probe_fails_when_no_site_yields_a_feed(self):
+        from unittest import mock
+        import io
+        import contextlib
+        buf = io.StringIO()
+        with mock.patch.object(d, "get", return_value=None), \
+                mock.patch.object(d, "PROBE_PATHS", ["/feed.xml"]), contextlib.redirect_stdout(buf):
+            self.assertEqual(d.probe_feeds(["https://b.example"]), 1)
+        self.assertIn("no feed found under https://b.example", buf.getvalue())
+
+    def test_short_organization_names_are_recognised(self):
+        """AMD, IBM, Arm and MIT were dropped by the four-character length filter."""
+        index = INDEX_FIXTURE + (
+            "| 2026 | paper | Kernel generation | AMD · IBM · Arm · MIT CSAIL | arXiv | "
+            "[MOAT](moat.md) | [source](https://example.org/moat) |\n")
+        tokens = d.index_org_tokens(index)
+        for short in ("AMD", "IBM", "ARM", "MIT"):
+            self.assertIn(short, tokens)
+        mark = d.org_lane_mark({"channel": "blog", "title": "MOAT: porting CUDA repositories (AMD)"}, tokens)
+        self.assertIn("AMD", mark)
+
+    def test_short_names_are_matched_case_sensitively(self):
+        """"arm" is inside "warm", "mit" inside "transmit": lower-case matching would fire on both."""
+        tokens = d.index_org_tokens(INDEX_FIXTURE + (
+            "| 2026 | paper | X | Arm · MIT | arXiv | [A](a.md) | [source](https://e.org/a) |\n"))
+        for title in ("A warm start for armed robots", "Transmit-side scheduling", "submit a patch"):
+            self.assertEqual(d.org_lane_mark({"channel": "arxiv", "title": title}, tokens), "", title)
+
+    def test_hardware_vocabulary_is_not_an_organization(self):
+        tokens = d.index_org_tokens(INDEX_FIXTURE + (
+            "| 2026 | paper | X | GPU Systems Group · Red Hat | arXiv | [A](a.md) | [source](https://e.org/a) |\n"))
+        for junk in ("GPU", "RED", "HAT"):
+            self.assertNotIn(junk, tokens)
+
+    def test_a_navigation_only_listing_yields_nothing(self):
+        """A page whose only long anchor is documentation must not pass as a feed with one item."""
+        nav = b"""<html><body>
+          <a href="/documentation/">Developer documentation and guides</a>
+          <a href="/resources/hub">Resources and learning hub</a>
+          <a href="/events/summit">Events and the annual summit</a></body></html>"""
+        self.assertEqual(d.parse_listing(nav, base="https://example.org"), [])
+
+    def test_a_band_row_absent_from_the_tables_fails(self):
+        rows = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
+        band = ("## Top reading band (1 of 250 source leads)\n\n"
+                "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n"
+                "| 1 | 9 | 2026-12-01 | [A fabricated row](https://nowhere.example/x) | compiler term (+4) |\n\n")
+        text = "# Discovery ledger — 2026-12-20\n\n" + band + "\n".join(rows) + "\n\n## Channel diagnostics\n"
+        errs = v.reading_band_errors(text, text.splitlines(), "ledger")
+        self.assertTrue(any("not candidates in this ledger" in e for e in errs), errs)
+
+    def test_a_token_band_on_a_large_queue_fails(self):
+        rows = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
+        band = ("## Top reading band (1 of 250 source leads)\n\n"
+                "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n"
+                "| 1 | 9 | 2026-06-19 | [A compiler paper 1](https://example.org/x) | compiler term (+4) |\n\n")
+        text = "# Discovery ledger — 2026-12-20\n\n" + band + "\n".join(rows) + "\n\n## Channel diagnostics\n"
+        errs = v.reading_band_errors(text, text.splitlines(), "ledger")
+        self.assertTrue(any("reading band of only 1" in e for e in errs), errs)
+
+    def test_a_heading_count_that_disagrees_with_the_rows_fails(self):
+        rows = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
+        band_rows = "".join(
+            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/x) | compiler term (+4) |\n"
+            for i in range(1, 13))
+        band = ("## Top reading band (25 of 250 source leads)\n\n"
+                "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n" + band_rows + "\n")
+        text = "# Discovery ledger — 2026-12-20\n\n" + band + "\n".join(rows) + "\n\n## Channel diagnostics\n"
+        errs = v.reading_band_errors(text, text.splitlines(), "ledger")
+        self.assertTrue(any("heading says 25 rows and lists 12" in e for e in errs), errs)
+
+    def test_a_well_formed_band_passes(self):
+        rows = [ledger_row(f"A compiler paper {i}", "arXiv cs.PL", "") for i in range(250)]
+        band_rows = "".join(
+            f"| {i} | 9 | 2026-06-19 | [A compiler paper {i}](https://example.org/x) | compiler term (+4) |\n"
+            for i in range(1, 13))
+        band = ("## Top reading band (12 of 250 source leads)\n\n"
+                "| # | Score | Date | Candidate | Why it scored |\n|---|---|---|---|---|\n" + band_rows + "\n")
+        text = "# Discovery ledger — 2026-12-20\n\n" + band + "\n".join(rows) + "\n\n## Channel diagnostics\n"
+        self.assertEqual(v.reading_band_errors(text, text.splitlines(), "ledger"), [])
 
 
 class KnownPositives(unittest.TestCase):

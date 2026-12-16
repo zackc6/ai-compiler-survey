@@ -125,6 +125,17 @@ nothing checked. It is the first thing the new check found.
   contribute up to `LISTING_UNDATED_CAP` rows to every ledger until each is indexed or excluded.
   Bounded and visible, but it is repeated triage work, and recovering the date from the markup
   around the link would remove it.
+- **Organization eligibility is still URL-derived, and this batch does not repair it**
+  (ChatGPT/Codex, 16 December 2026). `scripts/discover.py` builds the GitHub organization watch set
+  from `github.com/<org>/<repo>` strings scraped out of the index, so an organization the index
+  carries *without* a GitHub URL is not watched by the `github` channel at all. Sakana AI is exactly
+  that case: `darwin-godel-machine.md` links arXiv and `sakana.ai/dgm/` and no repository, so
+  `SakanaAI/SakanaCode` (created 10 December) was never watched either. Adding the blog feed closes
+  the blog hole, not the repository hole. The ORG LANE mark is also a *title* match: a tracked
+  organization's paper whose title does not name it is not marked. So read the coverage claim
+  narrowly — the feed channel now has a coverage check, and organization eligibility in general does
+  not. A canonical organization list with aliases, used by both the watch set and the lane, is the
+  fix, and it is its own batch.
 - **Nothing here tests recall against sources nobody has noticed yet.** The known-positive list and
   the frozen-corpus job measure recovery of sources the method once missed. A source no one has
   named is still invisible, and the only defence is the feed and organization coverage above.

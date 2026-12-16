@@ -158,12 +158,24 @@ _ORG_STOPWORDS = {"university", "universite", "universität", "institute", "inst
                   "cloud", "community", "ecosystem", "experimental", "heterogeneous", "independent",
                   "math", "mode", "multi-institution", "news", "others", "primary", "services",
                   "software", "solutions", "standard", "star", "tech", "verified", "comp.compilers",
-                  "hacker", "supercomputing", "math", "universit"}
+                  "hacker", "supercomputing", "math", "universit",
+                  # Three-letter fragments that reach the Org column from a multi-word name or a
+                  # publisher ("Red Hat", "Ars Technica") or are plain hardware vocabulary. "GPU"
+                  # as an organization token would mark almost every title.
+                  "gpu", "cpu", "tpu", "npu", "api", "new", "red", "hat", "san", "sun", "web",
+                  "lin", "llc", "ars", "inc.", "ltd."}
 _INDEX_ORG_TOKENS: list[str] | None = None
 
 
 def index_org_tokens(index_text: str | None = None) -> list[str]:
-    """Distinctive organization tokens from the index's Org column (AGENTS.md discovery rule 3)."""
+    """Distinctive organization tokens from the index's Org column (AGENTS.md discovery rule 3).
+
+    Tokens of four characters or more are matched case-insensitively. Shorter ones are returned
+    upper-cased (``AMD``, ``IBM``, ``MIT``, ``Arm``) and matched case-sensitively by
+    ``org_lane_mark`` (ChatGPT/Codex 03:26, 16 December 2026: the length filter dropped them
+    entirely, so a tracked organization could not be recognized by its own bare name). Lower-case
+    matching is wrong for a three-letter acronym — "arm" is inside "warm" and "harm", "mit" inside
+    "transmit" and "submit" — and the acronyms appear upper-cased in a real title."""
     global _INDEX_ORG_TOKENS
     if index_text is None:
         if _INDEX_ORG_TOKENS is not None:
@@ -186,16 +198,19 @@ def index_org_tokens(index_text: str | None = None) -> list[str]:
         # Parenthesised prose ("(among listed affiliations)") and "et al." are not organizations.
         org_cell = re.sub(r"\([^)]*\)", " ", cells[3]).replace("et al.", " ")
         for org in re.split(r"·|,| and ", org_cell):
-            for word in re.findall(r"[A-Za-z][A-Za-z0-9.\-]{3,}", org):
-                low = word.lower().strip(".-")
+            for word in re.findall(r"[A-Za-z][A-Za-z0-9.\-]{2,}", org):
+                bare = word.strip(".-")
+                low = bare.lower()
                 # A token that is itself survey vocabulary ("compiler", "kernel", "MLIR", "Triton",
                 # "LLVM") is not an organization signal: it would put every row in the org lane and
                 # tell triage nothing. The compiler lane already covers those titles.
-                if len(low) < 4 or low in _ORG_STOPWORDS:
+                if low in _ORG_STOPWORDS or low in CORE or low in CONTROLLER_MARK:
                     continue
-                if low in CORE or low in CONTROLLER_MARK:
-                    continue
-                tokens.add(low)
+                if len(low) >= 4:
+                    tokens.add(low)
+                elif len(low) == 3 and bare[0].isupper():
+                    # A short organization name, kept upper-cased for case-sensitive matching.
+                    tokens.add(bare.upper())
     out = sorted(tokens)
     if cache:
         _INDEX_ORG_TOKENS = out
@@ -265,7 +280,10 @@ def org_lane_mark(row: dict, tokens: list[str] | None = None) -> str:
     # Both boundaries here, unlike the compiler lane: an organization name is a whole word, so
     # "Vector" must not match "Vectorizer", "Technica" must not match "Technical Report", and
     # "Intel" must not match "Intelligence".
-    hits = [t for t in toks if re.search(_WORD_START + re.escape(t) + r"s?(?![0-9a-z])", low)]
+    hits = [t for t in toks if t.isupper() and len(t) == 3
+            and re.search(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", row.get("title") or "")]
+    hits += [t for t in toks if not (t.isupper() and len(t) == 3)
+             and re.search(_WORD_START + re.escape(t) + r"s?(?![0-9a-z])", low)]
     return (f"**ORG LANE ({', '.join(hits[:2])}): organization already in the index (discovery rule 3); "
             "EXCLUDE only by naming the indexed digest or why this work is outside its family**; "
             ) if hits else ""
@@ -1854,7 +1872,12 @@ LISTING_UNDATED_CAP = 25  # undated listing links kept per feed, in document ord
 # Link paths a blog index carries that are never posts. Checked as whole path segments.
 _LISTING_NAV = {"about", "careers", "jobs", "contact", "team", "privacy", "terms", "press", "legal",
                 "products", "pricing", "login", "signup", "search", "tags", "tag", "category",
-                "categories", "page", "index", "feed", "rss", "atom", "subscribe", "newsletter"}
+                "categories", "page", "index", "feed", "rss", "atom", "subscribe", "newsletter",
+                # ChatGPT/Codex 03:26, 16 December 2026: a listing whose only long anchor is
+                # "Developer documentation and guides" would otherwise pass the health check with
+                # one item and no post at all.
+                "documentation", "docs", "guides", "guide", "resources", "support", "events",
+                "webinars", "partners", "author", "authors", "company", "investors", "sitemap"}
 _LISTING_MIN_TITLE = 15  # an anchor shorter than this on an undated listing is navigation, not a post
 _MONTHS = {m: i for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august", "september",
@@ -2434,12 +2457,15 @@ def probe_feeds(sites: list[str]) -> int:
 
     For closing an open row in reference/discovery/feed_watch.txt. Exits non-zero only when no site
     yielded a feed, so a run that finds something is a success even if most paths 404."""
-    found = 0
+    total = 0
     for site in sites:
         root = site.rstrip("/")
         if not root.startswith(("http://", "https://")):
             root = "https://" + root
         print(f"# {root}")
+        # Per site, not cumulative (ChatGPT/Codex 03:26, 16 December 2026: a cumulative counter let
+        # a site that found nothing go unreported whenever an earlier site had found something).
+        here = 0
         for path in PROBE_PATHS:
             url = root + path
             data = get(url, timeout=20, retries=1)
@@ -2452,11 +2478,12 @@ def probe_feeds(sites: list[str]) -> int:
             if items:
                 newest = max((i["date"] for i in items if i["date"]), default="undated")
                 print(f"  FEED  {len(items):3d} items  newest {newest}  {url}")
-                found += 1
+                here += 1
             time.sleep(0.2)
-        print(f"  (no feed found under {root})" if not found else "")
-    print(f"{found} candidate feed(s) found")
-    return 0 if found else 1
+        print(f"  {here} candidate feed(s)" if here else f"  no feed found under {root}")
+        total += here
+    print(f"{total} candidate feed(s) found over {len(sites)} site(s)")
+    return 0 if total else 1
 
 
 def check_feeds() -> int:
@@ -2469,7 +2496,7 @@ def check_feeds() -> int:
     if not feeds:
         print(f"FAIL: no feeds in {FEEDS}", file=sys.stderr)
         return 1
-    bad = 0
+    bad = degraded = 0
     for url, label, scope in feeds:
         listing = url.startswith("html:")
         target = url[len("html:"):] if listing else url
@@ -2490,9 +2517,24 @@ def check_feeds() -> int:
             bad += 1
             continue
         newest = max((i["date"] for i in items if i["date"]), default="undated")
+        # ChatGPT/Codex 03:26, 16 December 2026: item count alone is not health. An undated listing
+        # cannot be told from a page of long navigation anchors by counting, and one sitting exactly
+        # on the cap has probably been truncated. Both are reported as DEGRADED, not as failures:
+        # they need a human to look, and a false alarm must not cost the week's ledger.
+        notes = []
+        if listing and newest == "undated":
+            notes.append("every item undated: confirm these are posts, not navigation")
+        if listing and len(items) >= LISTING_UNDATED_CAP and not any(i["date"] for i in items):
+            notes.append(f"at the {LISTING_UNDATED_CAP}-link cap: coverage may be truncated")
+        if notes:
+            degraded += 1
+            print(f"DEGRADED {len(items):3d} items  newest {newest}  {label} [{scope}] — {'; '.join(notes)}")
+            continue
         print(f"ok    {len(items):3d} items  newest {newest}  {label} [{scope}]")
         time.sleep(0.2)
-    print(f"{len(feeds) - bad}/{len(feeds)} feeds healthy")
+    print(f"{len(feeds) - bad - degraded}/{len(feeds)} feeds healthy"
+          + (f", {degraded} degraded (reported, not failed)" if degraded else "")
+          + (f", {bad} failed" if bad else ""))
     return 1 if bad else 0
 
 
@@ -2734,6 +2776,9 @@ def main() -> int:
                   "a ledger of thousands of template PENDING rows was indistinguishable from an empty one "
                   "(maintainer, 15 December 2026).", "",
                   "| # | Score | Date | Candidate | Why it scored |", "|---|---|---|---|---|"]
+        if len(band) < 10:
+            lines += ["", f"Only {len(band)} leads scored above zero this run, so fewer qualify for the band "
+                          "than its usual size; the rest of the queue is unranked."]
         for i, (c, score, reasons) in enumerate(band, 1):
             t = c["title"].replace("|", "/")
             lines.append(f"| {i} | {score} | {c['date'] or 'undated'} | [{t}]({c['url']}) | "

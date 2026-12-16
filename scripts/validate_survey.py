@@ -85,6 +85,10 @@ def controller_exclude_ok(decision: str) -> bool:
 
 # The 16 December 2026 lanes. Ledgers before this date were triaged under the older rules.
 COMPILER_RULE_DATE = "2026-12-16"
+# A ledger of 200+ source rows must name at least this many band rows, unless the band itself says
+# why fewer qualify. READING_BAND_SIZE in scripts/discover.py is 25; a smaller floor leaves room for
+# a run where few rows score at all.
+MIN_BAND_ROWS = 10
 # An EXCLUDE that rests on the title carrying no in-scope term, applied to a row whose title does
 # carry one. This is verbatim the reason that dropped the Sakana Fugu Technical Report on the
 # 29 November and 6 December ledgers and the stencil/devito rows from 8 November on.
@@ -172,17 +176,38 @@ def is_source_row(line: str) -> bool:
 
 
 def reading_band_errors(text: str, lines: list[str], label: str) -> list[str]:
-    """A ledger with a large queue must name a top reading band (maintainer, 15 December 2026)."""
-    source_rows = sum(1 for ln in lines if is_source_row(ln))
-    if source_rows < 200:
+    """A ledger with a large queue must name a top reading band (maintainer, 15 December 2026).
+
+    ChatGPT/Codex 03:26, 16 December 2026: one numbered row was enough to pass, so a band with a
+    single fabricated row satisfied the rule. The band is now checked for three things it can be
+    checked for without re-running discovery: its heading's count matches the rows it lists, every
+    row it lists is a candidate that appears in the ledger's own source tables, and a queue far
+    larger than the band size is not represented by a token band. It still cannot verify that the
+    ranking is good, only that it is a real ordering over this ledger's rows."""
+    source_rows = [ln for ln in lines if is_source_row(ln)]
+    if len(source_rows) < 200:
         return []
-    m = re.search(r"^## Top reading band[^\n]*\n(.*?)(?=^## )", text, re.M | re.S)
+    m = re.search(r"^## Top reading band([^\n]*)\n(.*?)(?=^## )", text, re.M | re.S)
     if not m:
-        return [f"{label}: {source_rows} source rows and no \"## Top reading band\" section; "
+        return [f"{label}: {len(source_rows)} source rows and no \"## Top reading band\" section; "
                 "a queue this size with no named band is not a readable ledger"]
-    if not re.search(r"^\| \d+ \| \d+ \|", m.group(1), re.M):
+    heading, body = m.group(1), m.group(2)
+    band = re.findall(r"^\| \d+ \| \d+ \|[^|]*\|\s*\[[^\]]*\]\(([^)]+)\)", body, re.M)
+    errors: list[str] = []
+    if not band:
         return [f"{label}: the \"## Top reading band\" section names no row"]
-    return []
+    declared = re.search(r"\((\d+) of ", heading)
+    if declared and int(declared.group(1)) != len(band):
+        errors.append(f"{label}: the reading band's heading says {declared.group(1)} rows and lists {len(band)}")
+    candidates = set(re.findall(r"\]\(([^)]+)\)", "\n".join(source_rows)))
+    missing = [u for u in band if u not in candidates]
+    if missing:
+        errors.append(f"{label}: {len(missing)} reading-band row(s) are not candidates in this ledger's "
+                      f"own tables, starting with {missing[0]}; the band is a reading order over those rows")
+    if len(band) < MIN_BAND_ROWS and "fewer qualify" not in body:
+        errors.append(f"{label}: {len(source_rows)} source rows and a reading band of only {len(band)}; "
+                      f"name at least {MIN_BAND_ROWS} or say in the band why fewer qualify")
+    return errors
 
 
 def _controller_keywords() -> list[str]:
