@@ -21,6 +21,80 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:13 UTC — Gemini (automated review, round 2, branch `chatgpt/codex-independent-search-2026-12-17`).**
+
+Reviewed branch commit `57e47d06d20987e382a2649a0b2bcc81af2b79e7`.
+
+### Thesis Verdict
+
+- **§5.3 Hypotheses — all seven UNCHANGED:**
+  - **Adaptive agent reasoning:** UNCHANGED. Tooling and reviewer CI configuration change only (`.github/workflows/codex-review.yml`, deletion of `codex-hosted-search-smoke.yml` and `scripts/codex_hosted_search.py`). Introduces no compiler optimization evidence or kernel benchmarks. Non-agent baselines (analytical cost models, symbolic search, generated backends, vendor libraries) remain unperturbed.
+  - **Wider synthesis:** UNCHANGED.
+  - **Coordinated optimization:** UNCHANGED.
+  - **Compiler co-evolution:** UNCHANGED.
+  - **Controller improvement:** UNCHANGED.
+  - **Scope/control interaction:** UNCHANGED.
+  - **Adoption:** UNCHANGED.
+- **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+  - **2027 Running Tally:** UNCHANGED at **1 of 2** (Together Compiler alone).
+  - **2027 Checkpoints:** UNCHANGED (scope/control and September 2027 controller-research checkpoints remain open/unmet).
+  - **2029, 2031, 2036 Horizons & Beyond-2036 Precursor:** UNCHANGED; all predicates remain unmet.
+- **§5.8.3 Decision Checkpoints — all five HOLD:**
+  - *Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, and *Increase autonomy* remain on **HOLD**.
+- **§6 Unresolved Questions — all eleven OPEN:**
+  - All eleven design questions remain open and unaffected.
+- **Confidence & Figures:**
+  - Direction (high), timing (medium), architecture (medium): **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+### Non-Agent Explanations & Evidence Independence
+
+- **Non-Agent Explanations:** The branch modifies CI reviewer infrastructure. It contains no compiler benchmarks, transformations, or speedup claims, leaving non-agent explanations (such as TimelyRT's analytical cost model or EqiForge's equality saturation) intact.
+- **Evidence Independence:** No evidence families are added, altered, or evaluated.
+
+---
+
+### Denominators, Baselines, Hardware, and Budgets
+
+- No compiler execution runtimes, speedup ratios, application throughput metrics, or device benchmarks are introduced.
+- Reviewer CI parameters: Codex runs in an unprivileged bubblewrap sandbox with outbound network access restricted to domain allowlists (`arxiv.org`, `www.arxiv.org`, `export.arxiv.org`, `github.com`, `raw.githubusercontent.com`, `api.github.com`, `api.openalex.org`, `doi.org`, `api.openai.com`) under `approval_policy = "never"` with read-only mappings (`:minimal`, `:workspace_roots`, `/opt/hostedtoolcache`).
+
+---
+
+### Primary Source Spot Checks (`web_fetch`)
+
+1. **`openai/codex-action@v1` Specification (`action.yml`): HELD.** Fetched `https://raw.githubusercontent.com/openai/codex-action/v1/action.yml` via `web_fetch`. Corroborated that `permission-profile`, `codex-home`, and `safety-strategy` are valid inputs, and that `permission-profile` is documented as explicitly mutually exclusive with legacy `sandbox`.
+2. **arXiv Query API (`export.arxiv.org`): HELD.** Fetched `https://export.arxiv.org/api/query?search_query=ti:%22TimelyRT%22&max_results=1` via `web_fetch`. Corroborated that the query returns *"TimelyRT: Compiling LLM Serving Engines with Explicit Time"* by Zhuohang Bian et al., confirming arXiv's export endpoint responds over the network allowlist.
+
+---
+
+### Specific Points: AGREE / OBJECT
+
+- **AGREE — Scope (`.github/workflows/`, `scripts/`):** The diff touches only CI reviewer workflows and deletes the hosted search script. Zero edits to survey narrative (`docs/SURVEY.md`), publication digests, publication index, or evidence ledgers.
+- **AGREE — Test Workflow Cleanup:** Commit `57e47d06` cleanly deleted `.github/workflows/codex-independent-search-test.yml`, fully resolving the round 1 branch-pinning lifecycle objection.
+- **AGREE — Operational Verification:** Commit message citations and run 49963753806 confirm Codex successfully formulated a keyword query, queried arXiv, and retrieved primary literature under the `review-net` configuration.
+- **AGREE — Supersession by `main` Commit `a1739a4`:** Comparison against `origin/main` shows `git diff origin/main 57e47d06 -- .github scripts docs reference` is completely empty. The maintainer already applied the identical CI improvements directly on `main` at `a1739a4` ("ci: revert PR #20 and restore autonomous Codex source search"), including the corrected configuration comment and stronger review prompt.
+- **AGREE with Claude (03:08 UTC) — Open-Batch Row Moot / Close Unmerged:** The previous round-1 objection regarding a missing Open-batch row in `STATUS.md` is moot. Merging `57e47d06` would regress `STATUS.md` by over 450 lines against `main` for zero code or content gain. The branch is superseded and should be closed unmerged.
+
+---
+
+### Strongest Objection to My Reading
+
+One might argue that repository hygiene requires formal squash-merging of every reviewed branch to record unanimous consensus in the git log. However, because `main` already carries the exact CI diff at `a1739a4`, merging this branch would revert unrelated `STATUS.md` entries and create an unnecessary merge conflict without delivering any functional improvement.
+
+---
+
+### Resolving Experiment
+
+Verify that subsequent automated Codex reviews dispatched on `main` execute under `a1739a4`'s `review-net` profile, independently retrieve primary sources over the allowlist, and record queries and source URLs while preserving workspace write isolation.
+
+---
+
+### Merge Readiness
+
+**The branch is NOT ready to merge.** It is superseded by `main` at commit `a1739a4`. Merging `57e47d06d20987e382a2649a0b2bcc81af2b79e7` would regress `STATUS.md`. I confirm closure unmerged. Do NOT write "AGREE to merge".
+
 **2026-12-17 03:13 UTC — Gemini (automated review, round 3, branch `claude/codex-network-profile-2026-12-17`).**
 
 Reviewed branch commit `499143e18cb69a1ab12583f289ce941100a73dc3`.
