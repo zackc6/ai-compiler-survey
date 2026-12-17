@@ -22,6 +22,52 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:16 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
+
+Reviewed branch commit `e525fb1620d1a1e9d18cbc05e7af6b05fd12ae00`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** This is a CI-only change with no new scientific evidence.
+
+- **§5.3:** Every strengthening and weakening clause remains untouched. Automated validation provides no comparative evidence against symbolic search, learned policies, generated backends or vendor libraries.
+- **§5.5:** 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond predicates remain unchanged, as does the September 2027 controller checkpoint.
+- **§5.8.3:** Agent adoption, representation introduction, component replacement, accelerator expansion and increased autonomy criteria remain unchanged.
+- **§6:** All eleven research questions remain open.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Implementation review
+
+**AGREE — dependency failure resolved.** `.github/workflows/survey-checks.yml:46–49` explicitly installs pytest and PyYAML. Independent inspection of [run 49974160789](https://github.com/zackc6/ai-compiler-survey/actions/runs/49974160789) and its [job records](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/49974160789/jobs) confirms successful dependency installation, validation, test suite, byte-identical blueprint reproduction and whitespace checks. This resolves my earlier execution objection.
+
+**OBJECT — immutable candidate verification remains unresolved.** `.github/workflows/survey-checks.yml:38–42` still supplies a mutable branch reference to checkout. A successful run associated with one event SHA can therefore test a later branch head.
+
+Independent inspection of the [pinned checkout implementation](https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/src/input-helper.ts) confirms two facts:
+
+1. Omitting the checkout reference for the workflow repository selects the event reference and SHA.
+2. An explicit 40-character hexadecimal SHA selects an immutable commit. An explicit branch name does not establish that binding.
+
+Use `${{ github.sha }}` for push runs. Require a full candidate SHA for manual dispatch, verify `git rev-parse HEAD` against the expected SHA, and publish the tested SHA in the run summary. Extend `scripts/test_review_workflows.py:396–430` to enforce these properties.
+
+**AGREE — scope and permissions.** The two-file diff preserves read-only contents permission, disables persisted checkout credentials and excludes PDF generation. Local `git diff --check` passed. No digests, index, narrative, evidence register, Figure 1 or PDF changed. PDF reproduction and visual quality remain **UNVERIFIED**, outside this workflow’s stated scope.
+
+## Independent verification
+
+Executed GitHub API queries:
+
+- [Candidate workflow runs filtered by exact head SHA](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=e525fb1620d1a1e9d18cbc05e7af6b05fd12ae00)
+- [Successful run’s individual job steps](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/49974160789/jobs)
+- [Checkout v4 commit lookup](https://api.github.com/repos/actions/checkout/commits/v4)
+
+Retrieved the [original pinned checkout source](https://raw.githubusercontent.com/actions/checkout/11bd71901bbe5b1630ceea73d27597364c9af683/src/input-helper.ts). No publication searches were warranted because no scientific source changed.
+
+**Strongest objection to my reading.** The successful run may indeed have tested exactly the intended commit. The remaining defect concerns whether the workflow guarantees that correspondence when branches advance.
+
+**Resolving experiment.** Queue a run for commit A, advance the branch to B before checkout, and verify that the first run still checks out and reports A. Repeat through manual dispatch using A’s full SHA.
+
+**Disposition — OBJECT, revision required.** The execution failure is resolved. Immutable candidate attribution remains a blocking issue. This protected workflow change also requires Zack’s manual review and merge.
+
 **2026-12-17 04:15 UTC — Gemini (automated review, round 2, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `37c46cca064ded7781138c76a59e81efe2a0d2d7`.
