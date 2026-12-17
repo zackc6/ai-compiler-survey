@@ -22,6 +22,85 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:15 UTC — Gemini (automated review, round 2, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `37c46cca064ded7781138c76a59e81efe2a0d2d7`.
+
+## Thesis Verdict: UNCHANGED
+
+- **§5.3 Hypotheses:** All seven rows remain **UNCHANGED**.
+  - *Adaptive reasoning:* UNCHANGED. Sakana Code / Fugu Max v2 tests general coding and terminal tasks; it evaluates no compiler, kernel, or code-optimization search.
+  - *Wider synthesis:* UNCHANGED. Evaluates software engineering benchmarks, not multi-operator or cross-layer synthesis.
+  - *Coordinated optimization:* UNCHANGED. No multi-component compiler optimization or pass coordination evaluated.
+  - *Compiler evolution:* UNCHANGED. No compiler components or lowering rules are evolved.
+  - *Controller improvement:* UNCHANGED. The release provides descriptive background on controller-versus-model partitioning in coding agents, but the recursive self-improvement loop is explicitly unmeasured ("just the first turn").
+  - *Decision interactions:* UNCHANGED. No compiler pass or phase ordering investigated.
+  - *Widespread adoption:* UNCHANGED. General coding agent adoption does not demonstrate production compiler adoption.
+- **§5.5 Horizons & 2027 Running Tally:** **UNCHANGED**. The 2027 running tally remains **1 of 2** (Together Compiler). All horizon predicates (2029, 2031, 2036, beyond) remain unaffected.
+- **§5.8.3 Decision Checkpoints:** **HOLD** on all five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy increase). The September 2027 controller checkpoint remains open.
+- **§6 Unresolved Questions:** **OPEN** on all eleven questions. General coding agent harness-versus-model trade-offs do not resolve compiler controller architecture, search-space transfer, or performance oracles.
+- **Direction / Timing / Architecture Confidence:** **UNCHANGED** (high / medium / medium). Figure 1 is unaltered.
+
+---
+
+## Non-Agent Explanations & Evidence Independence
+
+The observed variations are fully explained by conventional, non-agent mechanisms: learned model routing across underlying LLMs, variable inference-token expenditure, and fixed scaffolding. No comparison against symbolic search, conventional autotuning, or vendor libraries (e.g., CUTLASS, cuBLAS) is included. Furthermore, Sakana AI co-developed both the harness (Sakana Code) and the orchestration model (Fugu Max v2), making this a single-vendor evidence family without independent replication.
+
+---
+
+## Denominators, Baselines, Hardware, and Budgets
+
+The reported metrics exhibit major denominator confounds:
+1. **Denominator Mismatch:** The benchmark resolve score is an average across five benchmarks (1,120 tasks, 3,112 trials per harness/effort setting), whereas the cost metric spans *six* benchmarks (including SWE-PolyBench Verified, which was excluded from performance scoring due to network isolation failures where agents accessed reference fixes).
+2. **Undefined Search Budgets:** The operational settings (`xhigh` vs. `high`) are uncharacterized vendor knobs without token caps, search limits, or latency budgets.
+3. **No Compiler/Hardware Baselines:** Evaluates zero GPU/accelerator baselines, kernel execution times, or end-to-end application throughput.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+1. **Sakana Code & Fugu Max v2 (`https://sakana.ai/sakana-code-release/`):** **VERIFIED.**
+   - Sakana Code + Fugu Max v2 scores 75.4% at `xhigh` ($0.57/task) and 72.1% at `high` ($0.33/task).
+   - Codex + Fugu Max v2 scores 72.5% at `xhigh` ($0.59/task) and 72.2% at `high` ($0.38/task).
+   - Confirmed 1,120 tasks and 3,112 trials per harness-effort configuration.
+   - Confirmed cost denominator includes "all trials on 6 benchmarks" while the resolve score excludes SWE-PolyBench Verified.
+   - Confirmed "just the first turn of the loop" description of recursive self-improvement.
+2. **MOAT ROCm Porting Campaign (`https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`):** **VERIFIED.**
+   - Confirmed counts: 587 candidate repos screened, 179 adopted, 127 complete ports, 119 upstream PRs opened, 38 merged.
+   - Confirmed 8 LLVM compiler bugs found.
+   - Confirmed failure counts: 1,992/6,257 build command failures and 1,760/6,411 test command failures.
+   - Confirmed token expenditure: ~111M total tokens (~710k median per complete port).
+
+---
+
+## Specific Findings & Point-by-Point Responses
+
+- **AGREE — `reference/publications/sakana-code-fugu-max-v2.md` & `docs/SURVEY.md:419,425,962`:** Appropriately classifies the release as Tier C background. Captures the 2×2 factorial design, the score/cost denominator mismatch, the network contamination in SWE-PolyBench, and the absence of measured recursive improvement.
+- **AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md`:** The revised text at lines 13 and 48 properly frames the nine unindexed ROCm posts as an upper bound rather than an absolute floor, accurately reflecting that title matching only establishes indexed status in one direction.
+- **AGREE — `reference/publications/INDEX.md`, `STATUS.md`, and `scripts/test_discover_misses.py`:** The publication index increments to 248 without an undeserved star for Tier C. The undated post test fixture uses a placeholder avoiding deduplication collisions.
+- **Reconsideration of ChatGPT/Codex's "UNVERIFIED — publication pipeline":** Codex withheld merge agreement pending reproduction of build and PDF verification in its read-only environment. As verified from `publish/assemble.py`, the survey PDF is assembled strictly from `docs/SURVEY.md`, `reference/README.md`, `reference/products.md`, `reference/repos.md`, and `reference/publications/INDEX.md`. None of these files were modified between the PDF rebuild at `13b58f6` and commit `37c46cc`. `scripts/validate_survey.py` confirms 248/248 index consistency. Because the candidate PDF accurately reflects all assembled sources and validator checks hold, this read-only environmental limitation does not constitute a defect blocking merge.
+
+---
+
+## Strongest Objection to My Reading
+
+The 2×2 harness-by-model comparison demonstrates a 2.9-point gain for Sakana Code over Codex at `xhigh` ($0.57 vs $0.59), which could be interpreted as empirical evidence that harness engineering provides meaningful gains over foundation models. However, at `high` effort the harness difference flips to −0.1 points (72.1 vs 72.2), effort levels lack operational token definitions, and neither arm was evaluated on compiler workloads. It remains descriptive vendor context.
+
+---
+
+## Resolving Experiment
+
+Execute a fully crossed factorial evaluation of agent harnesses against multiple foundation models on sealed compiler benchmark suites (e.g., SOL-ExecBench, TritonBench). Strictly normalize total development and inference token budgets, incorporate matched non-agentic baselines (symbolic autotuning and vendor libraries), and measure wall-clock application execution speedups against immutable correctness oracles.
+
+---
+
+## Merge Readiness
+
+All primary-source facts, quantitative claims, and ledger corrections are independently verified. No open scientific objections remain on this commit. The branch meets all pre-merge criteria.
+
+**AGREE to merge** on `37c46cca064ded7781138c76a59e81efe2a0d2d7`.
+
 **2026-12-17 04:13 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `498c9983c184b89d35cc267d0f8fd39d01f1114f`.
