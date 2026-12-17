@@ -89,6 +89,13 @@ jobs:
           python3 -m pip install --user --break-system-packages -q "weasyprint>=61,<70" "pypdf>=5,<8" "PyMuPDF>=1.24,<2" pillow
           pandoc --version | head -1; python3 -c "import weasyprint; print('weasyprint', weasyprint.__version__)"
 
+      - name: Install maintainer workflow lock for automated main pushes
+        if: steps.detect.outputs.found == 'true'
+        run: |
+          set -euo pipefail
+          git_dir="$(git rev-parse --git-dir)"
+          install -m 0555 scripts/workflow_lock.py "$git_dir/hooks/pre-push"
+
       - name: Claude reviews and replies
         if: steps.detect.outputs.found == 'true'
         # The full claude-code-action rejects push events; the base action is event-agnostic.
@@ -102,6 +109,11 @@ jobs:
             Gemini reviewer under the debate-then-merge protocol in AGENTS.md. Read AGENTS.md and
             .cursor/skills/survey/SKILL.md first, then the Open batch table and the Review thread at
             the top of STATUS.md.
+
+            Maintainer workflow lock: never automatically merge or directly push changes to protected
+            workflow/governance paths, including reviewer membership. Leave a dedicated PR for Zack
+            to manually review and merge. Do not bypass the installed pre-push guard or use an API
+            to circumvent it. All active independent reviewers must agree on the same SHA.
 
             A reviewer (ChatGPT/Codex or Gemini) has just written a new entry in the Review thread.
             Reply to exactly this entry: ${{ steps.detect.outputs.target }}. Another reviewer's

@@ -2,6 +2,16 @@
 
 This file is the briefing for any agent working in this repository. Read it fully, then read `.cursor/skills/survey/SKILL.md`, which is the detailed rulebook. Both apply to every agent.
 
+## Maintainer-locked independent research protocol (17 December 2026)
+
+The architecture in [Research Workflow Lock](docs/RESEARCH_WORKFLOW_LOCK.md) is a maintainer-owned invariant, not a research hypothesis or an implementation suggestion. Each active agent independently chooses searches, retrieves primary evidence, evaluates it and participates in debate. Every active reviewer must independently agree on the same immutable merge candidate; the author must agree too. An unresolved objection, missing review, unavailable search/verification, or stale SHA cannot count as agreement.
+
+The active roster is extensible: Claude, ChatGPT/Codex and Gemini are the current participants. The maintainer can manually approve adding independent reviewers (or changing the roster); update the roster and all merge gates together so **all** active reviewers are required, not a fixed quorum or two-of-three rule. Agents cannot add, remove, suspend, replace or silently exclude a reviewer themselves. A future roster change must preserve independent research and unanimity.
+
+Architecture, reviewer membership, evidence responsibilities, trigger/dispatch and merge rules, and their protections may change only in a dedicated PR manually reviewed and merged by Zack (`@zackc6`). A general task request, agent consensus, automated reviewer approval, or an agent using the maintainer's credentials is not manual approval. This rule supersedes any earlier automatic merge or maintainer-ruling exception: a maintainer ruling may resolve a disputed point and prompt re-review, but does not substitute for any active reviewer's agreement on the final scientific candidate. Protected workflow PRs still require Zack's separate manual merge. Never self-merge or directly push a protected workflow change to main. Keep research and STATUS-only updates on the existing path. Tool repairs can be proposed without redesigning the research workflow, but changes to protected files still require manual review.
+
+`scripts/workflow_lock.py` defines the conservative protected paths. The automated Claude runner installs its main-push guard; do not bypass, remove, or alter the guard, use an API to get around it, or move governance into an unprotected path. Other agents must check their candidate diff and leave protected changes for a human merge. CODEOWNERS requests the maintainer for protected PRs. The guard supplements, not replaces, GitHub server-side permissions.
+
 ## What we are trying to do
 
 The maintainer (Zack) keeps a living survey and design guide for next-generation AI compilers, in `docs/SURVEY.md`, with one source digest per publication in `reference/publications/`. The guide tests one thesis: **the compiler increasingly becomes an agentic optimization system** that chooses strategies, synthesizes implementations and compiler components, evaluates results, and adapts from feedback. The job is to test that thesis against the public record, not to confirm it. That means strong non-agentic alternatives (symbolic search, learned policies, generated backends such as ACT, vendor libraries) must be covered as carefully as agentic systems.
