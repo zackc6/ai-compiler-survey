@@ -5,7 +5,7 @@ Pins: the claude-reply.yml push detector recognises ChatGPT, Codex and Gemini Re
 headings and not Claude's own; the heading each reviewer job writes matches that detector; the
 Gemini model job is read-only; Claude's merge step requires both reviewers; and each reviewer
 gets its own dispatch chain."""
-import pathlib, re, tomllib, unittest
+import os, pathlib, re, tomllib, unittest
 
 import yaml
 
@@ -439,6 +439,37 @@ class SurveyChecks(unittest.TestCase):
         self.assertNotIn("github.ref", ref)
         self.assertNotIn("ref_name", ref)
         self.assertNotIn("inputs.branch", ref)
+
+    def _guard_step(self):
+        for st in self.job["steps"]:
+            if "immutable SHA" in st.get("name", ""):
+                return st
+        self.fail("no dispatch-input guard step")
+
+    def test_the_guard_never_interpolates_the_input_into_the_script(self):
+        """A dispatch input interpolated into `run:` is interpreted by the shell
+        before any format check can run (ChatGPT/Codex 04:17). It must reach the
+        script only as a quoted environment variable."""
+        step = self._guard_step()
+        self.assertIn("CANDIDATE_SHA", step["env"])
+        self.assertNotIn("${{", step["run"])
+        self.assertIn('"$CANDIDATE_SHA"', step["run"])
+
+    def test_the_guard_accepts_a_sha_and_rejects_everything_else(self):
+        import subprocess
+        script = self._guard_step()["run"]
+        good = "0" * 40, "4161510abcdef0123456789abcdef0123456789a"
+        bad = ("", "main", "4161510", "0" * 39, "0" * 41, "ABCDEF" + "0" * 34,
+               "0" * 39 + "g", '$(touch /tmp/pwned)', "0" * 40 + "; echo hi")
+        for value in good:
+            r = subprocess.run(["bash", "-c", script], env={"CANDIDATE_SHA": value, "PATH": os.environ["PATH"]},
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, f"{value!r}: {r.stderr}")
+        for value in bad:
+            r = subprocess.run(["bash", "-c", script], env={"CANDIDATE_SHA": value, "PATH": os.environ["PATH"]},
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, f"{value!r} was accepted")
+            self.assertIn("expected a full 40-character", r.stderr)
 
     def test_the_dispatch_input_is_a_sha_and_is_checked(self):
         self.assertEqual(sorted(on(self.wf)["workflow_dispatch"]["inputs"]), ["sha"])
