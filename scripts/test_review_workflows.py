@@ -348,6 +348,9 @@ class ReviewerPrompts(unittest.TestCase):
             prompt, _ = self._prompt_and_script(name, job)
             self.assertIn('"AGREE to merge" is YOUR vote on this commit', prompt, name)
             self.assertIn("never withhold your vote waiting for another reviewer", prompt, name)
+            # ...but an open OBJECT from another agent must be reconsidered and concluded first.
+            self.assertIn("you must first reconsider it on the evidence and write your conclusion on each such objection", prompt, name)
+            self.assertIn('only then may you write "AGREE to merge"', prompt, name)
             self.assertNotIn("pre-merge conditions are independently satisfied", prompt, name)
             self.assertNotIn("pre-merge condition is independently satisfied", prompt, name)
 

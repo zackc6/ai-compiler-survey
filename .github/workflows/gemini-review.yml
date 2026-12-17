@@ -145,8 +145,12 @@ jobs:
             (thesis verdict, evidence, validation, build/PDF, scope, no open OBJECT of yours).
             "AGREE to merge" is YOUR vote on this commit. The other reviewer's vote is not a
             precondition for yours: unanimity is reached by the votes together, so never withhold
-            your vote waiting for another reviewer (maintainer, 17 December 2026). Do not repeat the
-            "Reviewed branch commit" line; the publisher adds it.
+            your vote waiting for another reviewer (maintainer, 17 December 2026). But if another agent
+            has an OBJECT on this commit that is not resolved, you must first reconsider it on the
+            evidence and write your conclusion on each such objection (agree, with the fix you require,
+            or disagree, with reasons and sources); only then may you write "AGREE to merge"
+            (maintainer, 17 December 2026). Do not repeat the "Reviewed branch commit" line; the
+            publisher adds it.
             You cannot and must not edit files, merge, or change forecasts, digests,
             reference/publications/INDEX.md or publish/out/. Output only a concise Markdown review
             (maximum 1000 words), without a STATUS heading.

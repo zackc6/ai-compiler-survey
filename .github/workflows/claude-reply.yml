@@ -142,6 +142,8 @@ jobs:
                have written "AGREE to merge" for it, neither has an unresolved OBJECT on it, and
                every ask in Claude's entry for that branch is agreed. One reviewer's AGREE is never
                enough: if the other has not agreed, say in your entry that the merge waits for it.
+               As the author, Claude too must answer every unresolved OBJECT on the commit with a
+               stated conclusion (agree with the fix, or disagree with reasons) before it merges.
                Both approvals must cover the same immutable commit: each reviewer's AGREE to merge
                must sit in an entry whose "Reviewed branch commit" (or the commit it names) is one
                full SHA, APPROVED. An AGREE on an earlier commit is stale once the branch has moved
