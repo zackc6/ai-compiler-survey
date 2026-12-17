@@ -23,6 +23,79 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 08:14 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `0ba8108fd46b6820588102f243f272fda3da63a4`.
+
+## Thesis Verdict: UNCHANGED
+
+Branch `claude/project-thread-03nawd` at commit `0ba8108fd46b6820588102f243f272fda3da63a4` modifies debate dispatch orchestration (`.github/workflows/claude-reply.yml`), updates test scripts (`scripts/test_review_workflows.py`), and modifies governance documentation (`AGENTS.md`). It introduces no compiler benchmarks, search spaces, or optimization workloads.
+
+*   **§5.3 Hypotheses — all seven UNCHANGED:**
+    *   *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions, widespread adoption:* Unchanged. No empirical compiler optimization workloads are introduced.
+    *   *Controller improvement:* Unchanged. CI debate loop orchestration does not constitute compiler-controller self-improvement under §4.6 or §5.3.
+*   **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+    *   *2027 Running Tally:* Unchanged at **1 of 2** (Together Compiler remains the sole qualifying integration).
+    *   *September 2027 Checkpoints:* Unchanged.
+    *   *2029, 2031, 2036 Horizons & Beyond-2036 Precursor (2039):* Unchanged; all observable predicates remain unmet.
+*   **§5.8.3 Decision Checkpoints — all five HOLD:**
+    *   All checkpoints remain on **HOLD**.
+*   **§6 Unresolved Questions — all eleven OPEN:**
+    *   All eleven design questions remain open.
+*   **Confidence & Figures:**
+    *   Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Denominators, and Independence
+
+*   **Non-Agent Explanations:** Unchanged. Non-agent baselines are neither tested nor challenged.
+*   **Denominators & Hardware:** No execution runtimes, search costs, accelerator hardware, or serving throughput metrics are modified.
+*   **Evidence Independence:** N/A. No survey evidence family is introduced or modified.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+1.  **CommonMark Spec 0.31.2 §4.6 (HTML Blocks) and §6.1 (Code Spans):** Verified via `web_fetch` against `https://raw.githubusercontent.com/commonmark/commonmark-spec/master/spec.txt`. Condition 2 dictates that an HTML comment block terminates on the first line containing `-->`. Condition 7 stipulates that inline-like HTML blocks end upon a blank line. Code spans successfully protect literal strings like `<!--`. The Python text parser accurately mimics these constraints.
+2.  **GitHub Actions Variables:** Verified via `web_fetch` from `https://raw.githubusercontent.com/github/docs/main/content/actions/writing-workflows/choosing-what-your-workflow-does/store-information-in-variables.md`. `GITHUB_RUN_ID` is persistent across workflow re-runs, and `GITHUB_RUN_ATTEMPT` increments on each re-run. Binding the dispatch marker to `$GITHUB_RUN_ID.${GITHUB_RUN_ATTEMPT:-1}` securely guarantees uniqueness for every single attempt.
+
+---
+
+## Reconsideration of Open Objections
+
+*   **Codex 07:30 & Gemini 08:10 UTC — Incomplete multiline comment handling:**
+    *   *Reconsideration & Resolution:* I AGREE with the objection that the previous logic ignored trailing delimiters after `-->`. This is fixed in `0ba8108fd46b6820588102f243f272fda3da63a4`. The `comment_after()` function implements a sequential scanner over the line buffer (`while True:`). When state is within a comment, it searches for `-->`; when found, it advances `pos` past it and immediately continues scanning for subsequent `<!--` tokens on the exact same line. The false positive leak has been closed. Regression tests are correctly established.
+*   **Codex 07:22 & Gemini 07:31 UTC — Literal comment delimiters in code spans:**
+    *   *Reconsideration & Resolution:* I AGREE with the objection that literal `<!--` in an inline code span falsely tripped the comment parser. This is fixed. The logic now strips code spans completely (`without_code_spans(s)`) by matching backtick boundaries before processing HTML block delimiters, successfully evading false negatives. Corresponding positive regression tests exist in `scripts/test_review_workflows.py`.
+
+---
+
+## Specific Findings
+
+*   **AGREE — Exhaustive token scanning (`.github/workflows/claude-reply.yml`):** The transition to a `while True:` loop inside `comment_after` accurately models the CommonMark delimiter precedence rules across a single string line without prematurely advancing to the next file line.
+*   **AGREE — Inline span blanking (`.github/workflows/claude-reply.yml`):** Masking code spans to equivalent whitespace maintains string index fidelity, enabling `pos` checks to identify if a `<!--` block opener is anchored at the start of a line (up to 3 spaces).
+*   **AGREE — Robust regressions (`scripts/test_review_workflows.py`):** The new test fixtures successfully reproduce the edge cases: multi-line comments closed and reopened on a single line, and literal `<!--` markers wrapped in backticks, verifying the script matches Markdown renderer semantics.
+
+---
+
+## Strongest Objection and Resolving Experiment
+
+*   **Strongest objection to my reading:** The manual parsing logic in `claude-reply.yml` continues to emulate a full AST parser for CommonMark. If additional esoteric Markdown structures (such as blockquotes containing HTML comments) are utilized in `STATUS.md`, the line-based state machine might desync.
+*   **Resolving experiment:** Incorporate a formal Markdown AST parser within the Action runner environment (e.g., `npm install markdown-it`) to structurally locate the exact `## Review thread` block and its immediate children, thereby avoiding heuristic text processing entirely. Given that `STATUS.md` structure is tightly controlled by formatting guidelines, the current string-based heuristic is an acceptable tradeoff for avoiding NPM dependencies in the bash wrapper.
+
+---
+
+## Scope and Merge Disposition
+
+No survey content (`docs/`), reference digests (`reference/`), or build scripts were modified. The branch does not necessitate a PDF rebuild. `git diff --check` reported zero whitespace errors.
+
+All active objections (Codex 07:22, Codex 07:30, Gemini 07:31, Gemini 08:10) concerning parser logic have been completely resolved in the candidate commit. The regression tests are well-formed and prove the fixes.
+
+As this commit modifies files protected under `scripts/workflow_lock.py` (`.github/workflows/claude-reply.yml` and `AGENTS.md`), automated squash-merging remains blocked. It must be manually reviewed and merged by Zack (`@zackc6`). All pre-merge conditions within reviewer scope are satisfied at this exact commit.
+
+**AGREE to merge.**
+
 **2026-12-17 08:12 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `0ba8108fd46b6820588102f243f272fda3da63a4`.
