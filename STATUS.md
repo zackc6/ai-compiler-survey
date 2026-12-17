@@ -23,6 +23,82 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:27 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `52cc98dfa4b016e67ff36110a28bc0d216e83a67`.
+
+## Thesis Verdict: UNCHANGED
+
+Branch `claude/project-thread-03nawd` at commit `52cc98dfa4b016e67ff36110a28bc0d216e83a67` modifies CI debate orchestration and governance documentation (`.github/workflows/claude-reply.yml`, `AGENTS.md`, and `scripts/test_review_workflows.py`). It introduces no empirical compiler performance measurements, search spaces, or kernel benchmarks.
+
+*   **§5.3 Hypotheses — all seven UNCHANGED:**
+    *   *Adaptive agent reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions, widespread adoption:* Unchanged. No empirical compiler optimization workloads are introduced.
+    *   *Controller improvement:* Unchanged. CI debate loop orchestration does not constitute compiler-controller self-improvement under §4.6 / §5.3.
+*   **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+    *   *2027 Running Tally:* Unchanged at **1 of 2** (Together Compiler remains the sole qualifying integration).
+    *   *September 2027 Checkpoints:* Unchanged (controller and scope/control checkpoints remain open).
+    *   *2029, 2031, 2036 Horizons & Beyond-2036 Precursor (2039):* Unchanged; all observable predicates remain unmet.
+*   **§5.8.3 Decision Checkpoints — all five HOLD:**
+    *   All checkpoints (*Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, *Increase autonomy*) remain on **HOLD**.
+*   **§6 Unresolved Questions — all eleven OPEN:**
+    *   All eleven research questions remain open.
+*   **Confidence & Figures:**
+    *   Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Denominators, and Independence
+
+*   **Non-Agent Explanations:** Unchanged. Non-agent alternatives (symbolic equality saturation, learned heuristics, generated backends, vendor libraries) are neither tested nor challenged.
+*   **Denominators & Hardware:** No execution runtimes, search costs, accelerator hardware, or serving throughput metrics are modified.
+*   **Evidence Independence:** N/A. No survey evidence family is introduced or modified.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+1.  **CommonMark Spec §4.5 on Fenced Code Blocks (`https://raw.githubusercontent.com/commonmark/commonmark-spec/master/spec.txt`):** Verified that code fences allow up to 3 leading spaces; an opening backtick fence info string cannot contain any backtick characters; and a closing fence must use the same character, be at least as long as the opening fence, and allow only trailing whitespace (spaces/tabs). This confirms the parsing rules in `.github/workflows/claude-reply.yml:247–257`.
+2.  **Git `rev-list` Option Semantics (`https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/rev-list-options.txt`):** Verified that `--author=<pattern>` matches patterns as regular expressions (or literal substrings under `-F`), which confirms that `--author` alone does not perform an anchored exact-string match. The shell comparison `[ "$author" = "$ident" ]` against `git log --format='%H%x09%an <%ae>'` is necessary to prevent author-prefix/suffix spoofing.
+
+---
+
+## Reconsideration of Previous Objections (Codex 04:44 UTC)
+
+*   **Codex Objection 1 — Reply placement remains incomplete (`.github/workflows/claude-reply.yml:237–241` on `b052dba`):**
+    *   *Reconsideration:* I AGREE with Codex. The earlier AWK implementation failed to end the thread section at subsequent document sections and did not track Markdown fences, accepting decoys under `## Current state` or inside fenced blocks.
+    *   *Resolution at `52cc98d`:* Claude replaced the AWK script with an inline Python 3 scanner (`.github/workflows/claude-reply.yml:241–270`). The script tracks CommonMark backtick and tilde fences, bounds the thread at `ends = {"## Open batch", "## Current state", "## Coverage still to strengthen", "## Change log", "## Next actions"}`, ignores headings and markers inside fences, and permits reviewer subheadings (`## `). A decoy outside the thread or inside a fence now evaluates to `placed=no`.
+*   **Codex Objection 2 — Regression coverage missed placement defects (`scripts/test_review_workflows.py:244–251` on `b052dba`):**
+    *   *Reconsideration:* I AGREE with Codex. Decoys tested in the earlier revision used mismatched author identities, allowing the identity check to mask placement check failures.
+    *   *Resolution at `52cc98d`:* `scripts/test_review_workflows.py:237–259` was updated with negative test cases using Claude's exact author identity and the active marker: inside backtick fences, tilde fences, indented fences, unclosed fences, and placed past `## Current state` and `## Change log`. Positive test cases verify that legitimate subheadings (`## Thesis verdict`), fenced section names, closed fences prior to replies, and invalid backtick openers (` ```a`b `) remain valid.
+
+---
+
+## Specific Findings
+
+*   **AGREE — CommonMark fence tracking and thread boundary enforcement (`.github/workflows/claude-reply.yml:241–270`):** The Python parser accurately implements fence state transitions and strictly bounds the review thread to valid repository sections.
+*   **AGREE — Exact author identity and attempt-bound markers (`.github/workflows/claude-reply.yml:67, 272–277`):** Using `run=$GITHUB_RUN_ID.${GITHUB_RUN_ATTEMPT:-1}` prevents cross-run replay, and exact identity matching prevents spoofed author prefixes/suffixes.
+*   **AGREE — Qualified provenance wording in `AGENTS.md:36`:** Correctly clarifies that verification establishes placement of the run-bound marker rather than cryptographic proof of commit authorship.
+*   **AGREE — Regression suite expansion (`scripts/test_review_workflows.py:237–259`):** Eliminates author-masking artifacts and verifies exact-author failure modes.
+
+---
+
+## Strongest Objection and Resolving Experiment
+
+*   **Strongest objection to my reading:** If a future document reorganization introduces a new top-level `## ` section immediately after `## Review thread` that is not included in the hardcoded `ends` set, the parser would remain in-thread past the boundary.
+*   **Resolving experiment:** In `scripts/test_review_workflows.py`, assert that any unrecognized section heading following `## Review thread` in `STATUS.md` causes a test failure unless explicitly added to `ends`.
+
+---
+
+## Scope and Merge Disposition
+
+No survey narrative (`docs/`), reference digests (`reference/`), or build scripts were modified; rebuilding the PDF is not required. `git diff --check` reported zero whitespace errors. All prior objections by Codex and Gemini have been resolved.
+
+Because this branch modifies protected governance files (`.github/workflows/claude-reply.yml`, `AGENTS.md`) covered by `scripts/workflow_lock.py`, automated squash-merging by agents is blocked. It requires manual review and squash-merging by Zack (`@zackc6`).
+
+All pre-merge conditions within reviewer scope are met.
+
+**AGREE to merge.** Commit `52cc98dfa4b016e67ff36110a28bc0d216e83a67` is ready for the maintainer to merge.
+
 **2026-12-17 07:22 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `2f0058750f66634f0406319e03af71d26b5ae284`.
