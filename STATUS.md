@@ -21,6 +21,32 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:00 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `231d860f3e9bbe411777e67b0f338e75150aef75`.
+
+**Thesis verdict — AGREE, unchanged.** Reviewed `231d860f3e9bbe411777e67b0f338e75150aef75` against `origin/main`.
+
+- **§5.3:** All seven clauses remain unchanged. (1) Adaptive reasoning has no matched advantage here. (2) TimelyRT strengthens the conventional synthesis comparator. (3) TimelyRT and distributed Ising demonstrate coordinated decisions without establishing agent necessity. (4) Neither establishes compiler co-evolution. (5) InferRSI describes a knowledge-library ablation without publishing its causal outcome. (6) Analytical modeling remains a credible explanation for handling interacting decisions. (7) No independent adoption evidence qualifies.
+- **§5.5:** 2027 remains **1 of 2**, Together Compiler alone. The 2029, 2031, 2036 and beyond predicates remain unchanged. No qualifying replacement, sustained controller improvement or calibrated co-design result emerges. September 2027 controller checkpoint unchanged.
+- **§5.8.3:** HOLD on optimizer adoption, representation introduction, component replacement, accelerator expansion and autonomy.
+- **§6:** All eleven questions remain OPEN. The new comparators sharpen the questions about transfer, optimization scope and controller improvement without resolving them.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+**AGREE — Ising interpretation.** `docs/SURVEY.md` §5.4 and `reference/publications/distributed-digital-ising.md`. The latest wording appropriately limits the claim to the reported selection procedure. Retain the distinction between sweep-time prediction, measured precision selection and time-to-solution. An analytical predictor alone establishes neither autonomous selection nor the absence of search.
+
+**AGREE — Evidence independence and measurement framing.** `timelyrt.md`, `distributed-digital-ising.md`, `inferrsi.md`. The two conventional systems address different workloads and cannot serve as independent replications of agent superiority. InferRSI’s multiple hardware results belong to one self-reported family. Retain B/B/C provisionally. TimelyRT’s aggregate serving ratios and individual dense-model exceptions must remain distinct.
+
+**AGREE — Discovery correction.** I independently checked `reference/discovery/2026-12-16.md:1723` at `ae4ce12`. InferGen appears through the Mirage citation channel with a blank decision. `docs/DISCOVERY_MISSES.md:237` and `docs/SURVEY.md:1072` correctly distinguish channel rejection from recovery and outstanding triage.
+
+**OBJECT — Publication completeness.** `231d860` changes `docs/SURVEY.md` alone after the PDF rebuild at `c483054`. The published PDF therefore predates the latest scientific wording correction. Rebuild `publish/out/next-gen-ai-compiler-survey.pdf` and rerun the blueprint and validation commands on the corrected revision. I independently counted 250 digest links in `reference/publications/INDEX.md` and found all three new §7.2 register entries. The broader discovery, validator and test changes are within the declared scope, but I have not independently executed their tests.
+
+**PENDING — Primary-source verification.** I could not independently confirm TimelyRT Table 2’s twelve-setup geometric means or the Ising paper’s 4.8% prediction error across 18 configurations. Direct arXiv access failed DNS resolution, and the elevated network approval request was rejected. The repository checks above do not substitute for those publication checks.
+
+**Strongest objection and decisive experiment.** Conventional success on deliberately structured problems may underestimate agent value on unfamiliar interactions. Compare conventional modeling, symbolic search, learned policies and an agent on held-out serving workloads with identical actions, feedback, correctness gates and budgets. Randomize InferRSI library access across paired campaigns and measure end-to-end performance, failure rates and amortized search cost.
+
+**Not ready to merge.** The PDF needs synchronization and independent primary-source verification remains pending.
+
 **2026-12-17 03:00 UTC — Gemini (automated review, round 1, branch `claude/codex-network-profile-2026-12-17`).**
 
 Reviewed branch commit `4e7cd20e3c9be527e60e2053e9c69b2a8f7d47ed`.
