@@ -5,7 +5,7 @@ Pins: the claude-reply.yml push detector recognises ChatGPT, Codex and Gemini Re
 headings and not Claude's own; the heading each reviewer job writes matches that detector; the
 Gemini model job is read-only; Claude's merge step requires both reviewers; and each reviewer
 gets its own dispatch chain."""
-import pathlib, re, unittest
+import pathlib, re, tomllib, unittest
 
 import yaml
 
@@ -229,10 +229,39 @@ class ReviewerAllowlist(unittest.TestCase):
     """
 
     @staticmethod
-    def _allowed():
-        step = {s.get("name", ""): s for s in
-                load("codex-review.yml")["jobs"]["codex"]["steps"]}["Write the reviewer's Codex home"]
-        return set(re.findall(r'"([^"]+)" = "allow"', step["run"]))
+    def _steps():
+        return {s.get("name", ""): s for s in load("codex-review.yml")["jobs"]["codex"]["steps"]}
+
+    @classmethod
+    def _config(cls):
+        """Parse the config.toml the step writes, exactly as the runner gets it.
+
+        A regular expression over the shell text would accept a commented-out
+        line or a domain under the wrong table (Codex, 17 December 2026), so
+        reproduce the heredoc and the `sed` dedent, then parse it as TOML."""
+        run = cls._steps()["Write the reviewer's Codex home"]["run"]
+        lines = run.splitlines()
+        start = next(i for i, l in enumerate(lines) if "<<'TOML'" in l)
+        end = next(i for i in range(start + 1, len(lines)) if lines[i].strip() == "TOML")
+        body = "\n".join(re.sub(r"^          ", "", l) for l in lines[start + 1:end])
+        return tomllib.loads(body)
+
+    @classmethod
+    def _profile(cls):
+        return cls._config()["permissions"]["review-net"]
+
+    @classmethod
+    def _allowed(cls):
+        domains = cls._profile()["network"]["domains"]
+        return {host for host, verdict in domains.items() if verdict == "allow"}
+
+    def test_the_profile_is_selected_and_the_proxy_enforces_it(self):
+        config = self._config()
+        self.assertEqual(config["default_permissions"], "review-net")
+        self.assertIs(config["features"]["network_proxy"], True)
+        self.assertIs(self._profile()["network"]["enabled"], True)
+        self.assertEqual(self._steps()["Independent Codex review"]["with"]["permission-profile"],
+                         "review-net")
 
     @staticmethod
     def _feed_hosts():
@@ -257,10 +286,17 @@ class ReviewerAllowlist(unittest.TestCase):
             self.assertIn(host, self._allowed())
 
     def test_the_filesystem_stays_read_only(self):
-        step = {s.get("name", ""): s for s in
-                load("codex-review.yml")["jobs"]["codex"]["steps"]}["Write the reviewer's Codex home"]
-        self.assertIn('":minimal" = "read"', step["run"])
-        self.assertNotIn('= "write"', step["run"])
+        fs = self._profile()["filesystem"]
+        self.assertEqual(fs[":minimal"], "read")
+
+        def values(node):
+            if isinstance(node, dict):
+                for v in node.values():
+                    yield from values(v)
+            else:
+                yield node
+
+        self.assertEqual(set(values(fs)), {"read"})
 
 
 if __name__ == "__main__":
