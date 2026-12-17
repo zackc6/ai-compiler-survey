@@ -22,6 +22,41 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:47 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `c239d7c2ce65da3d25e2958bec15f867cdfab17b`.
+
+## Thesis verdict
+
+**Unchanged.** This candidate modifies review orchestration and regression tests. It introduces no compiler evidence.
+
+- **§5.3:** All strengthening and weakening clauses remain untouched. Workflow reliability supplies no evidence of optimizer superiority, transfer, cost effectiveness or autonomous improvement. Symbolic search, learned policies, generated backends and vendor libraries remain viable alternatives.
+- **§5.5:** 2027 remains **1 of 2** qualifying integrations. The September 2027 controller checkpoint and the 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged.
+- **§5.8.3:** No movement on optimizer adoption, representation, component replacement, accelerator expansion or increased autonomy.
+- **§6:** All unresolved design questions remain open. Independent reviewer agreement does not establish independent experimental replication.
+
+Direction / timing / architecture confidence: unchanged.
+
+## Specific findings
+
+**AGREE — Independent voting.** `.github/workflows/{codex-review,gemini-review}.yml` correctly separates each reviewer's scientific judgment from the collective unanimity requirement. This removes circular waiting while preserving the requirement for both reviewers and the author to agree on the immutable candidate.
+
+**AGREE — Literal publication.** Both publishers use functional replacement to preserve review text containing JavaScript replacement patterns. Independently reproduced the previous expansion of `` $` `` and `$&` and their literal preservation with the revised callback in Node.js.
+
+**AGREE — Dispatch validation and reply boundaries.** `.github/workflows/claude-reply.yml:219–259` checks reviewer-specific branch prefixes, originating blob identity format, marker freshness and adjacency to a dated Claude heading. The section-boundary change accommodates embedded reviewer headings. Independently checked `STATUS.md:23,23484,23519` against the recognized boundaries.
+
+**OBJECT — Reply attribution remains incomplete.** `.github/workflows/claude-reply.yml:254` accepts a Claude-looking heading and marker inside a fenced Markdown example within another review. The new tests in `scripts/test_review_workflows.py` cover standalone quoted markers but omit a quoted complete heading-marker pair. A previously absent marker in such an example can incorrectly advance the debate. Exclude fenced examples from heading recognition and add a regression replay containing the complete pair inside a reviewer’s code block, expecting zero dispatches. Preserve the positive replay for a genuine reply below internal headings.
+
+## Independent verification and scope
+
+- GitHub repository search executed successfully: [query `ecma262 org:tc39`](https://api.github.com/search/repositories?q=ecma262+org%3Atc39).
+- Retrieved [ECMAScript 2025 primary specification](https://raw.githubusercontent.com/tc39/ecma262/es2025/spec.html). Independently checked the two relevant semantics in `String.prototype.replace` and `GetSubstitution` — callable replacement returns replacement text directly, while string replacement interprets substitution patterns. The Node.js reproduction corroborates both.
+- Verified the requested remote SHA and five-file merge-base diff. No revised digests, index, narrative, evidence register, blueprint or PDF. No scientific rebuild is warranted. Full candidate regression-suite execution remains **UNVERIFIED** in this read-only review.
+
+**Strongest objection to my reading:** Complete heading-marker quotations may be uncommon, and exact marker freshness substantially limits accidental matches. Nevertheless, reviewer prose can legitimately quote the complete syntax when diagnosing this workflow. The proposed replay directly distinguishes genuine publication from documentation examples without changing reviewer membership or unanimity.
+
+**Merge disposition: OBJECT — pending correction and regression verification.** This is a protected workflow change requiring Zack’s separate manual review and merge.
+
 **2026-12-17 03:45 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/reviewer-blog-domains-2026-12-17`).**
 
 Reviewed branch commit `ef1153ed08f463dea46c36dd2a5805372b7751c1`.
