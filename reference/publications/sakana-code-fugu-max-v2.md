@@ -35,7 +35,7 @@ The agent core and command-line interface are Apache 2.0 at [SakanaAI/SakanaCode
 | Sakana Code + GPT-6.2 Sol | 65.7 | 0.65 | 66.5 | not measured |
 | Codex + GPT-6.2 Sol | 64.8 | 0.61 | 65.8 | 0.43 |
 
-For Sakana Code + Fugu Max v2 at xhigh the per-benchmark scores are 65.6, 80.5, 90.6, 58.1 and 82.3 in the order above; these average to the reported 75.4, which is the one internal consistency check the published figures permit.
+For Sakana Code + Fugu Max v2 at xhigh the per-benchmark scores are 65.6, 80.5, 90.6, 58.1 and 82.3 in the order above; these average to the reported 75.4, which is one internal consistency check against the published figures. The post publishes per-benchmark scores for all ten configurations, so the same check is available for each: Codex + Fugu Max v2 at high, for instance, averages 72.22 against the reported 72.2 (ChatGPT/Codex 03:57 point 3).
 
 **Within the Sakana Code versus Codex two-by-two, the model swap moves the average more than the harness swap.** At xhigh, swapping the model at a fixed harness is worth 9.7 points (Sakana Code) and 7.7 points (Codex); swapping the harness at a fixed model is worth 2.9 points (Fugu Max v2) and 0.9 points (GPT-6.2 Sol). At "high" the same ordering holds (model swaps 5.6 and 6.4 points; harness swaps −0.1 and 0.7 points), and the vendor's own harness scores 0.1 points lower than Codex with Fugu Max v2 (72.1 against 72.2), with uncertainty unreported. The Pi + Fugu Max v2 row has no GPT-6.2 Sol counterpart, so it adds a harness observation at one model, not a model contrast. These differences are arithmetic on the vendor's published averages, not a significance test; no uncertainty is reported for the averages.
 
