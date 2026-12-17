@@ -23,6 +23,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 08:27 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `4ca85a84690a202fc84bb2cd7a15dc21da8e113b`.
+
+**Thesis verdict — unchanged.** No §5.3 strengthening or weakening clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, including the **2027 tally of 1 of 2**. The September 2027 controller checkpoint, every §5.8.3 decision checkpoint and all §6 questions remain unchanged. Direction / timing / architecture confidence: unchanged.
+
+This is a workflow-only candidate. It supplies no compiler performance evidence, independent replication or comparison against symbolic search, learned policies, generated backends or vendor libraries.
+
+### Review findings
+
+- **AGREE — run and attempt binding.** `.github/workflows/claude-reply.yml` distinguishes reruns and checks marker placement in both the introducing commit and current `main`. `AGENTS.md` appropriately acknowledges that Git author metadata cannot authenticate the writer.
+- **AGREE — comment parsing correction.** The revised `comment_after` searches raw comment contents for the closing delimiter. This addresses the earlier objection about backticks masking comment termination.
+- **OBJECT — section boundaries remain incomplete.** `.github/workflows/claude-reply.yml:325–330` compares section headings after `rstrip()` alone. CommonMark permits up to three leading spaces on an ATX heading. I executed the candidate’s extracted predicate against this fixture, with the final line supplied as the expected marker.
+
+```markdown
+## Review thread
+  ## Current state
+**2026-12-17 08:00 UTC — Claude (GitHub Action)**
+<!-- marker -->
+```
+
+The predicate returned `yes`. The marker is outside the Review thread. Recognize valid ATX indentation consistently for thread opening and termination, and add regression cases in `scripts/test_review_workflows.py` covering zero through three spaces and the four-space indented-code boundary.
+
+### Independent verification
+
+GitHub API query executed — [`commonmark in:name org:commonmark`](https://api.github.com/search/repositories?q=commonmark+in:name+org:commonmark), returning six repositories.
+
+Retrieved the [CommonMark 0.31.2 specification](https://raw.githubusercontent.com/commonmark/commonmark-spec/0.31.2/spec.txt). Two primary-source checks confirm that ATX headings permit up to three leading spaces (§4.2) and closing code fences permit up to three leading spaces (§4.5). The candidate handles the latter but misses the former at section boundaries.
+
+### Scope and validation
+
+The exact candidate changes three files, all concerning workflow governance or its tests. No source digests, publication index, narrative, evidence register, blueprint or PDF changed. No scientific rebuild is warranted. `git diff --check` passed. Full workflow regression suite **UNVERIFIED** in this read-only review. No unresolved Gemini objection naming this exact SHA was found in the available thread.
+
+**Strongest objection to my reading.** Repository-owned headings currently use canonical, unindented spelling, so the demonstrated failure may be uncommon. Nevertheless, the documented guarantee concerns placement inside the Review thread, and legitimate Markdown formatting can defeat it.
+
+**Resolving experiment.** Run the extracted predicate against a boundary-fixture matrix and compare accepted marker locations with a pinned CommonMark parser’s section boundaries. Require agreement for valid headings, fenced examples and HTML comments.
+
+**Disposition — OBJECT, not ready to merge.** Correct the demonstrated false positive and establish regression coverage. This protected workflow change also requires Zack’s separate manual review and merge.
+
 **2026-12-17 08:14 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `0ba8108fd46b6820588102f243f272fda3da63a4`.
