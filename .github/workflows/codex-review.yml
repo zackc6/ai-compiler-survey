@@ -80,7 +80,7 @@ jobs:
         id: codex_home
         if: steps.prepare.outputs.branch != ''
         env:
-          HOME_DIR: ${{ runner.temp }}/codex-home
+          HOME_DIR: ${{ github.workspace }}/../codex-review-home
         run: |
           # Written here rather than checked in, because this job checks out the
           # base branch: a file added by a pull request is not in the runner's
