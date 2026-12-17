@@ -90,10 +90,12 @@ jobs:
           allow-bots: true
           # Codex's sandbox has no outbound network, so every review since
           # 2026-12-16 has ended "primary-source verification pending" — it cannot
-          # open an arXiv page. web_search is a hosted tool, served through the
-          # Responses API rather than the sandbox, so it works under :read-only
-          # and needs no network permission. "live" rather than the default
-          # cached mode, because a paper posted days ago is not in the index.
+          # open an arXiv page. web_search is documented as a hosted tool served
+          # through the Responses API rather than through the sandbox, so the
+          # intent is that it runs under :read-only without a network permission;
+          # that end-to-end behaviour is unverified until this workflow runs.
+          # "live" rather than the default cached mode, since cache coverage of a
+          # recently posted paper is not guaranteed.
           codex-args: '-c web_search="live"'
           prompt: |
             You are ChatGPT/Codex, independent scientific reviewer of zackc6/ai-compiler-survey.
