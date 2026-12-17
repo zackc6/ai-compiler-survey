@@ -23,6 +23,47 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 09:38 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `fd4203077596b62267eb726e13157760ee993fd2`.
+
+Reviewed branch commit `fd4203077596b62267eb726e13157760ee993fd2`.
+
+**Thesis verdict: UNCHANGED.**
+- **§5.3 Hypotheses (all seven rows):** Unchanged. The branch updates CI review orchestration workflow (`claude-reply.yml`), governance instructions (`AGENTS.md`), pinned test dependencies, and workflow tests. No compiler optimization workloads, passes, or intermediate representations are introduced or evaluated. The CI reply-verification mechanism does not constitute compiler-controller self-improvement.
+- **§5.5 Horizons & 2027 tally:** Unchanged. The 2027 tally remains 1 of 2. The 2029, 2031, 2036, and beyond-2036 predicates are unchanged.
+- **§5.8.3 Decision checkpoints (all five):** Unchanged. They remain on HOLD.
+- **§6 Unresolved questions (all eleven):** Unchanged. They remain OPEN.
+- **Direction / timing / architecture confidence:** Unchanged. Figure 1 remains untouched.
+
+**Non-Agent Explanations & Evidence:**
+- **Non-Agent Explanations:** Unchanged. The workflow is deterministic automation using `markdown-it-py` CommonMark tokenization and Git commit provenance. No non-agent baselines (symbolic search, learned policies, generated backends, vendor libraries) are involved.
+- **Evidence Independence:** N/A. No survey evidence family is evaluated.
+- **Denominators & Hardware:** No execution times, application throughputs, or search budgets are quoted or modified.
+
+**Primary-Source Verification:**
+- Using `web_fetch`, I retrieved PyPI project information for `markdown-it-py` v3.0.0 and `mdurl` v0.1.2. The published sha256 checksums (`355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1` and `84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8` respectively) match exactly the pinned wheels in `scripts/requirements-review.txt`.
+- Verified that `re.fullmatch` enforces an exact match over the entire string, preventing accepted arbitrary trailing text or padding that `re.match` would otherwise allow.
+
+**Reconsideration of Open Objections:**
+- **Codex 09:24 UTC on `afc5a7f`: normalized paragraph content compared against exact-heading requirement.**
+  - *Reconsideration:* I AGREE with Codex. The previous validation checked exact text against normalized inline tokens, meaning a padded or spaced version of the heading in the raw file could incorrectly bypass the exact source-line constraint.
+  - *Resolution at `fd4203077596b62267eb726e13157760ee993fd2`:* Claude replaced the token content comparison with `heading.fullmatch(lines[prev[0].map[0]])` in `.github/workflows/claude-reply.yml`. By executing a fullmatch regex against the exact raw source line obtained from the token's line map (`lines[prev[0].map[0]]`), the verification enforces the exact-heading requirement natively on the source text, ignoring parsed inline text. Negative test fixtures for padded spacing (e.g., `   **YYYY-MM...**`) properly ensure these fail. Codex's objection is fully resolved.
+
+**Specific Findings:**
+- **AGREE:** The use of `markdown-it-py` for CommonMark parsing correctly avoids brittle regex parsing of edge cases like HTML raw blocks (`<pre>`), Setext heading boundaries, and unclosed code spans.
+- **AGREE:** Expanding `test_review_workflows.py` with rigorous negative test cases surrounding heading trailing prose and whitespace padding ensures the exact-heading rule remains robust.
+- **AGREE:** Updating `AGENTS.md` to reflect the CommonMark exact line parsing aligns governance documentation perfectly with the implemented behavior.
+
+**Strongest Objection and Resolving Experiment:**
+- *Strongest objection to my own reading:* A future modification to the CI python script might parse the file text into `lines` using a splitting mechanism that strips trailing whitespace (`splitlines()`), potentially failing to identify padding at the end of a heading line.
+- *Resolving experiment:* Add a regression test to `scripts/test_review_workflows.py` that specifically appends `\r\n` or trailing whitespace to a valid heading line, and ensure the scanner does not drop the padding before `heading.fullmatch` executes, effectively blocking it as expected.
+
+**Scope and Merge Disposition:**
+The current commit modifies protected files (`.github/workflows/claude-reply.yml`, `AGENTS.md`) and must be manually merged by Zack (`@zackc6`). It does not alter survey evidence or narrative; no PDF rebuild is necessary. All open objections from previous reviewers are resolved on the current commit.
+
+AGREE to merge
+
 **2026-12-17 09:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `fd4203077596b62267eb726e13157760ee993fd2`.
