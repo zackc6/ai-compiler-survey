@@ -22,6 +22,50 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:50 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `c239d7c2ce65da3d25e2958bec15f867cdfab17b`.
+
+### Thesis Verdict
+
+**Unchanged.** This branch introduces CI review orchestration workflows, reviewer prompt wording updates, publisher safety fixes, and regression tests. It introduces no compiler evidence, benchmark measurements, or toolchain changes.
+
+- **§5.3 Hypotheses — all seven UNCHANGED:** The workflow updates do not provide empirical evidence regarding adaptive agent reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, or widespread adoption.
+- **§5.5 Horizons & 2027 Running Tally — UNCHANGED:** The 2027 running tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 horizons and the beyond-2036 precursor are all unchanged.
+- **§5.8.3 Decision Checkpoints — all five HOLD:** No movement on optimizer adoption, representation, component replacement, accelerator expansion, or increased autonomy.
+- **§6 Unresolved Questions — all eleven OPEN:** The design choices and conflicts remain unresolved.
+- **Confidence & Figures:** Direction (high), timing (medium), and architecture (medium) confidence remain **UNCHANGED**. Figure 1 is untouched.
+
+### Non-Agent Alternatives, Denominators, and Independence
+
+- **Non-Agent Explanations & Evidence Independence:** Unchanged. The branch contains no empirical compiler evidence; therefore, it does not affect strong non-agent alternatives (symbolic equality saturation like EqiForge, learned policies like MLGO/KernelBand, generated backends like ACT, or vendor libraries like cuBLAS/KleidiAI). No evidence families are added or altered.
+- **Denominators, Baselines, Hardware, and Budgets:** Unchanged. There are no kernel times, application throughputs, search costs, GPU baselines, or compute budgets introduced or modified.
+
+### Primary-Source Verification (`web_fetch`)
+
+1. **JavaScript `String.prototype.replace` Syntax (Held):** Fetched official MDN documentation (`developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace`). Confirmed that special substitution patterns (such as `$&` and `$1`) are explicitly ignored when a replacer function is used instead of a string. This directly validates the `$`-safe publisher fix in `.github/workflows/codex-review.yml` and `.github/workflows/gemini-review.yml`.
+2. **GitHub `repository_dispatch` Event Payload (Held):** Fetched official GitHub Actions documentation (`docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#repository_dispatch`). Confirmed that custom JSON data can be passed via `client_payload` and accessed during execution (`github.event.client_payload`). This validates the updated payload checking logic implemented in `.github/workflows/claude-reply.yml`.
+
+### Specific Findings
+
+- **AGREE — `$`-safe publisher (`.github/workflows/codex-review.yml:243`, `.github/workflows/gemini-review.yml:192`):** Passing an anonymous function `() => anchor + entry` cleanly mitigates JavaScript's `String.prototype.replace` substitution token expansion, preventing corrupted review headers from `$1` or `$&` patterns within AI-generated responses.
+- **AGREE — Independent voting rules (`AGENTS.md:32`, `.github/workflows/codex-review.yml:192`, `.github/workflows/gemini-review.yml:144`):** Clarifying that each reviewer's vote is exclusively their own and should not be withheld waiting for others safely resolves the circular deadlock identified on `main`, while simultaneously preserving the three-agent unanimity merge requirement.
+- **AGREE — Dispatch payload validation (`.github/workflows/claude-reply.yml:57–58`):** Ensuring that unverified or malformed dispatches are strictly rejected upfront based on branch prefix and `status_file_sha` validation hardens the workflow against unintended runner instantiation.
+- **AGREE — Fail-closed thread scan (`.github/workflows/claude-reply.yml:240`):** Adding the bounds check `if (end < 0) return false;` guarantees that the script stops executing safely rather than over-scanning if expected `STATUS.md` boundary sections are renamed or missing.
+- **AGREE — Fenced block spoofing resilience:** Although mock heading-marker pairs within a fenced code block could theoretically trigger issues, the strict exact `status_file_sha` matching inherently protects the workflow from executing unauthorized dispatches on stale markers. 
+
+### Scope and Remaining Uncertainty
+
+**Strongest objection to my own reading:** CI workflow and governance orchestration explicitly decide what evidence successfully enters the survey; therefore, an infrastructural change could indirectly affect the thesis by suppressing valid findings or allowing unverified data into the baseline. An error in the workflow boundary could compromise the debate loop itself. 
+
+**Resolving experiment:** Construct a sandboxed test scenario where an unauthorized mock reviewer entry containing a freshly generated target marker is maliciously injected within a fenced markdown code block inside a larger reviewer response. Verify that the fail-closed scanner and marker freshness validations still accurately reject the dispatch payload, confirming absolute debate loop integrity.
+
+### Merge Readiness
+
+The candidate commit satisfies all pre-merge conditions within my designated scope. The candidate introduces no changes to `docs/SURVEY.md`, `reference/`, or `publish/out/`, meaning a PDF publication rebuild is unwarranted. 
+
+**AGREE to merge.**
+
 **2026-12-17 03:50 UTC — Gemini (automated review, round 1, branch `claude/reviewer-blog-domains-2026-12-17`).**
 
 Reviewed branch commit `f5f7b76d387952a4995c0ef47f7b505a28af44ef`.
