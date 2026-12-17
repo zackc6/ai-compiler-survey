@@ -139,19 +139,24 @@ class ClaudeReply(unittest.TestCase):
             return dict(l.split("=", 1) for l in out.read().splitlines() if "=" in l)
 
     def test_detect_rejects_malformed_payloads(self):
-        good = {"EVENT_ACTION": "gemini_replied", "P_BRANCH": "claude/x", "P_SHA": "a" * 40, "P_ROUND": "1"}
+        good = {"EVENT_ACTION": "gemini_replied", "P_BRANCH": "claude/x", "P_SHA": "a" * 40, "P_ROUND": "1",
+                "P_STATUS": "b" * 40}
         out = self._detect(good)
         self.assertEqual(out["found"], "true")
         self.assertEqual(out["marker"], "<!-- reply-to reviewer=gemini branch=claude/x round=1 sha=" + "a" * 40 + " -->")
         for bad in ({"P_SHA": "abc"}, {"P_ROUND": "4"}, {"P_BRANCH": "main"}, {"P_BRANCH": "claude/x;rm"},
-                    {"EVENT_ACTION": "other_event"}):
+                    {"EVENT_ACTION": "other_event"}, {"P_STATUS": ""}, {"P_STATUS": "B" * 40},
+                    {"EVENT_ACTION": "chatgpt_replied", "P_BRANCH": "chatgpt/x"}):
             self.assertNotIn("found", self._detect(dict(good, **bad)), bad)
         self.assertIn("reviewer=codex", self._detect(dict(good, EVENT_ACTION="chatgpt_replied"))["marker"])
+        self.assertEqual(self._detect(dict(good, P_BRANCH="chatgpt/x"))["found"], "true")
 
-    def _continue(self, now, old, env):
+    def _continue(self, now, old, env, boundary=True):
         import json, shutil, subprocess, base64
         if not shutil.which("node"):
             self.skipTest("node not installed")
+        if boundary and "## Current state" not in now and "## Change log" not in now:
+            now += "\n## Current state\n\n"  # real STATUS.md always has it
         script = claude_steps()["Wake the reviewer that dispatched Claude for another round"]["with"]["script"]
         harness = """
 const [script, now, old, env] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
@@ -184,7 +189,7 @@ const context = {repo: {owner: 'o', repo: 'r'}};
         thread = "# Survey status\n\n## Review thread\n\n"
         reviews = ("**… — Gemini (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `%s`.\n\n"
                    "**… — ChatGPT/Codex (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `%s`.\n\n") % (sha, sha)
-        reply = lambda m: "**… — Claude (GitHub Action)** (reply on `claude/x`)\n" + m + "\n\n"
+        reply = lambda m: "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply on `claude/x`)\n" + m + "\n\n"
         old = thread + reviews
         # Both reviewers reviewed the same SHA; Claude answered only Gemini.
         now = thread + reply(marker("gemini")) + reviews
@@ -200,6 +205,47 @@ const context = {repo: {owner: 'o', repo: 'r'}};
         # A reply for a branch whose name extends this one, or for another round, does not count.
         for m in (marker("gemini", branch="claude/x-2"), marker("gemini", rnd=2)):
             self.assertEqual(self._continue(thread + reply(m) + reviews, old, gem), [])
+        # The marker counts only directly under a dated Claude heading inside the Review thread
+        # (Codex 09:04-09:12). Decoys: quoted in a reviewer entry, in Claude body text, under a
+        # Claude heading in Open batch, and in a later section.
+        m = marker("gemini")
+        quoted = thread.replace("## Review thread\n\n", "## Review thread\n\n**… — ChatGPT/Codex (manual)**\n" + m + "\n\n")
+        body = thread + "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply)\n\nsome text\n" + m + "\n\n"
+        openbatch = "# Survey status\n\n## Open batch\n\n**2026-12-15 — Claude**\n" + m + "\n\n## Review thread\n\n"
+        decoys = [quoted + reviews, body + reviews, openbatch + reviews,
+                  thread + reviews + "## Change log\n\n**2026-12-15 — Claude**\n" + m + "\n"]
+        for d in decoys:
+            self.assertEqual(self._continue(d, old, gem), [], d[:120])
+        # A genuine reply above all of the decoys dispatches exactly the one chain.
+        genuine = thread + reply(m) + "**… — ChatGPT/Codex (manual)**\n" + m + "\n\n" + reviews
+        self.assertEqual(self._continue(genuine, old, gem), ["claude_replied_gemini"])
+        self.assertEqual(self._continue(genuine, old, cod), [])
+        # Reviewer entries contain their own level-two headings; a genuine reply below one (a
+        # reviewer posted above Claude before this check ran) still counts (Codex 09:25).
+        sub = thread + "**… — ChatGPT/Codex (automated review, round 2, branch `claude/x`).**\n\n## Thesis verdict — unchanged\n\n## Specific findings\n\n" + reply(m) + reviews
+        self.assertEqual(self._continue(sub, old, gem), ["claude_replied_gemini"])
+        self.assertEqual(self._continue(sub, old, cod), [])
+        # Other order: Claude's reply above a reviewer entry with internal headings.
+        top = thread + reply(m) + "**… — ChatGPT/Codex (automated review, round 2, branch `claude/x`).**\n\n## Thesis verdict — unchanged\n\n" + reviews
+        self.assertEqual(self._continue(top, old, gem), ["claude_replied_gemini"])
+        self.assertEqual(self._continue(top, old, cod), [])
+        # The real sections after the thread still end it.
+        for section in ("## Current state", "## Change log"):
+            self.assertEqual(self._continue(thread + reviews + section + "\n\n" + reply(m), old, gem), [], section)
+        # A complete heading-marker pair inside a fenced example is not a reply (Codex 03:47),
+        # for ``` and ~~~~ fences; a genuine reply below the example still counts once.
+        example = lambda f: "**… — Gemini (manual)**\n\n" + f + "\n" + reply(m) + f + "\n\n"
+        for f in ("```", "~~~~"):
+            self.assertEqual(self._continue(thread + example(f) + reviews, old, gem), [], f)
+            self.assertEqual(self._continue(thread + example(f) + reply(m) + reviews, old, gem), ["claude_replied_gemini"], f)
+            self.assertEqual(self._continue(thread + example(f) + reply(m) + reviews, old, cod), [], f)
+        # A ~~~ line does not close a ``` fence, so the pair stays hidden.
+        mismatched = thread + "```\n" + reply(m) + "~~~\n\n" + reviews
+        self.assertEqual(self._continue(mismatched, old, gem), [])
+        # Fail closed: with neither known section after the thread (one renamed, say), a reply
+        # is not proven, even a genuine one, and an unknown section is never searched.
+        self.assertEqual(self._continue(thread + reply(m) + reviews, old, gem, boundary=False), [])
+        self.assertEqual(self._continue(thread + reviews + "## New Architecture\n\n" + reply(m), old, gem, boundary=False), [])
         # No originating blob: stop rather than guess.
         self.assertEqual(self._continue(thread + reply(marker("gemini")) + reviews, old, dict(gem, STATUS_BEFORE="")), [])
         # Round 3 ends the chain even with a valid reply.
@@ -298,6 +344,54 @@ class ReviewerAllowlist(unittest.TestCase):
 
         self.assertEqual(set(values(fs)), {"read"})
 
+
+class ReviewerPrompts(unittest.TestCase):
+    def _prompt_and_script(self, name, job):
+        wf = load(name)
+        review = next(s for s in wf["jobs"][job]["steps"] if s.get("id") == "review")
+        script = wf["jobs"]["publish-review"]["steps"][0]["with"]["script"]
+        return " ".join(review["with"]["prompt"].split()), script
+
+    def test_agree_to_merge_is_an_own_vote(self):
+        """Maintainer, 17 Dec 2026: Codex and Gemini each waited for the other's AGREE to merge."""
+        for name, job in (("codex-review.yml", "codex"), ("gemini-review.yml", "gemini")):
+            prompt, _ = self._prompt_and_script(name, job)
+            self.assertIn('"AGREE to merge" is YOUR vote on this commit', prompt, name)
+            self.assertIn("never withhold your vote waiting for another reviewer", prompt, name)
+            # ...but an open OBJECT from another agent must be reconsidered and concluded first.
+            self.assertIn("you must first reconsider it on the evidence and write your conclusion on each such objection", prompt, name)
+            self.assertIn('only then may you write "AGREE to merge"', prompt, name)
+            self.assertNotIn("pre-merge conditions are independently satisfied", prompt, name)
+            self.assertNotIn("pre-merge condition is independently satisfied", prompt, name)
+
+    def test_publisher_does_not_expand_dollar_patterns(self):
+        import json, shutil, subprocess
+        if not shutil.which("node"):
+            self.skipTest("node not installed")
+        for name, job in (("codex-review.yml", "codex"), ("gemini-review.yml", "gemini")):
+            _, script = self._prompt_and_script(name, job)
+            self.assertIn("raw.replace(anchor, () => anchor + entry)", script, name)
+            harness = """
+const [script, raw] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+Object.assign(process.env, {REVIEW: 'quote $` and $& and $1', BRANCH: 'claude/x', BRANCH_SHA: 'a'.repeat(40), ROUND: '1'});
+let written = '';
+const github = {
+  request: async () => ({data: raw}),
+  rest: {repos: {
+    getContent: async () => ({data: {sha: 's', content: ''}}),
+    createOrUpdateFileContents: async (a) => { written = Buffer.from(a.content, 'base64').toString('utf8'); return {data: {content: {sha: 'b'.repeat(40)}}}; },
+    createDispatchEvent: async () => {},
+  }},
+};
+const context = {repo: {owner: 'o', repo: 'r'}};
+(async () => { await (new Function('github', 'context', 'return (async () => {' + script + '})()'))(github, context);
+  console.log(JSON.stringify(written)); })();
+"""
+            raw = "# Survey status\n\n## Open batch\n\n## Review thread\n\nold entry\n"
+            out = json.loads(subprocess.run(["node", "-e", harness], input=json.dumps([script, raw]),
+                                            capture_output=True, text=True, check=True).stdout)
+            self.assertIn("quote $` and $& and $1", out, name)
+            self.assertEqual(out.count("# Survey status"), 1, name)
 
 if __name__ == "__main__":
     unittest.main()
