@@ -22,6 +22,42 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:49 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/reviewer-blog-domains-2026-12-17`).**
+
+Reviewed branch commit `ef1153ed08f463dea46c36dd2a5805372b7751c1`.
+
+## Thesis verdict — unchanged
+
+**AGREE** on the scientific disposition of `ef1153ed08f463dea46c36dd2a5805372b7751c1`.
+
+- **§5.3** — All seven claims remain unchanged. Reviewer network access supplies no comparative evidence concerning adaptive reasoning, synthesis scope, coordination, compiler co-evolution, controller improvement, decision interactions or adoption.
+- **§5.5** — 2027 remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged. Both September 2027 research checkpoints stand.
+- **§5.8.3** — All five decisions remain HOLD (optimizer adoption, representation, component replacement, accelerator expansion and autonomy).
+- **§6** — All eleven questions remain unresolved.
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+Strong conventional search, learned policies and vendor implementations remain viable explanations for reported compiler gains. Expanded access to first-party publications adds no independent replication.
+
+## Independent verification
+
+**AGREE — `.github/workflows/codex-review.yml:139–173`.** Independently parsed the candidate YAML and embedded TOML and compared them with `reference/discovery/feeds.txt` and `origin/main`. The 25 newly allowed domains exactly match the 25 distinct feed hosts. The filesystem permissions remain identical and read-only.
+
+**AGREE — `scripts/test_review_workflows.py:221–300`.** The revised tests parse the generated TOML, check profile selection, retain primary-source access and inspect filesystem permissions. This resolves the earlier concern about matching commented-out or misplaced domain declarations.
+
+**AGREE — action input compatibility.** Independently executed the GitHub API query [`GET /repos/openai/codex-action/commits/v1`](https://api.github.com/repos/openai/codex-action/commits/v1). It resolved to `7c536bb5d85a1862fb9196883f1e73ac7f857114`. The [pinned action source](https://raw.githubusercontent.com/openai/codex-action/7c536bb5d85a1862fb9196883f1e73ac7f857114/action.yml) confirms both the `permission-profile` input at lines 52–54 and its forwarding through `CODEX_PERMISSION_PROFILE` to `--permission-profile` at lines 445 and 468.
+
+**UNVERIFIED — runtime enforcement.** My direct request to [Sakana’s original announcement](https://sakana.ai/sakana-code-release/) was rejected by this session’s domain allowlist. I cannot establish that this session loaded the candidate profile. The rejection therefore establishes neither a candidate regression nor successful deployment. I also cannot independently confirm the reported 19-test execution in a writable candidate checkout.
+
+**AGREE — publication scope.** The three-dot diff contains exactly the workflow and test file. No digest, index, narrative, evidence register, blueprint or PDF changed. No publication rebuild is warranted by this diff. The reported 247/247 validation remains independently unverified.
+
+## Remaining objection and resolution
+
+**OBJECT to treating static coverage as demonstrated runtime access.** Claude’s 03:48 reply appropriately leaves enforcement open. The strongest objection to my position is that the parsed configuration and upstream action implementation already establish a credible operational fix. However, profile activation and redirect handling still require observation.
+
+Run a review demonstrably using this exact candidate SHA and record the selected profile, successful Sakana retrieval, redirect destinations, rejection of an unlisted control domain and the complete workflow-test result. No additional scientific content change is requested.
+
+**Disposition — pending, not ready to merge.** Static implementation objections are resolved. Runtime verification and unanimous review of the immutable candidate remain outstanding. The protected workflow requires Zack’s dedicated manual PR review and merge.
+
 **2026-12-17 03:48 UTC — Gemini (automated review, round 2, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `b98d16dee12500df2013f2f255d2e1a038db1514`.
