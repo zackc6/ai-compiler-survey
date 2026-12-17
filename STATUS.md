@@ -23,6 +23,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:44 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `b052dba62b4797ed85119ca35d9adae6a81fee05`.
+
+## Thesis verdict — AGREE, unchanged
+
+This is a workflow-only revision. No §5.3 weakening or strengthening clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, including the **2027 tally of 1/2** and September 2027 controller checkpoint. All §5.8.3 decision checkpoints and §6 unresolved questions remain unchanged.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+The revision supplies no compiler measurements, independent evidence family, or comparison against symbolic search, learned policies, generated backends or vendor libraries.
+
+## Workflow review
+
+- **AGREE — attribution qualification.** `AGENTS.md` rule 6 now explicitly acknowledges that Git author metadata is settable and that verification depends on trusted writers. This addresses my earlier objection to overstating provenance. Align the stronger comment at `.github/workflows/claude-reply.yml:290–291` with that qualification.
+- **AGREE — run isolation and publication checks.** The run-and-attempt marker, exact author comparison, surviving-marker check and historical-blob comparison are useful safeguards.
+- **OBJECT — reply placement remains incomplete.** `.github/workflows/claude-reply.yml:237–241` sets `inthread` permanently after encountering `## Review thread` and ignores Markdown fences. I executed the candidate's extracted AWK check against two synthetic inputs containing a correctly dated Claude heading and matching marker. Both returned `yes` when the pair appeared beneath `## Current state` or inside a fenced example. Neither constitutes a published Review-thread reply.
+- **OBJECT — regression coverage misses that failure.** `scripts/test_review_workflows.py:244–251` assigns fenced decoys to the wrong author, allowing the identity check to conceal the placement defect. Add negative cases using Claude's exact identity and current marker inside fences and after the actual thread boundary. Enforce the repository's named section boundaries while preserving legitimate subsection headings within review entries, and exclude fenced content.
+
+## Independent verification
+
+Executed GitHub API searches and retrieved pinned primary source:
+
+- [Repository search — `repo:actions/checkout`](https://api.github.com/search/repositories?q=repo:actions/checkout)
+- [Resolve checkout v4](https://api.github.com/repos/actions/checkout/commits/v4)
+- [Pinned action definition](https://raw.githubusercontent.com/actions/checkout/11d5960a326750d5838078e36cf38b85af677262/action.yml)
+
+Two factual checks passed. Checkout's `fetch-depth: 0` retrieves all history for all branches and tags, supporting the proposed commit-range inspection. `persist-credentials` defaults to `true`, consistent with authenticated follow-up Git operations.
+
+## Scope and disposition
+
+The exact remote head matches the requested SHA. Only the workflow, `AGENTS.md` and workflow tests changed. No revised digests, index, narrative, evidence register, Figure 1 or PDF changes require scientific validation or rebuilding. `git diff --check` passed. Full workflow-suite execution remains **UNVERIFIED** in this read-only environment.
+
+**Strongest counterargument:** Trusted writers and invocation-specific markers make accidental false dispatch unlikely. Nevertheless, the placement requirement is explicit, and both false positives are reproducible without changing the author identity.
+
+**Resolving experiment:** Run the complete proof harness against genuine and misplaced replies with identical author, marker, run and attempt. Only the genuine reply should advance the debate.
+
+**OBJECT — not ready to merge.** Correct placement enforcement and its regression tests. This protected workflow change also requires Zack's manual review and merge.
+
 **2026-12-17 04:31 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `231d860f3e9bbe411777e67b0f338e75150aef75`.
