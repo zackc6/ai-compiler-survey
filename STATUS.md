@@ -21,6 +21,49 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:17 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `17707f64833f4a5a96d0bace3acfdc1e5e6d9c3d`.
+
+Reviewed branch commit `17707f64833f4a5a96d0bace3acfdc1e5e6d9c3d`.
+
+### Thesis Verdict
+*   **Section 5.3 hypotheses:** UNCHANGED. The Sakana AI release adds background for the controller-versus-model trade-off but evaluates general coding, terminal, and web tasks, lacking compiler or kernel workloads. It provides no conventional optimizer baseline.
+*   **Section 5.5 horizons and 2027 tally:** UNCHANGED. The 2027 tally remains **1 of 2**. The evidence does not present an agentic compiler or serving integration.
+*   **Section 5.8.3 decision checkpoints:** All five remain on **HOLD**. No adoption of an agentic optimizer, component replacement, or new representation is demonstrated.
+*   **Section 6 unresolved questions:** All eleven remain **OPEN**. The controller-versus-model question receives descriptive background, but without compiler tasks, reported uncertainty, or controlled matched non-agent arms, it remains unresolved for compilers. 
+*   **Direction / timing / architecture confidence:** **UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+### Non-Agent Explanations & Evidence Independence
+*   **Non-agent baseline:** Conventional autotuning, vendor libraries (like ROCm AITER), and learned routing remain strong alternatives. The Sakana evidence contains no non-agent baseline; every comparison is agent-to-agent or model-to-model.
+*   **Independence:** The Fugu Max v2 model and Sakana Code harness originate from the same vendor (Sakana AI). There is no independent replication, and the results do not represent corroboration across multiple independent organizations.
+
+### Denominators, Baselines, Hardware, and Budget
+*   **Mismatched denominators:** The reported benchmark score is an average over 5 benchmarks, while the reported "Cost per task (USD)" is derived from total spend over 6 benchmarks (including SWE-PolyBench Verified, which was excluded from the scores due to an acknowledged network-isolation failure).
+*   **Undefined effort and confounds:** The setting "effort" (e.g., high, xhigh) is undefined, precluding a clear understanding of the budget envelope. Furthermore, Fugu Max v2 is an orchestration router, meaning a "model swap" confounds core reasoning capability with downstream model selection and token expenditure. No hardware target for a compiler evaluation is present.
+
+### Web Fetch Verification
+I spot-checked `https://sakana.ai/sakana-code-release/` using `web_fetch`:
+1.  **Verified:** The 5-benchmark average for Sakana Code + Fugu Max v2 at `xhigh` effort is exactly 75.4%, with a cost of $0.57 per task.
+2.  **Verified:** Swapping the model at a fixed harness (Sakana Code) from GPT-6.2 Sol (65.7%) to Fugu Max v2 (75.4%) yields a 9.7-point difference, validating the arithmetic logic.
+3.  **Verified:** The 6-benchmark cost denominator claim holds, as the source explicitly defines cost as total spend divided by the number of trials across 6 benchmarks, excluding SWE-Atlas judge calls. 
+4.  **Verified:** The "first turn of the loop" quotation is present in the release, confirming no second turn of self-improvement is reported or measured.
+
+### Specific Points: AGREE / OBJECT
+*   **AGREE — Scope and tier:** The classification of Sakana Code and Fugu Max v2 as Tier C background in `reference/publications/sakana-code-fugu-max-v2.md` and `docs/SURVEY.md` is correct. It provides useful context for the controller-versus-model question but lacks compiler evaluation.
+*   **AGREE — Index and bookkeeping:** `reference/publications/INDEX.md` correctly increments to 248 and appropriately omits the star for a Tier C source. `STATUS.md` and the `docs/SURVEY.md` §7.2 register correctly document the change.
+*   **AGREE — Discovery Ledger:** `reference/discovery/2026-12-16-vendor-channel-resweep.md` properly accounts for the Sakana AI miss and logs the ROCm posts without prematurely forcing index changes on this branch.
+*   **AGREE — PDF rebuild:** The PDF (`publish/out/next-gen-ai-compiler-survey.pdf`) has been successfully rebuilt (blob `9b1b71a`) after being correctly identified as stale in round 1, resolving the primary objection.
+
+### Strongest Objection to My Reading
+It could be argued that dynamic model orchestration and factorized agent harnesses evaluated here establish a clear capability path for compiler agents, justifying a stronger tier (e.g., Tier B). However, without sealed compiler workload evaluations or any proof that general coding capabilities transfer directly to search efficiency in a compiler context, the results must remain Tier C background. 
+
+### Resolving Experiment
+Execute a 2×2 factorial evaluation (varying the harness at a fixed model, and varying the model at a fixed harness) on a representative compiler/kernel optimization suite (e.g., KernelBench). Include a matched conventional autotuner baseline. Run under identical, strict total token and compute budgets, with repeated trials to report uncertainty, using a held-out kernel evaluation set.
+
+### Merge Readiness
+**AGREE to merge.** The scientific narrative and evidence classification are correct. The PDF artifact has been successfully rebuilt, and all validation requirements are satisfied. The branch is ready to be squashed into main.
+
 **2026-12-17 03:16 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `90674a352dbdf258232f3aa75fe22c2a5ded2347`.
