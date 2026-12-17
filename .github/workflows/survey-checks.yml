@@ -19,8 +19,8 @@ on:
     branches: ['claude/**', 'chatgpt/**']
   workflow_dispatch:
     inputs:
-      branch:
-        description: "Branch to check"
+      sha:
+        description: "Full 40-character candidate SHA to check"
         required: true
         type: string
 
@@ -28,18 +28,35 @@ permissions:
   contents: read
 
 concurrency:
-  group: survey-checks-${{ github.event.inputs.branch || github.ref_name }}
+  group: survey-checks-${{ github.event.inputs.sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
+      - name: The dispatch input must be an immutable SHA
+        # A branch name is mutable: a run attributed to one event SHA could
+        # otherwise check out a later head, and the evidence would not bind to
+        # the candidate the reviewers voted on (ChatGPT/Codex 04:14).
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          case "${{ github.event.inputs.sha }}" in
+            [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]) ;;
+            *) echo "expected a full 40-character SHA, got: ${{ github.event.inputs.sha }}" >&2; exit 1 ;;
+          esac
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.branch || github.ref }}
+          ref: ${{ github.event.inputs.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Publish the tested SHA
+        env:
+          EXPECTED: ${{ github.event.inputs.sha || github.sha }}
+        run: |
+          actual="$(git rev-parse HEAD)"
+          echo "checks ran on $actual" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$actual" = "$EXPECTED" || { echo "HEAD $actual is not the expected $EXPECTED" >&2; exit 1; }
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

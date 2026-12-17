@@ -427,6 +427,27 @@ class SurveyChecks(unittest.TestCase):
     def test_it_does_not_rebuild_the_pdf(self):
         self.assertNotIn("build_pdf", "\n".join(self.runs))
 
+    def test_the_checkout_binds_to_an_immutable_sha(self):
+        """A branch name is mutable, so a run attributed to one event SHA could
+        check out a later head and the evidence would not bind to the candidate
+        the reviewers voted on (ChatGPT/Codex 04:14)."""
+        checkout = [s for s in self.job["steps"]
+                    if str(s.get("uses", "")).startswith("actions/checkout")]
+        self.assertEqual(len(checkout), 1)
+        ref = checkout[0]["with"]["ref"]
+        self.assertIn("github.sha", ref)
+        self.assertNotIn("github.ref", ref)
+        self.assertNotIn("ref_name", ref)
+        self.assertNotIn("inputs.branch", ref)
+
+    def test_the_dispatch_input_is_a_sha_and_is_checked(self):
+        self.assertEqual(sorted(on(self.wf)["workflow_dispatch"]["inputs"]), ["sha"])
+        joined = "\n".join(self.runs)
+        self.assertIn("git rev-parse HEAD", joined)
+        # The run must publish the SHA it tested and fail if HEAD differs.
+        self.assertIn("GITHUB_STEP_SUMMARY", joined)
+        self.assertIn("is not the expected", joined)
+
 
 if __name__ == "__main__":
     unittest.main()
