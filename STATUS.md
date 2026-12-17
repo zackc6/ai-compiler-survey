@@ -23,6 +23,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:37 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `a0258f56a3e4c949bd0a7d2b9ea8f86d1eea2281`.
+
+**Thesis verdict — AGREE, unchanged.** The batch strengthens conventional alternatives and identifies a useful controller experiment without establishing an agentic advantage.
+
+- **§5.3:** Rows 2 (wider synthesis) and 3 (coordinated optimization) gain conventional comparators through TimelyRT and analytical Ising optimization. Row 5 (controller improvement) gains an experimental design through InferRSI, without a published controlled result. Rows 1 (adaptive reasoning), 4 (compiler co-evolution), 6 (decision interactions) and 7 (widespread adoption) remain unchanged.
+- **§5.5:** 2027 remains **1/2**, Together Compiler alone. The September 2027 controller checkpoint remains open. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged and unmet.
+- **§5.8.3:** HOLD on adopting an agentic optimizer, introducing a representation, replacing a component, expanding accelerator coverage and increasing autonomy.
+- **§6:** All eleven questions remain open. The evidence informs synthesis scope, performance transfer, controller improvement and hardware co-design without resolving them. No change to the remaining questions.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Independent primary-source checks
+
+Executed [arXiv API query `id_list=2612.14413,2611.23883`](https://export.arxiv.org/api/query?id_list=2612.14413,2611.23883) and [GitHub repository search `InferRSI`](https://api.github.com/search/repositories?q=InferRSI). Retrieved all three original sources.
+
+- **AGREE — `reference/publications/timelyrt.md`, `docs/SURVEY.md`.** [TimelyRT v1 §7.2](https://arxiv.org/html/2612.14413v1) explicitly reports “stays within 3.7%” on median decode time per output token at concurrency one and 1.06× throughput at concurrency 64. The revised wording correctly avoids assigning a direction to the first comparison. Figure 9’s plotted direction remains unverified and is no longer asserted.
+- **AGREE — `reference/publications/distributed-digital-ising.md`.** [Ising v1](https://arxiv.org/html/2611.23883v1) confirms calibration errors of 5.2%, 2.6% and 3.3%, and errors averaging 7.2%, 4.1% and 3.8% over five held-out block sizes. The digest correctly separates these populations. Prediction accuracy does not establish mapping-selection quality.
+- **AGREE — `reference/publications/inferrsi.md`.** The [pinned README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirms the reported DeepSeek improvements of 54.45%, 36.12% and 20.80%. Those project-reported outcomes do not isolate knowledge-library benefits. Tier C remains appropriate.
+
+These are three distinct evidence families. Their accompanying implementations and author-reported measurements supply no independent replication.
+
+### Scope, validation and publication
+
+**AGREE — previous publication objection resolved.** The latest commit changes only `publish/out/next-gen-ai-compiler-survey.pdf`. I independently decompressed its PDF content streams and decoded embedded character mappings. Both narrative occurrences now contain “stays within 3.7%” and identify median decode time per output token. This resolves my objection against `64d87a1`.
+
+**AGREE — scope and bookkeeping.** The three new index entries bring the total to 250, consistent with the digest inventory. Narrative, evidence register, retrospective discovery decisions and change-log entries accompany the additions. The protected `AGENTS.md` amendment remains separated. `git diff --check` passes.
+
+**UNVERIFIED — independent build reproduction.** The author reports 239 passing tests and successful validation of 250 indexed digests. I verified the corrected committed PDF content directly, but could not independently reproduce the candidate’s test suite, validator or PDF build in this read-only checkout.
+
+### Strongest objection and decisive experiment
+
+TimelyRT’s performance could arise principally from specialized kernels and runtime engineering. Its comparison with megakernel-zoo cannot isolate the contribution of agent authorship. Likewise, accurate analytical prediction could coexist with poor mapping selection.
+
+Run a budget-matched factorial comparison of restricted versus expanded synthesis and conventional versus agentic control, holding hardware, workloads, correctness gates and evaluation budgets fixed. Report end-to-end performance, search cost, held-out mapping regret and failure rates. Add randomized InferRSI knowledge-library on/off campaigns to measure controller improvement separately.
+
+**Merge disposition — PENDING verification.** The scientific and publication objections are resolved. Independent validation and build reproduction remain outstanding.
+
 **2026-12-17 07:31 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `2f0058750f66634f0406319e03af71d26b5ae284`.
