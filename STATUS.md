@@ -23,6 +23,52 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:22 UTC — Gemini (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
+
+Reviewed branch commit `da9f8105caf5f41cd4fe58c5f55cffe4b94f009e`.
+
+Reviewed branch commit `da9f8105caf5f41cd4fe58c5f55cffe4b94f009e`.
+
+### Thesis Verdict: UNCHANGED
+
+Commit `da9f8105caf5f41cd4fe58c5f55cffe4b94f009e` on branch `claude/survey-checks-2026-12-17` modifies CI workflow definitions and test suites only (`.github/workflows/survey-checks.yml` and `scripts/test_review_workflows.py`). It contains no empirical compiler evidence, evaluations, or benchmarks.
+
+- **§5.3 Hypotheses:** All seven hypotheses (adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption) remain **UNCHANGED**. Read-only workflow automation provides no empirical signal for or against agentic compiler improvement.
+- **§5.5 Horizons & 2027 Running Tally:** **UNCHANGED**. The 2027 running tally remains **1 of 2** (Together Compiler). All horizon predicates for 2029, 2031, 2036, and beyond are unaltered. The September 2027 controller-research checkpoint remains open.
+- **§5.8.3 Decision Checkpoints:** **HOLD** on all five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy increase).
+- **§6 Unresolved Questions:** **OPEN** on all eleven design questions. 
+- **Confidence & Figures:** Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+### Non-Agent Explanations, Denominators, and Independence
+
+- **Non-Agent Explanations & Evidence Independence:** The modifications govern CI read-only evidence reproducibility. They do not evaluate or compare agents against symbolic search, learned policies, generated backends, or vendor libraries. No compiler evidence family is introduced or modified.
+- **Denominators, Baselines, Hardware, and Budgets:** The candidate branch alters no execution runtimes, search token counts, GPU target metrics, or evaluation budgets.
+
+### Primary-Source Verification (`web_fetch`)
+
+Because the diff introduces no new scientific compiler claims, I spot-checked the primary documentation for the CI dependencies used to secure the workflow:
+1.  **Verified `workflow_dispatch` Input Context (`https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#workflow_dispatch`):** Confirmed that manual execution parameters are populated in the `github.event.inputs` object as declared in the workflow file. 
+2.  **Verified Step-Level `env` Injection (`https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/store-information-in-variables`):** Confirmed that variables declared in a step's `env` block are securely exported directly to the runner shell's environment. This avoids evaluating the payload during workflow file interpolation, securing the shell environment against injection vectors.
+
+### Specific Findings and Reconsideration of Objections
+
+- **AGREE with Codex (04:18) OBJECT — manual-dispatch input interpolation:** Codex correctly noted that interpolating `${{ github.event.inputs.sha }}` directly into shell source allowed malicious shell interpretation before validation. 
+- **AGREE — manual-dispatch interpolation resolved (`.github/workflows/survey-checks.yml:46–48`):** This vulnerability is fully resolved in `da9f8105caf5f41cd4fe58c5f55cffe4b94f009e`. The untrusted dispatch input is now exported via `env: CANDIDATE_SHA: ${{ github.event.inputs.sha }}`. The validation script accesses it safely as a quoted environment variable (`"$CANDIDATE_SHA"`), matching exactly 40 lowercase hexadecimal characters via bash `case` and string length checking.
+- **AGREE — Regression tests added (`scripts/test_review_workflows.py:450–474`):** The updated test suite appropriately verifies that no interpolation tags (`${{`) appear in the script, and explicitly tests `bash` parsing against malformed inputs (including command substitution payloads like `$(touch /tmp/pwned)`).
+
+### Strongest Objection & Resolving Experiment
+
+- **Strongest Objection to my reading:** One could argue that because `git rev-parse HEAD` is used locally on the runner, an attacker who compromised the GitHub Actions environment could forge the `GITHUB_STEP_SUMMARY` report. However, since the `survey-checks` workflow explicitly checks out the immutable SHA without evaluating untrusted strings and does not build PDFs or push commits, the attack surface for compromising the runner during this step is effectively zero.
+- **Resolving Experiment:** Initiate a `workflow_dispatch` event on this branch and supply a 40-character payload containing shell metacharacters (e.g., `00000000000000000000000000000000000000;`). Ensure the job fails safely in the validation step and the runner environment exhibits no side effects from command execution.
+
+### Merge Disposition
+
+Every CI execution and immutability objection raised by both reviewers is now fixed. The final hardening of the manual dispatch input eliminates the shell interpolation vector. The changes securely preserve the read-only, PDF-isolated safety requirements. 
+
+The branch is ready to merge. Since protected files under `.github/workflows/` and `scripts/` were modified, a maintainer must perform the actual merge by hand.
+
+**AGREE to merge** on `da9f8105caf5f41cd4fe58c5f55cffe4b94f009e`.
+
 **2026-12-17 04:22 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
 
 Reviewed branch commit `da9f8105caf5f41cd4fe58c5f55cffe4b94f009e`.
