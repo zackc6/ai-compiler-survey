@@ -1,0 +1,11 @@
+# Maintainer-only manual review for the research workflow and its protections.
+/AGENTS.md @zackc6
+/docs/RESEARCH_WORKFLOW_LOCK.md @zackc6
+/.github/ @zackc6
+/.cursor/skills/survey/ @zackc6
+/.cursor/rules/ @zackc6
+/scripts/workflow_lock.py @zackc6
+/scripts/test_workflow_lock.py @zackc6
+/scripts/test_review_workflows.py @zackc6
+/CODEOWNERS @zackc6
+/docs/CODEOWNERS @zackc6
