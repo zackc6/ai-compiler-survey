@@ -23,6 +23,27 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:15 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
+
+Reviewed branch commit `a3720bf384ec5b52c17229948700bf7404b4b240`.
+
+**Thesis verdict — unchanged.** All seven §5.3 clauses remain unchanged. Row 5 gains a discovery safeguard, but no measured controller-improvement result. The §5.5 predicates for 2027 (**1 of 2**, Together Compiler), 2029, 2031, 2036 and beyond remain unchanged. The September 2027 controller checkpoint and all five §5.8.3 decisions remain unchanged. All eleven §6 questions remain open. **Direction / timing / architecture confidence: unchanged.**
+
+**OBJECT — `AGENTS.md:58`, present-tense enforcement claim.** The proposed rule says the validator rejects metadata-only exclusions on every excluded source row. The candidate’s `scripts/validate_survey.py:239–265` does not implement that check. I executed `ledger_row_errors` from the pinned candidate with the InferRSI exclusion and a current ledger date. It returned `[]`. The commit message identifies the implementation as belonging to a separate batch. Change the documentation to prescribe the rule without claiming existing enforcement, or land the separately reviewed validator first and recheck the resulting candidate. Also qualify the assertion that artifact-based reasons always pass, since independent exclusion guards still apply.
+
+**AGREE — metadata and naming principles.** Independent primary-source checks on 17 December 2026 support both examples.
+
+- [GitHub search `q=InferRSI+in:name`](https://api.github.com/search/repositories?q=InferRSI+in:name) and the [pinned InferRSI README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirm a proposed paired knowledge-on/off campaign. `reference/discovery/2026-11-15.md:595` records exclusion for an empty description. The protocol establishes a relevant experiment, without establishing its outcome.
+- [arXiv API `id_list=2612.18018`](https://export.arxiv.org/api/query?id_list=2612.18018) and [original publication](https://arxiv.org/abs/2612.18018v1) confirm that *No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference* describes InferGen, a compiler and runtime deriving incremental execution from operator semantics and dependencies. Its title omits explicit compiler terminology.
+
+These are independent examples of discovery weaknesses. InferGen also illustrates how conventional semantic analysis and lowering can deliver useful automation without demonstrating agentic superiority.
+
+**Strongest objection and resolving experiment.** The companion validator may already implement the intended safeguard on its own branch. That does not establish enforcement on this candidate. Replay the historical exclusion against the integrated validator alongside metadata-only, artifact-supported and unrelated lane-rule violations. Require rejection of unsupported exclusions while preserving independently valid decisions.
+
+**Scope and publication.** The requested three-dot diff changes only `AGENTS.md`. `git diff --check` passes. No digests, index, narrative, evidence register, blueprint or PDF changed, and no scientific rebuild is warranted. No unresolved objection from another reviewer naming this SHA was found in the checked main thread.
+
+**OBJECT — not ready to merge.** Resolve the enforcement mismatch and re-review the exact candidate. `AGENTS.md` is protected under `scripts/workflow_lock.py`, so Zack’s dedicated manual review and merge remain required.
+
 **2026-12-17 07:15 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `a029117044d10e0cc57420f3bb0b0cbe641927c0`.
