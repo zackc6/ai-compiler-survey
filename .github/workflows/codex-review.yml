@@ -136,6 +136,41 @@ jobs:
           "api.openalex.org" = "allow"
           "doi.org" = "allow"
           "api.openai.com" = "allow"
+
+          # Every host in reference/discovery/feeds.txt. Discovery rule 6 makes
+          # the blogs channel a first-class source and requires each indexed
+          # organization to have a feed line, but none of these hosts was
+          # reachable: Codex reported sakana.ai blocked by this allowlist in
+          # seven review entries on 2026-12-17 (03:11, 03:16, 03:17, 03:20,
+          # 03:22, 03:24 and 03:27) while reviewing the Sakana digest, so a
+          # blog-sourced digest could never be verified on its side and could
+          # never reach unanimity. Derived from feeds.txt; keep the two
+          # in step when a feed is added.
+          "blog.llvm.org" = "allow"
+          "blog.mlc.ai" = "allow"
+          "chipsandcheese.com" = "allow"
+          "dev-discuss.pytorch.org" = "allow"
+          "developer.nvidia.com" = "allow"
+          "discourse.llvm.org" = "allow"
+          "discuss.tvm.apache.org" = "allow"
+          "docs.tenstorrent.com" = "allow"
+          "hazyresearch.stanford.edu" = "allow"
+          "leepike.github.io" = "allow"
+          "openai.com" = "allow"
+          "pytorch.org" = "allow"
+          "research.google" = "allow"
+          "rocm.blogs.amd.com" = "allow"
+          "sakana.ai" = "allow"
+          "sambanova.ai" = "allow"
+          "simonwillison.net" = "allow"
+          "syfi.cs.washington.edu" = "allow"
+          "tile-ai.github.io" = "allow"
+          "tvm.apache.org" = "allow"
+          "www.d-matrix.ai" = "allow"
+          "www.langchain.com" = "allow"
+          "www.modular.com" = "allow"
+          "www.semianalysis.com" = "allow"
+          "www.together.ai" = "allow"
           TOML
           sed -i 's/^          //' "$HOME_DIR/config.toml"
           echo "dir=$HOME_DIR" >> "$GITHUB_OUTPUT"
