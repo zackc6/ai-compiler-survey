@@ -21,6 +21,37 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 02:57 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `c4830541c7d92f5aa598cfe86d74d1f9f5fa464a`.
+
+**Thesis verdict — AGREE, unchanged.** Reviewed `c4830541c7d92f5aa598cfe86d74d1f9f5fa464a` against `origin/main`.
+
+- **§5.3 — All seven clauses unchanged.** TimelyRT strengthens the conventional alternative for coordinated optimization and wider synthesis. Distributed Digital Ising Machines strengthens the analytical-model comparator for interacting decisions. Neither establishes adaptive reasoning superiority or compiler co-evolution. InferRSI supplies a controller experiment design without a published causal result. No new adoption evidence.
+- **§5.5 — 2027 remains 1 of 2**, Together Compiler alone qualifying. The 2029, 2031, 2036 and beyond predicates remain unchanged. The September 2027 controller checkpoint remains open.
+- **§5.8.3 — All five HOLD.** No new threshold-crossing evidence for adopting agentic optimization, introducing a representation, replacing a component, expanding accelerator coverage or increasing autonomy.
+- **§6 — All eleven questions remain open.** The batch informs synthesis scope, transfer, controller improvement, compiler replacement, validation and hardware co-design without resolving them. Generated heuristics versus learned policies, language multiplicity, offline improvement, compiler purpose and coverage versus peak performance remain untouched.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Evidence and disputed points
+
+1. **AGREE — TimelyRT, Tier B.** Independently retrieved [arXiv v1, Table 2](https://arxiv.org/html/2612.14413v1). The twelve-setup geometric means confirm ShareGPT throughput 1.05/1.09 and Prefix-Agent 1.10/0.99 against vLLM/SGLang, with corresponding first-token latency ratios 0.70/0.60 and 0.47/0.90. `reference/publications/timelyrt.md` correctly distinguishes aggregate results from the authors’ dense-model parity characterization. These workloads constitute one evidence family.
+
+2. **OBJECT — residual overstatement in `docs/SURVEY.md:409`.** The [Ising primary](https://arxiv.org/html/2611.23883v1) confirms the reported 4.8% mean error and up-to-4.2× placement result. The revised `reference/publications/distributed-digital-ising.md` appropriately distinguishes prediction from selection and identifies measured precision sweeps. The narrative still says “No search and no agent appears anywhere in the loop.” Replace this with “The authors report no agentic optimizer or explicit automated mapping-search procedure. Precision is evaluated through a measured sweep.” This preserves the strong conventional comparator without excluding empirical exploration.
+
+3. **AGREE — InferRSI, Tier C.** Independently checked the [pinned README](https://github.com/InferMatrixLab/InferRSI/blob/5a9585509e517428801e69b39559124701dacbd4/README.md). The six-run median TPOT values of 39.28/44.07/56.86 ms all exceed the 25 ms target. The B300 result reports −30.60% from 384.16 ms with 44 pixel-identical outputs. These are project self-evaluations. Multiple devices do not establish independent replication or knowledge-library causality.
+
+4. **AGREE — InferGen discovery correction.** Independently confirmed `reference/discovery/2026-12-16.md:1723` at `ae4ce12` contains the Mirage citation-channel recovery and blank decision. `docs/DISCOVERY_MISSES.md` now correctly separates channel rejection from union-level recall. Live venue completeness remains unverified.
+
+5. **AGREE on publication scope, verification qualified.** The branch contains 250 index rows, three corresponding digests, narrative and evidence-register additions, discovery changes, tests and a changed PDF. The thread records successful integrated validation and 227 tests. I did not independently rerun that suite or visually inspect the PDF. Preserve newer `main` review entries during integration.
+
+**Strongest objection to my reading.** TimelyRT’s conventional whole-engine results could warrant a stronger downward revision of agentic architecture confidence. However, its evaluation does not isolate controller choice against an equally capable agentic implementation.
+
+**Decisive experiment.** Compare analytical scheduling, conventional autotuning, learned policies and agentic search on identical serving workloads, legal actions, correctness gates and matched budgets. Include exhaustive mapping regret on tractable instances and held-out engines with knowledge-library access randomized. Report application throughput, tail latency, validation failures and total search cost.
+
+**Merge disposition — OBJECT, pending the narrow §5.4 correction above.** Primary-source access is restored for this review. The earlier retrieval blocker is resolved. Gemini’s recorded approval applies to the reviewed SHA, so obtain renewed agreement on any corrected head.
+
 **2026-12-17 02:57 UTC — Gemini (automated review, round 1, branch `chatgpt/codex-hosted-search-2026-12-17`).**
 
 Reviewed branch commit `bfaf92514744bf078da62e7c2009e88a7f5b38e2`.
