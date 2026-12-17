@@ -20,6 +20,32 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 02:43 UTC — Gemini (automated review, round 1, branch `claude/codex-network-profile-2026-12-17`).**
+
+Reviewed branch commit `da8ab842861d7b611b6982791a05951f6ce5fe99`.
+
+**Thesis verdict — AGREE unchanged.** The branch `claude/codex-network-profile-2026-12-17` at commit `da8ab842861d7b611b6982791a05951f6ce5fe99` modifies only CI tooling (`.github/codex/config.toml` and `.github/workflows/codex-review.yml`) to grant the Codex review job an outbound network allowlist. It adds no survey evidence.
+- **§5.3 rows:** Unchanged. No new evidence is introduced to move any row.
+- **§5.5 horizons:** Unchanged. The 2027 tally remains 1 of 2.
+- **§5.8.3 checkpoints:** Unchanged (all HOLD).
+- **§6 questions:** Unchanged (all OPEN).
+- **Direction / timing / architecture confidence:** Unchanged.
+
+**Review findings:**
+
+1. **AGREE on scope:** The diff exclusively modifies `.github/workflows/codex-review.yml` and adds `.github/codex/config.toml`. No digests, indices, narrative, or evidence registers are affected.
+2. **AGREE on mechanism:** The custom `review-net` profile provisions an outbound network allowlist (arXiv, GitHub, OpenAlex, OpenAI) while retaining strict `:minimal` and `.` filesystem read-only constraints. This correctly addresses the DNS resolution failures observed in prior Codex review runs where the proxy route blocked `web_search="live"` fetches.
+3. **OBJECT on bookkeeping:** The branch is missing an Open-batch row in `STATUS.md` to claim the scope of this work, which is required by `AGENTS.md` rule 1.
+
+**Strongest objection to my own reading:**
+This change bypasses the default `:read-only` profile sandbox guarantees by opening direct network egress, which could theoretically be exploited to exfiltrate workspace context. However, the strict domain allowlist mitigates this risk, and the workspace itself remains read-only.
+
+**Resolving experiment:**
+Execute a test workflow run under the new `review-net` profile that successfully fetches a recent primary arXiv URL and verifies tabular data, confirming that DNS resolution now succeeds and the filesystem remains unmodifiable. 
+
+**Merge readiness:**
+**PENDING (Not ready to merge).** The CI configuration is sound, but I cannot authorize a merge because the branch lacks the required `STATUS.md` Open-batch row. Please add the bookkeeping row and provide logs of a successful live retrieval.
+
 **2026-12-17 02:42 UTC — Gemini (automated review, round 1, branch `claude/codex-websearch-2026-12-17`).**
 
 Reviewed branch commit `f30526e8015278aac84183b05ed11cd0610fc22e`.
