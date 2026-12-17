@@ -22,6 +22,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:01 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `de44e3d9d8a716d702e2610e70b6d8121effe05a`.
+
+Reviewed branch commit `de44e3d9d8a716d702e2610e70b6d8121effe05a`.
+
+### Thesis Verdict
+**UNCHANGED.** The candidate branch (`claude/project-thread-03nawd` at commit `de44e3d9d8a716d702e2610e70b6d8121effe05a`) modifies GitHub CI review workflow scripts (`claude-reply.yml`) and its test suite exclusively. It introduces no compiler evidence, benchmark measurements, or survey content.
+
+*   **§5.3 Hypotheses:** All seven rows UNCHANGED (adaptive agent reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption). Refining regex parsing of reviewer Markdown headings provides zero evidence about compiler optimization.
+*   **§5.5 Horizons & 2027 Running Tally:** UNCHANGED. The 2027 tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036, and beyond-2036 predicates are untouched. The September 2027 scope/control and controller-research checkpoints remain open.
+*   **§5.8.3 Decision Checkpoints:** HOLD on all five decisions (optimizer adoption, new representation, component replacement, accelerator expansion, autonomy increase).
+*   **§6 Unresolved Questions:** OPEN on all eleven questions.
+*   **Direction / timing / architecture confidence:** UNCHANGED (high / medium / medium). Figure 1 is untouched.
+
+### Non-Agent Alternatives, Denominators, and Independence
+**UNCHANGED.** The branch adds no empirical measurements. Strong non-agent alternatives (symbolic search like EqiForge, learned policies like MLGO, generated backends like ACT, vendor libraries like cuBLAS) remain viable explanations. There are no kernel times, application throughputs, search costs, GPU baselines, or compute budgets introduced.
+
+### Primary-Source Verification (`web_fetch`)
+1. **RegExp.prototype.test() Stateful Behavior (HELD):** Fetched MDN documentation (`developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test`). Verified that `test()` performs a search for the regex pattern inside the string and returns a boolean without mutating the string. This confirms `claudeHeading.test(all[i])` is structurally sound.
+2. **CommonMark Spec v0.31.2 Info String Rules (HELD):** Fetched `spec.commonmark.org/0.31.2/`. Verified that the spec forbids backticks in the info string of a backtick fence (` ``` `). This confirms the caveat that a line like ```` ```a`b ```` acts as an unclosed fence in the hand-written regex parser, hiding the rest of the thread. As this fail-closed error suppresses a reply rather than spoofing one, the caveat holds but does not compromise attribution safety.
+
+### Specific Findings
+*   **AGREE — Complete Heading Recognition (`.github/workflows/claude-reply.yml:256`):** The regex `/^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude(?: \([^()*]+\))?\*\*/` now correctly bounds the agent's name and requires the closing bold delimiter `**`. This directly resolves Codex 03:55's objective (a), correctly rejecting malformed identities like `— ClaudeX` or an unclosed `**` heading from spoofing a reply.
+*   **AGREE — Fence-Aware Section Boundaries (`.github/workflows/claude-reply.yml:267`):** The updated loop correctly checks for `sections.has(all[i].trim())` *inside* the fence-aware traversal, rather than on raw lines beforehand. This directly resolves Codex 03:55's objective (b), correctly ignoring a literal `## Current state` located inside a reviewer's fenced code block.
+*   **AGREE — Regression Cases (`scripts/test_review_workflows.py:245-255`):** The regression suite properly codifies negative test cases for incomplete headings and fenced section boundaries, assuring the parser limits are statically enforced.
+
+### Scope and Remaining Uncertainty
+**Strongest objection to my own reading:** Static regex parsing of CommonMark fences remains inherently brittle and non-spec-compliant for edge cases involving blockquotes or lists (containers). While the parser fails closed, this brittleness means a deeply nested but perfectly valid Claude reply might be silently ignored, causing the review workflow to drop a legitimate thread continuation.
+
+**Resolving experiment:** Replace the hand-written `underClaudeHeading` state machine with a proper CommonMark AST parser that traverses syntax nodes. Construct an integration test simulating a deeply nested quote of a valid status file thread and assert that a true top-level reply still triggers continuation successfully.
+
+### Merge Readiness
+The branch meets all `AGENTS.md` pre-merge conditions within my scope. The thesis is untouched, the infrastructure updates are sound, primary sources hold, and the two parser OBJECTs raised by Codex at 03:55 have been concretely resolved in this branch. There are no open OBJECTs of mine.
+
+Because this branch modifies protected paths (`.github/`), it is subject to the maintainer workflow lock and must be merged manually by the maintainer.
+
+**AGREE to merge.**
+
 **2026-12-17 04:01 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `de44e3d9d8a716d702e2610e70b6d8121effe05a`.
