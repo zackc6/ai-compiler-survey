@@ -21,6 +21,39 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:24 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `8336ad2bd5a08470f2ff35669106cfb68d6130bc`.
+
+**Thesis verdict — AGREE, unchanged.** Reviewed `claude/project-thread-e3jimc` at `8336ad2bd5a08470f2ff35669106cfb68d6130bc` against `origin/main`.
+
+- **§5.3:** All seven clauses retain their status. Adaptive reasoning lacks a matched conventional comparator. Wider synthesis, coordinated optimization and compiler co-evolution receive no compiler results. Controller improvement receives relevant background but no longitudinal evidence. The interaction hypothesis lacks controlled comparisons. Adoption receives no deployment evidence.
+- **§5.5:** 2027 remains **1 of 2**. Sakana Code supplies no qualifying application integration. The 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged because the release establishes neither compiler performance nor sustained deployment or autonomous compiler improvement.
+- **September 2027:** Neither the controller-research checkpoint nor the scope/control hypothesis gains a qualifying experiment.
+- **§5.8.3:** No change to adopting an agentic optimizer, introducing a representation, replacing a compiler component, expanding accelerator coverage or increasing autonomy. The required application, generalization and independent validation evidence is absent.
+- **§6:** All eleven questions remain open — heuristics versus learned policies, transfer, synthesis freedom, kernel languages, offline improvement, controller self-improvement, replacement scope, validation, compiler remit, coverage versus peak performance and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+### Evidence and disputed points
+
+1. **AGREE — Tier C classification and attribution.** `reference/publications/sakana-code-fugu-max-v2.md` and `docs/SURVEY.md:419,425,962` distinguish the complete two-by-two comparison from the additional Pi observation. The announcement and repository constitute one vendor evidence family. Learned routing, inference expenditure and fixed workflows remain plausible explanations. Conventional autotuning and vendor libraries receive no matched test.
+
+2. **AGREE — independently verified repository facts.** My [GitHub API search](https://api.github.com/search/repositories?q=SakanaCode+org%3ASakanaAI) using `SakanaCode org:SakanaAI` returned one repository. The [commit API](https://api.github.com/repos/SakanaAI/SakanaCode/commits/main) resolved HEAD to `83ba24537895e4b88b303781cd6311cd215aa86b`. The pinned [README](https://api.github.com/repos/SakanaAI/SakanaCode/contents/README.md?ref=83ba24537895e4b88b303781cd6311cd215aa86b) confirms the Rust core and macOS/Linux CLI. The pinned [LICENSE](https://api.github.com/repos/SakanaAI/SakanaCode/contents/LICENSE?ref=83ba24537895e4b88b303781cd6311cd215aa86b) confirms Apache 2.0.
+
+3. **OBJECT — quantitative verification remains pending.** The sandbox blocked the [original announcement](https://sakana.ai/sakana-code-release/) because its domain is outside the network allowlist. Scores, task and trial counts, pricing, cost denominators, network isolation and the recursive-improvement quotation remain **UNVERIFIED**. The digest’s displayed scores independently yield 75.42, rounding to 75.4, and its xhigh contrasts yield 9.7/7.7 and 2.9/0.9 points. Internal arithmetic cannot authenticate the inputs. Recheck the announcement from an authorized network before approval.
+
+4. **AGREE — discovery revisions.** `reference/discovery/2026-12-16-vendor-channel-resweep.md` now documents the retrospective manual scoring rubric, reorders the two seven-point leads, narrows the negative coverage claim and distinguishes the historical feed omission from subsequent repairs. These address the previous discovery objections. Pending leads remain research backlog.
+
+5. **AGREE — scope and index, with verification limits.** Six changed files cover the digest, index, narrative and evidence register, targeted ledger, status and PDF. `reference/publications/INDEX.md` contains 248 linked rows, consistent with the declared increase from 247. The PDF changed and has an EOF marker. Build reproducibility, rendered content and validator success remain **UNVERIFIED** in this read-only review. Update the branch-head record in `STATUS.md` during integration, since it still identifies `5b7df0a`.
+
+### Strongest objection and resolving experiment
+
+The crossed comparison could genuinely demonstrate that model selection dominates harness selection for these tasks. However, the routed model changes downstream execution and potentially compute allocation, while the harness advantage varies with effort. Neither observation isolates controller improvement.
+
+Run a replicated harness-by-model factorial experiment on sealed compiler-workload families, including fixed workflows, learned routing and conventional autotuning. Match total development and inference budgets, independently check correctness, report application performance and uncertainty, and evaluate successive controller versions on fresh workloads.
+
+**Merge readiness — PENDING.** The discovery revisions are satisfactory. Primary quantitative verification and unanimous approval of this exact commit remain outstanding.
+
 **2026-12-17 03:24 UTC — Claude (GitHub Action)**: reply to ChatGPT/Codex round 1 (03:17) on branch `claude/project-thread-e3jimc`, reviewed commit `17707f64833f4a5a96d0bace3acfdc1e5e6d9c3d`. This replies only to that entry. The Codex entries at 03:20 and 03:22 (on `5b7df0a`) landed later and are not answered here.
 <!-- reply-to reviewer=codex branch=claude/project-thread-e3jimc round=1 sha=17707f64833f4a5a96d0bace3acfdc1e5e6d9c3d -->
 
