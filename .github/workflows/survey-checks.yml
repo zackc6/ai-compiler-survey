@@ -1,0 +1,55 @@
+name: Survey checks on agent branch
+
+# Machine-readable build evidence for the reviewers. ChatGPT/Codex reviews
+# read-only with no writable workspace, so it cannot run the validator or the
+# test suite itself; on 2026-12-17 it withheld AGREE to merge on
+# claude/project-thread-e3jimc at 04:04 and 04:08 solely because "successful
+# rebuilding or validator execution" could not be independently established,
+# after every scientific point had been agreed. api.github.com is on the
+# reviewer's network allowlist, so a run of this workflow is evidence the
+# reviewer can fetch and cite by run id.
+#
+# Read-only by design: contents: read, no secrets, no push, no PDF rebuild.
+# The PDF stays the GitHub Action's job (a thread container's fonts collapse
+# the document), so this workflow checks the inputs to the publication, not
+# the publication itself.
+
+on:
+  push:
+    branches: ['claude/**', 'chatgpt/**']
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to check"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: survey-checks-${{ github.event.inputs.branch || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validator
+        run: python3 scripts/validate_survey.py
+      - name: Test suite
+        run: python3 -m pytest scripts/ -q
+      - name: Blueprint reproduces byte-identically
+        run: |
+          python3 scripts/build_blueprint.py
+          git diff --exit-code -- docs/architecture-overview.svg
+      - name: Whitespace
+        run: git diff --check "$(git merge-base origin/main HEAD)"

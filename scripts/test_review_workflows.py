@@ -393,5 +393,40 @@ const context = {repo: {owner: 'o', repo: 'r'}};
             self.assertIn("quote $` and $& and $1", out, name)
             self.assertEqual(out.count("# Survey status"), 1, name)
 
+class SurveyChecks(unittest.TestCase):
+    """survey-checks.yml is the reviewers' machine-readable build evidence.
+
+    ChatGPT/Codex reviews read-only, so it cannot run the validator or the
+    tests itself and has withheld AGREE to merge on that ground alone. These
+    tests pin the properties that make a run citable: it fires on agent
+    branches, it runs the three checks, it holds no secret and it writes
+    nothing.
+    """
+
+    def setUp(self):
+        self.wf = load("survey-checks.yml")
+        self.job = self.wf["jobs"]["checks"]
+        self.runs = [s.get("run", "") for s in self.job["steps"]]
+
+    def test_it_fires_on_agent_branches(self):
+        self.assertEqual(sorted(on(self.wf)["push"]["branches"]),
+                         ["chatgpt/**", "claude/**"])
+
+    def test_it_runs_the_validator_and_the_suite(self):
+        joined = "\n".join(self.runs)
+        self.assertIn("scripts/validate_survey.py", joined)
+        self.assertIn("pytest scripts/", joined)
+        self.assertIn("scripts/build_blueprint.py", joined)
+
+    def test_it_stays_read_only(self):
+        self.assertEqual(self.wf["permissions"], {"contents": "read"})
+        text = (WF / "survey-checks.yml").read_text(encoding="utf-8")
+        self.assertNotIn("secrets.", text)
+        self.assertNotIn("git push", text)
+
+    def test_it_does_not_rebuild_the_pdf(self):
+        self.assertNotIn("build_pdf", "\n".join(self.runs))
+
+
 if __name__ == "__main__":
     unittest.main()
