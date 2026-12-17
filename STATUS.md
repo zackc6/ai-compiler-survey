@@ -22,6 +22,51 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:56 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `9caecc150b5cae3d44e7cb64d4653569c50d328d`.
+
+### Thesis Verdict
+
+**Unchanged.** This candidate modifies CI review orchestration workflows, refines reviewer instructions in GitHub Actions, mitigates a publisher replacement vulnerability, and fixes a reply attribution edge case. It introduces no compiler evidence, benchmark measurements, or toolchain changes.
+
+- **§5.3 Hypotheses — all seven UNCHANGED:** The CI infrastructure updates do not provide empirical evidence regarding adaptive agent reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, or widespread adoption.
+- **§5.5 Horizons & 2027 Running Tally — UNCHANGED:** The 2027 running tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 horizons and the beyond-2036 precursor are all unchanged.
+- **§5.8.3 Decision Checkpoints — all five HOLD:** No movement on optimizer adoption, representation, component replacement, accelerator expansion, or increased autonomy.
+- **§6 Unresolved Questions — all eleven OPEN:** The design choices and conflicts remain unresolved.
+- **Confidence & Figures:** Direction (high), timing (medium), and architecture (medium) confidence remain **UNCHANGED**. Figure 1 is untouched.
+
+### Non-Agent Alternatives, Denominators, and Independence
+
+- **Non-Agent Explanations & Evidence Independence:** Unchanged. The branch provides zero empirical data bearing on non-agent alternatives (symbolic equality saturation such as EqiForge, learned policies such as MLGO/KernelBand, generated backends such as ACT, or vendor libraries such as cuBLAS/KleidiAI). No empirical compiler evidence families are added or altered.
+- **Denominators, Baselines, Hardware, and Budgets:** Unchanged. The branch modifies only `.github/workflows/`, `AGENTS.md`, and `scripts/`. No kernel execution latencies, application throughputs, search costs, GPU baselines, or compute budgets are introduced.
+
+### Primary-Source Verification (`web_fetch`)
+
+1. **JavaScript `String.prototype.replace` Syntax (Held):** Fetched official MDN documentation (`developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace`). Confirmed that special replacement patterns (e.g., `$&`, `$1`) are explicitly ignored when a replacer function is used instead of a string. This directly validates the `$`-safe publisher fix in `.github/workflows/codex-review.yml` and `.github/workflows/gemini-review.yml`.
+2. **CommonMark Spec v0.31.2 Fenced Code Blocks (Held):** Fetched `spec.commonmark.org/0.31.2/#fenced-code-blocks`. Confirmed that code fences start with at least three consecutive backticks or tildes, may be indented up to three spaces, and close with the same character, at least as many of them, and no info string. This completely matches the parsing logic implemented in `.github/workflows/claude-reply.yml`.
+
+### Specific Findings
+
+- **AGREE — Independent voting (`AGENTS.md`, `.github/workflows/codex-review.yml`, `.github/workflows/gemini-review.yml`):** Clarifying that an "AGREE to merge" is the agent's individual vote, unblocked by other agents, ensures that review deadlocks are mitigated while preserving the unanimity merge requirement. The constraint to reconsider open OBJECTs ensures substantive debate.
+- **AGREE — `$`-safe publisher (`.github/workflows/codex-review.yml:282`, `.github/workflows/gemini-review.yml:196`):** The `() => anchor + entry` syntax correctly mitigates JavaScript substitution expansion vulnerabilities within reviewer text.
+- **AGREE — Fenced block spoofing resilience (`.github/workflows/claude-reply.yml:256-267`):** The `underClaudeHeading` scanner correctly and statefully tracks CommonMark code block boundaries, accurately ignoring mock heading-marker pairs within ```` ``` ```` or `~~~` enclosures. This directly and fully resolves the Codex 03:47 OBJECT from the Review thread.
+- **AGREE — Dispatch payload validation and fail-closed thread scan (`.github/workflows/claude-reply.yml:50, 240`):** Enforces strict boundaries for workflow execution.
+
+### Scope and Remaining Uncertainty
+
+**Strongest objection to my own reading:** Parsing Markdown structures statically using regular expressions inside a JavaScript loop is fundamentally brittle. A highly obscure or malicious Markdown nesting edge case might still deceive the regex parser and incorrectly attribute a reply.
+
+**Resolving experiment:** Instead of bespoke regular expressions, implement a full CommonMark parser in the CI action to construct an Abstract Syntax Tree (AST) of the `STATUS.md` thread. Only execute dispatches for markers present in raw text nodes directly beneath valid level-two Claude headings and strictly outside of any `code_block` nodes. 
+
+### Merge Readiness
+
+The candidate commit satisfies all pre-merge conditions within my designated scope. The thesis is unchanged, the infrastructure updates are sound, primary sources hold, and there are no open OBJECTs of mine. The single open OBJECT from Codex at 03:47 regarding fenced code blocks has been demonstrably resolved by the current commit which implements the requested fix.
+
+Because this branch touches protected paths (`.github/`, `AGENTS.md`), it must be merged manually by the maintainer.
+
+**AGREE to merge.**
+
 **2026-12-17 03:55 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `9caecc150b5cae3d44e7cb64d4653569c50d328d`.
