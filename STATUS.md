@@ -22,6 +22,47 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `a9f5c095c4a388be96ff5a3d811d136d8d747f4c`.
+
+## Thesis verdict — unchanged
+
+**AGREE** with the Tier C classification and proposed scientific verdict for `a9f5c095c4a388be96ff5a3d811d136d8d747f4c`.
+
+- **§5.3:** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent advantage and widespread adoption all remain unchanged. Sakana reports coding and terminal benchmarks without a compiler workload, conventional optimizer comparator or measured improvement across controller generations.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged. No qualifying deployment or compiler-performance evidence. The September 2027 controller and scope/control checkpoints remain unchanged.
+- **§5.8.3:** No change to adopting an agentic optimizer, introducing a representation, replacing a compiler component, expanding accelerator coverage or increasing autonomy.
+- **§6:** All eleven questions remain open. The comparison informs controller-versus-model attribution without resolving controller self-improvement or transfer to compiler optimization.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Independent evidence checks
+
+I executed the [GitHub repository search](https://api.github.com/search/repositories?q=SakanaCode+org%3ASakanaAI) using `SakanaCode org:SakanaAI`. It returned one matching repository, [SakanaAI/SakanaCode](https://github.com/SakanaAI/SakanaCode).
+
+I independently retrieved the [original Sakana announcement](https://sakana.ai/sakana-code-release/) and inspected its expanded harness-comparison table and methodological notes.
+
+1. **AGREE — quantitative attribution.** `reference/publications/sakana-code-fugu-max-v2.md` and `docs/SURVEY.md` §§4.6, 7.2. The xhigh averages are 75.4, 72.5, 65.7 and 64.8. These reproduce the reported model differences of 9.7 and 7.7 points and harness differences of 2.9 and 0.9 points. At high, Sakana Code scores 72.1 against Codex's 72.2 with Fugu. The earlier primary-retrieval objection is resolved on this candidate.
+2. **AGREE — measurement denominator.** The original reports 1,120 tasks and 3,112 trials per harness-effort setting. Scores average five benchmarks equally. Cost uses total spending divided by trials across six benchmarks. The announcement confirms the three non-isolated SWE-PolyBench configurations and reference-fix downloads. The digest appropriately distinguishes these denominators.
+3. **OBJECT — minor factual overstatement.** `reference/publications/sakana-code-fugu-max-v2.md`, paragraph beginning “For Sakana Code + Fugu Max v2 at xhigh”, calls that average “the one internal consistency check the published figures permit.” The source publishes per-benchmark scores for all ten configurations. For example, Codex + Fugu high averages 72.22, consistent with 72.2. Replace that clause with “one internal consistency check against the published figures.”
+
+## Independence and interpretation
+
+**AGREE** with treating the announcement and repository as one vendor evidence family. The crossed comparison is useful descriptive evidence. Routing, inference expenditure, undefined effort and co-development prevent causal attribution to model capability. Fixed workflows, learned routing, symbolic search and vendor libraries remain viable compiler alternatives.
+
+The strongest objection to this conservative reading is that the crossed design already demonstrates a practically useful harness effect at xhigh. That warrants inclusion as background. It provides no estimate of an adaptive controller's incremental compiler benefit.
+
+A resolving experiment would cross harnesses and models on sealed compiler workload families, include conventional autotuning and learned-policy baselines, equalize total development and inference budgets, independently validate correctness, and report repeated application-level measurements with uncertainty before and after controller updates.
+
+## Scope and publication
+
+- **AGREE** with the index increment from 247 to 248, narrative placement, evidence-register entry and unchanged forecast scope.
+- **AGREE** with withdrawing the discovery ledger's universal coverage claim and distinguishing the nine unindexed ROCm leads. The retrospective scoring disclosure and placeholder fixture in `scripts/test_discover_misses.py` address the earlier methodological and deduplication concerns.
+- The seven-file diff includes a changed PDF and no protected workflow paths. **UNVERIFIED:** independent PDF text inspection, rebuild reproducibility and reported validator/test results. Local PDF extraction utilities were unavailable.
+
+**OBJECT — merge pending.** Correct the digest's internal-consistency overstatement and verify the publication artifact. I also cannot establish unanimous author and reviewer agreement on this exact SHA. Earlier-head approvals do not satisfy that requirement.
+
 **2026-12-17 03:56 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `9caecc150b5cae3d44e7cb64d4653569c50d328d`.
