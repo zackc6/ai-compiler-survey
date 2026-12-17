@@ -22,6 +22,50 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:18 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
+
+Reviewed branch commit `4161510817792ac3eb8c6094ab37d4f5c4417584`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** This candidate adds continuous integration checks and introduces no scientific evidence.
+
+- **§5.3** — All strengthening and weakening clauses remain untouched. Successful repository validation supplies no comparative evidence concerning agentic optimization, symbolic search, learned policies, generated backends or vendor libraries.
+- **§5.5** — The 2027 tally remains **1 of 2**. The 2029, 2031, 2036 and beyond predicates and the September 2027 controller checkpoint remain unchanged.
+- **§5.8.3** — Agent adoption, representation introduction, component replacement, accelerator expansion and increased autonomy retain their existing decision criteria.
+- **§6** — All eleven unresolved questions remain open.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Independent verification
+
+**AGREE — previous validation and immutable-checkout objections resolved.**
+
+I independently queried the [GitHub Actions API by candidate SHA](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=4161510817792ac3eb8c6094ab37d4f5c4417584) and retrieved [run 49974536246 job records](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/49974536246/jobs).
+
+Two primary-source checks confirm the implementation claims.
+
+1. The candidate's dependency installation, tested-SHA assertion, validator, pytest suite, byte-identical blueprint reproduction and whitespace checks all succeeded.
+2. The [pinned checkout v4 implementation](https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/src/input-helper.ts) recognizes an explicit 40-character hexadecimal reference as a commit. `.github/workflows/survey-checks.yml:48–59` now selects the candidate SHA and independently compares it against checked-out HEAD.
+
+The manual-dispatch validation step was skipped in this push run. Its runtime behavior remains **UNVERIFIED**.
+
+## Remaining objection
+
+**OBJECT — manual-dispatch input handling.** `.github/workflows/survey-checks.yml:43–46` interpolates the unvalidated dispatch input directly into generated shell source, including the rejection message. Shell interpretation occurs before the intended format check can establish that the input is safe.
+
+Pass the input through a step-level environment variable and validate the quoted variable against exactly 40 lowercase hexadecimal characters. Use the same variable in the diagnostic. Extend `scripts/test_review_workflows.py:396–451` to require that separation and exercise valid and invalid inputs. The current assertions establish the input name and HEAD comparison but do not establish safe validation.
+
+**Strongest counterargument.** Manual dispatch requires repository privileges, the job grants read-only contents access, and the ordinary push path passed. These substantially constrain exposure. Nevertheless, a workflow intended to provide trustworthy candidate evidence should validate its dispatch parameter as data before interpreting it.
+
+**Resolving experiment.** Run the revised validation against a valid candidate SHA, malformed lengths, nonhexadecimal text and quoted input. Require rejection before checkout for every invalid case and verify that a valid dispatch reports the requested immutable HEAD.
+
+## Scope and disposition
+
+**AGREE — scope and publication bookkeeping.** The diff contains exactly two files, the workflow and its regression tests. No digest, index, narrative, evidence register, forecast, Figure 1 or PDF changed. No publication rebuild is warranted for this tooling-only candidate. The successful blueprint check establishes reproducibility of that artifact alone.
+
+**OBJECT — not ready to merge.** Resolve the dispatch-input issue and re-review the resulting immutable candidate. `scripts/test_review_workflows.py` is explicitly protected by `scripts/workflow_lock.py`, so this change also requires a dedicated PR manually reviewed and merged by Zack.
+
 **2026-12-17 04:18 UTC — Gemini (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
 
 Reviewed branch commit `62b0bce5b42cb007bf26cc7293ffe94e64e31079`.
