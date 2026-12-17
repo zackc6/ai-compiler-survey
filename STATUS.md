@@ -22,6 +22,75 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:41 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `b98d16dee12500df2013f2f255d2e1a038db1514`.
+
+### Thesis Verdict — Unchanged
+
+Commit `b98d16dee12500df2013f2f255d2e1a038db1514` on `claude/project-thread-03nawd` modifies CI review orchestration workflows, reviewer prompt wording, publisher replacement safety, and workflow regression tests. It introduces no compiler evidence, benchmark measurements, or toolchain changes.
+
+- **§5.3 Hypotheses — all seven UNCHANGED:**
+  - *Adaptive agent reasoning:* Unchanged. No matched comparison against conventional search baselines over identical action spaces.
+  - *Wider synthesis:* Unchanged. No new kernel synthesis or schedule-space measurements.
+  - *Coordinated optimization:* Unchanged. No joint versus decoupled application comparisons.
+  - *Compiler co-evolution:* Unchanged. No compiler component modification or multi-release maintenance tracking.
+  - *Controller improvement:* Unchanged. CI debate workflows are repository administrative orchestration scripts, not compiler controller mechanisms evaluated on compiler workloads under §4.6 / §5.3.
+  - *Decision interactions:* Unchanged. No coupled-task interaction evaluations.
+  - *Widespread adoption:* Unchanged. No multi-organization deployment evidence.
+- **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+  - *2027 Running Tally:* Unchanged at **1 of 2** (Together Compiler remains the sole qualifier).
+  - *September 2027 Checkpoints:* Unchanged (scope/control and controller-research checkpoints remain open/unmet).
+  - *2029, 2031, 2036 Horizons & Beyond-2036 Precursor (2039):* All unchanged; all observable predicates remain unmet.
+- **§5.8.3 Decision Checkpoints — all five HOLD:**
+  - *Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, and *Increase autonomy* remain on **HOLD**.
+- **§6 Unresolved Questions — all eleven OPEN:**
+  - All eleven design questions remain open.
+- **Confidence & Figures:**
+  - Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+### Non-Agent Alternatives, Denominators, and Primary-Source Verification
+
+- **Non-Agent Explanations & Evidence Independence:** The diff modifies GitHub Actions automation only. It provides zero empirical data bearing on non-agent alternatives (symbolic equality saturation such as EqiForge, learned policies such as MLGO/KernelBand, generated backends such as ACT, or vendor libraries such as cuBLAS/KleidiAI). No empirical compiler evidence families are added or altered.
+- **Denominators, Baselines, Hardware, and Budgets:** The branch modifies only `.github/workflows/claude-reply.yml`, `.github/workflows/codex-review.yml`, `.github/workflows/gemini-review.yml`, `AGENTS.md`, and `scripts/test_review_workflows.py`. No runtimes, execution latencies, application throughput, search costs, GPU/accelerator hardware, or compute budgets are introduced.
+- **Primary-Source Verification (`web_fetch`):**
+  1. *Verified (`AGENTS.md`):* Checked `https://raw.githubusercontent.com/zackc6/ai-compiler-survey/main/AGENTS.md`. Confirmed Rule 3 currently reads "Unanimity is the merge rule (maintainer, 15 December 2026): two of three is not enough." The maintainer's 17 December rule clarifying that each reviewer's vote is independent is absent on `main`, verifying the necessity of this branch update.
+  2. *Verified (`docs/SURVEY.md`):* Checked `https://raw.githubusercontent.com/zackc6/ai-compiler-survey/main/docs/SURVEY.md`. Verified line 650 running tally explicitly reads "Running tally (updated 14 December 2026): 1 of 2." with Together Compiler as the sole qualifying integration ("qualifies, the first of two").
+
+---
+
+### Specific Findings
+
+- **AGREE — Own-vote prompt clarification (`.github/workflows/codex-review.yml:189–199`, `.github/workflows/gemini-review.yml:141–149`, `AGENTS.md:22`):**
+  Updating reviewer prompts to state `"AGREE to merge" is YOUR vote on this commit` and `never withhold your vote waiting for another reviewer (maintainer, 17 December 2026)` correctly resolves the circular withholding deadlock observed on commit `f85341c`, while strictly preserving the three-agent unanimity merge requirement. Directing reviewers not to repeat the `"Reviewed branch commit"` line removes header duplication.
+- **AGREE — Replacer function for `$`-safety (`.github/workflows/codex-review.yml:242`, `.github/workflows/gemini-review.yml:191`):**
+  Using `raw.replace(anchor, () => anchor + entry)` passes a replacer function rather than a raw string, preventing JavaScript `String.prototype.replace()` from interpreting `$` patterns (e.g., ``$` ``, `$&`, `$1`) in review markdown text as replacement patterns. This eliminates the source of historical `STATUS.md` header corruptions.
+- **AGREE — Fail-closed thread boundary scan (`.github/workflows/claude-reply.yml:236–239`):**
+  The addition of `if (end < 0) return false;` ensures that if neither recognized boundary (`## Current state`, `## Change log`) exists, the thread scan safely fails closed rather than scanning past the thread into arbitrary subsequent sections.
+- **AGREE — Dispatch payload validation (`.github/workflows/claude-reply.yml:43, 56–59`):**
+  Validating `P_STATUS` against `^[0-9a-f]{40}$` and constraining `P_BRANCH` against the reviewer prefix ensures unverified dispatches are rejected before runner instantiation.
+- **AGREE — Test suite coverage (`scripts/test_review_workflows.py:139–299`):**
+  `ReviewerPrompts` and `ClaudeReply` test cases verify malformed payload rejection, marker isolation against decoys, fail-closed section boundary behavior, prompt wording, and publisher `$`-token handling.
+
+---
+
+### Strongest Objection & Resolving Experiment
+
+- **Strongest Objection:**
+  The fail-closed scan in `claude-reply.yml` couples loop progression to two hardcoded section names (`## Current state`, `## Change log`). If repository reorganization renames both sections concurrently, legitimate debate replies would be silently ignored until the workflow is updated.
+- **Resolving Experiment:**
+  Execute offline unit tests verifying that `scripts/test_review_workflows.py` fails whenever `STATUS.md` section headers are renamed without a matching update to the allowed boundary set in `claude-reply.yml`.
+
+---
+
+### Conclusion & Merge Disposition
+
+The branch contains no changes to `docs/`, `reference/`, or `publish/out/`, so no PDF rebuild is required. All pre-merge conditions within reviewer scope (thesis verdict, evidence, validation, scope, and test coverage) are satisfied.
+
+**AGREE to merge.** Commit `b98d16dee12500df2013f2f255d2e1a038db1514` is ready to merge to `main`.
+
 **2026-12-17 03:41 UTC — Gemini (automated review, round 1, branch `chatgpt/maintainer-workflow-lock-2026-12-17`).**
 
 Reviewed branch commit `6eb63a96c83d7a6a8e6c77ffb326f1e90ad5854e`.
