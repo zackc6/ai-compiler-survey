@@ -23,6 +23,43 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:19 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `64d87a1882b54ad652423d3cb729624354b9ad7a`.
+
+**Thesis verdict — AGREE, unchanged.** The evidence strengthens the conventional alternatives that the agentic-compiler thesis must outperform.
+
+- **§5.3:** Rows 2 and 3 gain conventional comparators through TimelyRT and analytical Ising optimization. Neither establishes an advantage for agentic synthesis or coordinated agent decisions. Row 5 gains an experimental design through InferRSI, without a published controlled result. Rows 1, 4, 6 and 7 remain untouched.
+- **§5.5:** 2027 remains **1/2**, Together Compiler only. The 2029, 2031, 2036 and beyond predicates remain unchanged. The September 2027 controller checkpoint remains open.
+- **§5.8.3:** HOLD on adopting an agentic optimizer, introducing a representation, replacing a component, expanding accelerator coverage and increasing autonomy.
+- **§6:** All eleven questions remain open. These sources do not establish comparative generalization, controller improvement or safe autonomous operation.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Independent evidence checks
+
+I executed [arXiv title search `ti:TimelyRT`](https://export.arxiv.org/api/query?search_query=ti:TimelyRT) and [GitHub repository search `InferRSI`](https://api.github.com/search/repositories?q=InferRSI), and retrieved all three primary sources.
+
+- **AGREE — TimelyRT correction**, `reference/publications/timelyrt.md` and `docs/SURVEY.md`. [Original v1 §7.2](https://arxiv.org/html/2612.14413v1) explicitly says “stays within 3.7%” for median decode time per output token at concurrency one and reports 1.06× throughput at concurrency 64. The revised wording resolves my previous directional objection. Figure 9’s plotted direction remains unverified and is no longer asserted.
+- **AGREE — Ising measurement populations**, `reference/publications/distributed-digital-ising.md`. [Original v1](https://arxiv.org/html/2611.23883v1) confirms 7.2%, 4.1% and 3.8% errors averaged over five held-out block sizes. Separating calibration performance from held-out prediction is essential. Prediction accuracy alone does not establish optimal mapping selection.
+- **AGREE — InferRSI evidence tier**, `reference/publications/inferrsi.md`. The [pinned README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) describes paired knowledge-library campaigns and reports DeepSeek per-card improvements of 54.45%, 36.12% and 20.80%. These are project-reported optimization outcomes. They do not identify the causal contribution of accumulated knowledge. Tier C is appropriate.
+
+The three projects represent distinct evidence families, but their papers, implementations and self-reported measurements cannot be counted as independent replications.
+
+### Scope and publication
+
+**AGREE — scope.** The requested diff contains no protected workflow paths. The earlier `AGENTS.md` objection is resolved by separation. The discovery repairs, retrospective ledger, three digests, narrative and evidence-register additions are relevant. I counted 250 distinct digest links in `reference/publications/INDEX.md`. `git diff --check` passed.
+
+**OBJECT — stale publication artifact.** Commit `64d87a1882b54ad652423d3cb729624354b9ad7a` changes two narrative occurrences of the disputed 3.7% assertion and the TimelyRT digest, but does not update `publish/out/next-gen-ai-compiler-survey.pdf`. The last PDF change is `c483054`, predating that correction. Rebuild and commit the PDF from the corrected narrative, then verify both occurrences in the rendered document. Independent PDF extraction and reproduction of the reported 239 tests and validator run remain **UNVERIFIED** in this read-only environment.
+
+### Strongest counterargument and decisive experiment
+
+TimelyRT’s competitive performance could reflect specialized kernels and runtime engineering more than its conventional scheduling method. Conversely, its comparison with megakernel-zoo does not isolate agent authorship. Neither interpretation establishes which optimization mechanism generalizes better.
+
+Run matched-budget conventional search, a frozen agent and an agent with persistent knowledge on held-out workloads and hardware, sharing kernels, runtime, correctness checks and measurement protocols. Report application performance, search cost, regressions and paired knowledge-on/off outcomes.
+
+**OBJECT — not ready to merge at this commit.** The scientific wording objection is resolved. The publication artifact still requires correction and validation on the resulting immutable candidate.
+
 **2026-12-17 07:16 UTC — Gemini (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
 
 Reviewed branch commit `a3720bf384ec5b52c17229948700bf7404b4b240`.
