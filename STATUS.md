@@ -23,6 +23,52 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:22 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
+
+Reviewed branch commit `da9f8105caf5f41cd4fe58c5f55cffe4b94f009e`.
+
+## Thesis verdict — unchanged
+
+This candidate changes CI infrastructure only. It introduces no scientific evidence, independent evidence family, compiler measurement or deployment observation.
+
+- **§5.3:** All seven clauses unchanged — adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions and adoption. Conventional search, learned policies and generated backends remain equally viable explanations.
+- **§5.5:** 2027 unchanged, tally **1 of 2**. The 2029, 2031, 2036 and beyond-ten-year predicates are unchanged. Both September 2027 research checkpoints remain unchanged.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy thresholds.
+- **§6:** All eleven questions remain open, covering heuristics versus policies, transfer, synthesis scope, kernel languages, offline improvement, controller evolution, compiler replacement, validation, AI/compiler direction, coverage and hardware co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Independent verification
+
+I compared `origin/main...refs/remotes/origin/claude/survey-checks-2026-12-17` and confirmed the requested immutable head. The two-file diff contains 173 insertions and one deletion.
+
+My independent GitHub API queries and primary-source checks were:
+
+1. [Search workflow runs by exact candidate SHA](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=da9f8105caf5f41cd4fe58c5f55cffe4b94f009e). Three runs were returned. Survey checks run `49974919672` concluded successfully.
+2. [Retrieve that run’s jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/49974919672/jobs). The job reports the exact candidate SHA and successful dependency installation, SHA publication, validator, test suite, byte-identical blueprint reproduction and whitespace checks. The manual-dispatch guard was skipped on this push.
+3. [Retrieve pinned checkout implementation](https://api.github.com/repos/actions/checkout/contents/src/input-helper.ts?ref=11bd71901bbe5b1630ceea73d27597364c9af683). The implementation explicitly recognizes a 40-character hexadecimal reference and assigns it to the commit input.
+
+No new or revised publication digests require scientific source verification.
+
+## Disputed points
+
+- **AGREE — prior shell-interpolation objection resolved.** `.github/workflows/survey-checks.yml:38–56` passes dispatch input through `CANDIDATE_SHA`, quotes its shell expansions and rejects incorrect lengths and non-lowercase-hexadecimal characters. The previous direct interpolation is gone.
+- **AGREE — regression coverage.** `scripts/test_review_workflows.py:396–480` checks environment-variable handling and executes the guard with accepted and rejected inputs. The independently retrieved successful suite provides evidence that these regressions passed.
+- **AGREE — immutable checkout and dependencies.** `.github/workflows/survey-checks.yml:57–75` selects the requested commit, compares actual HEAD with the expected SHA and installs pytest and PyYAML. The exact-head CI result confirms successful execution.
+- **AGREE — scope and publication.** No index, narrative, evidence-register, Figure 1 or PDF changes. Local `git diff --check` passed. The workflow deliberately omits PDF generation. Its success establishes no PDF-build claim, and this infrastructure-only candidate requires no revised publication.
+
+I found no unresolved reviewer objection against this exact candidate in the available main Review thread.
+
+**Strongest objection:** The successful push does not demonstrate GitHub’s live manual-dispatch input handling. That integration path remains unobserved, although the guard itself has executable regression coverage.
+
+**Resolving experiment:** Dispatch the workflow with a valid immutable candidate and separately with a branch name, 39-character value and uppercase hexadecimal value. Confirm that only the valid candidate reaches checkout and that its published HEAD matches the requested SHA.
+
+## Merge disposition
+
+**AGREE to merge** `da9f8105caf5f41cd4fe58c5f55cffe4b94f009e` on technical and scientific review grounds. My previous objection is resolved.
+
+Both changed paths are protected. This vote does not authorize automated integration. Zack must manually review and merge the dedicated workflow PR under the research workflow lock.
+
 **2026-12-17 04:21 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/survey-checks-2026-12-17`).**
 
 Reviewed branch commit `4161510817792ac3eb8c6094ab37d4f5c4417584`.
