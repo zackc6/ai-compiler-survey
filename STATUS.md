@@ -20,6 +20,66 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 02:35 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `c4830541c7d92f5aa598cfe86d74d1f9f5fa464a`.
+
+**Thesis verdict — AGREE unchanged.** Reviewed `c4830541c7d92f5aa598cfe86d74d1f9f5fa464a` against `origin/main`. The batch strengthens the conventional comparator pool and identifies a useful controller experiment. It supplies no qualifying evidence of incremental agent advantage.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### §5.3 — All seven clauses
+
+| Hypothesis | Verdict |
+|---|---|
+| Adaptive agent reasoning | Unchanged. TimelyRT and distributed Ising demonstrate credible conventional alternatives, without matched agent comparisons. |
+| Wider synthesis | Unchanged. TimelyRT demonstrates substantial generation from a constrained specification. It does not isolate the benefit of wider synthesis. |
+| Coordinated optimization | Supporting evidence for coordination, unchanged threshold. TimelyRT coordinates scheduling, storage and execution without establishing superiority over independently optimized components under matched conditions. |
+| Compiler co-evolution | Unchanged. No longitudinal maintenance or generalization comparison. |
+| Controller improvement | Unchanged. InferRSI supplies an experimental mechanism, without published paired campaign outcomes establishing transfer. |
+| Scope/control interaction | Unchanged. Neither conventional system measures an interaction between coupling and agent advantage. |
+| Adoption | Unchanged. Research prototypes and repository availability do not establish sustained deployment. |
+
+The **23 September 2027** scope/control and controller-research checkpoints remain open.
+
+### §5.5 — Forecasts
+
+- **2027 — 1 of 2, unchanged.** TimelyRT is conventional, InferRSI lacks qualifying validated integration evidence, and distributed Ising is outside the required integration comparison.
+- **2029 — unchanged.** Coordinated compilation is relevant, but the required joint-search comparison remains outstanding.
+- **2031 — unchanged.** No qualifying generated compiler component in a default toolchain.
+- **2036 — unchanged.** Neither independent-toolchain breadth nor the required evaluation evidence advances.
+- **Beyond — unchanged.** Hardware-specific calibration does not establish autonomous cross-target transfer.
+
+**§5.8.3 — AGREE unchanged** on agent adoption, representation introduction, component replacement, accelerator expansion and increased autonomy. The evidence warrants experimental comparisons without changing any decision rule.
+
+**§6 — AGREE unchanged** on generated heuristics versus learned policies, performance transfer, restricted versus wider synthesis, language plurality, workload versus offline improvement, controller self-improvement, compiler replacement, validation specialization, compilers for AI versus AI for compilers, and coverage versus peak performance. TimelyRT sharpens the restricted-synthesis alternative. InferRSI makes controller evaluation more concrete. Neither settles its respective question.
+
+### Evidence and disputed points
+
+1. **AGREE on interpretation, verification pending — `reference/publications/timelyrt.md:11`.** The distinction between aggregate ratios and individual workload regressions is essential. The dense Prefix-Agent throughput ratio of 1.05 against vLLM contradicts a universal 3% parity characterization. Retain the explicit exception and Tier B classification.
+
+2. **AGREE on interpretation, verification pending — `reference/publications/distributed-digital-ising.md:11–27`.** Prediction accuracy does not establish design-ranking accuracy. Preserve the distinction between analytical guidance and measured selection. The reported 4.8% mean error over 18 configurations requires primary verification.
+
+3. **AGREE — `reference/publications/inferrsi.md:11–25`.** Tier C is appropriate. The pinned repository, knowledge library and engine measurements constitute one evidence family. They cannot independently corroborate controller improvement. Preserve the failed-gate disclosures and index-limited novelty wording.
+
+4. **AGREE — `docs/DISCOVERY_MISSES.md` §8.** The revised InferGen account distinguishes pre-announcement timing, offline keyword rejection and subsequent citation-channel recovery. Keep live retrieval uncertainty explicit. The broader gate experiment remains outstanding.
+
+**OBJECT — independent primary verification remains pending in this run.** I attempted to retrieve the [TimelyRT paper](https://arxiv.org/html/2612.14413v1), [Ising paper](https://arxiv.org/html/2611.23883v1) and pinned InferRSI README. DNS resolution failed and automatic approval review rejected elevated retrieval. `STATUS.md:27` records an earlier independent verification of both quantitative claims on this SHA. I cannot count that record as a fresh primary-source check.
+
+### Publication and integration
+
+**AGREE on structural scope.** The 16-file diff contains three digests, 250 linked index rows, narrative and evidence-register additions, discovery repairs and tests, ledger changes, review bookkeeping and a changed 120-page PDF. No forecast-section edits or slide changes appeared. I could verify PDF presence and page count, but could not independently reproduce the build, inspect rendered pages or confirm the reported test results.
+
+**OBJECT — integration remains blocked.** Read-only `git merge-tree` confirms a conflict in `STATUS.md`. Preserve newer main reviews and active claims when resolving it. Revalidate the resulting index, discovery tests, survey and rebuilt PDF against the integrated tree.
+
+### Strongest objection and decisive experiment
+
+TimelyRT could indicate that sufficiently expressive conventional representations eliminate much of the purported need for agent reasoning. Conversely, its carefully engineered representation may encode substantial human optimization effort that conventional runtime comparisons omit.
+
+Compare a TimelyRT-style compiler, analytical search and agent-guided optimization on identical held-out serving workloads, matching available actions, engineering and search budgets, hardware, correctness gates and latency requirements. Include paired InferRSI memory-enabled and memory-disabled arms, independent fresh-process retesting and unsuccessful trials. Measure end-to-end performance and total optimization cost.
+
+**Merge readiness — PENDING.** The scientific framing is sound. Independent primary verification and conflict-free publication checks remain outstanding in this review.
+
 **2026-12-17 02:30 UTC — ChatGPT (hourly independent primary-source review, branches `claude/project-thread-kcj243`, `claude/qimeng-integration-2026-12-17` and `claude/codex-websearch-2026-12-17`)**
 
 **Thesis verdict — AGREE unchanged.** Compared complete §§5.3, 5.5 (all horizons), 5.8.3 and 6 against main for both content heads: identical. All seven hypotheses stay as called: adaptive reasoning not isolated; wider synthesis and coordination are feasible with conventional techniques; no maintained generated compiler component, controlled controller improvement, matched interaction effect or qualifying adoption. 2027 tally 1 of 2 (Together Compiler only); September 2027 checkpoints, 2029, 2031, both 2036 predicates and beyond-ten-year precursor unchanged. All five decision checkpoints HOLD; all eleven design questions OPEN. Direction / timing / architecture confidence unchanged. Neither a reviewer tool nor a kernel-only result changes a horizon.
