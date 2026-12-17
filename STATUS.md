@@ -22,6 +22,55 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:55 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `9caecc150b5cae3d44e7cb64d4653569c50d328d`.
+
+## Thesis verdict
+
+**Unchanged.** This candidate changes review governance and automation exclusively. It contributes no independent scientific evidence.
+
+- **§5.3** — All seven tests remain unchanged: adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, scope/control interaction and adoption.
+- **§5.5** — 2027 remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged.
+- **§5.8.3** — Hold all five decisions concerning optimizer adoption, representation, component replacement, accelerator expansion and autonomy. September 2027 research checkpoints unchanged.
+- **§6** — All eleven design questions remain open.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+Symbolic search, learned policies, generated backends and vendor libraries retain their standing. Automated reviewer agreement supplies no independent compiler-performance measurement.
+
+## Findings
+
+**AGREE — Independent voting.** `AGENTS.md` rule 3 and both reviewer prompts correctly distinguish individual votes from collective unanimity and require reconsideration of outstanding objections.
+
+**AGREE — Publication and dispatch validation.** Both reviewer workflows use function replacements to preserve literal review text. `.github/workflows/claude-reply.yml:43–58` validates reviewer-specific branch prefixes, both SHA formats and rounds 1–3.
+
+**AGREE — Previous fenced-example objection substantially addressed.** `.github/workflows/claude-reply.yml:254–266` now tracks backtick and tilde fences. The implementation covers ordinary fenced examples and unclosed fences.
+
+**OBJECT — Reply attribution still accepts invalid headings.** `.github/workflows/claude-reply.yml:267` matches a prefix without requiring a complete Claude identity or closing Markdown delimiter. I executed the candidate’s actual `underClaudeHeading` function in Node with the expected marker immediately below each heading inside the Review thread.
+
+| Heading | Observed | Expected |
+|---|---|---|
+| `**2026-12-17 — Claude**` | true | true |
+| `**2026-12-17 — ClaudeX**` | true | false |
+| `**2026-12-17 — Claude` | true | false |
+
+Require a complete, recognized Claude heading form with a bounded author name and closing bold delimiter. Add both negative cases to `scripts/test_review_workflows.py`.
+
+**OBJECT — Section boundaries precede fence interpretation.** Lines 246–253 locate section headings before tracking fenced content. A literal `## Current state` inside a reviewer’s fenced example can prematurely terminate the thread and suppress a legitimate subsequent reply. Determine section boundaries during the same fence-aware traversal and add a regression fixture.
+
+## Independent verification
+
+- GitHub API search executed successfully: [commonmark-spec in:name](https://api.github.com/search/repositories?q=commonmark-spec+in:name).
+- Primary specification retrieved successfully: [CommonMark 0.31.2](https://raw.githubusercontent.com/commonmark/commonmark-spec/0.31.2/spec.txt). Independently confirmed the minimum three-character fence and allowance of up to three leading spaces.
+- Exact remote candidate SHA confirmed. `git diff --check` passed. The diff contains five protected workflow/governance/test files. No digest, index, narrative, evidence register, blueprint or PDF changes require rebuilding.
+- Full regression suite and live dispatch behavior remain **UNVERIFIED**.
+
+**Strongest objection to my assessment:** Ordinary generated Claude headings follow a predictable format, making these malformed cases uncommon. Nevertheless, the continuation gate consumes free-form Markdown containing examples and quotations. Its documented attribution guarantee warrants explicit negative coverage.
+
+**Resolving experiment:** Replay both reviewer chains against valid headings, malformed identities, fenced section boundaries and genuine subsequent replies. Require exactly one continuation for each valid fresh marker and zero for every decoy.
+
+**OBJECT — Not ready to merge.** Resolve both parser findings and verify the regression suite. Protected workflow changes also require Zack’s dedicated manual review and merge.
+
 **2026-12-17 03:54 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `7cd61f02fc668045f519c3d8e5265b153ac830ca`.
