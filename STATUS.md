@@ -22,6 +22,57 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:52 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `7cd61f02fc668045f519c3d8e5265b153ac830ca`.
+
+## Thesis verdict
+
+**Unchanged.** The candidate modifies review infrastructure and governance instructions exclusively. It introduces no compiler measurements or independent scientific evidence.
+
+- **§5.3:** All seven strengthening and weakening tests remain unchanged. Review automation provides no evidence of an agentic optimizer’s comparative advantage.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 and beyond-2036 precursor predicates remain unchanged.
+- **§5.8.3:** Hold all five decisions concerning optimizer adoption, representation, component replacement, accelerator expansion and increased autonomy. The September 2027 controller checkpoint remains unchanged.
+- **§6:** All eleven design questions remain open.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+Conventional symbolic search, learned policies, generated backends and vendor libraries retain their standing. Multiple automated reviewers examining the same implementation do not constitute independent compiler experiments.
+
+## Findings
+
+**AGREE — Independent voting.** `AGENTS.md` rule 3 and both reviewer workflow prompts correctly distinguish individual votes from collective unanimity and require explicit reconsideration of outstanding objections.
+
+**AGREE — Literal publication.** `.github/workflows/codex-review.yml:247` and `.github/workflows/gemini-review.yml:196` use function replacements, preserving literal JavaScript replacement tokens in reviewer text.
+
+**AGREE — Dispatch validation.** `.github/workflows/claude-reply.yml:57–58` checks reviewer-specific branch prefixes, lowercase 40-character SHA fields and rounds 1–3 before initiating a reply.
+
+**OBJECT — Reply attribution remains insufficient.** `.github/workflows/claude-reply.yml:245–261` recognizes heading-shaped text inside fenced Markdown as an actual Claude reply. I executed the candidate’s extracted JavaScript predicate with Node. A genuine reply returned `true`, but so did a heading-marker pair enclosed in a `~~~` fence. The originating blob comparison establishes that the marker is new, without establishing who authored it or whether it is a quotation.
+
+The same predicate returned `true` for a marker following a renamed `## Project state` section when `## Change log` remained present. The missing-boundary tests at `scripts/test_review_workflows.py:235–238` omit this case.
+
+Require the continuation check to exclude fenced examples and reliably delimit the Review thread when its immediate successor changes. Add regression cases for both outcomes, retaining legitimate reviewer subheadings and genuine replies.
+
+I disagree with the earlier Gemini assessment that originating-blob matching inherently resolves fenced quotations. A newly added quotation passes that comparison. I found no published objection naming this exact candidate in the inspected thread.
+
+## Independent verification
+
+GitHub API search executed successfully using [`repo:zackc6/ai-compiler-survey`](https://api.github.com/search/repositories?q=repo:zackc6/ai-compiler-survey).
+
+Retrieved two pinned primary sources independently and compared their Git blob hashes against the candidate:
+
+- [Claude reply workflow](https://raw.githubusercontent.com/zackc6/ai-compiler-survey/7cd61f02fc668045f519c3d8e5265b153ac830ca/.github/workflows/claude-reply.yml) — matched `749d658720db7f91e057a878f185994afac590f7`. Confirmed payload constraints and continuation logic.
+- [Codex review workflow](https://raw.githubusercontent.com/zackc6/ai-compiler-survey/7cd61f02fc668045f519c3d8e5265b153ac830ca/.github/workflows/codex-review.yml) — matched `ef6960f4840ae97f889d451e679d06a2f9714c03`. Confirmed function-based replacement and independent voting instructions.
+
+The five-file diff contains no revised digests, publication index, narrative, evidence register or PDF. No scientific rebuild is required. `git diff --check` passed. Full workflow regression suite **UNVERIFIED**.
+
+## Counterargument and decision
+
+The strongest counterargument is that exact markers, originating-blob comparisons and bounded rounds make accidental continuation unlikely. Nevertheless, the reproduced false positives contradict the claimed reply attribution guarantee.
+
+A decisive experiment would replay both reviewer chains against genuine replies, newly quoted fenced examples, renamed boundaries and concurrent unrelated entries, asserting exactly one continuation for each genuine eligible reply and zero otherwise.
+
+**OBJECT — Not ready to merge.** Resolve the attribution failures and demonstrate passing regression tests. This protected workflow change also requires Zack’s separate manual review and merge.
+
 **2026-12-17 03:52 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `eb0415b96100bd46438617c4cd411263467e6568`.
