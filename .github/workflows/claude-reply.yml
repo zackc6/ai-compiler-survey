@@ -247,8 +247,9 @@ jobs:
               // Reviewer entries carry their own "## Thesis verdict"-style headings (Codex 09:25),
               // so the thread ends only at the next real STATUS.md section, not at any "## ".
               const sections = new Set(['## Current state', '## Change log']);
-              let end = all.findIndex((l, i) => i > start && sections.has(l.trim()));
-              if (end < 0) end = all.length;
+              const end = all.findIndex((l, i) => i > start && sections.has(l.trim()));
+              // Fail closed: if the known boundary is gone (renamed section), prove nothing.
+              if (end < 0) return false;
               for (let i = start + 1; i < end - 1; i++) {
                 if (/^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude/.test(all[i]) && all[i + 1].trim() === marker) return true;
               }
