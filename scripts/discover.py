@@ -1336,11 +1336,12 @@ KNOWN_POSITIVES = [
     ("Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents", "blog"),
     ("Sakana Fugu Technical Report", "cites"),
     # 16 December 2026, the first miss recorded after the three-failure-class fix: the maintainer
-    # found InferGen (arXiv 2612.18018, 11 December, cs.DC primary). It is a compiler, it was inside
-    # the 13 December sweep's window and category set, and no ledger holds a row for it. Its title
-    # carries no CORE term, so the title gate cannot admit it, and admission fell to the abstract
-    # gate (>= 2 CORE terms and >= 3 keyword hits in the first 1,500 characters). Keeping it here
-    # makes every ledger report which channel recovers it, since no offline test can settle it.
+    # found InferGen (arXiv 2612.18018, submitted 11 December, cs.DC primary). The 13 December sweep
+    # ran before arXiv announced it (earliest 14 December 01:00 UTC); the 16 December ledger recalled
+    # it through cites (it cites Mirage), not arxiv. The arxiv gate rejects it: no CORE term in the
+    # title, and the abstract yields CORE [compiler] and keywords [compiler, inference engine] only,
+    # short of >= 2 CORE and >= 3 keyword hits (ChatGPT 17 Dec, re-checked by Claude). A broader
+    # gate is an owned follow-up (docs/DISCOVERY_MISSES.md, miss 8); this entry tracks the arxiv channel.
     ("No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference", "arxiv"),
     # Named by the maintainer on the same day. The arXiv page states no venue; HPCA is his
     # attribution. Its ledger absence is a separate question from the venue channel's budget bug.

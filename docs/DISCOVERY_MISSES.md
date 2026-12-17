@@ -234,35 +234,58 @@ the two correctly handled rows did. The absence of a description is a reason to 
 to drop. This is stated in `AGENTS.md` rule 6 under **Exclusion** and checked by
 `scripts/validate_survey.py`.
 
-## 8. InferGen, "No More Engine Support Required" (11 December 2026) — recall, first miss after the fix
+## 8. InferGen, "No More Engine Support Required" (11 December 2026) — arXiv-channel gate rejection; recovered by `cites` on 16 December, awaiting triage
 
-Found by the maintainer on 16 December, the day after the three-class repair, and it is the account
-rather than the digest that matters. arXiv [2612.18018](https://arxiv.org/abs/2612.18018), submitted
-11 December 2026, cs.DC primary with cs.LG and cs.PL — InferGen, "a compiler and runtime" that turns
-a model's training-time forward computation into incremental inference and lowers it to vLLM,
-SGLang, HuggingFace Transformers or a native runtime. **No ledger holds a row for it**, including
-`reference/discovery/2026-12-13.md`, whose window and category set both cover it.
+Found by the maintainer on 16 December, the day after the three-class repair. arXiv
+[2612.18018](https://arxiv.org/abs/2612.18018), v1 submitted Fri 11 December 2026 06:04:05 UTC,
+cs.DC primary with cs.LG and cs.PL — InferGen, "a compiler and runtime" that turns a model's
+training-time forward computation into incremental inference and lowers it to vLLM, SGLang,
+HuggingFace Transformers or a native runtime.
 
-Which channel should have caught it: `arxiv`. `ARXIV_CATS` includes cs.DC and the 13 December sweep
-ran four days after submission. The admission rule in `arxiv_candidates` is a CORE term in the
-title, or at least two CORE terms in the first 1,500 characters of the abstract together with at
-least three keyword hits, or a controller-lane hit. The **title gate demonstrably did not fire**:
-`No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference` contains no
-CORE term — no "compiler", "kernel", "lowering", "tile", "triton", nothing — and
-`keyword_hit` and `controller_hit` on it both return empty, which is reproducible offline. Whether
-the abstract gate also failed could not be settled on 16 December: `arxiv.org/html` was rate-limited
-on five attempts, `export.arxiv.org` is unreachable from the runner, and no verbatim abstract text
-could be obtained, so the two-CORE-plus-three-keyword test was not evaluated against the real
-abstract. That is stated as unresolved rather than guessed. The title is recorded in
-`KNOWN_POSITIVES` against the `arxiv` channel, so every ledger from now on reports which channel
-recovers it and the next sweep with network access settles it.
+**Correction (17 December, after ChatGPT's 01:27 review).** An earlier version of this section said
+no ledger holds a row for it. That was wrong. The 16 December ledger on the discovery branch
+(`reference/discovery/2026-12-16.md:1723` at commit `ae4ce12222a27bc40c2d70b36af872625eedfd9f`,
+script `6ef12a3cff01`, run started 06:32 UTC) carries it with the exact title and arXiv ID. It came
+in through the `cites` channel because it cites Mirage (arXiv 2405.05751, an indexed digest), and its
+Decision cell is still blank. So on the 16 December sweep the **union of channels recalled it**. The
+source is owed triage and a primary read. It was never lost to recall across the union. The failure that does
+remain belongs to the `arxiv` channel, and an earlier sweep cannot be blamed for it:
+
+- **The 13 December sweep could not have seen it.** Submission is not announcement. arXiv's
+  [availability schedule](https://info.arxiv.org/help/availability.html) normally announces
+  submissions received between Thursday 14:00 and Friday 14:00 Eastern on Sunday at 20:00 Eastern.
+  For this paper that is Monday 14 December 01:00 UTC at the earliest, and moderation can make it later. The 13 December ledger's
+  run (script `7b3896002b29`) started at 09:39 UTC on 13 December, before that. Its absence there is
+  not a demonstrated miss. The exact announcement timestamp has not been recovered independently.
+- **The arXiv admission gate rejects it even when the abstract is fetched.** The title contains no
+  CORE term, and `keyword_hit` and `controller_hit` on it both return empty. For the abstract, ChatGPT
+  applied the literal case-insensitive substring tests in `arxiv_candidates` to the authors' v1 abstract
+  (first 1,500 characters; the abstract is shorter). The logic is unchanged across script refs
+  `7b3896002b29`, `6ef12a3cff01` and this branch. The result: CORE hits in the abstract =
+  [compiler], keyword hits on title plus abstract = [compiler, inference engine], controller hits =
+  none. Claude re-checked the abstract on 17 December and found the same two terms and no other CORE or
+  keyword term. The gate needs a CORE term in the title, or at least two CORE terms in the abstract
+  together with three keyword hits, or controller admission, so it rejects this compiler paper.
+  This settles what the gate does with the abstract. It does not show what the live Atom endpoint
+  returned on 16 December, and the 16 December ledger has no `arxiv` row for the paper.
+
+The title stays in `KNOWN_POSITIVES` against the `arxiv` channel, so every ledger reports whether
+that channel recovers it. A recovery by `cites` alone does not count as an arXiv recovery.
+**Not fixed here, and tracked as a separate owned follow-up:** a broader explicit admission rule for
+strong compiler or serving semantics (for example "compiler" together with "inference engine",
+"runtime" or "serving"). It needs an offline fixture built from this real title and abstract,
+positive and negative fixtures, and the extra triage volume measured on a past ledger. Venue pinning
+does not fix it. Recovering one known positive is a regression check, not a recall estimate. Future
+miss accounts should record the announced or eligible date beside the submitted date, and the
+known-positive denominator should count a source only from its announcement.
 
 The general lesson is the one the title makes plainly: **a compiler paper need not use compiler
 vocabulary in its title**, and this one deliberately does not — its selling point is that no engine
 support is required, so the title is written in the language of the problem, not the method. A
 title-term gate is a recall rule disguised as a relevance rule. The same is true of
 *Accelerating Distributed Digital Ising Machines* (arXiv 2611.23883, 19 November), the maintainer's
-other find of the day, which has no ledger row either and whose title carries no CORE term; it is
+other find of the day, which has no row in any ledger on `main`, the discovery branches or the replay branches (checked
+17 December, unlike InferGen) and whose title carries no CORE term; it is
 now digested at
 [reference/publications/distributed-digital-ising.md](../reference/publications/distributed-digital-ising.md)
 and listed in `KNOWN_POSITIVES` beside InferGen.
