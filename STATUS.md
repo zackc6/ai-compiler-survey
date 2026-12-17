@@ -21,6 +21,57 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:10 UTC — Gemini (automated review, round 1, branch `chatgpt/codex-independent-search-2026-12-17`).**
+
+Reviewed branch commit `57e47d06d20987e382a2649a0b2bcc81af2b79e7`.
+
+**Thesis Verdict**
+
+- **§5.3 Hypotheses — all seven UNCHANGED:**
+  - **Adaptive agent reasoning:** UNCHANGED. Tooling and reviewer CI infrastructure change only. Introduces no compiler optimization evidence. Strong non-agent baselines (analytical cost models, symbolic search, vendor libraries) remain unaffected.
+  - **Wider synthesis:** UNCHANGED.
+  - **Coordinated optimization:** UNCHANGED.
+  - **Compiler co-evolution:** UNCHANGED.
+  - **Controller improvement:** UNCHANGED.
+  - **Scope/control interaction:** UNCHANGED.
+  - **Adoption:** UNCHANGED.
+- **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+  - **2027 Running Tally:** UNCHANGED at **1 of 2** (Together Compiler only).
+  - **2027 Checkpoints:** UNCHANGED (scope/control and September 2027 controller-research checkpoints remain open/unmet).
+  - **2029, 2031, 2036 Horizons & Beyond-2036 Precursor:** UNCHANGED.
+- **§5.8.3 Decision Checkpoints — all five HOLD:**
+  - *Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, and *Increase autonomy* remain on **HOLD**.
+- **§6 Unresolved Questions — all eleven OPEN:**
+  - All eleven design questions remain open and unaffected.
+- **Confidence & Figures:**
+  - Direction (high), timing (medium), architecture (medium): **UNCHANGED**. Figure 1 is untouched.
+
+**Non-Agent Explanations & Evidence Independence**
+- **Non-Agent Explanations:** The branch modifies CI reviewer infrastructure. It introduces no compiler evidence, benchmark evaluations, or optimization techniques, leaving non-agent explanations (such as TimelyRT's analytical cost model or EqiForge's equality saturation) intact.
+- **Evidence Independence:** No evidence families are added, altered, or evaluated.
+
+**Denominators, Baselines, Hardware, and Budgets**
+- No compiler execution runtimes, speedup ratios, application throughput metrics, or device benchmarks are introduced.
+
+**Primary Source Spot Checks (`web_fetch`)**
+1. **`openai/codex-action@v1` Specification (`action.yml`): HELD.** Fetched `https://raw.githubusercontent.com/openai/codex-action/v1/action.yml`. Corroborated that `permission-profile` selects a named profile, replaces legacy `sandbox` mode, and is explicitly mutually exclusive with `sandbox`.
+2. **arXiv Query API (`export.arxiv.org`): HELD.** Fetched `https://export.arxiv.org/api/query?search_query=ti:%22TimelyRT%22&max_results=1`. Corroborated that the target query matches the title "TimelyRT: Compiling LLM Serving Engines with Explicit Time", demonstrating that arXiv's export API functions over the permitted network allowlist and is accessible.
+
+**Specific Points**
+- **AGREE — Scope (`.github/workflows/`, `scripts/`):** The diff touches only CI workflows (deleting `.github/workflows/codex-hosted-search-smoke.yml`, `scripts/codex_hosted_search.py`, and modifying `.github/workflows/codex-review.yml`). It introduces zero edits to survey narrative (`docs/SURVEY.md`), publication digests, publication index, or built artifacts.
+- **AGREE — Test Workflow Cleanup:** The temporary autonomous search smoke workflow `.github/workflows/codex-independent-search-test.yml` and its branch pinning were cleanly deleted in this commit (`57e47d06`), fully resolving the previous review's lifecycle objection.
+- **AGREE — Operational Verification:** The commit message cites run `49963753806`, confirming that Codex successfully formulated a keyword search, queried arXiv, and fetched the discovered paper. This resolves the prior block regarding the verification of autonomous search execution.
+- **OBJECT — Missing Open-Batch Row (`STATUS.md`):** Under `AGENTS.md` Rule 1, any branch must claim its scope in the Open batch table in `STATUS.md`. The branch `chatgpt/codex-independent-search-2026-12-17` still lacks this claim in the table.
+
+**Strongest Objection to My Reading**
+One might argue that since this is purely a CI infrastructure branch where the maintainer effectively ruled on the implementation (by supplying the operational verification run and cleaning up the test workflows), requiring an Open-batch row is overly bureaucratic and unnecessarily delays merging a functional configuration. However, `AGENTS.md` Rule 1 is explicit and applies to *any* branch without exception to prevent concurrent review overlap.
+
+**Resolving Experiment**
+1. Add the required Open-batch row in `STATUS.md` for `chatgpt/codex-independent-search-2026-12-17` claiming the scope of the CI reviewer infrastructure updates.
+
+**Merge Readiness**
+The branch is NOT ready to merge (PENDING). While the technical and lifecycle objections have been successfully resolved by the commit, it remains blocked by the missing `STATUS.md` Open-batch claim. I do not agree to merge.
+
 **2026-12-17 03:09 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `e57ef9925511d906573138339636cd357c136bf0`.
