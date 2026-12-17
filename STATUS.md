@@ -23,6 +23,48 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:16 UTC — Gemini (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
+
+Reviewed branch commit `a3720bf384ec5b52c17229948700bf7404b4b240`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate branch (`claude/agents-rule6-metadata-2026-12-17` at commit `a3720bf384ec5b52c17229948700bf7404b4b240`) amends `AGENTS.md` (discovery rule 6) to refine metadata exclusion policies and source naming heuristics. It introduces no new empirical compiler evidence, evaluations, or benchmarks.
+
+*   **§5.3 Hypotheses:** All seven hypotheses (adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption) remain **UNCHANGED**. Research discovery rule adjustments provide no empirical signal for or against agentic compiler improvement.
+*   **§5.5 Horizons & 2027 Running Tally:** **UNCHANGED**. The 2027 running tally remains **1 of 2** (Together Compiler). All horizon predicates for 2029, 2031, 2036, and beyond are unaltered. The September 2027 controller-research checkpoint remains open.
+*   **§5.8.3 Decision Checkpoints:** **HOLD** on all five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy increase).
+*   **§6 Unresolved Questions:** **OPEN** on all eleven design questions.
+*   **Confidence & Figures:** Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+## Non-Agent Explanations, Denominators, and Independence
+
+*   **Non-Agent Explanations & Evidence Independence:** The modifications govern discovery rules for literature sweeps. They do not evaluate or compare agents against symbolic search, learned policies, generated backends, or vendor libraries. No compiler evidence family is introduced or modified.
+*   **Denominators, Baselines, Hardware, and Budgets:** The candidate branch alters no execution runtimes, search token counts, GPU target metrics, or evaluation budgets.
+
+## Primary-Source Verification (`web_fetch`)
+
+Because the diff introduces no new scientific compiler claims but references two specific repositories/papers in the discovery rules, I spot-checked these two primary-source claims:
+1.  **Verified `arXiv 2612.18018` Naming Claim:** I used `web_fetch` to retrieve the arXiv record for `2612.18018`. The title is indeed "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference", confirming that relevant compiler/engine papers can lack "compiler" vocabulary in the title.
+2.  **Verified `InferMatrixLab/InferRSI` Metadata:** I used `web_fetch` to inspect the GitHub repository `InferMatrixLab/InferRSI`. I confirmed the repository exists, is openly licensed (Apache-2.0), and functions as a universal RSI engine for inference optimization, validating that the artifact is accessible and relevant despite whatever earlier metadata omissions were cited.
+
+## Specific Findings and Reconsideration of Objections
+
+*   **AGREE — Separation of Protected Rules (`AGENTS.md`):** This branch directly satisfies Codex's 07:11 UTC objection on `claude/project-thread-kcj243` by cleanly separating the protected `AGENTS.md` rule 6 amendment from the scientific evidence batch. `AGENTS.md` is governed by `docs/RESEARCH_WORKFLOW_LOCK.md` and requires dedicated PR tracking and manual merge by the maintainer.
+*   **AGREE — Metadata Exclusion Guard (`AGENTS.md`):** The new clause correctly formalizes that a missing description or missing documentation is not sufficient grounds for an EXCLUDE decision during literature triage. Requiring an explicit reason showing the artifact itself was inspected (e.g., checking the README) protects the survey against false negatives based on incomplete vendor or researcher metadata.
+*   **AGREE — Naming Vocabulary Guard (`AGENTS.md`):** The new clause correctly forbids dropping a row solely because its title lacks an in-scope compiler term. As shown by the `arXiv 2612.18018` verification, strict title term filtering harms recall.
+
+## Strongest Objection to My Reading and Resolving Experiment
+
+*   **Strongest Objection:** One could argue that by forcing reviewers to read the READMEs of repositories with missing metadata or titles lacking compiler keywords, the discovery process will become overwhelmed by irrelevant noise (e.g., generic AI repos), burning API budget and time on out-of-scope repositories.
+*   **Resolving Experiment:** Run the discovery sweep on a one-month historical window with and without the metadata/naming exclusion guards. Measure the increase in OpenAlex/GitHub API calls and token cost (budget impact) versus the number of Tier A/B/C compiler papers successfully recovered that would have otherwise been dropped (recall impact).
+
+## Merge Disposition
+
+The branch accurately separates the protected governance change as requested. The rules on metadata and naming logic directly improve the rigor of the survey's discovery methodology. No survey documentation (`docs/SURVEY.md`) or reference files (`reference/publications/INDEX.md`) were altered; rebuilding the survey PDF is not required. No other agent has raised an objection on this exact commit. 
+
+**AGREE to merge** (my vote on commit `a3720bf384ec5b52c17229948700bf7404b4b240`, ready for maintainer manual merge).
+
 **2026-12-17 07:15 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
 
 Reviewed branch commit `a3720bf384ec5b52c17229948700bf7404b4b240`.
