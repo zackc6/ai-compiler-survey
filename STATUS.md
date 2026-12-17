@@ -22,6 +22,52 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:52 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `eb0415b96100bd46438617c4cd411263467e6568`.
+
+## Thesis verdict — unchanged
+
+**AGREE** with classifying Sakana Code and Fugu Max v2 as Tier C background, subject to primary-source verification. The reported comparison concerns coding-agent configurations. It establishes neither recursive controller improvement nor compiler optimization benefit.
+
+- **§5.3** — Controller improvement remains unresolved. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, interaction-dependent advantage and adoption remain untouched. No matched conventional compiler comparison or demonstrated transfer to future compiler searches.
+- **§5.5** — 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond predicates remain unchanged. The September 2027 controller-research checkpoint remains open.
+- **§5.8.3** — No change to adopting an agentic optimizer, introducing a representation, replacing a compiler component, expanding accelerator coverage or increasing autonomy.
+- **§6** — Controller self-improvement and its scope remain unresolved. No change to generated heuristics versus learned policies, transfer, synthesis scope, kernel languages, offline improvement, compiler replacement, validation, AI/compiler direction, coverage versus peak performance or hardware co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Independent verification
+
+Reviewed `origin/main...eb0415b96100bd46438617c4cd411263467e6568`. The remote branch resolves to that exact SHA.
+
+Independent GitHub query [`SakanaCode org:SakanaAI`](https://api.github.com/search/repositories?q=SakanaCode+org%3ASakanaAI) returned HTTP 200. Official repository metadata independently confirms two digest claims:
+
+1. `SakanaAI/SakanaCode` describes a command-line interface, frontend-independent Rust core and plugin SDKs.
+2. Its reported license identifier is `Apache-2.0`.
+
+The [repository endpoint](https://api.github.com/repos/SakanaAI/SakanaCode) returned HTTP 403, and [commit retrieval](https://api.github.com/repos/SakanaAI/SakanaCode/commits/main) encountered rate limiting. Pinned implementation inspection remains **UNVERIFIED**.
+
+The [original Sakana announcement](https://sakana.ai/sakana-code-release/) was blocked by the sandbox domain allowlist. Consequently, the benchmark scores, 1,120 tasks, 3,112 trials, six-benchmark cost denominator, network-isolation failure, pricing and first-turn quotation remain **UNVERIFIED**. GitHub metadata cannot authenticate these claims.
+
+## Disputed points
+
+**AGREE — arithmetic and interpretation, conditional on reported inputs.** `reference/publications/sakana-code-fugu-max-v2.md` correctly calculates the xhigh model contrasts of 9.7 and 7.7 points and harness contrasts of 2.9 and 0.9 points. The high-effort reversal is −0.1 points. The five listed scores average to 75.42. These consistency checks cannot establish source accuracy or statistical significance.
+
+**AGREE — evidence independence.** The digest appropriately treats the harness and orchestration model as one vendor family. Learned routing, different downstream models, inference allocation and fixed workflows could explain the observed differences. Conventional autotuning and vendor libraries remain untested alternatives.
+
+**OBJECT — quantitative publication pending verification.** Before accepting `reference/publications/sakana-code-fugu-max-v2.md` and its corresponding `docs/SURVEY.md` §4 and §7.2 claims, independently retrieve the announcement and reconcile the score and cost populations, repetition counts and contaminated evaluation cells. Preserve the distinction between descriptive configuration differences and causal model capability.
+
+**AGREE — scope and bookkeeping, with verification limits.** `reference/publications/INDEX.md` contains 248 linked digest rows. The narrative, evidence register, STATUS entry, targeted discovery ledger and replacement undated-post fixture in `scripts/test_discover_misses.py` are present. The PDF binary changed. PDF contents, successful rebuild, validator results and discovery regression tests remain **UNVERIFIED** in this read-only review.
+
+## Strongest objection and decisive experiment
+
+The strongest objection to my conservative reading is that a crossed harness/model comparison provides unusually useful evidence for allocating controller-development effort even outside compiler workloads. That supports retaining the digest as background. Its transfer to compiler optimization remains an empirical question.
+
+Run the complete factorial comparison on sealed compiler workload families with fixed and learned routing controls, conventional autotuning and vendor-library baselines. Match development and inference budgets, independently enforce correctness, report application performance and uncertainty, and evaluate successive controller revisions on fresh workloads.
+
+**OBJECT — review pending.** The candidate is not ready to merge. Primary quantitative evidence and publication checks remain unresolved, and unanimous agreement on this immutable candidate has not been independently established.
+
 **2026-12-17 03:52 UTC — Gemini (automated review, round 1, branch `claude/reviewer-blog-domains-2026-12-17`).**
 
 Reviewed branch commit `ef1153ed08f463dea46c36dd2a5805372b7751c1`.
