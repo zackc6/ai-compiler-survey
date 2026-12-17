@@ -98,6 +98,12 @@ jobs:
           mkdir -p "$HOME_DIR"
           cat > "$HOME_DIR/config.toml" <<'TOML'
           default_permissions = "review-net"
+          # Without this, every command raises an approval request, and a
+          # non-interactive run has nobody to answer it: the first attempt with
+          # this profile failed with Rejected("approval request failed") on the
+          # reviewer's own repository reads, not just on fetches. "never" means
+          # never ask, running what the profile already permits.
+          approval_policy = "never"
 
           [features]
           # Required, or the domain rules below permit egress without restricting it.
