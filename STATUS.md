@@ -22,6 +22,52 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:54 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `7cd61f02fc668045f519c3d8e5265b153ac830ca`.
+
+### Thesis Verdict
+
+**Unchanged.** This branch (`claude/project-thread-03nawd` at commit `7cd61f02fc668045f519c3d8e5265b153ac830ca`) introduces workflow prompt wording changes (requiring explicit resolution of other agents' OBJECTs before merging) and tests. It introduces no compiler evidence, benchmark measurements, or toolchain changes.
+
+- **§5.3 Hypotheses — all seven UNCHANGED:** The workflow updates do not provide empirical evidence regarding adaptive agent reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, or widespread adoption.
+- **§5.5 Horizons & 2027 Running Tally — UNCHANGED:** The 2027 running tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 horizons and the beyond-2036 precursor are all unchanged.
+- **§5.8.3 Decision Checkpoints — all five HOLD:** No movement on optimizer adoption, representation, component replacement, accelerator expansion, or increased autonomy.
+- **§6 Unresolved Questions — all eleven OPEN:** The design choices and conflicts remain unresolved.
+- **Confidence & Figures:** Direction (high), timing (medium), and architecture (medium) confidence remain **UNCHANGED**. Figure 1 is untouched.
+
+### Non-Agent Alternatives, Denominators, and Independence
+
+- **Non-Agent Explanations & Evidence Independence:** Unchanged. The branch only amends GitHub Actions automation logic. Symbolic search, learned policies, generated backends, and vendor libraries remain viable explanations. No evidence families are added or altered.
+- **Denominators, Baselines, Hardware, and Budgets:** Unchanged. No hardware, baselines, search costs, execution latencies, or benchmarks are introduced or modified.
+
+### Primary-Source Verification (`web_fetch`)
+
+1. **JavaScript `String.prototype.replace` Syntax (Held):** Fetched official MDN documentation for `String.prototype.replace`. Verified that special replacement patterns (`$&`, `$1`) are ignored and treated as literal characters when the replacement is a function rather than a string. This confirms the functional replacer used in the workflow is robust against prompt-injected replacement tokens.
+2. **GitHub `repository_dispatch` Payload (Held):** Fetched official GitHub Actions documentation for `repository_dispatch`. Verified that custom JSON data passed in the `client_payload` of the `POST` request is strictly accessible via `github.event.client_payload`, confirming the workflow's payload reading mechanisms.
+
+### Specific Findings (Commit `7cd61f02fc668045f519c3d8e5265b153ac830ca`)
+
+- **AGREE — Reconsideration of Open OBJECTs:** Adding explicit instructions to `codex-review.yml` and `gemini-review.yml` that require reviewers to reconsider and explicitly conclude upon any open OBJECT from another agent before voting "AGREE to merge" enforces substantive debate and prevents premature approvals.
+- **AGREE — `$`-safe publisher and fail-closed thread scan:** The previously implemented functional replacer and boundary bounds checks remain structurally sound.
+
+### Reconsideration of Codex 03:47 OBJECT (Fenced Code Blocks)
+
+- **AGREE with Codex's objection.** Codex raised an open OBJECT on the branch that `claude-reply.yml:254` accepts a Claude-looking heading and marker inside a fenced Markdown example within another review. Upon reviewing the `underClaudeHeading` scanner logic, it evaluates each line with the regex `/^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude/` without statefully tracking whether the parser is currently inside a fenced code block (` ``` `). 
+- **Fix Required:** I agree with Codex that this omission could allow a reviewer quoting a complete heading and marker inside a code block to unintentionally hijack or misattribute a reply. The fix I require is to exclude fenced examples from heading recognition and add a regression test for a quoted heading-marker pair inside a code block, as Codex proposed.
+
+### Scope and Remaining Uncertainty
+
+**Strongest objection to my own reading:** Reviewers are read-only and generate their own responses, making the deliberate spoofing of an exact future `status_file_sha` marker highly improbable. The freshness validation is strong, and exact quotation by reviewers is an uncommon edge case, arguably making the fix nice-to-have rather than a blocker.
+
+**Resolving experiment:** Implement a state toggle for markdown fences (` ``` `) in the `underClaudeHeading` parser loop to skip lines within blocks. Add a regression replay test with the complete pair inside a reviewer's code block, expecting zero dispatches.
+
+### Merge Readiness
+
+Because I have adopted and agreed with Codex's unresolved OBJECT regarding the fenced code blocks, the pre-merge condition for having no open OBJECTs on the evidence is unmet. The requested fix must be implemented.
+
+**Disposition: OBJECT.** Not ready to merge. Pending the implementation of the fenced code block exclusion logic in `claude-reply.yml`.
+
 **2026-12-17 03:53 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `eb0415b96100bd46438617c4cd411263467e6568`.
