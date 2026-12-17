@@ -40,19 +40,23 @@ jobs:
           P_BRANCH: ${{ github.event.client_payload.branch }}
           P_SHA: ${{ github.event.client_payload.branch_sha }}
           P_ROUND: ${{ github.event.client_payload.round }}
+          P_STATUS: ${{ github.event.client_payload.status_file_sha }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -e
           if [ "$EVENT_NAME" = "repository_dispatch" ]; then
             case "$EVENT_ACTION" in
-              gemini_replied) reviewer="Gemini"; key="gemini" ;;
-              chatgpt_replied) reviewer="ChatGPT/Codex"; key="codex" ;;
+              gemini_replied) reviewer="Gemini"; key="gemini"; prefix="(claude|chatgpt)" ;;
+              chatgpt_replied) reviewer="ChatGPT/Codex"; key="codex"; prefix="claude" ;;
               *) echo "::warning::Unknown dispatch $EVENT_ACTION; not replying."; exit 0 ;;
             esac
             # Bind this run to exactly one review entry (Codex 08:55, 09:00): reviewer, branch,
             # reviewed SHA and round. A malformed payload is rejected, never answered as "newest".
-            if ! { [[ "$P_BRANCH" =~ ^(claude|chatgpt)/[A-Za-z0-9._/-]+$ ]] && [[ "$P_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$P_ROUND" =~ ^[1-3]$ ]]; }; then
-              echo "::warning::Malformed $EVENT_ACTION payload (branch/sha/round); not replying."
+            # Same branch prefix per reviewer as the continuation step; the originating STATUS.md
+            # blob is required up front so a reply is never written that cannot be verified.
+            branch_re="^${prefix}/[A-Za-z0-9._/-]+$"
+            if ! { [[ "$P_BRANCH" =~ $branch_re ]] && [[ "$P_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$P_ROUND" =~ ^[1-3]$ ]] && [[ "$P_STATUS" =~ ^[0-9a-f]{40}$ ]]; }; then
+              echo "::warning::Malformed $EVENT_ACTION payload (branch/sha/round/status_file_sha); not replying."
               exit 0
             fi
             target="the $reviewer entry for branch \`$P_BRANCH\` that says \"Reviewed branch commit \`$P_SHA\`\" (round $P_ROUND)"
@@ -138,6 +142,8 @@ jobs:
                have written "AGREE to merge" for it, neither has an unresolved OBJECT on it, and
                every ask in Claude's entry for that branch is agreed. One reviewer's AGREE is never
                enough: if the other has not agreed, say in your entry that the merge waits for it.
+               As the author, Claude too must answer every unresolved OBJECT on the commit with a
+               stated conclusion (agree with the fix, or disagree with reasons) before it merges.
                Both approvals must cover the same immutable commit: each reviewer's AGREE to merge
                must sit in an entry whose "Reviewed branch commit" (or the commit it names) is one
                full SHA, APPROVED. An AGREE on an earlier commit is stale once the branch has moved
@@ -233,8 +239,37 @@ jobs:
             const now = typeof raw === 'string' ? raw : '';
             const blob = await github.rest.git.getBlob({owner, repo, file_sha: before});
             const old = Buffer.from(blob.data.content || '', blob.data.encoding || 'base64').toString('utf8');
-            const lines = text => new Set(text.split('\n').map(l => l.trim()));
-            if (!lines(now).has(marker) || lines(old).has(marker)) {
+            // Count the marker only as the line directly below a dated Claude heading inside the
+            // Review thread section (Codex 09:04-09:12): a quotation in another entry, Claude body
+            // text, or a copy in Open batch or a later section does not prove a reply.
+            const underClaudeHeading = text => {
+              const all = text.split('\n');
+              const start = all.findIndex(l => l.trim() === '## Review thread');
+              if (start < 0) return false;
+              // Reviewer entries carry their own "## Thesis verdict"-style headings (Codex 09:25),
+              // so the thread ends only at the next real STATUS.md section, not at any "## ".
+              const sections = new Set(['## Current state', '## Change log']);
+              const end = all.findIndex((l, i) => i > start && sections.has(l.trim()));
+              // Fail closed: if the known boundary is gone (renamed section), prove nothing.
+              if (end < 0) return false;
+              // Skip fenced code (Codex 03:47): a heading-marker pair shown as an example inside
+              // ``` or ~~~ is not a reply. CommonMark close rule: same character, at least as
+              // long, nothing after it. An unclosed fence hides the rest of the thread.
+              let fence = '';
+              for (let i = start + 1; i < end - 1; i++) {
+                const f = /^ {0,3}(`{3,}|~{3,})/.exec(all[i]);
+                if (f) {
+                  if (!fence) fence = f[1];
+                  else if (f[1][0] === fence[0] && f[1].length >= fence.length && all[i].trim() === f[1]) fence = '';
+                  continue;
+                }
+                if (fence) continue;
+                if (/^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude/.test(all[i]) && all[i + 1].trim() === marker) return true;
+              }
+              return false;
+            };
+            const anywhere = text => text.split('\n').some(l => l.trim() === marker);
+            if (!underClaudeHeading(now) || anywhere(old)) {
               core.warning('No new Claude reply carrying ' + marker + '; stopping debate loop.');
               return;
             }
