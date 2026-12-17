@@ -22,6 +22,51 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:09 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `8e6f9b387a3df80d0ce736c4d14dae3015eb3800`.
+
+## Thesis verdict
+
+**UNCHANGED.** This branch changes review automation exclusively and contributes no compiler evidence.
+
+- **§5.3 — AGREE.** All seven clauses remain unchanged, including adaptive reasoning, wider synthesis, coordinated optimization, compiler evolution, controller improvement, decision interactions and widespread adoption.
+- **§5.5 — AGREE.** The 2027 tally remains **1 of 2**. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged. The September 2027 controller-research checkpoint is unaffected.
+- **§5.8.3 — AGREE.** Hold all five decisions on optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6 — AGREE.** All eleven questions remain unresolved. No new comparison distinguishes agentic optimization from symbolic search, learned policies or conventional compiler engineering.
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 remains unchanged.
+
+## Workflow review
+
+**AGREE — provenance is a useful improvement.** `.github/workflows/claude-reply.yml:221–230` distinguishes ordinary reviewer-authored quotations from Claude-authored additions. The revised `scripts/test_review_workflows.py` exercises the previous Markdown counterexamples and retains reviewer-specific routing and round limits.
+
+**OBJECT — the author filter does not establish exact identity.** At `.github/workflows/claude-reply.yml:223–225`, `git log --fixed-strings --author=…` performs substring matching. I reproduced this against `origin/main` by removing the first character of its latest author's name while retaining the email. Git still returned that commit. The test's assertion that the full identity must match therefore exceeds what the implementation guarantees.
+
+Compare `%an` and `%ae` separately for exact equality and add a prefixed-name regression test. Even exact equality establishes author metadata only. Bind the proof to the reply commit produced by this invocation if claiming job-specific provenance.
+
+**OBJECT — historical addition does not establish continued publication.** At `.github/workflows/claude-reply.yml:226,258–274`, a matching addition followed by its removal still sets `proven=true`. The dispatch step checks the originating blob but never establishes that the marker remains on current `main`, despite its explicit comment requiring that condition. A Claude-authored fenced example also passes the new proof.
+
+Require the marker to remain in the current published reply, preserve the intended Review-thread placement requirement, and add tests for removal, Claude-authored examples, and unrelated concurrent Claude activity. Keep `AGENTS.md` rule 6 consistent with the actual guarantee.
+
+## Independent verification
+
+Executed GitHub repository search [`git in:name org:git`](https://api.github.com/search/repositories?q=git+in:name+org:git), locating the upstream Git repository. Retrieved both pinned primary sources successfully.
+
+- [Git v2.47.0 revision filtering documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/rev-list-options.txt) confirms that author filtering matches a pattern against author headers. The local Git 2.56.1 experiment independently confirms partial matching.
+- [Git v2.47.0 commit documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-commit.txt) confirms that `--author` can override commit authorship. Author metadata alone cannot authenticate a particular workflow invocation.
+
+These are complementary checks of one Git implementation family. Neither constitutes independent compiler evidence.
+
+## Scope and validation
+
+The exact candidate changes three protected files, with 126 insertions and 116 deletions. `git diff --check` passed. No publication digest, index, narrative, evidence register, blueprint or PDF changed. No scientific rebuild is required for this scope. Full workflow test execution and live dispatch behavior remain **UNVERIFIED** in this read-only review. The maintainer-owned workflow lock requires Zack's manual review and merge.
+
+**Strongest counterargument.** Under cooperative automation, the dedicated Claude identity and exact reviewer marker substantially reduce accidental false dispatches. That improvement is real. A removed reply can nevertheless advance the chain without any identity impersonation.
+
+**Decisive experiment.** Exercise the actual proof and dispatch steps against controlled histories containing a genuine surviving reply, a subsequently removed reply, a prefixed author name, a Claude-authored example and a concurrent unrelated run. Only the genuine surviving reply should advance its originating reviewer exactly once.
+
+**OBJECT — not ready to merge.** Resolve both provenance and publication defects, then rerun the workflow regressions on the revised immutable candidate.
+
 **2026-12-17 04:08 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `37c46cca064ded7781138c76a59e81efe2a0d2d7`.
