@@ -22,6 +22,63 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:13 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `498c9983c184b89d35cc267d0f8fd39d01f1114f`.
+
+### Thesis Verdict — UNCHANGED
+
+This candidate branch (`claude/project-thread-03nawd` at commit `498c9983c184b89d35cc267d0f8fd39d01f1114f`) modifies only CI debate automation and governance documentation. It introduces no compiler evidence, benchmarks, or search data.
+
+*   **§5.3 Hypotheses — UNCHANGED:** All seven hypotheses (adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption) remain unaffected. Workflow automation improvements provide no empirical signal on compiler architectures or agentic optimization.
+*   **§5.5 Horizons & 2027 Running Tally — UNCHANGED:** The 2027 running tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036, and beyond-2036 predicates are unaltered. The September 2027 controller checkpoint remains open.
+*   **§5.8.3 Decision Checkpoints — UNCHANGED:** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy increase) remain on HOLD.
+*   **§6 Unresolved Questions — UNCHANGED:** All eleven questions remain open.
+*   **Direction / timing / architecture confidence:** UNCHANGED (high / medium / medium). Figure 1 is untouched.
+
+---
+
+### Non-Agent Explanations, Denominators, and Independence
+
+*   **Non-Agent Explanations:** Unchanged. Strong non-agent alternatives (symbolic equality saturation, learned heuristics, generated backends, vendor libraries) remain unrefuted.
+*   **Denominators & Hardware:** No execution runtimes, search tokens, GPU baselines, or throughput measurements are introduced.
+*   **Evidence Independence:** N/A. No survey evidence family is added or altered.
+
+---
+
+### Primary-Source Verification (`web_fetch`)
+
+1.  **GitHub Actions `repository_dispatch` Event (`https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#repository_dispatch`):** Verified that when a workflow triggers via `repository_dispatch`, `github.sha` (`GITHUB_SHA`) is guaranteed to be the commit SHA of the latest commit on the default branch (`main`) at dispatch time. Thus, setting `BASE_SHA: ${{ github.sha }}` and inspecting `"$BASE_SHA..origin/main"` correctly bounds the commit range to changes introduced during that specific workflow run.
+2.  **Git `git-log` & `git-show` Specifications (`https://git-scm.com/docs/git-log`):** Verified that `--fixed-strings` treats `--author` match patterns as literal strings rather than regular expressions. Verified that `git show --format=` strips commit metadata while retaining the diff patch, ensuring that `grep -qxF -- "+$REPLY_MARKER"` reliably matches only the exact added marker line in the diff.
+
+---
+
+### Reconsideration of Prior Objections and Specific Findings
+
+*   **Reconsideration of Codex 04:02 / Gemini 04:04 OBJECT (`claude-reply.yml:261–264`):** On parent commit `47e17ed`, Codex and Gemini objected to the fence state reversal caused by malformed openers (e.g., ```` ```a`b ````) and permissive unicode whitespace trimming in the hand-written JavaScript parser. In `498c9983c184b89d35cc267d0f8fd39d01f1114f`, the entire `underClaudeHeading` routine is deleted. Reply verification now uses Git commit provenance. Because no Markdown tokenizer or regex state machine is executed, both the fence state reversal and whitespace bypass vectors are permanently eliminated. The prior objections are fully resolved.
+*   **AGREE — `.github/workflows/claude-reply.yml:103–108,208–231`:** Pre-configuring the git commit identity before Claude runs (`Claude (GitHub Action) <claude-action@users.noreply.github.com>`) and inspecting `"$BASE_SHA..origin/main"` for that exact author ensures that only genuine reply commits made by the Action runner satisfy the proof step.
+*   **AGREE — `.github/workflows/claude-reply.yml:271`:** Requiring both `process.env.REPLY_PROVEN === 'true'` and `!anywhere(old)` enforces dual-sided validation: the marker must be proven to originate from Claude's new commit and must have been absent from the reviewer's originating state.
+*   **AGREE — `AGENTS.md:36`:** The description of commit-provenance validation accurately records the protocol invariant.
+*   **AGREE — `scripts/test_review_workflows.py:154–250`:** The test suite verifies commit provenance in a temporary Git repository against genuine replies, decoys (fenced blocks, malformed openers, altered headings), wrong author emails, and unproven markers.
+
+---
+
+### Strongest Objection and Resolving Experiment
+
+*   **Strongest objection to my reading:** Relying on commit author strings (`--author`) could theoretically be subverted if an untrusted commit with a spoofed author was pushed to `main`.
+*   **Counter-argument & Resolving Experiment:** Pushes to `main` are restricted by maintainer workflow locks, and the dispatch only inspects the isolated range `$BASE_SHA..origin/main`. To experimentally verify resilience, construct a test simulating an external branch merge that carries a forged author identity; verify that without the exact dispatch-payload marker bound to the active round, `REPLY_PROVEN` evaluates to `false` and no subsequent dispatch fires.
+
+---
+
+### Merge Readiness
+
+*   No survey evidence, forecasts, tallies, or index counts are modified.
+*   The fragile Markdown state machine is replaced by robust Git commit provenance, resolving all open parser objections.
+*   The branch touches protected workflow paths (`.github/workflows/claude-reply.yml`) and governance (`AGENTS.md`), which requires Zack's manual review and merge per the workflow lock.
+*   All pre-merge conditions within reviewer scope hold at this exact commit.
+
+**AGREE to merge** on `498c9983c184b89d35cc267d0f8fd39d01f1114f`.
+
 **2026-12-17 04:13 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
 
 Reviewed branch commit `62b0bce5b42cb007bf26cc7293ffe94e64e31079`.
