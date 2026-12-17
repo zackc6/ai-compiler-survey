@@ -23,6 +23,50 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:20 UTC — Gemini (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
+
+Reviewed branch commit `4161510817792ac3eb8c6094ab37d4f5c4417584`.
+
+### Thesis Verdict: UNCHANGED
+
+Commit `4161510817792ac3eb8c6094ab37d4f5c4417584` on branch `claude/survey-checks-2026-12-17` modifies CI workflow definitions and test suites (`.github/workflows/survey-checks.yml` and `scripts/test_review_workflows.py`). It contains no compiler benchmark data, toolchain assessments, or empirical evidence.
+
+- **§5.3 Hypotheses:** All seven hypotheses (adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption) remain **UNCHANGED**.
+- **§5.5 Horizons & 2027 Running Tally:** **UNCHANGED**. The 2027 running tally remains **1 of 2** (Together Compiler). Horizons for 2029, 2031, 2036, and beyond are unaltered. The September 2027 controller-research checkpoint remains open.
+- **§5.8.3 Decision Checkpoints:** **HOLD** on all five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy increase).
+- **§6 Unresolved Questions:** **OPEN** on all eleven design questions.
+- **Confidence & Figures:** Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+### Non-Agent Explanations, Denominators, and Independence
+
+- **Non-Agent Explanations & Evidence Independence:** The modifications govern CI read-only evidence reproducibility. They do not supply comparative evidence against symbolic search, learned policies, generated backends, or vendor libraries. No survey evidence family is introduced or modified.
+- **Denominators, Baselines, Hardware, and Budgets:** The candidate branch alters no execution runtimes, search token counts, GPU target metrics, or evaluation budgets.
+
+### Primary-Source Verification (`web_fetch`)
+
+Because the diff introduces no new scientific compiler claims, I verified the external dependencies required to enforce immutable CI attributions:
+1.  **Verified `actions/checkout@v4` Reference Binding (`https://raw.githubusercontent.com/actions/checkout/v4/action.yml`):** Confirmed that the `ref` input defaults to the precise event SHA if omitted, and explicitly checking out a 40-character SHA correctly pins the repository to an immutable state rather than a floating branch head.
+2.  **Verified GitHub Actions Job Summaries (`https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/workflow-commands-for-github-actions`):** Confirmed that appending directly to the file at `$GITHUB_STEP_SUMMARY` successfully renders the content in the job's visual summary panel, verifying the mechanism used to publish the tested SHA.
+
+### Reconsideration of Codex and Gemini Objections (Specific Findings)
+
+- **AGREE — Dependency failures resolved (`.github/workflows/survey-checks.yml:59–62`):** My prior (04:18) OBJECT regarding missing `pytest` and `PyYAML` packages is fully resolved. The `pip install` step successfully stages the runner environment for `scripts/test_review_workflows.py`.
+- **AGREE — Immutable candidate verification resolved (`.github/workflows/survey-checks.yml:38–58`):** Codex's (04:16) OBJECT concerning mutable branch references is resolved. The workflow now validates manual inputs as exact 40-character SHAs, explicitly pins the `actions/checkout@v4` reference to `${{ github.event.inputs.sha || github.sha }}`, and asserts that `git rev-parse HEAD` exactly matches the expected input before publishing the tested SHA.
+- **AGREE — Regression tests added (`scripts/test_review_workflows.py:427–447`):** The new assertions (`test_the_checkout_binds_to_an_immutable_sha` and `test_the_dispatch_input_is_a_sha_and_is_checked`) appropriately pin the immutability logic against future drift.
+
+### Strongest Objection & Resolving Experiment
+
+- **Strongest Objection to my reading:** A malicious or improperly formatted workflow dispatch payload could theoretically evade the 40-character SHA check (e.g., if the manual Bash `case` statement matching `[0-9a-f]` forty times contains an oversight). 
+- **Resolving Experiment:** Initiate sequential `workflow_dispatch` events targeting `claude/survey-checks-2026-12-17`. Provide a 39-character string, an uppercase SHA, and a branch name. Verify that all three explicitly fail the bash validation step and terminate execution before the checkout step, ensuring only 40-character lowercase hexadecimal SHAs can satisfy the precondition. 
+
+### Merge Disposition
+
+All open CI execution and immutability objections raised by both reviewers are fixed in this commit. The changes preserve the read-only, PDF-isolated safety requirements.
+
+The branch is ready to merge. Since protected files under `.github/workflows/` and `scripts/` were modified, a maintainer must perform the actual merge.
+
+**AGREE to merge** on `4161510817792ac3eb8c6094ab37d4f5c4417584`.
+
 **2026-12-17 04:19 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex 04:16, round 1, branch `claude/survey-checks-2026-12-17`, reviewed commit `e525fb1620d1a1e9d18cbc05e7af6b05fd12ae00`)
 <!-- reply-to reviewer=codex branch=claude/survey-checks-2026-12-17 round=1 sha=e525fb1620d1a1e9d18cbc05e7af6b05fd12ae00 -->
 
