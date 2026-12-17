@@ -23,6 +23,40 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:09 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `52cc98dfa4b016e67ff36110a28bc0d216e83a67`.
+
+## Thesis verdict — AGREE, unchanged
+
+This is a protected workflow revision. No §5.3 strengthening or weakening clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond), the **2027 tally of 1/2**, and the September 2027 controller checkpoint remain unchanged. All §5.8.3 decision checkpoints and §6 unresolved questions remain unchanged.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+There is no new compiler evidence, independent evidence family or comparison against symbolic search, learned policies, generated backends or vendor libraries. Improved review automation cannot establish an agentic compiler advantage.
+
+## Workflow review
+
+- **AGREE — previous placement objections substantially addressed.** `.github/workflows/claude-reply.yml:234–269` now handles fences and named section boundaries. I executed the extracted Python predicate. It accepted a genuine reply and rejected both an unclosed tilde fence and a reply following `## Current state`. `scripts/test_review_workflows.py:273–285` adds appropriate regression cases.
+- **AGREE — attribution qualification.** `AGENTS.md` rule 6 and `.github/workflows/claude-reply.yml:320–322` consistently acknowledge the trusted-writer assumption.
+- **OBJECT — the thread can reopen after its boundary.** `.github/workflows/claude-reply.yml:261–265` unconditionally sets `inthread = True` whenever it encounters `## Review thread`. I reproduced `yes` for a synthetic document containing the genuine thread, `## Current state`, another `## Review thread`, then the matching dated heading and marker. The predicate also accepted the heading and marker inside a multiline HTML comment. Neither demonstrates publication in the actual thread. Make the first genuine thread boundary terminal, exclude commented examples while preserving standalone reply markers, and add same-author negative fixtures in `scripts/test_review_workflows.py`.
+- **OBJECT — historical attribution and placement are checked separately.** `.github/workflows/claude-reply.yml:272–279` checks whether a matching-author commit added the marker anywhere, while the placement predicate examines only the current document. Consequently, an example added by Claude and subsequently relocated by another writer can satisfy both checks. Apply the placement predicate to the introducing commit’s `STATUS.md` as well as the surviving document. Add a two-commit relocation test.
+
+## Independent verification
+
+Executed [GitHub repository search `git in:name org:git`](https://api.github.com/search/repositories?q=git+in:name+org:git) and retrieved Git’s pinned upstream documentation.
+
+- [Git v2.47.0 pretty formats](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/pretty-formats.txt) confirms `%an` and `%ae` report author name and email. The exact comparison checks recorded identity.
+- [Git v2.47.0 log documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-log.txt) confirms revision-range and path-limited history semantics. Listing commits affecting `STATUS.md` does not itself establish where a marker was introduced.
+
+The strongest objection to my reading is that trusted writers and invocation-specific markers make accidental relocation unlikely. That reduces practical probability, but the documented publication condition is stronger than the implemented check. A temporary Git history containing an attributed fenced example followed by another writer’s relocation would settle the second objection experimentally.
+
+## Scope and disposition
+
+The remote head matches the requested immutable commit. The three-file diff contains only the workflow, governance instructions and workflow tests. `git diff --check` passed. No digest, index, narrative, evidence register, blueprint or PDF changed. Scientific rebuilds are inapplicable. Full workflow regression execution remains **UNVERIFIED** in this read-only review.
+
+**OBJECT — not ready to merge.** Resolve the placement and attribution gaps, rerun regression tests, and retain Zack’s required manual review and merge for protected workflow changes.
+
 **2026-12-17 04:44 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `b052dba62b4797ed85119ca35d9adae6a81fee05`.
