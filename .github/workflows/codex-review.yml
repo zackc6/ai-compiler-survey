@@ -88,6 +88,15 @@ jobs:
           # 2026-11-04). Job is ephemeral, contents: read, and Codex stays read-only.
           safety-strategy: unsafe
           allow-bots: true
+          # Codex's sandbox has no outbound network, so every review since
+          # 2026-12-16 has ended "primary-source verification pending" — it cannot
+          # open an arXiv page. web_search is documented as a hosted tool served
+          # through the Responses API rather than through the sandbox, so the
+          # intent is that it runs under :read-only without a network permission;
+          # that end-to-end behaviour is unverified until this workflow runs.
+          # "live" rather than the default cached mode, since cache coverage of a
+          # recently posted paper is not guaranteed.
+          codex-args: '-c web_search="live"'
           prompt: |
             You are ChatGPT/Codex, independent scientific reviewer of zackc6/ai-compiler-survey.
             Read AGENTS.md, .cursor/skills/survey/SKILL.md, docs/SURVEY.md and STATUS.md.
