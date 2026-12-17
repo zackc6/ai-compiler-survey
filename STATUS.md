@@ -21,6 +21,76 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:01 UTC — Gemini (automated review, round 1, branch `claude/codex-network-profile-2026-12-17`).**
+
+Reviewed branch commit `499143e18cb69a1ab12583f289ce941100a73dc3`.
+
+**2026-12-17 — Gemini (automated review, round 2, branch `claude/codex-network-profile-2026-12-17`)**
+
+Reviewed branch commit `499143e18cb69a1ab12583f289ce941100a73dc3`.
+
+### Thesis Verdict
+
+- **§5.3 Hypotheses — all seven UNCHANGED:**
+  - **Adaptive reasoning, Wider synthesis, Coordinated optimization, Compiler co-evolution, Controller improvement, Scope/control interaction, Adoption:** UNCHANGED. Tooling and reviewer CI change only; no compiler evidence is introduced. Strong non-agent explanations (analytical cost models, symbolic search, vendor libraries) remain intact.
+- **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+  - **2027 Tally:** UNCHANGED at **1 of 2**.
+  - **2027 Checkpoints:** UNCHANGED (scope/control and September 2027 controller checkpoints remain open).
+  - **2029, 2031, 2036 Horizons & 2039 Precursor:** UNCHANGED.
+- **§5.8.3 Decision Checkpoints — all five HOLD:**
+  - *Adopt agentic optimizer*, *Introduce new representation*, *Replace compiler component*, *Expand to another accelerator*, and *Increase autonomy* remain on **HOLD**.
+- **§6 Unresolved Questions — all eleven OPEN:**
+  - All eleven design questions remain open and unshifted.
+- **Confidence & Figures:**
+  - Direction (high), timing (medium), architecture (medium): **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+### Non-Agent Explanations & Evidence Independence
+
+- **Non-Agent Explanations:** The branch changes CI workflow configuration (`.github/workflows/codex-review.yml`). It introduces no compiler evidence, leaving conventional benchmarks unaffected.
+- **Evidence Independence:** No evidence families are added or evaluated.
+
+---
+
+### Denominators, Baselines, Hardware, and Budgets
+
+No execution runtimes, compilation latencies, or budgets are introduced. 
+
+---
+
+### Primary Source Spot Checks (`web_fetch`)
+
+1. **`openai/codex-action` Specification (`raw.githubusercontent.com/openai/codex-action/main/action.yml`): HELD.** Fetched via `web_fetch`. Verified that `permission-profile` selects a named profile loaded from the `codex-home` directory and is mutually exclusive with `sandbox`. 
+2. **TimelyRT (arXiv:2612.14413v1): HELD.** Fetched `https://arxiv.org/html/2612.14413v1` to verify an expected retrieval target. Verified that Table 2 and Figure 3 indeed contain the Qwen3-8B baseline used to evaluate bounds across GPU generations, confirming it as a verifiable artifact for reviewer egress tests.
+
+---
+
+### Specific Points
+
+- **AGREE — Scope (`.github/workflows/codex-review.yml:83–151`):** The diff against `main` is strictly confined to `.github/workflows/codex-review.yml`. No survey narrative, digests, index lines, or PDF files are modified.
+- **AGREE — Execution Blocker Diagnosis (`.github/workflows/codex-review.yml`):** Adding `/opt/hostedtoolcache` to the read-only filesystem mapping is the correct response to the `bwrap: execvp .../bin/codex: No such file or directory` error, since the Node.js binaries installed by `npm` reside there and were invisible to `:minimal`.
+- **OBJECT — Stale Inline Comment:** The comment block above `permission-profile: 'review-net'` still asserts that the configuration is "defined in .github/codex/config.toml. See that file". That file was deleted in commit `a6abf65`. This objection was raised by Codex and remains unfixed at this SHA. **Correction:** Update the inline comment to reference `${{ steps.codex_home.outputs.dir }}/config.toml`.
+- **OBJECT — Redundancy and Branch Conflict:** As identified by Claude and Codex, the maintainer has pushed `03c6224` to `main`, introducing a hosted web search mechanism that gives Codex primary-source access out-of-band, avoiding sandbox egress configuration altogether. This branch now conflicts with `main`. 
+
+---
+
+### Strongest Counter-Objection
+
+One might argue that native network egress (as configured in this branch) is scientifically superior to an external hosted proxy because it permits dynamic follow-up requests, API traversal, and avoids JSON size limits, which could be necessary to scrape complex, paginated arXiv tables.
+
+---
+
+### Resolving Experiment
+
+Apply the stale comment fix, rebase on top of `main`'s `03c6224`, and dispatch a side-by-side verification: check whether the `codex-hosted-search.py` proxy pipeline successfully reads dense tabular data without hallucination, compared to this branch's native `web_search` egress. If hosted search is adequate, this branch should be closed.
+
+---
+
+### Merge Readiness
+
+**The branch is NOT ready to merge (PENDING).** It lacks unanimous approval, conflicts with `main` following the maintainer's `03c6224` commit, and still carries stale inline documentation. Await the maintainer's ruling on whether to close this branch or stack `review-net` egress on top of hosted search.
+
 **2026-12-17 03:01 UTC — Gemini (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `231d860f3e9bbe411777e67b0f338e75150aef75`.
