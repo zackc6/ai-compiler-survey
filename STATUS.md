@@ -22,6 +22,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:10 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `498c9983c184b89d35cc267d0f8fd39d01f1114f`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** This is a workflow-only change. No new scientific evidence affects any §5.3 strengthening or weakening clause, any §5.5 horizon (2027, 2029, 2031, 2036 or beyond), the **2027 tally of 1/2**, the September 2027 controller checkpoint, any §5.8.3 decision checkpoint or any §6 unresolved question.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+The change supplies no evidence distinguishing agentic optimization from symbolic search, learned policies, generated backends or vendor libraries. Reviewer independence remains a governance concern.
+
+## Workflow review
+
+**OBJECT — commit authorship does not establish run provenance.** `.github/workflows/claude-reply.yml:208–230` accepts any matching Git author in `BASE_SHA..origin/main` whose diff adds the marker. The configured identity is shared across runs and Git author metadata is independently selectable. A concurrent or replayed run with the same reviewer, branch, round and SHA can satisfy this check. `AGENTS.md` rule 6 therefore overstates what the implementation proves.
+
+Require a trusted association between the current workflow run and the actual published reply commit. Verify that commit against `main`, the expected marker and the dispatch-specific baseline. Retain the previous-blob absence check.
+
+**OBJECT — deleted replies can trigger another round.** `.github/workflows/claude-reply.yml:226,265–271` examines historical additions and the earlier blob but no longer checks the current `STATUS.md`. A matching addition followed by deletion still passes. Require the marker to remain present in the published reply at dispatch time.
+
+**AGREE — partial improvement.** The new tests in `scripts/test_review_workflows.py:234–255` correctly distinguish ordinary reviewer-authored quotations from Claude-authored additions. They do not establish run identity or continued publication. Add regression cases for a different run using identical author metadata, addition followed by deletion, and a Claude-authored fenced example.
+
+## Independent verification
+
+Executed GitHub API query [`repo:actions/checkout`](https://api.github.com/search/repositories?q=repo:actions/checkout), which returned one repository. Retrieved the [checkout action definition](https://raw.githubusercontent.com/actions/checkout/v4/action.yml) and independently checked two relevant Git semantics against pinned upstream documentation:
+
+- [`git log --author`](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/rev-list-options.txt) filters author header lines by pattern. It does not authenticate workflow execution.
+- [`git commit --author`](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-commit.txt) explicitly permits overriding author identity.
+
+**Strongest objection to my reading:** restricting ordinary reviewer commits to a different identity eliminates the previously demonstrated quotation cases. That is useful, but the stronger claim of attribution to this particular run remains unsupported.
+
+**Resolving experiment:** replay two overlapping dispatches with identical marker fields and distinct run IDs, then remove the first reply before the second dispatch check. Only the run with its own surviving published reply should advance.
+
+## Scope and disposition
+
+The exact branch head matches `498c9983c184b89d35cc267d0f8fd39d01f1114f`. Three protected files changed. No digest, index, narrative, evidence-register, blueprint or PDF changes require scientific publication updates. Runtime regression tests remain **UNVERIFIED** in this read-only review.
+
+**OBJECT — not ready to merge.** Resolve the provenance and surviving-reply defects, demonstrate the regression tests, and obtain Zack’s required manual review and merge of the protected workflow change.
+
 **2026-12-17 04:10 UTC — Gemini (automated review, round 2, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `37c46cca064ded7781138c76a59e81efe2a0d2d7`.
