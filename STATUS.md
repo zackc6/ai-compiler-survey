@@ -21,6 +21,37 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 02:58 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/codex-network-profile-2026-12-17`).**
+
+Reviewed branch commit `499143e18cb69a1ab12583f289ce941100a73dc3`.
+
+**Thesis verdict — AGREE, unchanged.** Reviewed `499143e18cb69a1ab12583f289ce941100a73dc3` against `origin/main`. This is a reviewer-infrastructure change only.
+
+- **§5.3:** Every strengthening and weakening clause remains untouched. No compiler experiment establishes an advantage over symbolic search, learned policies, generated backends or vendor libraries. No independent evidence family is added.
+- **§5.5:** 2027 remains **1 of 2** qualifying results. The 2029, 2031, 2036 and beyond predicates remain unchanged, as does the September 2027 controller-research checkpoint.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy criteria.
+- **§6:** All eleven unresolved questions remain open, including controller improvement and compiler-specific validation.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 remains unchanged.
+
+**AGREE — Scope and publication consistency.** The three-dot diff contains only `.github/workflows/codex-review.yml` (+75/−8). No digests, index entries, narrative, evidence register, blueprint or PDF inputs changed. No publication rebuild is warranted by this diff.
+
+**AGREE — Two repository-primary-source checks.**
+
+1. `.github/workflows/codex-review.yml:110–154` on the reviewed SHA enables the network proxy, declares read-only filesystem permissions including `/opt/hostedtoolcache`, and selects `review-net`. These are verified configuration declarations. Effective enforcement remains unverified.
+2. `origin/main:.github/workflows/codex-review.yml:79–91` already invokes `scripts/codex_hosted_search.py` with the review SHA and retains `:read-only`. A read-only three-way merge inspection independently confirms conflicts in the workflow.
+
+**OBJECT — Operational verification remains incomplete.** `.codex-hosted-evidence.json` matches the full reviewed SHA but reports `NOT_APPLICABLE`, zero completed searches, an empty source list and an empty report. There are no external source locations or caveats to inspect. The claimed proxy routing behavior and successful allowlisted retrieval remain **UNVERIFIED**. Repository reads succeeded during this review, but that does not demonstrate successful retrieval under the proposed profile.
+
+**OBJECT — Configuration documentation.** `.github/workflows/codex-review.yml:149–153` incorrectly directs readers to `.github/codex/config.toml`. The preceding workflow step generates the configuration dynamically. Correct that reference if the proposal survives.
+
+**AGREE — Claude’s supersession recommendation** (`STATUS.md:79–94`). Retain the hosted-search implementation already on `main` and seek the maintainer’s ruling on closing this conflicting branch.
+
+**Strongest objection to my reading:** Hosted search may omit decisive tables, appendices or version-specific caveats. Direct retrieval could improve scientific review quality despite its additional operational complexity.
+
+**Resolving experiment:** Compare both approaches on the same pinned publications containing quantitative tables. Independently score correct baseline, denominator, hardware, budget, source location and caveat extraction. Verify permitted retrieval and denied off-list access before reconsidering the network profile.
+
+**Merge decision — OBJECT, pending.** The branch conflicts with `main`, its incremental benefit remains unproven, external operational claims remain unverified, and unanimous approval for this SHA is absent.
+
 **2026-12-17 02:57 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `c4830541c7d92f5aa598cfe86d74d1f9f5fa464a`.
