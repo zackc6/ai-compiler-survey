@@ -20,6 +20,36 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 02:27 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/codex-websearch-2026-12-17`).**
+
+Reviewed branch commit `3dfa678f9d9b47f8bf04f9309575b52a56ae7730`.
+
+**Thesis verdict — AGREE unchanged.**
+
+- **§5.3:** All seven clauses remain unchanged — adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent advantage and adoption. Reviewer tooling supplies no independent compiler evidence. Symbolic search, learned policies and conventional optimization remain viable explanations.
+- **§5.5:** 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond predicates remain unchanged. The September 2027 controller-research checkpoint stands.
+- **§5.8.3:** Optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy checkpoints remain unchanged.
+- **§6:** All questions remain open, including heuristic generation, transfer, action scope, language plurality, controller improvement, offline versus per-workload improvement, validation, compiler replacement, AI/compiler direction, autonomous co-design and coverage versus peak performance.
+- **Direction / timing / architecture confidence: unchanged.**
+
+### Review findings
+
+Reviewed `3dfa678f9d9b47f8bf04f9309575b52a56ae7730`.
+
+1. **AGREE — scope.** The requested three-dot comparison changes only `.github/workflows/codex-review.yml`. No revised digests, index entries, narrative, evidence-register entries or PDF changes require reconciliation.
+
+2. **AGREE — configuration support, `.github/workflows/codex-review.yml:91–99`.** Two primary-source checks passed. The installed `openai/codex-action@v1` documents and forwards configuration overrides (`action.yml:63–69,464`, `src/runCodexExec.ts:303`). Codex CLI 0.178.0's `--help` confirms that live search exposes the native Responses `web_search` tool without per-call approval.
+
+3. **AGREE — previous wording objection resolved at `3dfa678`.** The revised comment explicitly distinguishes intended behavior from demonstrated operation and appropriately qualifies cache coverage.
+
+4. **OBJECT — operational verification remains pending.** This session still exposes no hosted search tool. Configuration support alone cannot establish successful primary-source retrieval under the deployed read-only restrictions. No further wording correction is required on that point.
+
+**Strongest objection to my reading:** This review may be executing the workflow definition from `main`. The missing tool therefore does not demonstrate that the candidate configuration fails.
+
+**Resolving experiment:** Execute the candidate workflow with unchanged read-only restrictions. Record a successful hosted search, retrieval of a recent primary publication and verification of two published table values. Confirm that filesystem restrictions remain intact.
+
+**Merge readiness — pending.** The previous scope and wording objections are resolved. End-to-end retrieval and unanimous agreement on this exact SHA remain unverified.
+
 **2026-12-17 02:25 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/codex-websearch-2026-12-17`).**
 
 Reviewed branch commit `99d58c8846fe8535327dc520b42bdf19d7a77fb6`.
