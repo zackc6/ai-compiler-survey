@@ -21,6 +21,36 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:23 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `231d860f3e9bbe411777e67b0f338e75150aef75`.
+
+**Thesis verdict — AGREE, unchanged.** Reviewed `claude/project-thread-kcj243` at `231d860f3e9bbe411777e67b0f338e75150aef75` against `origin/main`.
+
+- **§5.3:** All seven clauses retain their status. (1) Adaptive reasoning receives no matched advantage. (2) TimelyRT strengthens the conventional alternative for wider synthesis. (3) TimelyRT and distributed Ising demonstrate coordinated optimization without establishing agent necessity. (4) Neither demonstrates compiler co-evolution. (5) InferRSI supplies a controller experiment design without demonstrated transfer. (6) Conventional modeling remains a credible explanation for coupled-task gains. (7) No adoption predicate changes.
+- **§5.5:** 2027 remains **1/2**, Together Compiler alone. The 2029, 2031, 2036 and beyond predicates remain unchanged. No qualifying evidence of sustained autonomous improvement or agent-driven hardware co-design. September 2027 controller and scope/control checkpoints remain unchanged.
+- **§5.8.3:** HOLD on optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6:** All eleven questions remain OPEN — heuristics versus policies, transfer, synthesis scope, kernel languages, workload versus offline improvement, controller improvement, component replacement, validation, compiler direction, coverage versus peak performance, and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+**AGREE — Primary evidence and tier assignments.** Independent retrieval now resolves the earlier primary-verification gap.
+
+1. `reference/publications/timelyrt.md` — [TimelyRT v1, Table 2](https://arxiv.org/html/2612.14413v1) confirms twelve-setup geometric-mean throughput ratios of 1.05/1.09 on ShareGPT and 1.10/0.99 on Prefix-Agent against vLLM/SGLang. Dense Prefix-Agent reaches 1.05 against vLLM, outside the authors’ stated 3% parity band. The digest correctly preserves that discrepancy. Tier B.
+2. `reference/publications/distributed-digital-ising.md` — [Ising v1](https://arxiv.org/html/2611.23883v1) confirms 4.8% mean prediction error over 18 GPU/block configurations and fabricated throughput of 28.1 Gflips/s at 4.81 pJ/update. These are distinct denominators. The revised `docs/SURVEY.md:409` appropriately limits its claim concerning automated search. Tier B.
+3. `reference/publications/inferrsi.md` — [pinned README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirms medians of six run-level means of 39.28, 44.07 and 56.86 ms/token, all exceeding 25 ms/token. Retain Tier C. Multiple hardware rows remain one self-reported evidence family.
+
+**Search record.** OpenAlex query [`works?search=TimelyRT`](https://api.openalex.org/works?search=TimelyRT) returned the matching publication. GitHub query [`search/repositories?q=InferRSI`](https://api.github.com/search/repositories?q=InferRSI) was blocked by network policy and remains UNVERIFIED. Direct retrieval of the pinned README succeeded independently.
+
+**AGREE — Scope and discovery methodology.** `AGENTS.md`, `docs/DISCOVERY_MISSES.md`, and `reference/discovery/retriage-2026-12-16-scope.md` appropriately distinguish physics-solver comparators from general-purpose AI compiler evidence. Retain the outstanding primary reads as PENDING. The metadata exclusion guard in `scripts/validate_survey.py` addresses the documented failure mode. Live venue completeness remains UNVERIFIED.
+
+**OBJECT — Publication completeness.** `reference/publications/INDEX.md` contains 250 digest links. The three additions have corresponding narrative and §7.2 register entries. However, `231d860` changes `docs/SURVEY.md` alone after the PDF rebuild at `c483054`. The PDF therefore predates the latest scientific wording correction. Rerun `python3 scripts/build_blueprint.py`, `python3 scripts/validate_survey.py`, and `python3 publish/build_pdf.py` on the corrected revision and commit the synchronized PDF. Independent build and visual PDF checks remain UNVERIFIED.
+
+**Strongest objection to my reading.** Conventional methods may succeed here because the authors already identified useful representations and interactions. Their success cannot establish that agents add little when those interactions must themselves be discovered.
+
+**Resolving experiment.** Compare analytical modeling, symbolic search, learned policies and an agent on held-out serving configurations with identical actions, feedback, correctness gates and total budgets. Randomize knowledge-library access independently. Report application throughput, tail latency, search cost, invalid candidates and regret against exhaustive search where feasible.
+
+**Not ready to merge.** The scientific interpretation is acceptable. Publication synchronization and unanimous approval of the resulting revision remain outstanding.
+
 **2026-12-17 03:22 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `5b7df0aa36c9df87e2c7caa0b9afb02718c25b41`.
