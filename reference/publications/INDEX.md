@@ -223,6 +223,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | code | GPU kernels & inference compilers | FlagOS (BAAI) | GitHub | [FlagMega: a staged model compiler and runtime for FlagTree, with an IR you can stop, edit, and resume](flagmega.md) | [source](https://github.com/flagos-ai/FlagMega) |
 | 2026 | paper | GPU kernels & inference compilers | UC San Diego · Meta · Princeton University | ICML 2026 · PMLR | [TritonGym: A Benchmark for Agentic LLM Workflows in Triton GPU Code Generation](tritongym.md) | [source](https://proceedings.mlr.press/v306/guan26d.html) |
 | 2026 | paper | GPU kernels & inference compilers | Peking University · TLAIC · ECNU · Tianjin University · HKUST · Simon Fraser University · UT Dallas · Fudan University | ICML 2026 · PMLR | [KernelBand: Steering LLM-based Kernel Optimization via Hardware-Aware Multi-Armed Bandits](kernelband.md) | [source](https://proceedings.mlr.press/v306/ran26b.html) |
+| 2026 | paper | GPU kernels & inference compilers | Institute of Software, CAS · Institute of Computing Technology, CAS · UCAS | AAAI 2027 (accepted) · arXiv | [QiMeng-KernelAgent: Closing the Feedback–Action Loop for High-Performance Kernel Generation](qimeng-kernelagent.md) | [source](https://arxiv.org/abs/2612.18369) |
 | 2026 | paper | Agentic & RL compilers | Pennsylvania State University | arXiv | [Verified Learning for Compiler Optimization: An LLM-Guided Architecture with Formal Control](verified-learning-lazification.md) | [source](https://arxiv.org/abs/2609.27214) |
 | 2026 | paper | Agentic & RL compilers | University of Waterloo | arXiv | [Can Coding Agents Implement Missed Compiler Optimizations? Evaluating LLM Agents on LLVM Peephole Optimizations](peepholebench.md) | [source](https://arxiv.org/abs/2607.02684) |
 | 2026 | paper | Foundation LLMs for compilers | Jiangnan University | ICML 2026 (PMLR 306) | [CIRBench: Evaluating Large Language Models as LLVM IR Optimizers](cirbench.md) ★ Tier A, layered-correctness IR rewriting | [source](https://proceedings.mlr.press/v306/yang26m.html) |
@@ -260,7 +261,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Zheng et al. (affiliations not listed) | arXiv | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](seagym.md) | [source](https://arxiv.org/abs/2606.17546) |
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 
-**Total:** 247 digests
+**Total:** 248 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
