@@ -76,6 +76,56 @@ jobs:
             echo "::error::Set repository Actions secret OPENAI_API_KEY to enable automatic Codex reviews."
             exit 1
           fi
+      - name: Write the reviewer's Codex home
+        id: codex_home
+        if: steps.prepare.outputs.branch != ''
+        env:
+          HOME_DIR: ${{ runner.temp }}/codex-home
+        run: |
+          # Written here rather than checked in, because this job checks out the
+          # base branch: a file added by a pull request is not in the runner's
+          # tree while that pull request is being reviewed, so a checked-in
+          # config.toml cannot be tested before it merges.
+          #
+          # Why a network profile at all. Codex's sandbox had no outbound
+          # network, so every review ended "primary-source verification
+          # pending" — it could not open an arXiv page. Setting
+          # web_search = "live" (PR #19) does not fix it: Codex sends standalone
+          # searches to POST /v1/alpha/search, and the codex-responses-api-proxy
+          # this action starts accepts only POST /v1/responses, answering 403 to
+          # every other path. Letting the sandbox fetch over an allowlist is the
+          # documented alternative. The filesystem stays read-only.
+          mkdir -p "$HOME_DIR"
+          cat > "$HOME_DIR/config.toml" <<'TOML'
+          default_permissions = "review-net"
+
+          [features]
+          # Required, or the domain rules below permit egress without restricting it.
+          network_proxy = true
+
+          [permissions.review-net.filesystem]
+          ":minimal" = "read"
+
+          [permissions.review-net.filesystem.":workspace_roots"]
+          "." = "read"
+
+          [permissions.review-net.network]
+          enabled = true
+
+          [permissions.review-net.network.domains]
+          "arxiv.org" = "allow"
+          "www.arxiv.org" = "allow"
+          "export.arxiv.org" = "allow"
+          "github.com" = "allow"
+          "raw.githubusercontent.com" = "allow"
+          "api.github.com" = "allow"
+          "api.openalex.org" = "allow"
+          "doi.org" = "allow"
+          "api.openai.com" = "allow"
+          TOML
+          sed -i 's/^          //' "$HOME_DIR/config.toml"
+          echo "dir=$HOME_DIR" >> "$GITHUB_OUTPUT"
+          cat "$HOME_DIR/config.toml"
       - name: Independent Codex review
         id: review
         if: steps.prepare.outputs.branch != ''
@@ -88,7 +138,7 @@ jobs:
           # not open an arXiv page. See that file for why web_search alone could
           # not fix it.
           permission-profile: 'review-net'
-          codex-home: ${{ github.workspace }}/.github/codex
+          codex-home: ${{ steps.codex_home.outputs.dir }}
           # drop-sudo (default) crashes on the current ubuntu-latest image
           # ("Could not restrict access to /run/dbus/system_bus_socket", first seen
           # 2026-11-04). Job is ephemeral, contents: read, and Codex stays read-only.
