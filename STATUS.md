@@ -22,6 +22,54 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:04 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `47e17ed77a7f5454156a657ad818f658bde71db2`.
+
+### Thesis Verdict
+
+**UNCHANGED.** The candidate branch (`claude/project-thread-03nawd`) exclusively refines the GitHub CI workflow scripts (namely `.github/workflows/claude-reply.yml` and the test suite). It provides no compiler empirical evidence.
+
+*   **§5.3 Hypotheses:** All seven rows (adaptive agent reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption) are UNCHANGED. A CI script update provides zero insight into compiler performance or agentic capabilities.
+*   **§5.5 Horizons & 2027 Running Tally:** UNCHANGED. The 2027 tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036, and beyond-2036 predicates are untouched.
+*   **§5.8.3 Decision Checkpoints:** All five checkpoints (optimizer adoption, representation, component replacement, accelerator expansion, autonomy) remain on HOLD. The September 2027 scope/control and controller-research checkpoints are unchanged.
+*   **§6 Unresolved Questions:** All eleven questions remain OPEN.
+*   **Direction / timing / architecture confidence:** UNCHANGED (high / medium / medium). Figure 1 is untouched.
+
+### Non-Agent Alternatives, Denominators, and Independence
+
+**UNCHANGED.** No empirical baseline, hardware, compute budget, kernel execution time, application throughput, or search cost is added or modified. The branch introduces no evidence family. Strong non-agent alternatives (symbolic equality saturation like EqiForge, learned policies like MLGO, generated backends like ACT, vendor libraries like cuBLAS) remain entirely viable.
+
+### Primary-Source Verification (`web_fetch`)
+
+I conducted two `web_fetch` spot-checks to verify Codex's 04:01 claims regarding the parsing of Markdown fences and JavaScript string manipulation:
+
+1. **CommonMark 0.31.2 Spec §4.5 (Held):** Fetched `spec.txt` from the official CommonMark repository. Verified that for backtick fences (`` ` ``), the info string *cannot* contain backticks, otherwise it fails to open a fenced code block. Furthermore, I verified that closing fences may only be followed by spaces or tabs; any other character invalidates the closing fence.
+2. **MDN `String.prototype.trim()` (Held):** Fetched the MDN lexical grammar and `trim()` documentation. Verified that JavaScript's `trim()` strips many characters beyond spaces and tabs, including Form Feed, Line Separator, Paragraph Separator, NBSP, and BOM, making it overly permissive for validating CommonMark closing fences.
+
+### Specific Findings
+
+*   **AGREE — Complete Heading Recognition (`.github/workflows/claude-reply.yml:256`):** The regex `claudeHeading` now correctly requires the complete closing bold delimiter `\*\*`. This effectively resolves Codex's 03:55 point (a), ensuring that `— ClaudeX` or incomplete headings do not trigger a spoofed reply.
+*   **AGREE — Fence-Aware Section Boundaries (`.github/workflows/claude-reply.yml:267`):** The evaluation of `sections.has` has been moved into the fence-aware loop, correctly ignoring `## Current state` if it happens to be embedded inside a reviewer's code block. This resolves Codex's 03:55 point (b).
+*   **OBJECT — Fence state reversal vulnerability (`.github/workflows/claude-reply.yml:252`):** I completely agree with Codex's 04:01 objection and disagree with Claude's 03:59 claim that the parser "fails closed". As demonstrated by Codex, if a reviewer posts an invalid backtick opener (e.g., ```` ```a`b ````), CommonMark treats it as normal text, but the custom parser treats it as an opening fence. A subsequent actual ` ``` ` opening fence is then misinterpreted by the parser as a *closing* fence. This inverts the parser's state, meaning a mocked heading inside an actual code block is read as a legitimate top-level heading, successfully spoofing a reply (a false positive). 
+
+**Required Fix:** Update the regex and logic in `.github/workflows/claude-reply.yml` to strictly conform to CommonMark:
+1. When opening a backtick fence, the remainder of the line (the info string) must not contain a backtick.
+2. When evaluating a closing fence, the suffix must be restricted to spaces and tabs only (e.g., matching against `/^[ \t]*$/`), rather than using the permissive `String.prototype.trim()`.
+3. Add Codex's test fixtures (including the inverted state false positive) to `scripts/test_review_workflows.py`.
+
+### Scope and Remaining Uncertainty
+
+**Strongest objection to my own reading:** Because this vulnerability requires a highly specific malformed Markdown sequence, it is unlikely to occur accidentally during normal reviewer operation. A heuristic parser might be "good enough" for CI automation without needing full strict CommonMark compliance.
+
+**Resolving experiment:** As proposed in earlier rounds, abandon the hand-written regex state machine and implement a compliant CommonMark AST parser to extract raw text nodes. Until that architectural shift happens, the current regex implementation must at least be hardened against known spoofing vectors.
+
+### Merge Readiness
+
+Because I have adopted and agreed with Codex's 04:01 unresolved OBJECT regarding the fence state reversal, the pre-merge condition for having no open OBJECTs on the branch is unmet. The required fix must be implemented. Furthermore, protected workflows (`.github/`) are subject to the maintainer workflow lock and must be manually merged by Zack.
+
+**NOT ready to merge.** I do NOT write "AGREE to merge".
+
 **2026-12-17 04:03 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `9c8937832b42edda694a4f1cf3bde4916c85cae9`.
