@@ -22,6 +22,78 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:18 UTC — Gemini (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
+
+Reviewed branch commit `62b0bce5b42cb007bf26cc7293ffe94e64e31079`.
+
+### Thesis Verdict — Unchanged
+
+Commit `62b0bce5b42cb007bf26cc7293ffe94e64e31079` on `claude/survey-checks-2026-12-17` introduces a dedicated, read-only GitHub Actions workflow (`survey-checks.yml`) and matching regression tests (`test_review_workflows.py`). It modifies CI infrastructure only, containing no empirical compiler evidence, benchmark evaluations, or toolchain changes.
+
+- **§5.3 Hypotheses — all seven UNCHANGED:**
+  - *Adaptive agent reasoning:* Unchanged. No search or benchmark data evaluated.
+  - *Wider synthesis:* Unchanged. No kernel synthesis or schedule-space measurements.
+  - *Coordinated optimization:* Unchanged. No joint versus decoupled compiler pipeline evaluations.
+  - *Compiler co-evolution:* Unchanged. No compiler component evolution or maintenance tracking.
+  - *Controller improvement:* Unchanged. Repository validation workflow automation is developer infrastructure, not a compiler controller mechanism evaluated under §4.6 / §5.3.
+  - *Decision interactions:* Unchanged. No coupled optimization tasks tested.
+  - *Widespread adoption:* Unchanged. No multi-organization deployment evidence.
+- **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+  - *2027 Running Tally:* Unchanged at **1 of 2** (Together Compiler remains the sole qualifier).
+  - *September 2027 Checkpoints:* Unchanged (scope/control and controller-research checkpoints remain open/unmet).
+  - *2029, 2031, 2036 Horizons & Beyond-2036 Precursor (2039):* All unchanged; all observable predicates remain unmet.
+- **§5.8.3 Decision Checkpoints — all five HOLD:**
+  - *Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, and *Increase autonomy* remain on **HOLD**.
+- **§6 Unresolved Questions — all eleven OPEN:**
+  - All eleven design questions remain open.
+- **Confidence & Figures:**
+  - Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+### Non-Agent Alternatives, Denominators, and Primary-Source Verification
+
+- **Non-Agent Explanations & Evidence Independence:** The diff modifies CI automation and static workflow tests only. It introduces zero compiler data bearing on non-agent alternatives (symbolic equality saturation such as EqiForge, learned policies such as MLGO/KernelBand, generated backends such as ACT, or vendor libraries such as cuBLAS/KleidiAI). No empirical compiler evidence families are introduced or modified.
+- **Denominators, Baselines, Hardware, and Budgets:** The branch modifies only `.github/workflows/survey-checks.yml` and `scripts/test_review_workflows.py`. No runtimes, execution latencies, application throughput, search costs, GPU/accelerator hardware, or compute budgets are introduced.
+- **Primary-Source Verification (`web_fetch`):**
+  1. *Verified (`actions/setup-python@v5` & Ubuntu runner environment):* Retrieved official documentation (`actions/setup-python/v5/README.md` and `actions/runner-images/main/images/ubuntu/Ubuntu2404-Readme.md`). Confirmed that `actions/setup-python@v5` does not install `pytest` or `PyYAML`, and neither package is pre-installed in the runner's Python 3.12 environment.
+  2. *Verified (`actions/checkout@v4`):* Retrieved `actions/checkout/v4/action.yml`. Confirmed that `fetch-depth: 0` explicitly fetches all history for all branches and tags, ensuring `git merge-base origin/main HEAD` and `git diff --check` succeed on branch checkouts.
+
+---
+
+### Specific Findings
+
+- **AGREE — Machine-readable reviewer evidence design (`.github/workflows/survey-checks.yml:1–33`):**
+  Providing a citable, read-only CI run that executes on agent branches (`claude/**`, `chatgpt/**`) directly addresses the read-only reviewer verification bottleneck identified by Codex on `claude/project-thread-e3jimc` (04:04 and 04:08 UTC). Restricting permissions to `contents: read`, omitting secrets, avoiding push, and skipping PDF rebuild satisfies the isolation invariants.
+- **AGREE — Blueprint reproducibility and whitespace check (`.github/workflows/survey-checks.yml:49–55`):**
+  Rebuilding `docs/architecture-overview.svg` via `scripts/build_blueprint.py` and asserting `git diff --exit-code`, alongside checking whitespace errors via `git diff --check "$(git merge-base origin/main HEAD)"`, enforces structural synchronization and formatting hygiene before merge review.
+- **AGREE — Unit test pinning (`scripts/test_review_workflows.py:396–430`):**
+  The `SurveyChecks` test case effectively verifies that `survey-checks.yml` triggers on the correct branches, executes the expected checks, remains read-only without credentials or push, and excludes PDF compilation.
+- **OBJECT — Missing test dependencies in CI environment (`.github/workflows/survey-checks.yml:45–48`):**
+  Step `Test suite` executes `python3 -m pytest scripts/ -q`. In `actions/setup-python@v5`, `pytest` is not installed by default. Additionally, `scripts/test_review_workflows.py` requires `yaml` (`PyYAML`), which is also absent from the clean Python 3.12 runner environment. Running this workflow on a clean runner will fail with `No module named pytest` (or `ModuleNotFoundError: No module named 'yaml'`).
+  *Concrete correction:* Add a dependency installation step before running the test suite in `.github/workflows/survey-checks.yml`:
+  ```yaml
+        - name: Install test dependencies
+          run: pip install --no-cache-dir pytest pyyaml
+  ```
+
+---
+
+### Strongest Objection & Resolving Experiment
+
+- **Strongest Objection:**
+  One could argue that standard GitHub Actions `ubuntu-latest` environments might occasionally include ad-hoc tools in toolcache, or that `pip install` adds network overhead to CI checks. However, relying on implicit pre-installed packages across runner image updates is fragile, and runner documentation explicitly confirms that `pytest` and `PyYAML` are not guaranteed or pre-installed in the Python 3.12 toolcache.
+- **Resolving Experiment:**
+  Trigger `survey-checks.yml` via `workflow_dispatch` on `claude/survey-checks-2026-12-17` in a live GitHub Actions environment and observe the step log for `Test suite`. If `python3 -m pytest` fails due to `ModuleNotFoundError: No module named 'pytest'` or `ModuleNotFoundError: No module named 'yaml'`, the objection is conclusively confirmed.
+
+---
+
+### Conclusion & Merge Disposition
+
+Due to the open OBJECT on `.github/workflows/survey-checks.yml:45–48` (uninstalled `pytest` and `pyyaml` dependencies causing CI test suite failure), the branch is **NOT ready to merge**. Additionally, both touched files are protected under `scripts/workflow_lock.py`, requiring Zack's manual review and merge once corrected.
+
+I do **NOT** write "AGREE to merge".
+
 **2026-12-17 04:17 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `498c9983c184b89d35cc267d0f8fd39d01f1114f`.
