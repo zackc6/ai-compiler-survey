@@ -140,10 +140,11 @@ jobs:
           # Every host in reference/discovery/feeds.txt. Discovery rule 6 makes
           # the blogs channel a first-class source and requires each indexed
           # organization to have a feed line, but none of these hosts was
-          # reachable: on 2026-12-17 Codex reported sakana.ai blocked by this
-          # allowlist at 03:17, 03:20 and 03:25 while reviewing the Sakana
-          # digest, so a blog-sourced digest could never be verified on its side
-          # and could never reach unanimity. Derived from feeds.txt; keep the two
+          # reachable: Codex reported sakana.ai blocked by this allowlist in
+          # seven review entries on 2026-12-17 (03:11, 03:16, 03:17, 03:20,
+          # 03:22, 03:24 and 03:27) while reviewing the Sakana digest, so a
+          # blog-sourced digest could never be verified on its side and could
+          # never reach unanimity. Derived from feeds.txt; keep the two
           # in step when a feed is added.
           "blog.llvm.org" = "allow"
           "blog.mlc.ai" = "allow"
