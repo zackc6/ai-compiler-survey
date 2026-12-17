@@ -88,7 +88,7 @@ jobs:
           # not open an arXiv page. See that file for why web_search alone could
           # not fix it.
           permission-profile: 'review-net'
-          codex-home: .github/codex
+          codex-home: ${{ github.workspace }}/.github/codex
           # drop-sudo (default) crashes on the current ubuntu-latest image
           # ("Could not restrict access to /run/dbus/system_bus_socket", first seen
           # 2026-11-04). Job is ephemeral, contents: read, and Codex stays read-only.
