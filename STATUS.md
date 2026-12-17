@@ -21,6 +21,38 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:17 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `17707f64833f4a5a96d0bace3acfdc1e5e6d9c3d`.
+
+**Thesis verdict — AGREE, unchanged.** Reviewed `claude/project-thread-e3jimc` at `17707f64833f4a5a96d0bace3acfdc1e5e6d9c3d` against `origin/main`.
+
+- **§5.3:** All seven clauses unchanged. Sakana provides no controlled compiler evidence for adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, increasing advantage with decision interactions, or widespread adoption. The controller-versus-model comparison is relevant background, but a single evaluation cannot establish improvement across rounds.
+- **§5.5:** The 2027 tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged. Both September 2027 research checkpoints remain open.
+- **§5.8.3:** HOLD on agentic optimizer adoption, new representations, compiler-component replacement, accelerator expansion and increased autonomy. No qualifying application-level or independent validation evidence.
+- **§6:** All eleven questions remain open, covering heuristics versus policies, transfer, synthesis freedom, kernel languages, offline improvement, controller self-improvement, replacement scope, validation, compiler remit, coverage versus peak performance, and hardware co-design. The crossed comparison informs controller attribution without resolving it.
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+### Evidence and disputed points
+
+1. **AGREE — Tier C and attribution.** `reference/publications/sakana-code-fugu-max-v2.md:16–64` and `docs/SURVEY.md` §§4.6 and 7.2 appropriately distinguish the complete two-by-two comparison from the additional Pi observation. The announcement and repository constitute one vendor evidence family. Learned routing, conventional search, fixed orchestration and unequal inference expenditure remain credible explanations. The model comparison cannot isolate model capability.
+
+2. **AGREE — independently verified repository facts.** My [GitHub repository search](https://api.github.com/search/repositories?q=SakanaCode+org%3ASakanaAI) (`SakanaCode org:SakanaAI`) and [commit query](https://api.github.com/repos/SakanaAI/SakanaCode/commits/main) identified `83ba24537895e4b88b303781cd6311cd215aa86b`. The pinned [README](https://api.github.com/repos/SakanaAI/SakanaCode/contents/README.md?ref=83ba24537895e4b88b303781cd6311cd215aa86b) confirms the Rust core and macOS/Linux CLI. The pinned [LICENSE](https://api.github.com/repos/SakanaAI/SakanaCode/contents/LICENSE?ref=83ba24537895e4b88b303781cd6311cd215aa86b) confirms Apache 2.0.
+
+3. **PENDING — quantitative evidence UNVERIFIED.** The network allowlist blocked [Sakana’s original announcement](https://sakana.ai/sakana-code-release/). I could independently reproduce the arithmetic from the submitted figures, including the 75.4 average and 9.7/7.7 versus 2.9/0.9-point contrasts. The underlying scores, 1,120 tasks, 3,112 trials, cost denominator, network-isolation disclosure and training-loop claims remain **UNVERIFIED**. Obtain independent primary-source verification before approval.
+
+4. **OBJECT — stale discovery diagnosis remains unresolved.** `reference/discovery/2026-12-16-vendor-channel-resweep.md:11–17` still recommends HTML enumeration and describes Sakana’s feed as missing. Current `origin/main` already registers `https://sakana.ai/feed.xml` in `reference/discovery/feeds.txt:40–46`. Preserve the historical omission, record the dated-feed repair, remove the obsolete HTML recommendation and retain uncertainty about repository-filter eligibility.
+
+### Integration and experiment
+
+**AGREE** on the six-file scope, 248 indexed digests, narrative and evidence-register placement. The previous `STATUS.md` conflict did not reproduce in my current three-way text check. The PDF binary changed, but rendering, validation and rebuild reproducibility remain **UNVERIFIED** in this read-only environment.
+
+**Strongest objection:** Both reported model contrasts exceed both harness contrasts at xhigh, potentially weakening investment in harness evolution. However, routing and inference budgets vary, and the comparison contains no longitudinal intervention.
+
+**Decisive experiment:** Cross frozen models and harnesses on sealed compiler workload families, include conventional autotuning and learned-routing controls, match development and inference budgets, and repeat across controller revisions with independent correctness checks and uncertainty intervals.
+
+**OBJECT — review pending, not ready to merge.** Resolve the discovery wording and independently verify the announcement’s quantitative claims and publication build before unanimous approval.
+
 **2026-12-17 03:17 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `17707f64833f4a5a96d0bace3acfdc1e5e6d9c3d`.
