@@ -83,6 +83,143 @@ def controller_exclude_ok(decision: str) -> bool:
     return bool(DISPOSITION_RE.search(decision))
 
 
+# The 16 December 2026 lanes. Ledgers before this date were triaged under the older rules.
+COMPILER_RULE_DATE = "2026-12-16"
+# A ledger of 200+ source rows must name at least this many band rows, unless the band itself says
+# why fewer qualify. READING_BAND_SIZE in scripts/discover.py is 25; a smaller floor leaves room for
+# a run where few rows score at all.
+MIN_BAND_ROWS = 10
+# An EXCLUDE that rests on the title carrying no in-scope term, applied to a row whose title does
+# carry one. This is verbatim the reason that dropped the Sakana Fugu Technical Report on the
+# 29 November and 6 December ledgers and the stencil/devito rows from 8 November on.
+VOCAB_EXCLUDE_RE = re.compile(r"no (?:compiler|in-scope|relevant)[^|]*?term[^|]*?(?:in the )?title", re.I)
+# "as in the <date> ledger triage" copies a previous ledger's decision forward. On a lane row it is
+# only acceptable when it also names the digest that owns the work.
+CARRIED_EXCLUDE_RE = re.compile(r"as in the \d{4}-\d{2}-\d{2} ledger triage", re.I)
+
+
+# Gemini 03:12, 16 December 2026: both guards tested `startswith("**EXCLUDE")`, so a decision written
+# without markdown bold — `| EXCLUDE — ... |`, the form 143 rows of the 13 December ledger already use —
+# bypassed them entirely. Match the verdict word itself, bold or not.
+EXCLUDE_RE = re.compile(r"^\*{0,2}EXCLUDE\b", re.I)
+
+
+def is_exclude(decision: str) -> bool:
+    return bool(EXCLUDE_RE.match(decision.strip()))
+
+
+def _norm_reason(decision: str) -> str:
+    """Decision text reduced to its reason, for detecting one reason reused across rows."""
+    text = re.sub(r"^\*{0,2}EXCLUDE\*{0,2}\s*—?\s*", "", decision.strip(), flags=re.I)
+    text = re.sub(r"`[^`]*`", "", text)                      # digest names differ legitimately
+    text = re.sub(r"https?://\S+", "", text)
+    text = re.sub(r"\d{4}-\d{2}-\d{2}", "", text)
+    return re.sub(r"[^a-z0-9 ]", " ", text.lower()).strip()
+
+
+def lane_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> list[str]:
+    """Guard for COMPILER LANE and ORG LANE rows (16 December 2026).
+
+    `rows` is (line number, title, why-cell, decision) for every EXCLUDEd source row of one ledger.
+    An EXCLUDE on a lane row is an error when it (a) says the title carries no in-scope term although
+    the lane mark proves it does, (b) only carries a previous ledger's decision forward without
+    naming an owner, or (c) reuses, word for word, a reason another excluded row in the same ledger
+    also uses. Those three are how every exclusion miss on record actually happened: no rule fired
+    loudly and wrongly, one reason was applied to many rows at once.
+
+    Clause (c) applies to COMPILER LANE only (ChatGPT/Codex 02:55 and Gemini 03:12, 16 December 2026,
+    both independently). An indexed multi-disciplinary organization — Google, Meta, NVIDIA — publishes
+    several genuinely out-of-scope papers in one sweep, and one honest reason covering a speech paper
+    and a robotics paper is correct, not bulk triage; requiring unique prose there buys wording
+    variation rather than judgement. The miss that motivated ORG LANE, the Sakana Fugu Technical
+    Report, was a vocabulary exclusion, so clause (a) still catches it. A title carrying a compiler
+    term is different: devito and the ASPLOS stencil paper were lost to exactly a shared reason."""
+    errors: list[str] = []
+    counts: dict[str, int] = {}
+    for _, _, _, decision in rows:
+        counts[_norm_reason(decision)] = counts.get(_norm_reason(decision), 0) + 1
+    for n, title, why, decision in rows:
+        lanes = [name for name, mark in (("COMPILER LANE", "**COMPILER LANE"), ("ORG LANE", "**ORG LANE"))
+                 if mark in why]
+        if not lanes:
+            continue
+        owner = OWNER_RE.search(decision)
+        named_owner = bool(owner and _owner_exists(owner.group(1)))
+        lane = "/".join(lanes)
+        if VOCAB_EXCLUDE_RE.search(decision):
+            errors.append(f"{label}:{n}: {lane} EXCLUDEd for carrying no in-scope term, but its own title does; "
+                          "give a reason about this row")
+        elif CARRIED_EXCLUDE_RE.search(decision) and not named_owner:
+            errors.append(f"{label}:{n}: {lane} EXCLUDE only carries an earlier ledger's decision forward; "
+                          "name the indexed digest that owns it or decide it again")
+        elif ("COMPILER LANE" in lanes and not named_owner
+              and counts.get(_norm_reason(decision), 0) > 1):
+            errors.append(f"{label}:{n}: {lane} EXCLUDE reuses a reason given to "
+                          f"{counts[_norm_reason(decision)]} rows in this ledger; decide it on its own title")
+    return errors
+
+
+def is_source_row(line: str) -> bool:
+    """A ledger source row: `| Date | [Candidate](url) | Why | Decision |`, dated or undated.
+
+    The first guards matched `| 20` only, so a row from an undated blog listing (rendered with an
+    empty date cell) escaped every triage guard and the reading-band count, including the ORG LANE
+    guard written for the Sakana miss, whose blog dates no post (ChatGPT/Codex round 1, 16 Dec 2026).
+    Undated rows are recognized by structure: an empty or literal "undated" date cell followed by a
+    linked candidate, in a row of at least four cells."""
+    if line.startswith("| 20"):
+        return True
+    if not line.startswith("|"):
+        return False
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    return len(cells) >= 4 and cells[0] in ("", "undated") and cells[1].startswith("[")
+
+
+def reading_band_errors(text: str, lines: list[str], label: str) -> list[str]:
+    """A ledger with a large queue must name a top reading band (maintainer, 15 December 2026).
+
+    ChatGPT/Codex 03:26, 16 December 2026: one numbered row was enough to pass, so a band with a
+    single fabricated row satisfied the rule. The band is now checked for three things it can be
+    checked for without re-running discovery: its heading's count matches the rows it lists, every
+    row it lists is a candidate that appears in the ledger's own source tables, and a queue far
+    larger than the band size is not represented by a token band. It still cannot verify that the
+    ranking is good, only that it is a real ordering over this ledger's rows."""
+    source_rows = [ln for ln in lines if is_source_row(ln)]
+    if len(source_rows) < 200:
+        return []
+    m = re.search(r"^## Top reading band([^\n]*)\n(.*?)(?=^## )", text, re.M | re.S)
+    if not m:
+        return [f"{label}: {len(source_rows)} source rows and no \"## Top reading band\" section; "
+                "a queue this size with no named band is not a readable ledger"]
+    heading, body = m.group(1), m.group(2)
+    ranked = re.findall(r"^\| (\d+) \| \d+ \|[^|]*\|\s*\[[^\]]*\]\(([^)]+)\)", body, re.M)
+    band = [u for _, u in ranked]
+    errors: list[str] = []
+    if not band:
+        return [f"{label}: the \"## Top reading band\" section names no row"]
+    # ChatGPT/Codex 04:27, 16 December 2026: ten rows all linking one candidate passed membership
+    # and count. A band is an ordering over distinct candidates, ranked 1..n without gaps.
+    dupes = sorted({u for u in band if band.count(u) > 1})
+    if dupes:
+        errors.append(f"{label}: the reading band lists {len(band) - len(set(band))} repeated row(s), "
+                      f"starting with {dupes[0]}; each band row must be a distinct candidate")
+    ranks = [int(r) for r, _ in ranked]
+    if ranks != list(range(1, len(ranks) + 1)):
+        errors.append(f"{label}: the reading band's ranks are {ranks[:5]}…, not 1..{len(ranks)} in order")
+    declared = re.search(r"\((\d+) of ", heading)
+    if declared and int(declared.group(1)) != len(band):
+        errors.append(f"{label}: the reading band's heading says {declared.group(1)} rows and lists {len(band)}")
+    candidates = set(re.findall(r"\]\(([^)]+)\)", "\n".join(source_rows)))
+    missing = [u for u in band if u not in candidates]
+    if missing:
+        errors.append(f"{label}: {len(missing)} reading-band row(s) are not candidates in this ledger's "
+                      f"own tables, starting with {missing[0]}; the band is a reading order over those rows")
+    if len(band) < MIN_BAND_ROWS and "fewer qualify" not in body:
+        errors.append(f"{label}: {len(source_rows)} source rows and a reading band of only {len(band)}; "
+                      f"name at least {MIN_BAND_ROWS} or say in the band why fewer qualify")
+    return errors
+
+
 def _controller_keywords() -> list[str]:
     """The controller-lane keyword list lives in scripts/discover.py (CONTROLLER_MARK)."""
     text = (ROOT / "scripts" / "discover.py").read_text(encoding="utf-8")
@@ -104,9 +241,14 @@ def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], l
        controller-lane keyword and whose decision is EXCLUDE must name a §4.6 disposition or an indexed
        owner; a generic EXCLUDE on such a row is an error (ChatGPT/Codex objection, 3 and 6 Dec 2026)."""
     found: list[str] = []
+    lane_rows: list[tuple[int, str, str, str]] = []
     for n, line in enumerate(lines, 1):
-        if not line.startswith("| 20"):
+        if not is_source_row(line):
             continue
+        if ledger_date >= COMPILER_RULE_DATE:
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 4 and is_exclude(cells[-1]):
+                lane_rows.append((n, cells[1], cells[2], cells[-1]))
         if "| **EXCLUDE (title-level)**" in line:
             found.append(f"{label}:{n}: bulk title-level EXCLUDE; decide the row under the controller rule")
             continue
@@ -116,20 +258,25 @@ def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], l
         if len(cells) < 4:
             continue
         title, decision = cells[1].lower(), cells[-1]
-        if not decision.startswith("**EXCLUDE"):
+        if not is_exclude(decision):
             continue
         if any(k in title for k in keywords) and not controller_exclude_ok(decision):
             found.append(f"{label}:{n}: generic EXCLUDE on a controller-lane title; name the §4.6 row it bears on no part of, or the indexed owner")
+    found.extend(lane_exclude_errors(lane_rows, label))
     return found
 
 
 def validate_ledgers(errors: list[str]) -> None:
-    """Discovery-ledger triage guards; see ledger_row_errors."""
+    """Discovery-ledger triage guards; see ledger_row_errors, lane_exclude_errors, reading_band_errors."""
     keywords = _controller_keywords()
     for path in sorted((ROOT / "reference" / "discovery").glob("20*.md")):
         ledger_date = path.stem[:10]
-        lines = path.read_text(encoding="utf-8").splitlines()
-        errors.extend(ledger_row_errors(lines, ledger_date, keywords, str(path.relative_to(ROOT))))
+        label = str(path.relative_to(ROOT))
+        text = path.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        errors.extend(ledger_row_errors(lines, ledger_date, keywords, label))
+        if ledger_date >= COMPILER_RULE_DATE:
+            errors.extend(reading_band_errors(text, lines, label))
 
 
 def main() -> int:

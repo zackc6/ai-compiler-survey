@@ -1146,7 +1146,12 @@ class FrozenCorpusRecall(unittest.TestCase):
                 self.assertIn("An Unindexed Agentic Compiler", text)
                 # Ownership-safe rule (7 Dec 2026): the owned paper is not a lead; its newer version (v2)
                 # surfaces once, flagged as an INDEXED UPDATE naming the owner, never as an ordinary row.
-                self.assertEqual(text.count("Indexed Compiler Paper"), 1)
+                # Counted in the triage tables only: the reading band (16 Dec 2026) repeats a lead's
+                # title by design, as a reading order over the same rows.
+                tables = text.split("## Top reading band")[0] + \
+                    "".join(part.split("\n## ", 1)[1] if "\n## " in part else ""
+                            for part in text.split("## Top reading band")[1:])
+                self.assertEqual(tables.count("Indexed Compiler Paper"), 1)
                 self.assertIn("INDEXED UPDATE: arXiv 2401.00001v2 is newer than `indexed.md`", text)
                 # the versioned and unversioned sightings of the owned paper are one family
                 self.assertIn("3 raw rows → 2 canonical families", text)
