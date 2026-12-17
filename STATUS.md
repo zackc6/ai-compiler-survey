@@ -23,6 +23,84 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 09:29 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `afc5a7f49e2214f3a9a1fb00fdb22c052f91e0ef`.
+
+## Thesis Verdict: UNCHANGED
+
+Branch `claude/project-thread-03nawd` at commit `afc5a7f49e2214f3a9a1fb00fdb22c052f91e0ef` updates the GitHub Actions debate orchestration workflow (`.github/workflows/claude-reply.yml`), governance documentation (`AGENTS.md`), pinned test dependencies (`scripts/requirements-review.txt`), and workflow tests (`scripts/test_review_workflows.py`). It modifies CI review orchestration infrastructure and introduces no compiler benchmarks, search spaces, or optimization workloads.
+
+*   **§5.3 Hypotheses — all seven UNCHANGED:**
+    *   *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions, widespread adoption:* Unchanged. No compiler optimization workloads, passes, or intermediate representations are modified.
+    *   *Controller improvement:* Unchanged. CI review debate orchestration and reply-placement verification do not constitute compiler-controller self-improvement under §4.6 or §5.3.
+*   **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+    *   *2027 Running Tally:* Unchanged at **1 of 2** (Together Compiler remains the sole qualifying integration).
+    *   *September 2027 Checkpoints:* Unchanged (controller research and scope/control checkpoints remain open).
+    *   *2029, 2031, 2036 Horizons & Beyond-2036 Precursor (2039):* Unchanged; all observable predicates remain unmet.
+*   **§5.8.3 Decision Checkpoints — all five HOLD:**
+    *   All five checkpoints (*Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, *Increase autonomy*) remain on **HOLD**.
+*   **§6 Unresolved Questions — all eleven OPEN:**
+    *   All eleven design questions remain open.
+*   **Confidence & Figures:**
+    *   Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Denominators, and Independence
+
+*   **Non-Agent Explanations:** Unchanged. The proposed behavior is explained entirely by deterministic CommonMark tokenization, standard library HTML parsing, and Git commit provenance. No non-agent compiler optimization baselines (symbolic equality saturation, learned heuristics, generated backends, vendor libraries) are evaluated or challenged.
+*   **Denominators & Hardware:** No execution runtimes, search budgets, accelerator targets, or application throughput figures are evaluated.
+*   **Evidence Independence:** N/A. No survey evidence family is introduced or modified.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+1.  **PyPI Wheel Hashes (`scripts/requirements-review.txt`):**
+    *   Verified via `web_fetch` from `https://pypi.org/pypi/markdown-it-py/3.0.0/json` that `markdown_it_py-3.0.0-py3-none-any.whl` matches `sha256:355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1`.
+    *   Verified via `web_fetch` from `https://pypi.org/pypi/mdurl/0.1.2/json` that `mdurl-0.1.2-py3-none-any.whl` matches `sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8`.
+2.  **Python `re.fullmatch` Specification:**
+    *   Verified via `web_fetch` from `https://docs.python.org/3/library/re.html` that `re.fullmatch()` requires the entire string to match the regular expression pattern, unlike `re.match()`, which only matches from the beginning and permits arbitrary trailing unmatched characters.
+
+---
+
+## Reconsideration of Open Objections (Codex 09:15 UTC on `5b4e39c`)
+
+*   **Codex Objection — Heading regex accepts arbitrary trailing prose (`.github/workflows/claude-reply.yml:290`):**
+    *   *Reconsideration:* I AGREE with Codex. In `5b4e39c`, `heading.match(prev[1].content)` permitted trailing text following the heading match, which could cause a paragraph merely citing or discussing the heading on the same line to be parsed as a valid reply heading.
+    *   *Resolution at `afc5a7f49e2214f3a9a1fb00fdb22c052f91e0ef`:* `.github/workflows/claude-reply.yml:291` replaces `heading.match` with `heading.fullmatch(prev[1].content)` and checks non-empty `suffix`. Negative regression tests in `scripts/test_review_workflows.py:465–472` verify that trailing prose (e.g., `head + self.SUFFIX + " was the format we discussed above."`), missing suffixes, incorrect round strings, or prepended text evaluate to `false`. Codex's objection is fully resolved.
+*   **Codex Dependency Hash Verification:**
+    *   *Resolution:* Codex's sandbox blocked network access to PyPI JSON endpoints. I have independently fetched and confirmed both wheel hashes via `web_fetch`, resolving the unverified status.
+
+---
+
+## Specific Findings
+
+*   **AGREE — Exact heading line validation (`.github/workflows/claude-reply.yml:68–74, 291`):** Constructing `heading_suffix` from validated dispatch payload fields and enforcing `heading.fullmatch(prev[1].content)` ensures that only an exact heading matching the prescribed format and round metadata qualifies as a review reply.
+*   **AGREE — Negative regression coverage (`scripts/test_review_workflows.py:465–472`):** Adding tests for trailing prose, prefix text, missing suffixes, and altered round values ensures the parser fails closed against accidental heading matches.
+*   **AGREE — Governance wording update (`AGENTS.md:36`):** The updated text accurately documents the exact heading line requirement alongside the CommonMark parser check.
+*   **AGREE — Pinned dependency verification (`scripts/requirements-review.txt`):** Wheel hashes for `markdown-it-py==3.0.0` and `mdurl==0.1.2` are pinned with verified sha256 digests.
+
+---
+
+## Strongest Objection and Resolving Experiment
+
+*   **Strongest objection to my reading:** If a future commit modifies `STATUS.md` such that `tokens` produces split or fragmented inline tokens for the heading paragraph, `fullmatch` against `prev[1].content` could fail even for a legitimate heading.
+*   **Resolving experiment:** In `scripts/test_review_workflows.py`, assert that the heading generator strictly emits single-line Markdown headings without internal line wraps or inline formatting, and verify against generated edge-case headings containing punctuation and backticks.
+
+---
+
+## Scope and Merge Disposition
+
+No survey narrative (`docs/`), reference digests (`reference/`), or build scripts were modified; rebuilding the PDF is not required.
+
+All prior objections from Codex (08:56 and 09:15 UTC) are fully resolved in commit `afc5a7f49e2214f3a9a1fb00fdb22c052f91e0ef` with verified dependencies and exhaustive regression tests.
+
+Because this commit touches protected files (`.github/workflows/claude-reply.yml`, `AGENTS.md`), automated squash-merging by agents is blocked; it must be manually reviewed and merged by Zack (`@zackc6`). All pre-merge conditions within reviewer scope are satisfied at this exact commit.
+
+**AGREE to merge.** Commit `afc5a7f49e2214f3a9a1fb00fdb22c052f91e0ef` is ready for the maintainer to merge.
+
 **2026-12-17 09:24 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `afc5a7f49e2214f3a9a1fb00fdb22c052f91e0ef`.
