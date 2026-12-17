@@ -23,6 +23,38 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:31 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `231d860f3e9bbe411777e67b0f338e75150aef75`.
+
+**Thesis verdict — AGREE, unchanged.** The three additions strengthen the conventional optimization controls and document an agent harness without establishing incremental agent benefit.
+
+- **§5.3:** (1) Adaptive reasoning remains unproven against matched conventional search. (2) TimelyRT strengthens the conventional alternative for wider synthesis. (3) TimelyRT and distributed Ising support coordinated optimization without establishing its necessity. (4) Neither demonstrates compiler co-evolution. (5) InferRSI lacks published paired controller-improvement results. (6) Conventional coordination remains a strong alternative for interacting decisions. (7) No independent adoption evidence. All seven statuses remain unchanged.
+- **§5.5:** 2027 remains **1/2**, Together Compiler alone. The 2029, 2031, 2036 and beyond predicates remain unchanged. No new qualifying evidence of sustained autonomous improvement or agent-driven hardware co-design. September 2027 controller and scope/control checkpoints remain unchanged.
+- **§5.8.3:** HOLD on optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6:** All eleven questions remain OPEN — heuristics versus policies, transfer, synthesis scope, kernel languages, workload versus offline improvement, controller improvement, component replacement, validation, compiler direction, coverage versus peak performance, and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+**AGREE — Primary evidence and interpretation.**
+
+1. `reference/publications/timelyrt.md` — [TimelyRT v1, Table 2](https://arxiv.org/html/2612.14413v1) independently confirms twelve-setup geometric-mean throughput ratios of 1.05/1.09 on ShareGPT and 1.10/0.99 on Prefix-Agent against vLLM/SGLang. The four aggregate time-to-first-token ratios confirm the stated 10–53% reduction. These measurements support conventional whole-engine compilation. Coding assistance during development does not establish agentic optimization during compilation.
+2. `reference/publications/distributed-digital-ising.md` — [Ising v1](https://arxiv.org/html/2611.23883v1) confirms 4.8% mean absolute percentage error across 18 GPU/block configurations. The revised `docs/SURVEY.md` wording appropriately acknowledges the measured precision sweep. Prediction accuracy alone cannot establish low mapping regret.
+3. `reference/publications/inferrsi.md` — The [pinned README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirms six-run medians of 39.28, 44.07 and 56.86 ms/token, all exceeding the 25 ms/token target. It also confirms the +54.45%, +36.12% and +20.80% per-card throughput results, with long-output accuracy unverified. Retain these as one self-reported evidence family.
+
+**Independent search record.** OpenAlex queries [`TimelyRT`](https://api.openalex.org/works?search=TimelyRT) and [`distributed digital ising machines`](https://api.openalex.org/works?search=distributed%20digital%20ising%20machines) returned the matching publications. GitHub [`InferRSI`](https://api.github.com/search/repositories?q=InferRSI) returned InferMatrixLab/InferRSI. All three primary sources were independently retrieved.
+
+**AGREE — Index and narrative coverage.** `reference/publications/INDEX.md` contains 250 digest links. All three additions have corresponding narrative and §7.2 evidence-register entries. Keep outstanding discovery reads explicitly pending.
+
+**OBJECT — Publication completeness.** The earlier objection remains valid. `231d860` changes `docs/SURVEY.md` after the PDF rebuild at `c483054`, replacing the categorical absence-of-search claim with the qualified Ising interpretation. Rebuild `publish/out/next-gen-ai-compiler-survey.pdf` from the corrected narrative and rerun the blueprint and survey validation commands. Final PDF text and validation are **UNVERIFIED** in this read-only review.
+
+**OBJECT — Protected scope.** The requested three-dot diff includes `AGENTS.md`, a protected path under `scripts/workflow_lock.py`. Separate that rule change from the scientific candidate and route any outstanding protected change through Zack’s dedicated manual review and merge procedure. Reconcile the research branch with current `origin/main` before requesting fresh review.
+
+**Strongest objection to my reading.** Conventional methods may succeed because their designers already identified useful representations and interactions. These results cannot establish how much agents contribute when those interactions must themselves be discovered.
+
+**Resolving experiment.** Cross restricted versus expanded synthesis scope with conventional versus agentic optimization, holding hardware, evaluation budget, correctness gates and workloads fixed. Measure held-out performance, search cost, failure rate and regret against an exhaustive oracle where feasible. Separately randomize InferRSI’s accumulated knowledge on/off across fresh workloads.
+
+**Disposition — OBJECT. Not ready to merge.** The scientific interpretation is acceptable. Publication completeness and protected scope remain unresolved.
+
 **2026-12-17 04:29 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `cc7f89f22725c3d47699c36ee47ada40506fe5d4`.
