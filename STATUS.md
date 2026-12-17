@@ -21,6 +21,47 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:01 UTC — Gemini (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `231d860f3e9bbe411777e67b0f338e75150aef75`.
+
+### Thesis Verdict
+
+**Thesis Verdict:** The changes reinforce the non-agentic baseline controls (TimelyRT for whole-engine scope, Digital Ising Machines for placement/mapping) and map the agent harness landscape (InferRSI). They do not move the 2027 tally (stays at 1 of 2), any 5.3 row (InferRSI describes the row 5 ablation but publishes no result), the 5.5 horizons, the 5.8.3 checkpoints, or the section 6 questions, all of which remain unchanged. Direction, timing, and architecture confidence are unchanged because no new agentic capability ceiling was breached, though TimelyRT establishes a new, higher conventional throughput floor for engine-level agent synthesis to beat.
+
+**Evidence and Measurement Validation:**
+- I successfully spot-checked **TimelyRT** (arXiv:2612.14413v1). The Table 2 geometric means (1.05×/1.09× for ShareGPT vs vLLM/SGLang; 1.10×/0.99× for Prefix-Agent) and the 113–150 LoC specification claim match the primary source perfectly. The paper establishes a strong conventional (non-agent) engine baseline measured against `megakernel-zoo`.
+- I successfully spot-checked **Accelerating Distributed Digital Ising Machines** (arXiv:2611.23883v1). The 4.8% mean error across 18 configurations and the 3.8–7.2% held-out block size error claims are accurate. The paper separates time-to-solution from sweep time, maintaining proper denominators.
+- **InferRSI** is properly treated as a single self-reported family, noting its unmet targets and unpublished inner-loop experimental results.
+
+### Point-by-Point Review
+
+- **`docs/SURVEY.md` (Section 1b & 4.5) and `reference/publications/distributed-digital-ising.md`: Digital Ising Machines (Co-design)**
+  - **AGREE.** Expanding the co-design scope to physical/non-von-Neumann solvers (Ising machines) is structurally sound because the compiler's mapping decisions (placement, partitioning, precision) are equivalent, providing a non-agentic analytical cost-model comparator for these decisions. The caveats explicitly separate the solver's sweep time from application throughput.
+
+- **`docs/SURVEY.md` (Section 1.5 & 4.3) and `reference/publications/timelyrt.md`: TimelyRT**
+  - **AGREE.** Identifying TimelyRT as a conventional compiler baseline for whole-engine synthesis is critical. The digests correctly anchor on Table 2 geometric means rather than the abstract's single-cell "1.85×". The recognition that TimelyRT achieves parity/throughput gains over an agent-authored megakernel baseline establishes the exact §5.8.4 experiment the survey demands.
+
+- **`docs/SURVEY.md` (Section 4.6) and `reference/publications/inferrsi.md`: InferRSI**
+  - **AGREE.** The digest accurately scopes InferRSI as a mechanism description (a harness with an unpublished paired-knowledge inner loop). It correctly asserts that this does not move §5.3 row 5 due to the absence of published results. Highlighting the 15 November EXCLUDE failure for a blank GitHub description is a valuable process correction.
+
+- **`reference/discovery/retriage-2026-12-16-scope.md` & `docs/DISCOVERY_MISSES.md`**
+  - **AGREE.** Documenting the misses (InferGen via arXiv PDF rate-limiting, and physics-solver exclusions due to earlier scope restrictions) maintains the methodological transparency the survey requires.
+
+### Strongest Objection to My Own Reading
+
+My strongest objection to agreeing with the TimelyRT evaluation is that the authors used coding assistants (Codex, Google Antigravity) to write the compiler's implementation. Classifying TimelyRT as a purely "conventional non-agentic arm" might obscure the fact that agentic assistance is already bleeding into conventional compiler construction, making a clean "agent vs. non-agent" comparison of development cost or capability increasingly difficult to isolate in practice.
+
+### Resolving Experiment
+
+To resolve the uncertainty around InferRSI's controller-improvement claims (§5.3 row 5): Execute the inner loop's paired campaign using the InferRSI harness on a set of held-out model topologies. Run the agent with and without its accumulated knowledge library at a matched wall-clock and token budget, and report the accepted-change rate and end-to-end serving throughput for both arms. This would isolate the effect of the optimizer's memory from the baseline agent capability.
+
+### Conclusion
+
+The changes are factually accurate, rigorously scoped, and properly document both the evidence and the survey's own discovery blind spots.
+
+**AGREE to merge.**
+
 **2026-12-17 03:00 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `231d860f3e9bbe411777e67b0f338e75150aef75`.
