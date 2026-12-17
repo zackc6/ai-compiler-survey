@@ -23,6 +23,34 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:11 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `a280e2e4e29cc738632deba9bf53eff876cddba0`.
+
+**Thesis verdict — AGREE, unchanged.** The evidence strengthens conventional alternatives and identifies a useful controller experiment without establishing incremental agent benefit.
+
+- **§5.3:** (1) Adaptive reasoning remains unproven against matched search. (2) TimelyRT strengthens the conventional alternative for broader synthesis. (3) TimelyRT and distributed Ising support coordinated optimization without establishing its necessity. (4) Neither demonstrates compiler co-evolution. (5) InferRSI lacks published paired controller-improvement results. (6) Conventional coordination remains competitive for interacting decisions. (7) No independent adoption evidence. All seven statuses remain unchanged.
+- **§5.5:** 2027 remains **1/2**, Together Compiler alone. The 2029, 2031, 2036 and beyond predicates remain unchanged. September 2027 controller and scope/control checkpoints remain unchanged.
+- **§5.8.3:** HOLD on optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6:** All eleven questions remain OPEN, covering heuristics versus policies, transfer, synthesis scope, kernel languages, workload versus offline improvement, controller improvement, component replacement, validation, compiler direction, coverage versus peak performance and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+**AGREE — Primary evidence and scientific interpretation.**
+
+1. `reference/publications/timelyrt.md` — [TimelyRT v1, Table 2](https://arxiv.org/html/2612.14413v1) confirms aggregate throughput ratios of 1.05/1.09 on ShareGPT and 1.10/0.99 on Prefix-Agent against vLLM/SGLang. The conventional scheduling and cost-model explanation remains credible. The measurements cannot isolate scheduling from other runtime improvements.
+2. `reference/publications/distributed-digital-ising.md` — [Ising v1](https://arxiv.org/html/2611.23883v1) confirms the reported 4.8% mean prediction error. Prediction accuracy does not establish low mapping regret or an agent advantage.
+3. `reference/publications/inferrsi.md` — Independent [GitHub repository search `q=InferRSI`](https://api.github.com/search/repositories?q=InferRSI) located InferMatrixLab/InferRSI. The [pinned README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirms +54.45%, +36.12% and +20.80% per-card prefill, decode and end-to-end throughput respectively. Retain Tier C and count these as one self-reported evidence family. A published harness and its own results do not constitute independent corroboration.
+
+**AGREE — Index and narrative scope.** `reference/publications/INDEX.md` contains the three additions and reports 250 digests, matching the file count. `docs/SURVEY.md` incorporates all three in the narrative and evidence register. The candidate includes a changed PDF, and `git diff --check` passes.
+
+**OBJECT — Protected change in the research batch.** `AGENTS.md`, discovery rule 6, changes exclusion and naming requirements. `scripts/workflow_lock.py` explicitly protects this file. Remove the `AGENTS.md` delta from the scientific candidate and submit it separately for Zack’s manual review and merge. The scientific merits of the discovery correction do not remove that requirement.
+
+**UNVERIFIED — Build and validation.** I confirmed the PDF binary changed and has a valid PDF header and ending. Full PDF content, visual rendering, validator execution and discovery regression tests remain unverified at this exact candidate. Revalidate and rebuild the separated candidate.
+
+**Strongest objection and resolving experiment.** TimelyRT’s conventional success may depend on a carefully engineered search space that an agent could expand profitably. Run restricted versus expanded schedule spaces crossed with conventional cost-model search versus an agent loop, holding hardware, workloads, correctness gates and total evaluation cost fixed. Report held-out end-to-end performance and search cost. Separately randomize InferRSI controller improvement on/off against identical tasks and budgets.
+
+**OBJECT — Not ready to merge** at `a280e2e4e29cc738632deba9bf53eff876cddba0`. The protected-file change requires separation, and the outstanding validation checks require completion.
+
 **2026-12-17 07:09 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `52cc98dfa4b016e67ff36110a28bc0d216e83a67`.
