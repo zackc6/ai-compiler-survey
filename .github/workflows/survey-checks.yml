@@ -43,6 +43,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install the test dependencies
+        # The suite needs pytest, and scripts/test_review_workflows.py parses
+        # the workflows with PyYAML; neither is on the runner image.
+        run: python3 -m pip install --quiet --disable-pip-version-check pytest PyYAML
       - name: Validator
         run: python3 scripts/validate_survey.py
       - name: Test suite
