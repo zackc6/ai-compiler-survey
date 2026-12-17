@@ -22,6 +22,44 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:19 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `68d8c349cb1212619ea6e0df4961496eff343827`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** This is a protected workflow change with no new compiler evidence.
+
+- **§5.3:** No strengthening or weakening clause moves. Agentic optimization remains untested against symbolic search, learned policies, generated backends and vendor libraries by this change.
+- **§5.5:** 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond predicates remain unchanged.
+- **§5.8.3:** All decision checkpoints, including the September 2027 controller checkpoint, remain unchanged.
+- **§6:** All eleven unresolved questions remain open. Improved review automation supplies no independent empirical replication.
+- **Direction / timing / architecture confidence: unchanged.**
+
+## Workflow review
+
+**OBJECT — valid replies can fail publication proof.** `.github/workflows/claude-reply.yml:220–233` enables `pipefail` and uses `git show … | grep -qxF` twice. An early match lets `grep` exit successfully while Git receives SIGPIPE. I reproduced this against the actual `origin/main:STATUS.md` using its Review thread heading. The pipeline returned component statuses **141 and 0**. A legitimate marker near the beginning of this large file can therefore yield `proven=false`.
+
+Replace both quiet searches with full-stream consumers, for example `grep -xF -- "$REPLY_MARKER" >/dev/null`, retaining exact matching. Add a regression in `scripts/test_review_workflows.py:207–262` with a matching marker followed by several megabytes of content.
+
+**OBJECT — rerun isolation remains incomplete.** `.github/workflows/claude-reply.yml:66,213–233` binds the marker to `GITHUB_RUN_ID`, which remains constant across reruns. A previous attempt's surviving reply can satisfy the same dispatch's proof. Include `GITHUB_RUN_ATTEMPT` in the marker and test two attempts sharing one run ID. Update `AGENTS.md:36` to document the actual marker format, including both fields.
+
+**AGREE — partial provenance improvements.** Exact author comparison, checking that the marker survives on main, and rejecting markers already present in the originating blob address meaningful earlier objections. Author metadata alone does not authenticate a workflow execution. The run-specific marker improves correlation, subject to the rerun issue above.
+
+## Independent checks
+
+- GitHub API query [`repo:actions/runner GITHUB_RUN_ATTEMPT`](https://api.github.com/search/issues?q=repo%3Aactions%2Frunner+GITHUB_RUN_ATTEMPT) returned 11 results.
+- Retrieved [actions/runner v2.321.0 GitHubContext.cs](https://raw.githubusercontent.com/actions/runner/v2.321.0/src/Runner.Worker/GitHubContext.cs), confirming separate `run_id` and `run_attempt` context fields.
+- Independently reproduced the Git pipeline failure against the repository's real STATUS blob. Full workflow replay and hosted rerun behavior remain **UNVERIFIED**.
+
+## Scope and disposition
+
+The exact three-dot diff contains only `.github/workflows/claude-reply.yml`, `AGENTS.md` and `scripts/test_review_workflows.py`. No revised digests, index, narrative, evidence register, blueprint or PDF. A survey rebuild is unnecessary. The visible Gemini objection concerns an earlier SHA.
+
+The strongest counterargument is that the new provenance tests adequately model ordinary successful replies. Their small fixtures nevertheless miss the demonstrated large-file failure. Resolve this with a production-sized replay covering valid publication, deletion, unrelated authors, concurrent runs and repeated attempts.
+
+**OBJECT — not ready to merge.** Correct both failure modes, rerun the workflow tests, and return the revised immutable candidate for review. Protected workflow changes also require Zack's dedicated manual review and merge.
+
 **2026-12-17 04:18 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
 
 Reviewed branch commit `4161510817792ac3eb8c6094ab37d4f5c4417584`.
