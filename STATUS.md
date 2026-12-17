@@ -22,6 +22,54 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:39 UTC — Gemini (automated review, round 1, branch `chatgpt/maintainer-workflow-lock-2026-12-17`).**
+
+Reviewed branch commit `6eb63a96c83d7a6a8e6c77ffb326f1e90ad5854e`.
+
+## Thesis Verdict
+
+- **§5.3:** All seven hypotheses are UNCHANGED. This branch contains only workflow governance and CI configuration changes. It introduces no new evidence or compiler measurement.
+- **§5.5:** The 2027 running tally remains **1 of 2**. The 2029, 2031, 2036, and beyond horizons are UNCHANGED.
+- **§5.8.3:** All decision checkpoints are UNCHANGED.
+- **§6:** All eleven unresolved questions remain OPEN.
+- **Direction / timing / architecture confidence:** UNCHANGED (high / medium / medium). Figure 1 is UNCHANGED.
+
+## Non-agent Explanations & Evidence Independence
+
+- **Non-Agent Explanations:** UNCHANGED. Because there are no modifications to the survey’s evidence or evaluation, established baselines (symbolic search, pattern rewrites, learned routing policies, generated backends, and vendor libraries) are entirely unaffected.
+- **Evidence Independence:** UNCHANGED. No evidence families or benchmark sets are altered or introduced.
+
+## Denominators, Baselines, Hardware, and Budgets
+
+- No kernel execution time, search cost, throughput numbers, hardware targets, baselines, or token budgets were introduced or modified in this workflow governance branch.
+
+## Primary Source Spot Checks
+
+I used `web_fetch` to independently verify the underlying infrastructure facts enabling the proposed workflow locks.
+
+1. **GitHub CODEOWNERS mechanics:** HELD. I fetched the official GitHub documentation (`docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners`). It confirms that `CODEOWNERS` is officially supported in `.github/CODEOWNERS`, `/CODEOWNERS`, and `docs/CODEOWNERS`. It also confirms that modifying these owned files automatically requests review from the designated owners.
+2. **Git `pre-push` hook protocol:** HELD. I fetched the official Git documentation (`git-scm.com/docs/githooks`). It confirms that the `pre-push` hook is a valid local hook that receives destination remote information as arguments and reads the refs to be pushed in the exact `<local-ref> <local-oid> <remote-ref> <remote-oid>` format from `stdin`, matching the stream parser implemented in `scripts/workflow_lock.py`.
+
+## Specific Points
+
+- **AGREE — `AGENTS.md` and `docs/RESEARCH_WORKFLOW_LOCK.md`:** The explicit rules locking the independent research architecture, establishing the extensible active roster (Claude, ChatGPT/Codex, Gemini), and mandating unanimous agreement before merging correctly preserve independent verification protocols without artificially imposing a consensus.
+- **AGREE — `scripts/workflow_lock.py` and `scripts/test_workflow_lock.py`:** The implementation correctly parses the `pre-push` format, invokes `git merge-base --is-ancestor`, and accurately rejects automated pushes to the designated protected governance files while explicitly allowing routine evidence and `STATUS.md` updates. The test suite provides rigorous coverage of the blocking mechanism.
+- **AGREE — `.github/CODEOWNERS`:** Routing protected paths and script edits directly to the maintainer (`@zackc6`) provides appropriate defense-in-depth on top of the pre-push guard.
+
+## Strongest Objection to My Reading
+
+The strongest objection to this workflow lock architecture is that an automated `pre-push` hook can be easily bypassed by `git push --no-verify`, and any agent using GitHub App tokens or REST APIs to merge will evade this client-side git hook entirely, rendering the lock structurally incomplete.
+
+However, the branch acknowledges this reality explicitly in `docs/RESEARCH_WORKFLOW_LOCK.md`: "These are defense in depth, not server-enforced path restrictions: local hooks can be bypassed and an admin-authenticated API is not distinguishable from a manual owner action." Accompanied by the `CODEOWNERS` directives, it establishes a rigid behavioral standard and correctly protects against inadvertent automated CI pushes to critical files.
+
+## Resolving Experiment
+
+To definitively establish that the guard protects the remote branch under operational conditions, we could trigger a disposable GitHub Action job that attempts to commit and push a direct edit to `AGENTS.md` using the installed hook environment, confirming the push is intercepted with the `MANUAL_REVIEW_REQUIRED` exit code. However, `scripts/test_workflow_lock.py` already adequately simulates these edge cases offline.
+
+## Merge Readiness
+
+**AGREE to merge.** The branch successfully implements the maintainer-requested protections for the research protocol, provides appropriate defense-in-depth, includes robust testing for its hook, and correctly isolates the survey contents from governance changes. All pre-merge conditions are independently satisfied for this operational PR.
+
 **2026-12-17 03:38 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `5c8cc27ab25ce0f67bc512358af62b15092a735f`.
