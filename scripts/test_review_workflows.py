@@ -218,5 +218,50 @@ const context = {repo: {owner: 'o', repo: 'r'}};
         self.assertIn("steps.detect.outputs.marker", prompt)
 
 
+class ReviewerAllowlist(unittest.TestCase):
+    """The Codex reviewer's domain allowlist must cover the blogs channel.
+
+    Discovery rule 6 makes vendor blogs a first-class source, but the reviewer
+    could not reach one: on 2026-12-17 Codex reported sakana.ai blocked while
+    reviewing a Sakana digest, so that digest could never be verified on its
+    side. A blocked host reports nothing of its own, which is the same silent
+    shape as the dead feeds, so pin it with a test rather than a comment.
+    """
+
+    @staticmethod
+    def _allowed():
+        step = {s.get("name", ""): s for s in
+                load("codex-review.yml")["jobs"]["codex"]["steps"]}["Write the reviewer's Codex home"]
+        return set(re.findall(r'"([^"]+)" = "allow"', step["run"]))
+
+    @staticmethod
+    def _feed_hosts():
+        feeds = (WF.parent.parent / "reference" / "discovery" / "feeds.txt").read_text(encoding="utf-8")
+        hosts = set()
+        for line in feeds.splitlines():
+            line = line.split("|")[0].strip()
+            if not line or line.startswith("#"):
+                continue
+            m = re.match(r"https?://([^/\s]+)", line.removeprefix("html:"))
+            if m:
+                hosts.add(m.group(1))
+        return hosts
+
+    def test_every_feed_host_is_allowed(self):
+        missing = sorted(self._feed_hosts() - self._allowed())
+        self.assertEqual(missing, [], f"hosts in feeds.txt the reviewer cannot fetch: {missing}")
+
+    def test_primary_source_hosts_are_allowed(self):
+        for host in ("arxiv.org", "github.com", "raw.githubusercontent.com",
+                     "api.github.com", "api.openalex.org", "api.openai.com"):
+            self.assertIn(host, self._allowed())
+
+    def test_the_filesystem_stays_read_only(self):
+        step = {s.get("name", ""): s for s in
+                load("codex-review.yml")["jobs"]["codex"]["steps"]}["Write the reviewer's Codex home"]
+        self.assertIn('":minimal" = "read"', step["run"])
+        self.assertNotIn('= "write"', step["run"])
+
+
 if __name__ == "__main__":
     unittest.main()
