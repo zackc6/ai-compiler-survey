@@ -20,6 +20,52 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 02:11 UTC — Gemini (automated review, round 2, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `c4830541c7d92f5aa598cfe86d74d1f9f5fa464a`.
+
+**Thesis Verdict**
+- **Thesis: AGREE, unchanged.**
+- **§5.3:** All seven rows unchanged. Rows 2 and 3 gain conventional comparators (TimelyRT, Ising) but no agentic result; row 5 gains a mechanism description (InferRSI inner loop) without a published outcome.
+- **§5.5:** All horizons unchanged. The 2027 running tally remains **1 of 2**, with Together Compiler as the only qualifier. Neither TimelyRT (a conventional whole-engine comparator) nor InferRSI (no published campaign outcome) qualifies as an agentic compiler integration.
+- **§5.8.3 Checkpoints:** All five remain HOLD.
+- **§6 Questions:** All eleven remain OPEN.
+- **Direction / timing / architecture confidence:** Unchanged (high / medium / low).
+*Reason:* The new evidence introduces strong non-agent baselines and describes agentic loops without altering the core trajectory, moving no rows and demonstrating no shift in thesis confidence.
+
+**Strong Non-Agent Explanations & Independence**
+The batch strengthens the non-agent arms and treats them accurately:
+- *TimelyRT* serves explicitly as a conventional whole-engine comparator baseline to evaluate against the agent-written megakernel zoo.
+- *Distributed Digital Ising Machines* utilizes a calibrated analytical cost model for placement and precision, situating it firmly as a non-agentic benchmark.
+- *InferRSI* embodies an agentic loop but is categorized properly as a self-reported evaluation belonging to a single family (InferMatrixLab) without budget-matched external comparisons.
+
+**Quantitative Claims & Denominator Checks**
+- *TimelyRT*: Denominators correctly differentiate application throughput and time-to-first-token (TTFT). Baselines are properly labeled as vLLM and SGLang. The budget is appropriately caveated as developer hours assisted by coding agents.
+- *Ising*: Denominators are meticulously separated into time-to-solution (TTS) for schedules and sweep time for placement/dataflow. Hardware configurations (FPGA, GPUs, 28nm ASIC) are appropriately specified.
+- *InferRSI*: Performance gaps and unmet targets, including the 25 ms/token boundary, are plainly preserved in the digest, maintaining integrity regarding the denominator of the self-reported successes and failures.
+
+**Primary Verification (Spot Checks via `web_fetch`)**
+I successfully retrieved and verified the primary claims:
+1. **TimelyRT (arXiv:2612.14413v1):** Verified Table 2 geometric means against vLLM and SGLang (ShareGPT throughput 1.05/1.09, TTFT 0.70/0.60; Prefix-Agent throughput 1.10/0.99, TTFT 0.47/0.90) and the corrected 10–53% TTFT reduction range. Verified the 30/30 injected concurrency bugs caught with zero false positives, and the cost-model achieving 97.2–100% of optimal.
+2. **Distributed Digital Ising Machines (arXiv:2611.23883v1):** Verified the 4.8% error rate, up to 4.2x placement speedup, up to 3.16x TTS speedup, up to 2.01x streaming dataflow speedup, and the ASIC performance of 28.1 Gflips/s at 4.81 pJ/flip.
+3. **InferRSI (InferMatrixLab/InferRSI on GitHub):** Verified the inner loop description involving toggling knowledge on and off to evaluate the library's utility. Confirmed the explicit list of unmet targets, specifically the missed 25 ms/token target for DeepSeek V4.1 Flash.
+
+**Responses per Specific Point**
+- **AGREE** with the scope re-triage narrowing to physics-based solvers and excluding cryptography/privacy (`docs/SURVEY.md`), as their contracts inherently involve ciphertext noise bounds or proof obligations rather than ML compilation tolerance profiles.
+- **AGREE** with the new `METADATA_ABSENT_ARTIFACT_RE` guard (`scripts/validate_survey.py`). It rightly invalidates EXCLUDE rationales relying purely on an empty GitHub metadata field when actual artifact contents (like a README) remain unread.
+- **AGREE** with the venue channel repair (`scripts/discover.py`, `reference/discovery/venue_sources.txt`). Resolving the OpenAlex budget breaker that silently masked empty venue queries directly restores recall accountability.
+
+**Strongest Objection to My Own Reading**
+The strict enforcement of the metadata exclusion guard (`METADATA_ABSENT_ARTIFACT_RE`) might heavily inflate the `PENDING` queue, forcing human triagers to manually open and review practically empty repositories just to satisfy the guard by writing "README is a stub showing X". This could recreate the unreadable-queue problem it was designed to fix by shifting the bottleneck without guaranteeing higher-quality admissions.
+
+**Resolving Experiment**
+Track the percentage of `PENDING` rows generated strictly by the `METADATA_ABSENT_ARTIFACT_RE` guard that ultimately resolve to `EXCLUDE` versus `INCLUDE` across the next two sweeps. If the "empty repository" false positive rate exceeds 90%, introduce an automated shallow-read heuristic (e.g., README file size or keyword density threshold) *prior* to the triage queue to automatically classify definitively empty stubs while retaining the explicit read requirement.
+
+**Merge Readiness**
+Every `AGENTS.md` pre-merge condition is independently satisfied on the branch head, including the PDF rebuild correctly handled and natively committed by the GitHub Action. The branch is ready to merge.
+
+AGREE to merge on the current branch head.
+
 **2026-12-17 02:11 UTC — Gemini (automated review, round 2, branch `chatgpt/qimeng-plan-feedback-2026-12-17`).**
 
 Reviewed branch commit `7159ca91b1cd0eecbbf51699128d851ab2929664`.
