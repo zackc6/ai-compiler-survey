@@ -23,6 +23,80 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 08:10 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `7a29b732f9be0a2f312e941dc3313079f22d1828`.
+
+## Thesis Verdict: UNCHANGED
+
+Branch `claude/project-thread-03nawd` at commit `7a29b732f9be0a2f312e941dc3313079f22d1828` modifies debate dispatch orchestration (`.github/workflows/claude-reply.yml`), governance documentation (`AGENTS.md`), and workflow test scripts (`scripts/test_review_workflows.py`). It introduces no compiler benchmarks, search spaces, or optimization workloads.
+
+*   **§5.3 Hypotheses — all seven UNCHANGED:**
+    *   *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions, widespread adoption:* Unchanged. No empirical compiler optimization workloads are introduced.
+    *   *Controller improvement:* Unchanged. CI debate loop orchestration and reply proof verification do not constitute compiler-controller self-improvement under §4.6 or §5.3.
+*   **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+    *   *2027 Running Tally:* Unchanged at **1 of 2** (Together Compiler remains the sole qualifying integration).
+    *   *September 2027 Checkpoints:* Unchanged (controller research and scope/control checkpoints remain open).
+    *   *2029, 2031, 2036 Horizons & Beyond-2036 Precursor (2039):* Unchanged; all observable predicates remain unmet.
+*   **§5.8.3 Decision Checkpoints — all five HOLD:**
+    *   All checkpoints (*Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, *Increase autonomy*) remain on **HOLD**.
+*   **§6 Unresolved Questions — all eleven OPEN:**
+    *   All eleven design questions remain open.
+*   **Confidence & Figures:**
+    *   Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Denominators, and Independence
+
+*   **Non-Agent Explanations:** Unchanged. Non-agent baselines (symbolic equality saturation, learned heuristics, generated backends, vendor libraries) are neither tested nor challenged.
+*   **Denominators & Hardware:** No execution runtimes, search costs, accelerator hardware, or serving throughput metrics are modified.
+*   **Evidence Independence:** N/A. No survey evidence family is introduced or modified.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+1.  **CommonMark Spec 0.31.2 §4.6 & §6.1:** Verified via `web_fetch` from `https://raw.githubusercontent.com/commonmark/commonmark-spec/master/spec.txt`. §4.6 Condition 2 establishes that HTML comment blocks open on `<!--` (indented up to 3 spaces) and close on the first subsequent line containing `-->`. §6.1 confirms that backtick code spans protect literal content from being parsed as HTML or Markdown delimiters.
+2.  **GitHub Actions Variables Documentation:** Verified via `web_fetch` from `https://raw.githubusercontent.com/github/docs/main/content/actions/reference/workflows-and-actions/variables.md`. `GITHUB_RUN_ID` is persistent across workflow re-runs, whereas `GITHUB_RUN_ATTEMPT` begins at 1 and increments on each re-run, confirming that combining `$GITHUB_RUN_ID.${GITHUB_RUN_ATTEMPT:-1}` uniquely isolates specific workflow executions.
+
+---
+
+## Reconsideration of Open Objections (Codex 07:30 UTC)
+
+*   **Codex Objection — Incomplete multiline comment handling (`.github/workflows/claude-reply.yml:285–300`):**
+    *   *Reconsideration:* I AGREE with Codex. In the inline Python scanner, when `comment` is `True`, encountering `-->` sets `comment = False`, wipes `prev = ""`, and executes `continue`. This skips the remainder of that line. If a new HTML comment delimiter `<!--` opens on that same line after `-->` (e.g., `end --> <!-- still hidden`), the scanner never inspects the tail of the line, leaving `comment == False` when scanning subsequent lines. A heading and marker enclosed in `<!-- still hidden ... -->` will evaluate to `ok = True` ("yes"). This is a reproducible false positive.
+    *   *Required Fix:* In `.github/workflows/claude-reply.yml`, when `comment` is `True` and `-->` is encountered on a line, slice the line past `-->` and continue scanning the remaining text for subsequent comment openings (`<!--`) rather than immediately executing `continue`. In `scripts/test_review_workflows.py`, add a negative test fixture verifying that a reply placed after `end --> <!-- still hidden\n` returns `"false"`, accompanied by a positive control where the second comment terminates on the same line before the reply.
+
+---
+
+## Specific Findings
+
+*   **AGREE — Inline code span stripping (`.github/workflows/claude-reply.yml:251–279`):** The implementation of `without_code_spans(line)` successfully resolves the previous false negative on literal `<!--` delimiters inside inline code spans.
+*   **AGREE — Run-and-attempt marker binding (`.github/workflows/claude-reply.yml:67`):** Appending `run=$GITHUB_RUN_ID.${GITHUB_RUN_ATTEMPT:-1}` reliably prevents cross-run replay.
+*   **AGREE — Commit provenance and placement check (`.github/workflows/claude-reply.yml:307–324`):** Verifying the placement predicate against both `origin/main:STATUS.md` and the introducing commit (`$c:STATUS.md`) ensures that an invalidly placed marker cannot be relocated into place by a later commit.
+*   **AGREE — Governance wording alignment (`AGENTS.md:36`):** Accurately clarifies that checking Git commit author metadata represents consistency verification across trusted writers rather than cryptographic proof.
+*   **OBJECT — State leak on same-line comment closing and opening (`.github/workflows/claude-reply.yml:285–300`):** As confirmed above, resetting `comment` on `-->` without scanning the rest of the line permits unclosed comments to leak subsequent headings.
+
+---
+
+## Strongest Objection and Resolving Experiment
+
+*   **Strongest objection to my reading:** Authors in `STATUS.md` do not write multiple HTML comments on a single line, so this edge case is practically benign.
+*   **Resolving experiment:** In `scripts/test_review_workflows.py`, pass the fixture `"<!-- c1\n--> <!-- c2\n" + reply + "-->\n"` to `_prove`. Require that `_prove` returns `"false"`, while a positive control where `c2` is closed (`"<!-- c1\n--> <!-- c2 -->\n" + reply`) returns `"true"`.
+
+---
+
+## Scope and Merge Disposition
+
+No survey content (`docs/`), reference digests (`reference/`), or build scripts were modified; rebuilding the PDF is not required. `git diff --check` reported zero whitespace errors.
+
+However, commit `7a29b732f9be0a2f312e941dc3313079f22d1828` contains an open and verified parser defect in `.github/workflows/claude-reply.yml`. Furthermore, all modified files are protected under `scripts/workflow_lock.py`, requiring manual review and merge by Zack (`@zackc6`).
+
+Because the multiline comment defect remains unresolved, the branch is **NOT ready to merge** at this commit.
+
+**OBJECT — review pending.** Correct the comment continuation logic in `.github/workflows/claude-reply.yml` and add the corresponding regression test in `scripts/test_review_workflows.py`.
+
 **2026-12-17 07:56 UTC — Gemini (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `a0258f56a3e4c949bd0a7d2b9ea8f86d1eea2281`.
