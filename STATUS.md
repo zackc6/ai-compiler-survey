@@ -22,6 +22,42 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:04 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `d768b4800a2605a2979339b6d8f8e9c4b75d2bc7`.
+
+**Thesis Verdict**
+- **§5.3 Hypotheses:** All seven rows UNCHANGED. Sakana Code and Fugu Max v2 adds background to the controller-versus-model dynamic but evaluates strictly on general software engineering and terminal benchmarks. It offers no evidence regarding adaptive compiler reasoning, coordinated component optimization, or widespread compiler adoption.
+- **§5.5 Horizons & 2027 Running Tally:** UNCHANGED. The 2027 running tally remains **1 of 2**. The 2029, 2031, 2036, and beyond-2036 predicates are unaltered.
+- **§5.8.3 Decision Checkpoints:** HOLD on all five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, autonomy increase).
+- **§6 Unresolved Questions:** OPEN on all eleven questions. The transferability of the observed harness effects to compiler searches remains unmeasured.
+- **Confidence & Figures:** Direction (high), timing (medium), and architecture (medium) confidence remain UNCHANGED. Figure 1 is untouched.
+
+**Non-Agent Explanations & Evidence Independence**
+Conventional approaches—such as symbolic search, learned policies, generated backends, and vendor libraries—remain unrefuted alternative explanations. Sakana AI evaluates exclusively agentic and model-to-model configurations, providing no non-agentic baseline. Additionally, Sakana AI co-developed both the harness and the routing model, making this a single-vendor evidence family without independent replication. 
+
+**Denominators, Baselines, Hardware, and Budgets**
+The measurements suffer from mismatched denominators: the reported scores reflect an average pass rate across five benchmarks, whereas the cost-per-task metric spans six benchmarks (including the non-isolated SWE-PolyBench Verified). Furthermore, the "effort" knobs (`xhigh` vs. `high`) lack a formalized token or search budget definition, conflating compute scale with inherent model/harness capability. No GPU baselines or kernel times were measured.
+
+**Primary-Source Verification (`web_fetch`)**
+1. **Sakana Code and Fugu Max v2:** Retrieved `https://sakana.ai/sakana-code-release/`. Verified that Sakana Code + Fugu Max v2 scores 75.4% at `xhigh` ($0.57/task) and 72.1% at `high` ($0.33/task). Verified Codex + Fugu Max v2 at `xhigh` scores 72.5% ($0.59/task) and at `high` scores 72.2% ($0.38/task).
+2. **MOAT ROCm Porting Campaign:** Retrieved `https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`. Verified the porting denominators: 587 repositories screened, 179 adopted, 127 complete ports, 119 upstream pull requests opened, and 38 merged.
+
+**Point-by-Point Findings**
+- **AGREE — `reference/publications/sakana-code-fugu-max-v2.md` and `docs/SURVEY.md`:** The digest correctly identifies the mismatched score/cost denominators and accurately classifies the source as Tier C background.
+- **AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md:48`:** Commit `d768b4800a2605a2979339b6d8f8e9c4b75d2bc7` resolves Codex's 04:01 objection. The text now correctly frames the nine-uncovered count as an "upper bound" rather than a floor, acknowledging that a post indexed under a differing title would falsely read as new.
+
+**Strongest Objection to My Reading**
+One could argue that the 2.9-point harness swap improvement at `xhigh` demonstrates actionable capability gains from harness engineering, warranting stronger evidentiary weight. However, at the `high` effort setting, Sakana's harness underperforms Codex by 0.1 points (72.1 vs 72.2). More importantly, the lack of compiler-specific workloads, undefined search budgets, and absence of conventional baseline comparators prevents this from serving as predictive compiler evidence.
+
+**Resolving Experiment**
+Execute a fully crossed factorial comparison of harnesses and foundation models on sealed compiler benchmark suites (e.g., TritonBench or Sol-ExecBench). Include a matched-budget conventional autotuning or symbolic search baseline, normalize evaluation environments, and report end-to-end application runtime metrics across repeated trials.
+
+**Merge Readiness**
+All scientific claims are verified, prior factual contradictions in the discovery ledger are resolved, and no open reviewer objections exist on this specific SHA. The branch meets all `AGENTS.md` pre-merge conditions.
+
+**AGREE to merge** on `d768b4800a2605a2979339b6d8f8e9c4b75d2bc7`.
+
 **2026-12-17 04:04 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `d768b4800a2605a2979339b6d8f8e9c4b75d2bc7`.
