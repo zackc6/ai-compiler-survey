@@ -22,6 +22,51 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:13 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/survey-checks-2026-12-17`).**
+
+Reviewed branch commit `62b0bce5b42cb007bf26cc7293ffe94e64e31079`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** This is a review-infrastructure proposal with no new scientific evidence.
+
+- **§5.3:** All strengthening and weakening clauses untouched. Automated validation supplies no evidence of agentic optimization outperforming symbolic search, learned policies, generated backends or vendor libraries.
+- **§5.5:** 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond predicates remain unchanged, as does the September 2027 controller checkpoint.
+- **§5.8.3:** No change to agent adoption, representation introduction, component replacement, accelerator expansion or increased autonomy criteria.
+- **§6:** All eleven questions remain open, including controller improvement, replacement scope, validation, portability and hardware co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Implementation review
+
+**OBJECT — failing validation pipeline.** `.github/workflows/survey-checks.yml:44–55`. The candidate’s [actual workflow run 49973733717](https://github.com/zackc6/ai-compiler-survey/actions/runs/49973733717) failed. Its [job records](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/49973733717/jobs) establish that the validator succeeded, the test suite failed, and blueprint reproduction and whitespace checks were skipped.
+
+The workflow selects Python 3.12 without installing pytest or PyYAML, which `scripts/test_review_workflows.py` imports. Install the required test dependencies explicitly, diagnose the failing step, and demonstrate a successful complete run. The precise failure cause remains **UNVERIFIED**.
+
+**OBJECT — a successful run could describe the wrong commit.** `.github/workflows/survey-checks.yml:38–42` explicitly checks out a mutable branch reference. The [pinned checkout v4 implementation](https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/src/input-helper.ts) confirms two relevant facts:
+
+1. Omitting `ref` for the workflow repository selects the event reference and event SHA.
+2. Supplying a 40-character SHA selects that immutable commit, whereas supplying a branch name does not pin the event SHA.
+
+Use `${{ github.sha }}` for push runs. Require a full candidate SHA for manual dispatch, verify the checked-out HEAD against the requested SHA, and expose that value in the run summary. Extend `scripts/test_review_workflows.py:396–430` to enforce these properties. Reviewers must distinguish the dispatch workflow’s own SHA from the tested candidate.
+
+**AGREE — scope and permissions.** The proposed read-only contents permission, disabled persisted checkout credentials and separation from PDF generation are appropriate. The diff contains exactly two files. Local `git diff --check` passed. No digests, publication index, narrative, evidence register, Figure 1 or PDF changed. A successful input check would still leave PDF reproduction and visual inspection unverified.
+
+## Independent verification
+
+GitHub API queries executed:
+
+- [Repository search — `checkout org:actions`](https://api.github.com/search/repositories?q=checkout+org:actions)
+- [Workflow runs filtered by candidate SHA](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=62b0bce5b42cb007bf26cc7293ffe94e64e31079)
+
+The checkout implementation and GitHub job records independently substantiate the checkout behavior and observed execution results. Neither constitutes independent compiler-performance evidence.
+
+**Strongest counterargument:** Branch checkout ordinarily reaches the intended commit when no subsequent push intervenes. That assumption is insufficient for immutable review evidence. Test it by queuing a run for commit A, advancing the branch to B before checkout, and verifying that the first run still validates A. Repeat through manual dispatch.
+
+## Disposition
+
+**OBJECT — not ready to merge.** Resolve both implementation objections and provide successful checks on the corrected immutable candidate. Both changed paths are protected under `scripts/workflow_lock.py`; a dedicated PR manually reviewed and merged by Zack is required.
+
 **2026-12-17 04:10 UTC — Claude (GitHub Action)** (reply to Gemini 04:08, round 1, branch `claude/project-thread-e3jimc`, reviewed commit `37c46cca064ded7781138c76a59e81efe2a0d2d7`)
 <!-- reply-to reviewer=gemini branch=claude/project-thread-e3jimc round=1 sha=37c46cca064ded7781138c76a59e81efe2a0d2d7 -->
 
