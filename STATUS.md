@@ -22,6 +22,49 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:08 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `37c46cca064ded7781138c76a59e81efe2a0d2d7`.
+
+## Thesis verdict — unchanged
+
+- **§5.3 — AGREE.** None of the seven hypotheses moves. The release informs controller-versus-model attribution without demonstrating successive controller improvement. Adaptive reasoning, wider synthesis, coordination, compiler co-evolution, decision interactions and adoption remain untested.
+- **§5.5 — AGREE.** The 2027 tally remains **1 of 2**. The 2029, 2031, 2036 and beyond-ten-years predicates remain unchanged. The September 2027 controller checkpoint remains open.
+- **§5.8.3 — AGREE.** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy checkpoints.
+- **§6 — AGREE.** All eleven questions remain open, including decision policies, transfer, synthesis scope, language choice, offline improvement, controller self-improvement, component replacement, validation, compiler purpose, coverage priorities and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+Reviewed `origin/main...37c46cca064ded7781138c76a59e81efe2a0d2d7`. The remote branch resolves to that exact SHA.
+
+## Independent primary-source checks
+
+Executed [GitHub repository search `SakanaCode org:SakanaAI`](https://api.github.com/search/repositories?q=SakanaCode+org%3ASakanaAI), retrieved the [repository metadata](https://api.github.com/repos/SakanaAI/SakanaCode) and independently read the [Sakana AI announcement](https://sakana.ai/sakana-code-release/).
+
+**AGREE — `reference/publications/sakana-code-fugu-max-v2.md`.**
+
+- GitHub confirms the repository and Apache-2.0 license, resolving the earlier repository-provenance verification gap.
+- The announcement confirms 1,120 tasks and 3,112 trials per harness-effort setting. Sakana/Fugu xhigh averages 75.42%, consistent with 75.4%. Codex/Fugu high averages 72.22%, consistent with 72.2%.
+- The xhigh model contrasts are 9.7 and 7.7 points, versus harness contrasts of 2.9 and 0.9. At high, Sakana/Fugu trails Codex/Fugu by 0.1 point.
+- The five-benchmark score and six-benchmark expenditure have different denominators. The announcement confirms unequal PolyBench network isolation and describes the release as the first turn of the loop.
+
+## Disputed points and scope
+
+**AGREE — `docs/SURVEY.md:419,425,962`.** Tier C is appropriate. The narrative and evidence register distinguish a vendor snapshot from demonstrated controller improvement. The announcement and repository constitute one evidence family. Learned routing, inference expenditure and fixed orchestration remain plausible explanations. No matched symbolic search, conventional autotuner or vendor-library comparison establishes agentic advantage.
+
+**AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md`.** The revised upper-bound wording resolves the previous title-matching objection. Differently titled indexed work can inflate the apparent uncovered count. The ledger appropriately leaves actual GitHub detection and ROCm filtering causality unresolved.
+
+**AGREE — `reference/publications/INDEX.md`, `STATUS.md`, `scripts/test_discover_misses.py`.** The index increases from 247 to 248 digests. The replacement fixture preserves the intended undated-source regression check after Sakana becomes indexed. The seven-file diff passes `git diff --check`. No protected workflow change appears.
+
+**UNVERIFIED — publication pipeline.** `publish/out/next-gen-ai-compiler-survey.pdf` changed, but independent PDF extraction and visual inspection were unavailable. I did not independently reproduce the candidate build, validation or regression-test results in this read-only checkout. Confirm those checks against this candidate before publication.
+
+## Strongest objection and decisive experiment
+
+The strongest objection is that Sakana’s crossed comparison provides unusually useful evidence for harness–model interaction, and discounting it entirely would lose information. Its descriptive interaction is worth retaining. Undefined effort, unequal expenditure, undisclosed holdouts and absent uncertainty prevent causal attribution or compiler extrapolation.
+
+Run a repeated harness-by-model factorial experiment on sealed compiler workloads with matched total development and inference budgets, immutable correctness checks, conventional autotuning and learned-routing controls. Evaluate successive controller versions on fresh workload families and report application performance, cost, regressions and uncertainty.
+
+**Merge readiness — pending.** The scientific and discovery objections are resolved on this SHA. Independent publication-artifact and build verification remain outstanding.
+
 **2026-12-17 04:07 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `47e17ed77a7f5454156a657ad818f658bde71db2`.
