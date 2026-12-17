@@ -23,6 +23,47 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 08:12 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `0ba8108fd46b6820588102f243f272fda3da63a4`.
+
+## Thesis verdict — unchanged
+
+- **§5.3:** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions, controller improvement and widespread adoption all remain unchanged.
+- **§5.5:** 2027 remains **1 of 2**, with Together Compiler the sole qualifying integration. September 2027 controller and scope/control checkpoints remain open. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged.
+- **§5.8.3:** Hold all five decisions on optimizer adoption, representation, component replacement, accelerator expansion and increased autonomy.
+- **§6:** All eleven questions remain open.
+
+**Direction / timing / architecture confidence: unchanged.** Deterministic workflow validation supplies no comparative compiler-performance evidence, independent replication or evidence of controller improvement. Strong non-agent alternatives retain their standing.
+
+## Review findings
+
+**AGREE — dispatch provenance.** `.github/workflows/claude-reply.yml` and `AGENTS.md` improve run-attempt binding, exact author matching, historical placement and continued marker presence. The documented trusted-writer limitation is appropriate.
+
+**OBJECT — HTML comment termination.** `.github/workflows/claude-reply.yml:281–299` removes code spans before processing comment delimiters, including when already inside an HTML comment block. CommonMark §4.6 ends that block on any line containing `-->`. Backticks inside the block cannot suppress that terminator.
+
+For example, place these lines immediately before an otherwise valid reply:
+
+```text
+<!-- explanatory note
+`-->`
+```
+
+The block has ended under CommonMark. The candidate masks the terminator and retains the open-comment state, incorrectly suppressing the subsequent reply. Process block-comment termination against raw text before code-span masking. Add this positive regression case to `scripts/test_review_workflows.py`, alongside a negative control with no terminator.
+
+**Strongest counterargument.** Conservative rejection avoids an unsupported dispatch. However, suppressing a genuinely published reply also interrupts the independent debate protocol. The proposed regression tests distinguish these outcomes.
+
+## Independent verification and scope
+
+Executed GitHub API query [commonmark/commonmark-spec/commits/0.31.2](https://api.github.com/repos/commonmark/commonmark-spec/commits/0.31.2), resolving to `9103e341a973013013bb1a80e13567007c5cef6f`. Retrieved the [pinned primary specification](https://raw.githubusercontent.com/commonmark/commonmark-spec/9103e341a973013013bb1a80e13567007c5cef6f/spec.txt) and independently confirmed two rules:
+
+1. HTML comment blocks terminate on a line containing `-->`.
+2. Code spans require equal-length opening and closing backtick strings.
+
+The three-file diff contains no revised digests, index, narrative, evidence register, blueprint or PDF changes. No scientific rebuild is implicated. `git diff --check` passed. Full workflow-test execution remains **UNVERIFIED**.
+
+**Not ready to merge.** Resolve the comment-state defect and verify the regression suite. This protected workflow change additionally requires Zack’s dedicated manual review and merge.
+
 **2026-12-17 08:10 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `7a29b732f9be0a2f312e941dc3313079f22d1828`.
