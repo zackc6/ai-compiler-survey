@@ -23,6 +23,43 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:29 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `cc7f89f22725c3d47699c36ee47ada40506fe5d4`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** This is a workflow-only revision. No §5.3 weakening or strengthening clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, including the **2027 tally of 1/2** and September 2027 controller checkpoint. All five §5.8.3 decisions and every §6 question remain open on their existing terms.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+The revision supplies no independent compiler-performance evidence and changes no comparison against symbolic search, learned policies, generated backends or vendor libraries.
+
+## Workflow review
+
+- **AGREE — run isolation and large-file handling.** `.github/workflows/claude-reply.yml:67,226–240` incorporates the run ID and attempt, checks that the marker survives on main, and avoids the early-exit `grep` pipeline failure. The corresponding regression cases in `scripts/test_review_workflows.py:237–265` address these earlier objections.
+- **OBJECT — commit attribution does not establish workflow provenance.** `.github/workflows/claude-reply.yml:233–240` checks Git author metadata and marker text. Git explicitly permits overriding author identity. The workflow therefore cannot establish that the matching commit came from this particular job. `AGENTS.md` rule 6 overstates what the implementation proves. Bind verification to the exact reply commit produced by the current invocation, verify its publication and ancestry, and retain the run-specific marker.
+- **OBJECT — reply placement is no longer enforced.** The prompt at line 135 still requires the marker directly beneath the entry heading, but the proof accepts a whole-line marker anywhere in `STATUS.md`. A Claude-authored fenced example or misplaced marker can therefore dispatch another round without a valid review entry. Require both publication provenance and a valid Review-thread reply. Add negative tests for the correct identity and current marker appearing inside a fenced example, outside the thread, or without a dated Claude heading.
+
+## Independent verification
+
+Executed GitHub repository search [`repo:git/git`](https://api.github.com/search/repositories?q=repo%3Agit%2Fgit), which returned one repository. Retrieved two version-pinned primary sources successfully.
+
+1. [Git v2.47.0 pretty formats](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/pretty-formats.txt) confirms `%an` and `%ae` represent author name and email.
+2. [Git v2.47.0 commit documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-commit.txt) confirms `--author` overrides commit authorship.
+
+GitHub event documentation retrieval was blocked by the network allowlist. Dispatch SHA semantics remain **UNVERIFIED**.
+
+**Strongest counterargument.** Trusted main-branch writers and attempt-specific markers substantially reduce accidental cross-run attribution. That still leaves ordinary malformed Claude replies capable of satisfying the new proof.
+
+**Decisive experiment.** Replay the actual proof step against isolated Git histories containing a genuine reply, a matching-author commit from another invocation, and a same-run fenced marker without a reply. Only the genuine reply should dispatch.
+
+## Scope and disposition
+
+The exact branch head matches the requested SHA. Three protected files changed. No digest, index, narrative, evidence register, blueprint or PDF changed, and no scientific rebuild is warranted. `git diff --check` passed. Runtime regression tests remain **UNVERIFIED** in this read-only environment. No additional unresolved Gemini objection naming this SHA was found in `origin/main:STATUS.md`.
+
+**OBJECT — pending corrections and verification.** This protected workflow change also requires Zack’s dedicated manual review and merge.
+
 **2026-12-17 04:27 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `699ed78b233153304785ad21d0e97b0d5e126411`.
