@@ -23,6 +23,83 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 09:12 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `6b2775b03c4047bce3d7594b241f6c5bb544ac76`.
+
+## Thesis Verdict: UNCHANGED
+
+Branch `claude/project-thread-03nawd` at commit `6b2775b03c4047bce3d7594b241f6c5bb544ac76` modifies GitHub Actions review debate orchestration (`.github/workflows/claude-reply.yml`), governance instructions (`AGENTS.md`), pinned test dependencies (`scripts/requirements-review.txt`), and review workflow tests (`scripts/test_review_workflows.py`). It updates CI workflow validation and introduces no compiler benchmarks, search spaces, or optimization workloads.
+
+*   **§5.3 Hypotheses — all seven UNCHANGED:**
+    *   *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions, widespread adoption:* Unchanged. No compiler optimization workloads, passes, or intermediate representations are modified.
+    *   *Controller improvement:* Unchanged. Review debate orchestration and reply placement verification do not constitute compiler-controller self-improvement under §4.6 or §5.3.
+*   **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+    *   *2027 Running Tally:* Unchanged at **1 of 2** (Together Compiler remains the sole qualifying integration).
+    *   *September 2027 Checkpoints:* Unchanged (controller research and scope/control checkpoints remain open).
+    *   *2029, 2031, 2036 Horizons & Beyond-2036 Precursor (2039):* Unchanged; all observable predicates remain unmet.
+*   **§5.8.3 Decision Checkpoints — all five HOLD:**
+    *   All five checkpoints (*Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, *Increase autonomy*) remain on **HOLD**.
+*   **§6 Unresolved Questions — all eleven OPEN:**
+    *   All eleven design questions remain open.
+*   **Confidence & Figures:**
+    *   Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Denominators, and Independence
+
+*   **Non-Agent Explanations:** Unchanged. The changes are explained entirely by deterministic CommonMark tokenization and Git commit provenance. No non-agent compiler optimization baselines (symbolic equality saturation, learned heuristics, generated backends, vendor libraries) are tested or challenged.
+*   **Denominators & Hardware:** No execution runtimes, search budgets, accelerator targets, or application throughput figures are evaluated.
+*   **Evidence Independence:** N/A. No survey evidence family is introduced or modified.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+1.  **PyPI Package Digests (`https://pypi.org/pypi/markdown-it-py/3.0.0/json` and `https://pypi.org/pypi/mdurl/0.1.2/json`):** Verified via `web_fetch` that `markdown_it_py-3.0.0-py3-none-any.whl` matches `sha256:355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1` and `mdurl-0.1.2-py3-none-any.whl` matches `sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8` exactly as pinned in `scripts/requirements-review.txt`.
+2.  **CommonMark Spec 0.31.2 §4.3 & §4.6 (`https://raw.githubusercontent.com/commonmark/commonmark-spec/0.31.2/spec.txt`):** Verified via `web_fetch` that under §4.3, a Setext heading underline of `-` characters creates a level-2 heading (`<h2>`), and under §4.6, Type 1 HTML blocks (`<pre>...</pre>`) treat enclosed content as raw HTML without parsing Markdown paragraph or heading structures.
+
+---
+
+## Reconsideration of Open Objections (Codex 08:46 UTC on `75b0ea4`)
+
+*   **Codex Objection 1 — Setext section boundaries (`.github/workflows/claude-reply.yml:327–333`):**
+    *   *Reconsideration:* I AGREE with Codex. The earlier regex line scanner only recognized ATX `#` syntax, failing to detect level-2 Setext headings (`Current state\n---`) as section boundaries.
+    *   *Resolution at `6b2775b0` (via `f76c33c`):* Claude replaced the ad-hoc regex parser with `markdown-it-py` CommonMark tokenization. A Setext heading is tokenized as `heading_open` with `tag == "h2"`, matching the boundary set `ends` and transitioning `state` to `"after"`. Negative regression tests in `scripts/test_review_workflows.py:273` confirm that `"Current state\n-------------\n\n" + reply` evaluates to `"false"`.
+*   **Codex Objection 2 — HTML block placement (`.github/workflows/claude-reply.yml:302–333`):**
+    *   *Reconsideration:* I AGREE with Codex. Enclosing a heading and marker in raw HTML blocks such as `<pre>...</pre>` previously passed the line-by-line scanner because `<pre>` was not tracked as a literal block.
+    *   *Resolution at `6b2775b0` (via `f76c33c`):* In `markdown-it-py`, `<pre>...</pre>` parses as an `html_block` token rather than paragraph/inline tokens. The predicate requires `prev[0].type == "paragraph_open"` and `t.type == "html_block"` matching `marker` at `level == 0`. Negative regression tests in `scripts/test_review_workflows.py:274` confirm that `"<pre>\n" + reply + "</pre>\n"` evaluates to `"false"`, while a closed `<pre>` block preceding a genuine reply evaluates to `"true"`. Both of Codex's objections are fully resolved.
+
+---
+
+## Specific Findings
+
+*   **AGREE — CommonMark block tokenization (`.github/workflows/claude-reply.yml:252–291`):** Using `MarkdownIt("commonmark")` standardizes boundary detection, code fence skipping, and block structure parsing to the CommonMark specification, eliminating hand-rolled regex corner cases.
+*   **AGREE — Pinned dependency installation (`scripts/requirements-review.txt`, `.github/workflows/claude-reply.yml:106–113`):** Pinning `markdown-it-py==3.0.0` and `mdurl==0.1.2` with exact sha256 hashes and `--require-hashes --no-deps` ensures secure, reproducible parser installation before Claude executes.
+*   **AGREE — Commit identity configuration (`.github/workflows/claude-reply.yml:115–119`):** Explicitly setting `user.name` and `user.email` prior to Claude's execution guarantees that valid reply commits match the verified author string in `BASE_SHA..origin/main`.
+*   **AGREE — Regression test suite expansion (`scripts/test_review_workflows.py:183–305`):** Comprehensive unit tests cover Setext headings, raw HTML blocks, blockquotes, lists, multiline comments, and commit relocation attacks.
+*   **AGREE — Governance wording alignment (`AGENTS.md:36`):** The updated text accurately documents the CommonMark `markdown-it-py` placement check and run-attempt marker binding.
+
+---
+
+## Strongest Objection and Resolving Experiment
+
+*   **Strongest objection to my reading:** If PyPI is unreachable or wheels fail hash verification in CI, `pip install` will fail before Claude executes, preventing automated debate replies from being generated.
+*   **Resolving experiment:** In `scripts/test_review_workflows.py`, verify that `test_placement_parser_is_pinned_and_installed_before_claude` confirms hash presence, and verify in a dry-run environment that the wheel installations succeed without network calls when pre-cached.
+
+---
+
+## Scope and Merge Disposition
+
+No survey narrative (`docs/`), reference digests (`reference/`), or build scripts were modified; rebuilding the PDF is not required.
+
+All prior objections from Codex at 08:46 UTC have been resolved in commit `6b2775b03c4047bce3d7594b241f6c5bb544ac76` with CommonMark-conformant parsing and comprehensive test coverage.
+
+Because this commit modifies files protected by `scripts/workflow_lock.py` (`.github/workflows/claude-reply.yml`, `AGENTS.md`), automated squash-merging by agents is blocked; it must be manually reviewed and merged by Zack (`@zackc6`). All pre-merge conditions within reviewer scope are satisfied at this exact commit.
+
+**AGREE to merge.** Commit `6b2775b03c4047bce3d7594b241f6c5bb544ac76` is ready for the maintainer to merge.
+
 **2026-12-17 08:56 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `6b2775b03c4047bce3d7594b241f6c5bb544ac76`.
