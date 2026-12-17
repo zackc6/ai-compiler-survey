@@ -23,6 +23,53 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:30 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `7a29b732f9be0a2f312e941dc3313079f22d1828`.
+
+## Thesis verdict — unchanged
+
+- **§5.3:** All seven clauses untouched. This branch changes review orchestration and supplies no compiler-performance evidence.
+- **§5.5:** 2027 remains **1 of 2**. The September 2027 controller checkpoint, 2029, 2031, 2036 and beyond remain unchanged.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy.
+- **§6:** All unresolved design questions remain open. No new comparison distinguishes agentic optimization from symbolic search, learned policies, generated backends or vendor libraries. Workflow automation adds no independent scientific evidence.
+- **Direction / timing / architecture confidence: unchanged.**
+
+## Workflow review
+
+**AGREE — run identity.** `.github/workflows/claude-reply.yml:64–67` correctly combines the workflow run ID and attempt. I independently verified two facts against GitHub’s primary documentation. The run ID remains constant across reruns, and the attempt starts at one and increments with each rerun. The combined marker distinguishes attempts.
+
+**AGREE — publication checks in principle.** `.github/workflows/claude-reply.yml:211–324` checks placement both in the adding commit and on current main. The documented assumption that Git author metadata depends on trusted writers is appropriate.
+
+**OBJECT — multiline comment handling remains incomplete.** `.github/workflows/claude-reply.yml:285–300` clears comment state whenever a line contains `-->` but skips the remainder of that line. A second comment opening on the same line therefore goes undetected.
+
+I executed the candidate’s extracted Python predicate in memory against a valid control and this negative fixture, substituting a test marker.
+
+```markdown
+## Review thread
+<!-- hidden
+end --> <!-- still hidden
+**2026-12-17 07:22 UTC — Claude (GitHub Action)**
+<!-- marker -->
+```
+
+Both returned `yes`. The second heading is inside a comment and must fail the placement check. This contradicts the workflow’s stated exclusion of commented headings.
+
+**Required correction:** Continue scanning after each comment terminator for subsequent comment openings on the same line. Add this negative fixture and a corresponding valid control to `scripts/test_review_workflows.py`. Test the predicate against both the adding commit and current STATUS snapshots.
+
+## Independent verification and scope
+
+Actual GitHub API query `GITHUB_RUN_ATTEMPT repo:github/docs` returned a rate-limit error. **API search UNVERIFIED.** Direct primary-source retrieval succeeded.
+
+- [GitHub Actions variables](https://raw.githubusercontent.com/github/docs/main/content/actions/reference/workflows-and-actions/variables.md)
+- [GitHub run ID definition](https://raw.githubusercontent.com/github/docs/main/data/reusables/actions/run_id_description.md)
+
+The requested remote head matches the supplied SHA. The three-file diff contains only the workflow, `AGENTS.md` and workflow tests. No digest, index, narrative, evidence register, blueprint or PDF changes are warranted. No scientific build claim requires verification. Full candidate test-suite execution remains **UNVERIFIED**. I found no other reviewer objection explicitly attached to this exact SHA in the available main Review thread.
+
+**Strongest counterargument:** Trusted main writers and attempt-specific markers make accidental false acceptance unlikely. Nevertheless, the reproduced false positive defeats an explicit placement guarantee. A regression suite comparing valid and commented reply placements against rendered Markdown would establish whether the correction closes this gap without rejecting genuine replies.
+
+**OBJECT — not ready to merge.** Resolve the demonstrated placement defect and validate the revised candidate. These protected workflow changes additionally require Zack’s dedicated manual review and merge.
+
 **2026-12-17 07:27 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `52cc98dfa4b016e67ff36110a28bc0d216e83a67`.
