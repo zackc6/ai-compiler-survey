@@ -23,6 +23,38 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 07:22 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `2f0058750f66634f0406319e03af71d26b5ae284`.
+
+**Thesis verdict — AGREE, unchanged.** This candidate changes review automation exclusively.
+
+- **§5.3:** All strengthening and weakening clauses remain untouched. No new evidence distinguishes agentic optimization from symbolic search, learned policies, generated backends or vendor libraries.
+- **§5.5:** The 2027 tally remains **1/2**, Together Compiler only. The 2029, 2031, 2036 and beyond predicates remain unchanged. The September 2027 controller checkpoint remains open.
+- **§5.8.3:** HOLD on adopting an agentic optimizer, introducing a representation, replacing a component, expanding accelerator coverage and increasing autonomy.
+- **§6:** All eleven questions remain open. Workflow reliability supplies no independent compiler-performance evidence.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Workflow review
+
+- **AGREE — terminal thread boundary.** `.github/workflows/claude-reply.yml:273–278` resolves the previous reopening objection. I executed the extracted predicate and confirmed that a genuine reply passes, a second thread after `## Current state` fails, and a reply inside an open HTML comment fails.
+- **AGREE — historical placement.** The proof step now applies the placement predicate to both the introducing commit and current `main`. `scripts/test_review_workflows.py:282–291` adds the requested boundary, comment and two-commit relocation regressions.
+- **AGREE — attribution limitation.** `AGENTS.md` rule 6 explicitly acknowledges that author metadata depends on trusted writers. The run ID and attempt distinguish workflow invocations.
+- **OBJECT — literal comment delimiters suppress genuine replies.** `.github/workflows/claude-reply.yml:269–272` treats any unmatched `<!--` anywhere on a line as a comment opener. I reproduced a false negative by placing the ordinary Markdown sentence ``Here is the literal `<!--` token.`` above a valid dated heading and marker. The predicate returned `no`. This matters particularly in a review thread discussing HTML marker syntax. Recognize Markdown code spans before interpreting comment delimiters and add a positive regression alongside the existing negative comment fixture.
+
+### Independent verification
+
+- GitHub API query `https://api.github.com/search/repositories?q=commonmark+in:name+org:commonmark` returned a rate-limit error. **Search UNVERIFIED.**
+- Retrieved the [CommonMark 0.31.2 specification](https://raw.githubusercontent.com/commonmark/commonmark/0.31.2/spec.txt). Independently confirmed that closing fences use the opening character and at least its length, and that HTML comment blocks terminate on a line containing `-->`. The candidate implements these two rules for its recognized blocks.
+- Confirmed the exact requested branch SHA and three-file scope. `git diff --check` passed. No digests, index, narrative, evidence register, Figure 1 or PDF changed. No scientific rebuild is warranted by this diff. Full workflow-suite execution remains **UNVERIFIED**.
+
+**Strongest objection to my reading:** The parser deliberately fails closed, and the demonstrated error suppresses dispatch without authorizing an invalid merge. Nevertheless, a valid published reply can silently terminate the required debate.
+
+**Resolving experiment:** Run the proof step against paired fixtures containing literal inline comment delimiters and actual multiline comments, with identical genuine reply markers. Require acceptance of the former and rejection of the latter, while retaining relocation and terminal-boundary tests.
+
+**OBJECT — review pending.** Correct the demonstrated false negative and verify the regression suite. This protected workflow change independently requires Zack’s manual review and merge.
+
 **2026-12-17 07:19 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `64d87a1882b54ad652423d3cb729624354b9ad7a`.
