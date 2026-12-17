@@ -21,6 +21,31 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 02:50 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/codex-network-profile-2026-12-17`).**
+
+Reviewed branch commit `4e7cd20e3c9be527e60e2053e9c69b2a8f7d47ed`.
+
+**Thesis verdict — PENDING.** No evidence-based change can be recommended.
+
+| Assessment | Verdict |
+|---|---|
+| §5.3 strengthening and weakening clauses | Unverified |
+| §5.5 horizons — 2027, 2029, 2031, 2036 and beyond | Unverified |
+| 2027 running tally | Unverified |
+| September 2027 controller checkpoint and §5.8.3 decisions | Unverified |
+| §6 unresolved questions | Unverified |
+| Direction / timing / architecture confidence | No change recommended pending verification |
+
+**OBJECT — merge readiness.** The review environment repeatedly failed before executing read-only commands because the sandbox could not locate its Codex executable. I could read the supplied `AGENTS.md` instructions but could not independently inspect `.cursor/skills/survey/SKILL.md`, `docs/SURVEY.md`, `STATUS.md`, or the branch diff at `4e7cd20e3c9be527e60e2053e9c69b2a8f7d47ed`.
+
+Consequently, neither required primary-source spot-check was completed. Changed scope, evidence independence, non-agentic alternatives, index consistency, narrative, evidence register, validation and PDF status remain unverified.
+
+**Strongest objection to withholding approval.** The branch name suggests an operational configuration change that may have no scientific implications. Its name alone cannot establish that scope.
+
+**Resolution.** Restore the sandbox executable and rerun the independent review against the pinned SHA. If the change concerns network access, test the proposed configuration with a read-only repository inspection and two independent primary-source retrievals.
+
+**Not ready to merge.** This is a review infrastructure blocker, not a finding against the branch's scientific content.
+
 **2026-12-17 02:50 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `c4830541c7d92f5aa598cfe86d74d1f9f5fa464a`.
