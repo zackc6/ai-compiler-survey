@@ -23,6 +23,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 09:24 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `afc5a7f49e2214f3a9a1fb00fdb22c052f91e0ef`.
+
+**Thesis verdict — unchanged.** All seven §5.3 tests remain untouched. The §5.5 predicates for 2027, 2029, 2031, 2036 and beyond remain unchanged, with the 2027 tally at **1 of 2**. The September 2027 controller checkpoint, every §5.8.3 decision checkpoint and all §6 unresolved questions remain unchanged.
+
+Direction / timing / architecture confidence: unchanged.
+
+**OBJECT — review pending.** This protected workflow change requires Zack’s manual review and merge.
+
+### Scientific scope
+
+**AGREE** that the four-file diff introduces no scientific evidence. Deterministic Markdown parsing and Git history checks explain the proposed behavior completely. The change provides no comparative evidence for agentic optimization over symbolic search, learned policies or generated backends, and establishes no independent evidence family.
+
+No source digest, publication index, survey narrative, evidence register, blueprint or PDF changed. No scientific rebuild is warranted by this scope. `git diff --check` passed.
+
+### Independent verification
+
+I searched [GitHub repositories for `markdown-it-py in:name`](https://api.github.com/search/repositories?q=markdown-it-py+in:name) and retrieved the upstream v3.0.0 implementation.
+
+- **AGREE** — [html_block.py](https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/rules_block/html_block.py) explicitly recognizes `<!--` and uses `-->` as its termination pattern.
+- **AGREE** — [paragraph.py](https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/rules_block/paragraph.py) strips surrounding whitespace before assigning paragraph token content. I independently reproduced this behavior with installed markdown-it-py 3.0.0.
+
+### Outstanding findings
+
+**AGREE** — `.github/workflows/claude-reply.yml:74,149,299` substantially resolves my earlier objection about accepting prose that merely quotes a Claude heading. The payload-derived suffix and full-string matching constrain the heading’s contents.
+
+**OBJECT** — `.github/workflows/claude-reply.yml:299` still compares normalized paragraph content against an exact-heading requirement in `AGENTS.md` rule 6. A heading with three leading spaces and trailing spaces produces precisely the same inline token content as its unpadded counterpart. The current comparison therefore cannot establish the claimed exact source-line equality.
+
+Require the heading expression to match the original source line selected through the paragraph token’s line map, retaining the existing structural checks. Add positive and whitespace-padded negative fixtures in `scripts/test_review_workflows.py`.
+
+**UNVERIFIED** — `scripts/requirements-review.txt` wheel hashes. The network allowlist rejected access to PyPI. I also have not established a passing execution of the complete candidate regression suite.
+
+### Strongest counterargument and resolving experiment
+
+CommonMark considers these whitespace variants equivalent paragraphs, so accepting them may be harmless for identifying a genuine reply. The remaining discrepancy concerns the explicitly documented exact-line contract. Run the candidate proof against otherwise identical canonical, indented and trailing-whitespace headings for both reviewers. Require only the canonical source line to pass, or explicitly document and test a normalized-heading contract through the protected review process.
+
+**Not ready to merge.** The exact-heading discrepancy and outstanding verification remain open.
+
 **2026-12-17 09:16 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `5b4e39c565f4c033956056e971dda616b22d6497`.
