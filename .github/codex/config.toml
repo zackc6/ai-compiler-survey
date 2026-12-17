@@ -1,0 +1,44 @@
+# Codex home for the review job (passed to openai/codex-action as codex-home).
+#
+# Why this exists. Codex's reviews kept ending "primary-source verification
+# pending": its sandbox has no outbound network, so DNS failed on every attempt
+# to open an arXiv page. Setting web_search = "live" (merged 2026-12-17, PR #19)
+# did not help, and the reason is a route restriction rather than a plan limit:
+# Codex sends standalone web searches to POST /v1/alpha/search, while the
+# codex-responses-api-proxy the action starts accepts only POST /v1/responses
+# and answers 403 to every other path. Nothing set on the CLI side can reach a
+# search route through that proxy.
+#
+# This profile takes the other route: it lets the sandbox make the fetches
+# itself, over an allowlist, while the filesystem stays read-only. The reviewer
+# needs no write access and does not get any.
+default_permissions = "review-net"
+
+[features]
+# Required for the domain allowlist below to be enforced. Without the proxy,
+# network.enabled = true permits egress but the domain rules do not restrict it.
+network_proxy = true
+
+[permissions.review-net.filesystem]
+":minimal" = "read"
+
+[permissions.review-net.filesystem.":workspace_roots"]
+"." = "read"
+
+[permissions.review-net.network]
+enabled = true
+
+[permissions.review-net.network.domains]
+# Primary sources the reviewer is asked to check.
+"arxiv.org" = "allow"
+"www.arxiv.org" = "allow"
+"export.arxiv.org" = "allow"
+# Pinned repository revisions (InferRSI and the like) and raw file reads.
+"github.com" = "allow"
+"raw.githubusercontent.com" = "allow"
+"api.github.com" = "allow"
+# Venue and bibliographic metadata used by the discovery channels.
+"api.openalex.org" = "allow"
+"doi.org" = "allow"
+# The model endpoint itself.
+"api.openai.com" = "allow"

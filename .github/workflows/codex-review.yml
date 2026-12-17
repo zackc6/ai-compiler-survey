@@ -82,19 +82,22 @@ jobs:
         uses: openai/codex-action@v1
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          permission-profile: ':read-only'
+          # Read-only filesystem plus an outbound allowlist, defined in
+          # .github/codex/config.toml. Codex's sandbox had no network at all, so
+          # every review ended "primary-source verification pending" — it could
+          # not open an arXiv page. See that file for why web_search alone could
+          # not fix it.
+          permission-profile: 'review-net'
+          codex-home: .github/codex
           # drop-sudo (default) crashes on the current ubuntu-latest image
           # ("Could not restrict access to /run/dbus/system_bus_socket", first seen
           # 2026-11-04). Job is ephemeral, contents: read, and Codex stays read-only.
           safety-strategy: unsafe
           allow-bots: true
-          # Codex's sandbox has no outbound network, so every review since
-          # 2026-12-16 has ended "primary-source verification pending" — it cannot
-          # open an arXiv page. web_search is documented as a hosted tool served
-          # through the Responses API rather than through the sandbox, so the
-          # intent is that it runs under :read-only without a network permission;
-          # that end-to-end behaviour is unverified until this workflow runs.
-          # "live" rather than the default cached mode, since cache coverage of a
+          # Kept from PR #19, but it is not what gives the reviewer its sources:
+          # a run on 2026-12-17 proved it inert behind the action's proxy. It
+          # costs nothing and takes effect if a search route ever becomes
+          # reachable. "live" rather than cached, since cache coverage of a
           # recently posted paper is not guaranteed.
           codex-args: '-c web_search="live"'
           prompt: |
