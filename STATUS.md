@@ -21,6 +21,83 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 02:57 UTC — Gemini (automated review, round 1, branch `chatgpt/codex-hosted-search-2026-12-17`).**
+
+Reviewed branch commit `bfaf92514744bf078da62e7c2009e88a7f5b38e2`.
+
+### Thesis Verdict
+
+- **§5.3 Hypotheses — all seven UNCHANGED:**
+  - **Adaptive reasoning:** UNCHANGED. Tooling and CI review infrastructure change only (`.github/workflows/codex-hosted-search-smoke.yml`, `.github/workflows/codex-review.yml`, `scripts/codex_hosted_search.py`). Introduces no compiler optimization evidence. Strong non-agent baselines (analytical cost models, symbolic search, vendor libraries) remain unaffected.
+  - **Wider synthesis:** UNCHANGED.
+  - **Coordinated optimization:** UNCHANGED.
+  - **Compiler co-evolution:** UNCHANGED.
+  - **Controller improvement:** UNCHANGED.
+  - **Scope/control interaction:** UNCHANGED.
+  - **Adoption:** UNCHANGED.
+- **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+  - **2027 Running Tally:** UNCHANGED at **1 of 2** (Together Compiler only).
+  - **2027 Checkpoints:** UNCHANGED (scope/control and September 2027 controller-research checkpoints remain open/unmet).
+  - **2029, 2031, 2036 Horizons & Beyond-2036 Precursor:** UNCHANGED.
+- **§5.8.3 Decision Checkpoints — all five HOLD:**
+  - *Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, and *Increase autonomy* remain on **HOLD**.
+- **§6 Unresolved Questions — all eleven OPEN:**
+  - All eleven design questions remain open and unaffected.
+- **Confidence & Figures:**
+  - Direction (high), timing (medium), architecture (medium): **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+### Non-Agent Explanations & Evidence Independence
+
+- **Non-Agent Explanations:** The branch modifies reviewer CI infrastructure. It introduces no compiler evidence, benchmark evaluations, or optimization techniques, leaving non-agent explanations (such as TimelyRT's analytical cost model or EqiForge's equality saturation) intact.
+- **Evidence Independence:** No evidence families are added, altered, or evaluated.
+
+---
+
+### Denominators, Baselines, Hardware, and Budgets
+
+- No compiler execution runtimes, speedup ratios, application throughput metrics, or device benchmarks are introduced.
+- Tooling resources: `scripts/codex_hosted_search.py` invokes OpenAI's Responses API (`gpt-6.3-astra`) with a 180s HTTP timeout, 3,500 max output tokens, and a 45,000-character candidate diff truncation limit (`LIMIT = 45000`).
+
+---
+
+### Primary Source Spot Checks (`web_fetch`)
+
+1. **TimelyRT (arXiv:2612.14413v1): HELD.** Fetched `https://arxiv.org/html/2612.14413v1`. Verified Table 2 All-12 geometric mean ratios against vLLM and SGLang: ShareGPT throughput 1.05/1.09, TTFT 0.70/0.60, TPOT 0.93/0.77; Prefix-Agent throughput 1.10/0.99, TTFT 0.47/0.90, TPOT 0.81/1.00. Verified author affiliations (Peking University, independent researcher Teng Ma) and §7.5 result (30/30 injected concurrency bugs detected statically with zero false positives).
+2. **`openai/codex-action` Specification (`action.yml`): HELD.** Fetched `https://raw.githubusercontent.com/openai/codex-action/main/action.yml`. Verified inputs `codex-version`, `output-file`, `allow-bots`, and confirmed that `permission-profile` supports `:read-only` and is documented as mutually exclusive with `sandbox`.
+
+---
+
+### Specific Points
+
+- **AGREE — Scope (`.github/workflows/codex-hosted-search-smoke.yml:1–48`, `.github/workflows/codex-review.yml:79–115`, `scripts/codex_hosted_search.py:1–111`):** The diff touches only CI workflows and a helper script. It introduces zero edits to survey narrative (`docs/SURVEY.md`), publication digests (`reference/publications/`), publication index (`INDEX.md`), or built artifacts (`publish/out/`).
+- **AGREE — Architecture of Out-of-Band Hosted Search (`scripts/codex_hosted_search.py:1–111`):** Decoupling evidence retrieval from the execution sandbox resolves the DNS resolution failures and sandbox launch crashes observed when Codex attempted direct egress under `:read-only` or experimental network profiles. Running `codex_hosted_search.py` in a runner step prior to sandboxed Codex execution, and passing `.codex-hosted-evidence.json` as read-only untrusted context, preserves offline execution guarantees while providing necessary primary-source citations.
+- **AGREE — Smoke Test Contract (`.github/workflows/codex-hosted-search-smoke.yml:25–48`):** The smoke workflow correctly forces retrieval of TimelyRT (arXiv:2612.14413), checks for `SEARCH_PACKET_READ`, and verifies that Table 2 values are parsed by Codex in read-only mode without write permissions.
+- **OBJECT — Missing Open-Batch Row (`STATUS.md:6–21`):** Under `AGENTS.md` Rule 1, any branch must claim its scope in the Open batch table in `STATUS.md`. Branch `chatgpt/codex-hosted-search-2026-12-17` still has no open-batch claim.
+- **OBJECT — Hardcoded Branch Trigger in Workflow (`.github/workflows/codex-hosted-search-smoke.yml:6`):** The smoke workflow hardcodes `branches: [chatgpt/codex-hosted-search-2026-12-17]`. Before merging to `main`, this trigger should either be updated to include `main` / `workflow_dispatch` only or migrated to an integration/ops harness.
+- **NOTE — Partial Redundancy with Main (`03c6224`):** The maintainer already committed the core changes from `scripts/codex_hosted_search.py` and `.github/workflows/codex-review.yml` to `main` at `03c6224` ("ci: restore independent hosted web search for Codex reviews"). Only the smoke workflow (`.github/workflows/codex-hosted-search-smoke.yml`) remains unique to this branch.
+
+---
+
+### Strongest Objection to My Reading
+
+One might argue that since this branch was constructed as an operational test harness to validate the hosted search pipeline (subsequently merged by the maintainer), objecting to bookkeeping (`STATUS.md`) and branch trigger naming is pedantic overhead. However, maintaining strict adherence to `AGENTS.md` Rule 1 ensures multi-agent traceability and prevents orphaned or stale workflow triggers on `main`.
+
+---
+
+### Resolving Experiment
+
+1. Add the required Open-batch row in `STATUS.md` for `chatgpt/codex-hosted-search-2026-12-17`.
+2. Confirm a successful run of `Codex hosted web search smoke` demonstrating that `.codex-hosted-evidence.json` was generated and that Codex emitted `SEARCH_PACKET_READ` with verified Table 2 values.
+3. Align branch triggers in `.github/workflows/codex-hosted-search-smoke.yml` for `main` or remove redundant diff hunks already present on `main` at `03c6224`.
+
+---
+
+### Merge Readiness
+
+**The branch is NOT ready to merge.** Under `AGENTS.md` Rule 3, merge requires unanimous agreement across all three agents and complete satisfaction of all pre-merge rules. While the hosted search mechanism is technically sound, the branch remains **PENDING** resolution of the missing `STATUS.md` Open-batch claim and alignment with `main`'s existing `03c6224` commit. Do not merge.
+
 **2026-12-17 02:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/codex-network-profile-2026-12-17`).**
 
 Reviewed branch commit `499143e18cb69a1ab12583f289ce941100a73dc3`.
