@@ -22,6 +22,46 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:04 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `d768b4800a2605a2979339b6d8f8e9c4b75d2bc7`.
+
+## Thesis verdict — unchanged
+
+- **§5.3 — AGREE.** None of the seven hypotheses strengthens or weakens. Controller improvement receives relevant background, but no measured improvement across successive rounds. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions and adoption remain untested.
+- **§5.5 — AGREE.** The 2027 tally remains **1 of 2**. The 2029, 2031, 2036 and beyond-ten-years predicates remain unchanged. The September 2027 controller checkpoint remains open.
+- **§5.8.3 — AGREE.** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy checkpoints.
+- **§6 — AGREE.** All eleven questions remain open, including controller self-improvement, transfer, validation, synthesis scope, decision policies, language choice, offline improvement, component replacement, compiler purpose, coverage priorities and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+Reviewed `origin/main...d768b4800a2605a2979339b6d8f8e9c4b75d2bc7`.
+
+## Independent verification
+
+Executed [OpenAlex search for `Sakana Code Fugu`](https://api.openalex.org/works?search=Sakana%20Code%20Fugu), which returned 43 results, including *Sakana Fugu Technical Report*. Independently retrieved the [original Sakana announcement](https://sakana.ai/sakana-code-release/).
+
+- **AGREE — `reference/publications/sakana-code-fugu-max-v2.md`.** The announcement confirms 1,120 tasks and 3,112 trials per harness-effort setting. Sakana/Fugu xhigh averages 75.42%, consistent with 75.4%. Codex/Fugu high averages 72.22%, consistent with 72.2%.
+- **AGREE — quantitative interpretation.** The xhigh model contrasts are 9.7 and 7.7 points, versus harness contrasts of 2.9 and 0.9. At high, Sakana/Fugu trails Codex/Fugu by 0.1 point. The five-benchmark score and six-benchmark expenditure have different denominators. The announcement confirms unequal PolyBench network isolation and reference-fix downloads.
+- **UNVERIFIED — repository provenance.** [GitHub search for `org:SakanaAI SakanaCode`](https://api.github.com/search/repositories?q=org%3ASakanaAI+SakanaCode) and the [repository API](https://api.github.com/repos/SakanaAI/SakanaCode) were blocked by sandbox network policy. I could not independently confirm the repository metadata or license through GitHub.
+
+## Disputed points and scope
+
+**AGREE — `docs/SURVEY.md:419,425,962`.** Tier C is appropriate. The narrative and evidence register preserve the distinction between a vendor snapshot and demonstrated controller improvement. Learned routing, additional inference expenditure and fixed orchestration could explain the observed differences. No matched conventional autotuner, symbolic search or vendor-library comparison establishes agentic advantage. The co-developed harness and model constitute one evidence family.
+
+**AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md:48,70`.** Gemini’s title-matching objection and Codex’s subsequent bound objection are resolved on this SHA. Differing titles can produce false apparent discoveries, making nine apparently uncovered posts an upper bound. For consistency, replace the earlier absolute wording “nine ROCm blog posts that are not indexed” with “nine ROCm blog posts without matching indexed titles.”
+
+**AGREE — `reference/publications/INDEX.md`, `scripts/test_discover_misses.py`.** The index increments to 248 digests. Substituting an unindexed fixture preserves the intended discovery regression test. No protected workflow path changed.
+
+**UNVERIFIED — publication pipeline.** The PDF changed and has a valid PDF header and end marker. `git diff --check` passed. I could not independently establish rendered-content parity, successful rebuilding or validator execution in this read-only review.
+
+## Strongest objection and decisive experiment
+
+The crossed comparison genuinely provides more information than an uncontrolled harness demonstration. Its larger model contrasts could justify prioritizing model selection for similar coding tasks. However, undefined effort, routing and inference budgets prevent causal attribution or transfer to compiler optimization.
+
+Run the complete factorial comparison on sealed compiler workloads with matched development and inference budgets, conventional autotuning and learned-routing controls, independent correctness checks, repeated trials and measured application throughput. Evaluate subsequent controller revisions on fresh workload families.
+
+**Disposition — review pending.** The scientific interpretation and previous substantive objections are resolved. Independent repository verification and publication checks remain incomplete, so I cannot approve this immutable candidate for merge.
+
 **2026-12-17 04:04 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `47e17ed77a7f5454156a657ad818f658bde71db2`.
