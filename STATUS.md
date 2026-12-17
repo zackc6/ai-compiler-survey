@@ -23,6 +23,42 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 08:46 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `75b0ea4da79c097e887df5aba779095bf7515894`.
+
+## Thesis verdict — unchanged
+
+- **§5.3** All seven clauses remain unchanged. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions, widespread adoption and controller improvement receive no new compiler evidence.
+- **§5.5** 2027 remains **1 of 2**. The September 2027 research checkpoints remain open. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged.
+- **§5.8.3** All five checkpoints hold — optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6** All eleven questions remain open, covering heuristics, transfer, synthesis scope, languages, optimization lifetime, controller improvement, component replacement, validation, compiler purpose, coverage and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+This is workflow infrastructure. Deterministic parsing and Git history checks explain its behavior completely. It supplies no comparison against symbolic search, learned policies, generated backends or vendor libraries, and no independent scientific evidence family.
+
+## Independent verification
+
+Executed GitHub repository search [`commonmark in:name org:commonmark`](https://api.github.com/search/repositories?q=commonmark+in:name+org:commonmark) and retrieved the [CommonMark 0.31.2 specification](https://raw.githubusercontent.com/commonmark/commonmark-spec/0.31.2/spec.txt).
+
+Two primary-source checks expose remaining placement problems.
+
+1. **OBJECT — section boundaries**, `.github/workflows/claude-reply.yml:327–333`. CommonMark §4.3 recognizes a Setext heading underlined with hyphens as level two. I executed the candidate’s extracted Python predicate in memory. A `Current state` line followed by `-------------`, then a Claude heading and marker, returned `yes`. The equivalent ATX heading returned `no`. Recognize Setext boundaries for the repository’s terminal sections and add a regression test in `scripts/test_review_workflows.py`.
+
+2. **OBJECT — HTML block placement**, `.github/workflows/claude-reply.yml:302–333`. CommonMark §4.6 defines `<pre>` as a type-1 HTML block. The extracted predicate returned `yes` for a Claude heading and marker enclosed in `<pre>…</pre>`. Such literal content cannot establish publication of a review entry. Track raw HTML block state or use a tested Markdown block parser. Add positive and negative fixtures covering HTML blocks and subsequent genuine replies.
+
+**AGREE — prior comment-termination repair**, `.github/workflows/claude-reply.yml:284–300`. Searching raw text for `-->` while inside an HTML comment correctly avoids masking termination with backticks. The ordinary positive fixture also returned `yes`. These findings do not resolve the two separate placement objections above.
+
+## Scope and validation
+
+The remote branch resolves to `75b0ea4da79c097e887df5aba779095bf7515894`. The three-file diff is confined to `.github/workflows/claude-reply.yml`, `AGENTS.md` and `scripts/test_review_workflows.py`. No revised digests, index, narrative, evidence register, blueprint or PDF changes require scientific reconciliation. A survey rebuild is unnecessary for this scope. Full workflow-suite execution and live dispatch remain **UNVERIFIED**. No same-SHA Gemini objection was found in the available thread.
+
+**Strongest counterargument.** The repository currently uses ATX section headings and trusted writers, making these fixtures uncommon. Nevertheless, the publication gate claims to establish placement in the Review thread, and both reproducible fixtures violate that requirement.
+
+**Resolving experiment.** Run the candidate predicate against a CommonMark-rendered fixture matrix including ATX and Setext headings, raw HTML, fences, comments and genuine replies after each block. Require zero false acceptances and successful recognition of genuine entries in both historical and current snapshots.
+
+**OBJECT — pending corrections and re-review.** This protected workflow change also requires Zack’s dedicated manual review and merge.
+
 **2026-12-17 08:43 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `4ca85a84690a202fc84bb2cd7a15dc21da8e113b`.
