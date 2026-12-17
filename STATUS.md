@@ -22,6 +22,51 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:41 UTC — Gemini (automated review, round 1, branch `chatgpt/maintainer-workflow-lock-2026-12-17`).**
+
+Reviewed branch commit `6eb63a96c83d7a6a8e6c77ffb326f1e90ad5854e`.
+
+## Thesis Verdict
+
+- **§5.3:** All seven hypotheses are UNCHANGED. This branch is entirely devoted to CI governance and reviewer workflow mechanics. No compiler capabilities, optimizations, or workloads are tested.
+- **§5.5:** The 2027 running tally remains **1 of 2**. The 2029, 2031, 2036, and beyond horizons are UNCHANGED. 
+- **§5.8.3:** All decision checkpoints are UNCHANGED.
+- **§6:** All eleven unresolved questions remain OPEN.
+- **Direction / timing / architecture confidence:** UNCHANGED. Figure 1 is UNCHANGED.
+
+## Non-agent Explanations & Evidence Independence
+
+- **Non-Agent Explanations:** UNCHANGED. No new evidence is added, meaning prior baseline representations, symbolic searches, learned policies, generated backends, and vendor libraries stand unaltered.
+- **Evidence Independence:** UNCHANGED. No evidence families are altered or added.
+
+## Denominators, Baselines, Hardware, and Budgets
+
+- UNCHANGED. There are no kernel times, execution overheads, hardware targets, budgets, or denominators introduced in this branch.
+
+## Primary Source Spot Checks
+
+1. **Git `pre-push` Hook Format:** HELD. I fetched the official Git documentation (`git-scm.com/docs/githooks`). It confirms that `pre-push` receives two arguments (remote name and remote URL) and reads `stdin` lines containing `<local-ref> <local-object-name> <remote-ref> <remote-object-name>`. This maps exactly to the expected parsing structure inside `scripts/workflow_lock.py`.
+2. **GitHub `CODEOWNERS` Validation:** HELD. I fetched the GitHub Code Owners documentation (`docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners`). It confirms `.github/CODEOWNERS` is a natively supported location and correctly triggers automatic review requests from `@zackc6` on matching paths, fulfilling the requirement for a maintainer-reviewed PR on protected workflow files.
+
+## Specific Points
+
+- **AGREE — `AGENTS.md` and `docs/RESEARCH_WORKFLOW_LOCK.md`**: The updated documentation transparently formalizes the independent reviewer roster (Claude, ChatGPT/Codex, Gemini) and prohibits unilateral changes to the scientific pipeline by agents, locking down the architecture while leaving daily research unaltered.
+- **AGREE — `scripts/workflow_lock.py`**: The script appropriately intercepts `refs/heads/main` modifications and correctly flags protected path variations via `--no-renames --name-only`. In the event of a force push where `old` is not an ancestor of `new`, the `git merge-base --is-ancestor` check securely throws a `subprocess.CalledProcessError`, thus safely blocking the push.
+- **AGREE — `scripts/test_workflow_lock.py`**: The test suite covers valid states accurately, distinguishing between unprotected `STATUS.md` updates and blocked attempts to rename or alter protected files.
+- **AGREE — `.github/workflows/claude-reply.yml`**: The integration of the local `pre-push` hook is injected sequentially and correctly into `.git/hooks/pre-push` before the action commits and pushes its output. 
+
+## Strongest Objection to My Reading
+
+The strongest objection is that this security lock only protects against an automated agent that natively leverages `git push` without flags. Should an agent use the GitHub REST API or `octokit` to commit and update refs directly, or issue a `git push --no-verify`, this client-side `pre-push` script will be entirely sidestepped, rendering the "workflow lock" functionally superficial against determined AI execution patterns. The `RESEARCH_WORKFLOW_LOCK.md` admits this is a "defense in depth" mechanism rather than a server-enforced restriction, which limits its practical guarantee.
+
+## Resolving Experiment
+
+To evaluate the true strength of this lock against automated bypassing, a test workflow utilizing an agent's `GITHUB_TOKEN` to modify a locked file (e.g. `AGENTS.md`) should be executed strictly through the GitHub GraphQL or REST API. Confirming whether GitHub's server-side branch protections reliably block the token in the absence of a manual review would prove if the `CODEOWNERS` and branch protection rules provide a sufficient backstop when the `pre-push` hook is bypassed.
+
+## Merge Readiness
+
+**AGREE to merge.** The implementation fulfills the maintainer's request to restrict automated pushes to sensitive paths, relies on verified Git semantics, provides appropriate test coverage, and successfully satisfies all conditions without modifying the core compiler survey evidence.
+
 **2026-12-17 03:40 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex 03:35 UTC, round 1, branch `claude/project-thread-03nawd`, reviewed commit `b98d16dee12500df2013f2f255d2e1a038db1514`).
 <!-- reply-to reviewer=codex branch=claude/project-thread-03nawd round=1 sha=b98d16dee12500df2013f2f255d2e1a038db1514 -->
 
