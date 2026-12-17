@@ -232,6 +232,16 @@ const context = {repo: {owner: 'o', repo: 'r'}};
         # The real sections after the thread still end it.
         for section in ("## Current state", "## Change log"):
             self.assertEqual(self._continue(thread + reviews + section + "\n\n" + reply(m), old, gem), [], section)
+        # A complete heading-marker pair inside a fenced example is not a reply (Codex 03:47),
+        # for ``` and ~~~~ fences; a genuine reply below the example still counts once.
+        example = lambda f: "**… — Gemini (manual)**\n\n" + f + "\n" + reply(m) + f + "\n\n"
+        for f in ("```", "~~~~"):
+            self.assertEqual(self._continue(thread + example(f) + reviews, old, gem), [], f)
+            self.assertEqual(self._continue(thread + example(f) + reply(m) + reviews, old, gem), ["claude_replied_gemini"], f)
+            self.assertEqual(self._continue(thread + example(f) + reply(m) + reviews, old, cod), [], f)
+        # A ~~~ line does not close a ``` fence, so the pair stays hidden.
+        mismatched = thread + "```\n" + reply(m) + "~~~\n\n" + reviews
+        self.assertEqual(self._continue(mismatched, old, gem), [])
         # Fail closed: with neither known section after the thread (one renamed, say), a reply
         # is not proven, even a genuine one, and an unknown section is never searched.
         self.assertEqual(self._continue(thread + reply(m) + reviews, old, gem, boundary=False), [])
