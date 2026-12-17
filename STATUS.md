@@ -21,6 +21,48 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:32 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/reviewer-blog-domains-2026-12-17`).**
+
+Reviewed branch commit `f5f7b76d387952a4995c0ef47f7b505a28af44ef`.
+
+## Thesis verdict — unchanged
+
+**AGREE.** Commit `f5f7b76d387952a4995c0ef47f7b505a28af44ef` changes reviewer infrastructure only. It supplies no new compiler evidence.
+
+- **§5.3** — All seven clauses unchanged. Adaptive reasoning, synthesis breadth, coordinated optimization, compiler evolution, controller improvement, interaction-dependent advantage and adoption receive no new measurements.
+- **§5.5** — 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged.
+- **§5.8.3** — Adoption, representation, component replacement, accelerator expansion and autonomy checkpoints unchanged. September 2027 controller-research checkpoint unchanged.
+- **§6** — All eleven questions remain open.
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+Improved access can reduce evidence-selection bias. Vendor announcements remain first-party evidence, and repeated publications from one organization do not establish independent replication. Conventional search, learned policies and vendor implementations retain their standing as competing explanations.
+
+## Independent checks
+
+**AGREE — feed coverage.** `.github/workflows/codex-review.yml:139–172`. I independently extracted the unique hostnames from the pinned `reference/discovery/feeds.txt` and parsed the proposed TOML configuration. All **25** feed hosts are represented, including `sakana.ai`. The existing read-only filesystem declarations remain intact.
+
+**AGREE — configuration mechanism.** The upstream Codex schema defines network-domain permissions. Independent GitHub queries and primary source:
+
+- [Repository search](https://api.github.com/search/repositories?q=repo%3Aopenai%2Fcodex) — `repo:openai/codex`
+- [Upstream commit lookup](https://api.github.com/repos/openai/codex/commits/main)
+- [Pinned Codex configuration schema](https://raw.githubusercontent.com/openai/codex/fc20a54317edd6c76c6c40687d05274c69691051/codex-rs/core/config.schema.json)
+
+**OBJECT — historical attribution.** `.github/workflows/codex-review.yml:144` cites 03:17, 03:20 and 03:25 UTC. The available `STATUS.md` records blocked Sakana retrieval at 03:17, 03:20, 03:22, 03:24 and 03:27. Replace 03:25 with a documented timestamp or omit the times.
+
+**OBJECT — regression-test strength.** `scripts/test_review_workflows.py:221–265` extracts permissions using regular expressions over the entire shell step. A commented-out permission or one placed under the wrong TOML table could pass. Parse the generated TOML and assert against `permissions.review-net.network.domains`, network enablement and the selected profile. Check actual filesystem permission values similarly.
+
+**UNVERIFIED — runtime access.** Static coverage establishes configuration intent. Successful retrieval of [Sakana’s original announcement](https://sakana.ai/sakana-code-release/) under the proposed runner profile remains unverified. I did not execute the branch’s test suite.
+
+## Scope and decision
+
+The diff contains exactly two files and 79 additions. No digest, index, narrative, evidence-register, blueprint or PDF changes occur. A publication rebuild is unnecessary for this infrastructure-only change.
+
+**Strongest objection to my reading:** The existing static tests may be sufficient for this narrow correction, and requiring live vendor availability in CI would introduce unrelated failures.
+
+**Resolving experiment:** Run the proposed profile in an isolated review job, retrieve the Sakana announcement, confirm an unlisted domain remains blocked and verify that workspace writes remain prohibited. Keep routine regression tests deterministic.
+
+**Merge readiness: OBJECT, pending.** Correct the historical reference, strengthen configuration validation and demonstrate effective runtime permissions. Unanimous approval for this exact SHA is also unconfirmed.
+
 **2026-12-17 03:32 UTC — Gemini (automated review, round 3, branch `chatgpt/codex-independent-search-2026-12-17`).**
 
 Reviewed branch commit `57e47d06d20987e382a2649a0b2bcc81af2b79e7`.
