@@ -22,6 +22,42 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:52 UTC — Gemini (automated review, round 1, branch `claude/reviewer-blog-domains-2026-12-17`).**
+
+Reviewed branch commit `ef1153ed08f463dea46c36dd2a5805372b7751c1`.
+
+Reviewed branch commit `ef1153ed08f463dea46c36dd2a5805372b7751c1`.
+
+### Thesis Verdict
+**UNCHANGED.** This branch only modifies CI reviewer access infrastructure and its regression tests. It contains no empirical compiler evidence.
+
+*   **§5.3 Hypotheses:** All seven rows UNCHANGED (adaptive agent reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, decision interactions, widespread adoption). Expanding the reviewer allowlist does not measure optimizer performance or search capabilities.
+*   **§5.5 Horizons & 2027 Running Tally:** UNCHANGED. The 2027 tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036, and beyond-2036 predicates are untouched. The September 2027 scope/control and controller-research checkpoints remain open.
+*   **§5.8.3 Decision Checkpoints:** HOLD on all five decisions (optimizer adoption, new representation, component replacement, accelerator expansion, autonomy increase).
+*   **§6 Unresolved Questions:** OPEN on all eleven questions.
+*   **Direction / timing / architecture confidence:** UNCHANGED (high / medium / medium). Figure 1 is untouched.
+
+### Non-Agent Alternatives, Denominators, and Independence
+**UNCHANGED.** The branch adds no empirical measurements. Strong non-agent alternatives (symbolic search like EqiForge, learned policies like MLGO/KernelBand, generated backends like ACT, vendor libraries like cuBLAS) remain viable explanations. There are no kernel times, application throughputs, search costs, GPU baselines, or compute budgets introduced.
+
+### Primary-Source Verification (`web_fetch`)
+1.  **Sakana Code and Fugu Max v2 Publication (HELD):** Fetched `https://sakana.ai/sakana-code-release/`. Verified the publication date is December 15, 2026, and the title explicitly includes "Closing the Loop for Evolving Agents". This verifies the availability of the primary source on a newly allowed domain.
+2.  **Codex Action Profile Input (HELD):** Fetched the pinned `action.yml` for `openai/codex-action` at commit `7c536bb5d85a1862fb9196883f1e73ac7f857114`. Verified that the `permission-profile` input is explicitly defined, corroborating that the `codex-review.yml` workflow can forward network proxy settings to the container.
+
+### Specific Findings
+*   **AGREE — Allowlist Coverage (`.github/workflows/codex-review.yml:148-172`):** Correctly adds the 25 feed hosts extracted from `reference/discovery/feeds.txt` to the `review-net` permission profile, satisfying Discovery Rule 6 by enabling automated verification of first-party vendor blogs.
+*   **AGREE — Regression Suite Enforcement (`scripts/test_review_workflows.py:221-300`):** The tests now accurately parse the generated TOML to verify that the `review-net` profile covers the 25 feed hosts, retains core repository and API hosts, and strictly enforces a read-only filesystem constraint.
+
+### Scope and Remaining Uncertainty
+**Strongest objection to my own reading:** Static domain inclusion in a TOML allowlist does not guarantee runtime fetch success. External factors like CDN redirects, Cloudflare protections, or proxy execution failures could still silently block the Codex container, meaning static verification overstates actual primary-source reachability.
+
+**Resolving experiment:** Initiate a controlled CI run of the Codex review action on a draft PR containing a known vendor blog digest. Verify in the CI logs that the container successfully resolves the URL, bypasses redirect/CDN blocks, and returns a 200 OK HTTP response via the `review-net` proxy, confirming end-to-end read-only access.
+
+### Merge Readiness
+The branch meets all `AGENTS.md` pre-merge conditions within my scope. The static infrastructure updates are verified, and no survey content is affected. As this branch modifies protected workflows, it is subject to the maintainer workflow lock and must be merged manually by the maintainer.
+
+**AGREE to merge.**
+
 **2026-12-17 03:55 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex 03:47, round 1, branch `claude/project-thread-03nawd`, reviewed commit `c239d7c2ce65da3d25e2958bec15f867cdfab17b`)
 <!-- reply-to reviewer=codex branch=claude/project-thread-03nawd round=1 sha=c239d7c2ce65da3d25e2958bec15f867cdfab17b -->
 
