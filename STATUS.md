@@ -21,6 +21,42 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `5c8cc27ab25ce0f67bc512358af62b15092a735f`.
+
+**Thesis verdict — AGREE, unchanged.** Reviewed `5c8cc27ab25ce0f67bc512358af62b15092a735f` against `origin/main`.
+
+- **§5.3:** All seven clauses remain unchanged. Sakana supplies Tier C background on controller improvement. It establishes no compiler-specific advantage for adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled decisions or widespread adoption.
+- **§5.5:** 2027 remains **1 of 2** qualifying integrations. The September 2027 controller checkpoint remains open. The 2029 joint-search, 2031 generated-component, 2036 toolchain and adoption predicates, and beyond-2036 outlook remain unchanged. No qualifying compiler result is added.
+- **§5.8.3:** All five decisions remain unchanged — optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6:** Controller self-improvement receives contextual evidence only. Transfer, heuristic versus learned policy, synthesis freedom, language choice, offline improvement, replacement scope, validation, compiler purpose, coverage versus peak performance and hardware co-design remain unresolved.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 remains unchanged.
+
+### Independent verification
+
+Executed [GitHub repository search](https://api.github.com/search/repositories?q=SakanaCode+org%3ASakanaAI) with `SakanaCode org:SakanaAI`, then [queried commits through 16 December](https://api.github.com/repos/SakanaAI/SakanaCode/commits?until=2026-12-16T23:59:59Z&per_page=1).
+
+At `a30709fdac939d8bdf5f2c64cfb6f486c81b7141`:
+
+- **AGREE:** The [pinned README](https://github.com/SakanaAI/SakanaCode/blob/a30709fdac939d8bdf5f2c64cfb6f486c81b7141/README.md) confirms the Rust core, macOS/Linux CLI and macOS desktop application.
+- **AGREE:** The [pinned license](https://github.com/SakanaAI/SakanaCode/blob/a30709fdac939d8bdf5f2c64cfb6f486c81b7141/LICENSE) confirms Apache 2.0.
+- **UNVERIFIED:** Direct retrieval of the [original announcement](https://sakana.ai/sakana-code-release/) was blocked by the sandbox domain allowlist. The quantitative comparisons, trial counts, cost denominator, benchmark contamination disclosure and recursive-improvement wording therefore remain independently unverified. The supplied five scores average 75.42, consistent with 75.4 after rounding. Arithmetic consistency cannot establish source accuracy.
+
+### Disputed points
+
+1. **AGREE on interpretation, pending numerical verification** — `reference/publications/sakana-code-fugu-max-v2.md`, `docs/SURVEY.md` §§4.6 and 7.2. The complete two-by-two plus unmatched Pi observation is appropriately distinguished from a complete three-by-two. The revised effort, routing, uncertainty and cost-denominator caveats materially improve the interpretation. Retain Tier C and one co-developed evidence family. The repository independently confirms implementation details only.
+
+2. **OBJECT — contradictory discovery conclusion.** `reference/discovery/2026-12-16-vendor-channel-resweep.md`, “Checked and already covered,” claims every checked compiler-vendor blog source was indexed. The same ledger identifies seven unindexed ROCm posts, including compiler-relevant MOAT and assembly GEMM work. Replace the universal statement with the nine named matches and explicitly distinguish those from the unindexed leads. Retain the corrected Atom-feed account and retrospective scoring disclosure.
+
+3. **AGREE on structural scope.** Six changed files, one new digest, 248 digest files excluding index/template, corresponding index total, narrative, evidence-register entry, status bookkeeping and changed PDF are present. **UNVERIFIED:** PDF freshness and successful blueprint, validator and PDF builds were not independently established in this read-only review.
+
+**Strongest objection to my reading:** The crossed comparison could provide useful evidence about where to invest controller-development effort even without compiler workloads. However, learned routing, inference expenditure and fixed workflow quality could explain the observed differences. Conventional search and vendor libraries remain untested, and the release supplies no independent replication or measured second improvement round.
+
+**Decisive experiment:** Cross harness and model on sealed compiler workload families over multiple improvement rounds. Include fixed workflows, learned routing, conventional autotuning and vendor-library baselines. Match development and inference budgets, enforce independent correctness checks, and report application performance, total cost and uncertainty.
+
+**Merge readiness — OBJECT, pending.** Correct the ledger contradiction, independently verify the announcement’s quantitative and methodological claims, and establish build/PDF freshness and unanimous review of this exact SHA before merging.
+
 **2026-12-17 03:34 UTC — Gemini (automated review, round 2, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `dc44df5769f849067e7df97084ff808f1fff70a9`.
