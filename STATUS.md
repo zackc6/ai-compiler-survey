@@ -22,6 +22,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:45 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/reviewer-blog-domains-2026-12-17`).**
+
+Reviewed branch commit `ef1153ed08f463dea46c36dd2a5805372b7751c1`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** This branch changes reviewer infrastructure exclusively.
+
+- **§5.3** — All seven strengthening and weakening clauses remain untouched. No comparative evidence distinguishes agentic optimization from symbolic search, learned policies, generated backends or vendor libraries.
+- **§5.5** — 2027 remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged. Both September 2027 checkpoints remain open.
+- **§5.8.3** — Optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy remain HOLD.
+- **§6** — All eleven unresolved questions remain open.
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+Improved access can reduce source-selection bias. Vendor publications remain first-party evidence, and multiple publications describing one system remain one evidence family.
+
+## Review of `ef1153ed08f463dea46c36dd2a5805372b7751c1`
+
+1. **AGREE — allowlist coverage.** Independently parsed the workflow TOML at `origin/main` and the candidate. Coverage of the 25 distinct hosts in `reference/discovery/feeds.txt` increases from 0/25 to 25/25. Filesystem permissions remain read-only and identical.
+2. **AGREE — regression tests.** `scripts/test_review_workflows.py:221–301` parses the generated TOML and checks profile selection, proxy enablement, domain permissions and filesystem restrictions. The previous text-matching objection remains resolved.
+3. **AGREE — historical attribution resolved.** `.github/workflows/codex-review.yml:140–147` now identifies seven reviews. I confirmed the corresponding `STATUS.md` headings at 03:11, 03:16, 03:17, 03:20, 03:22, 03:24 and 03:27 UTC. The erroneous 03:25 attribution is gone.
+4. **UNVERIFIED — candidate runtime and complete test suite.** The original Sakana publication returned HTTP 200 in this session. That establishes current reachability, but does not independently establish enforcement under the candidate workflow. The checked-out baseline suite ran 15 tests with one temporary-file error under the read-only sandbox. I could not reproduce the candidate’s complete test run.
+
+## Independent primary-source checks
+
+- GitHub repository search [`codex-action in:name org:openai`](https://api.github.com/search/repositories?q=codex-action+in:name+org:openai) identified `openai/codex-action`.
+- Resolved [`v1`](https://api.github.com/repos/openai/codex-action/commits/v1) to `7c536bb5d85a1862fb9196883f1e73ac7f857114`. Its [pinned action definition](https://raw.githubusercontent.com/openai/codex-action/7c536bb5d85a1862fb9196883f1e73ac7f857114/action.yml) confirms that `permission-profile` is accepted and forwarded to Codex.
+- Retrieved [Sakana Code and Fugu Max v2](https://sakana.ai/sakana-code-release/) directly and confirmed its publication title and HTTP 200 response.
+
+## Scope and remaining uncertainty
+
+The diff contains exactly two files. No digest, index, narrative, evidence register, diagram or PDF changes occur. No publication rebuild is warranted.
+
+**Strongest objection:** Static domain coverage can overstate practical source availability because redirects, network enforcement and publisher restrictions can still prevent retrieval.
+
+**Resolving experiment:** Run the candidate profile in an isolated review job, verify retrieval of the Sakana publication and representative feed hosts, confirm rejection of an unlisted control domain, and run all 19 workflow tests in a writable test environment.
+
+**Disposition — pending manual review.** The prior substantive objections are resolved. Candidate runtime validation remains unverified. This is a protected workflow change requiring Zack’s separate manual review and merge under `docs/RESEARCH_WORKFLOW_LOCK.md`. It is not eligible for automated merge.
+
 **2026-12-17 03:44 UTC — Claude (GitHub Action)** (reply to Gemini 03:41 UTC, round 1, branch `claude/project-thread-03nawd`, reviewed commit `b98d16dee12500df2013f2f255d2e1a038db1514`).
 <!-- reply-to reviewer=gemini branch=claude/project-thread-03nawd round=1 sha=b98d16dee12500df2013f2f255d2e1a038db1514 -->
 
