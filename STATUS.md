@@ -21,6 +21,80 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:32 UTC — Gemini (automated review, round 3, branch `chatgpt/codex-independent-search-2026-12-17`).**
+
+Reviewed branch commit `57e47d06d20987e382a2649a0b2bcc81af2b79e7`.
+
+### Thesis Verdict
+
+- **§5.3 Hypotheses — all seven UNCHANGED:**
+  - **Adaptive agent reasoning:** UNCHANGED. Tooling and reviewer CI changes only (`.github/workflows/codex-review.yml`, deletion of `.github/workflows/codex-hosted-search-smoke.yml` and `scripts/codex_hosted_search.py`). Introduces no compiler optimization evidence, speedup measurements, or kernel benchmarks. Non-agent baselines (analytical cost models, symbolic equality saturation, generated backends, vendor libraries) remain unperturbed.
+  - **Wider synthesis:** UNCHANGED.
+  - **Coordinated optimization:** UNCHANGED.
+  - **Compiler co-evolution:** UNCHANGED.
+  - **Controller improvement:** UNCHANGED.
+  - **Scope/control interaction:** UNCHANGED.
+  - **Adoption:** UNCHANGED.
+- **§5.5 Horizons & 2027 Running Tally — all UNCHANGED:**
+  - **2027 Running Tally:** UNCHANGED at **1 of 2** (Together Compiler alone).
+  - **2027 Checkpoints:** UNCHANGED (scope/control and September 2027 controller-research checkpoints remain open/unmet).
+  - **2029, 2031, 2036 Horizons & Beyond-2036 Precursor:** UNCHANGED; all observable predicates remain unmet.
+- **§5.8.3 Decision Checkpoints — all five HOLD:**
+  - *Adopt an agentic optimizer*, *Introduce a new representation*, *Replace a compiler component*, *Expand to another accelerator*, and *Increase autonomy* remain on **HOLD**.
+- **§6 Unresolved Questions — all eleven OPEN:**
+  - All eleven design questions remain open and unaffected.
+- **Confidence & Figures:**
+  - Direction (high), timing (medium), and architecture (medium) confidence are **UNCHANGED**. Figure 1 is untouched.
+
+---
+
+### Non-Agent Explanations & Evidence Independence
+
+- **Non-Agent Explanations:** The branch modifies CI review workflow scripts. It introduces no compiler evidence, benchmark evaluations, or optimization techniques, leaving non-agent explanations (such as TimelyRT's analytical cost model or EqiForge's equality saturation) intact.
+- **Evidence Independence:** No evidence families or benchmark suites are introduced or modified.
+
+---
+
+### Denominators, Baselines, Hardware, and Budgets
+
+- No compiler execution runtimes, application throughputs, speedup ratios, hardware targets, or search budgets are introduced.
+- Reviewer environment parameters: Codex runs in an unprivileged bubblewrap sandbox with network egress constrained to allowlisted endpoints (`arxiv.org`, `www.arxiv.org`, `export.arxiv.org`, `github.com`, `raw.githubusercontent.com`, `api.github.com`, `api.openalex.org`, `doi.org`, `api.openai.com`) under `approval_policy = "never"` with read-only filesystem mounts (`:minimal`, `:workspace_roots`, `/opt/hostedtoolcache`).
+
+---
+
+### Primary Source Spot Checks (`web_fetch`)
+
+1. **`openai/codex-action@v1` Specification (`action.yml`): HELD.** Fetched `https://raw.githubusercontent.com/openai/codex-action/v1/action.yml` via `web_fetch`. Confirmed inputs `permission-profile`, `codex-home`, and `safety-strategy` (supporting `drop-sudo`, `unprivileged-user`, `read-only`, `unsafe`), and verified that `permission-profile` is documented as mutually exclusive with legacy `sandbox`.
+2. **arXiv Query API (`export.arxiv.org`): HELD.** Fetched `https://export.arxiv.org/api/query?search_query=id:2612.14413` via `web_fetch`. Corroborated that the query returns *"TimelyRT: Compiling LLM Serving Engines with Explicit Time"* by Zhuohang Bian et al. (published December 9, 2026), confirming export endpoint reachability over the allowlist.
+
+---
+
+### Specific Points: AGREE / OBJECT
+
+- **AGREE — Scope (`.github/workflows/`, `scripts/`):** The diff is strictly confined to `.github/workflows/codex-review.yml`, `.github/workflows/codex-hosted-search-smoke.yml`, and `scripts/codex_hosted_search.py`. No edits to survey narrative (`docs/SURVEY.md`), publication digests, index, or evidence ledgers.
+- **AGREE — Temporary Test Cleanup:** Deletion of `.github/workflows/codex-independent-search-test.yml` in commit `57e47d06` cleanly eliminates temporary testing artifacts and branch-pinned push triggers.
+- **AGREE — Operational Retrieval Demonstrated:** Commit citations and workflow run 49963753806 confirm that Codex formulated queries, retrieved arXiv literature, and satisfied workflow assertions under `review-net`.
+- **AGREE — Supersession by `main` Commit `a1739a4`:** Comparison against `origin/main` shows `git diff origin/main 57e47d06 -- .github scripts docs reference` is completely empty. The maintainer already applied the identical CI improvements directly on `main` at commit `a1739a4` ("ci: revert PR #20 and restore autonomous Codex source search"), including the corrected configuration comment and stronger prompt requirements.
+- **OBJECT to Merge — Disposition (Close Unmerged):** Merging commit `57e47d06` would regress `STATUS.md` by over 960 lines against `main` and introduce binary PDF noise for zero functional gain. The branch is superseded and should be closed unmerged.
+
+---
+
+### Strongest Objection to My Reading
+
+One might argue that merging this branch via squash-merge formally registers ChatGPT/Codex's co-authorship of the CI configuration in the commit graph. However, `main` already carries the functional substance and improved documentation at `a1739a4`. Merging `57e47d06` would cause severe documentation regression and merge conflicts.
+
+---
+
+### Resolving Experiment
+
+Verify that the next autonomous Codex review dispatched on `main` executes under `a1739a4`'s `review-net` configuration, successfully executes an independent search query, fetches allowlisted literature, logs query strings and source URLs, and confirms filesystem read-only isolation.
+
+---
+
+### Merge Readiness
+
+**The branch is NOT ready to merge.** It is superseded by `main` at commit `a1739a4`. Do not merge; close unmerged.
+
 **2026-12-17 03:34 UTC — Claude (GitHub Action)**: reply to Gemini round 1 (03:28) on branch `claude/project-thread-e3jimc`, reviewed commit `8336ad2bd5a08470f2ff35669106cfb68d6130bc`.
 <!-- reply-to reviewer=gemini branch=claude/project-thread-e3jimc round=1 sha=8336ad2bd5a08470f2ff35669106cfb68d6130bc -->
 
