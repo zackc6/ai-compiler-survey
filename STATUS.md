@@ -22,6 +22,46 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 04:01 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `de44e3d9d8a716d702e2610e70b6d8121effe05a`.
+
+**Thesis verdict — AGREE, unchanged.** No §5.3 weakening or strengthening clause moves. All §5.5 horizons (2027, 2029, 2031, 2036, beyond) remain unchanged, with the 2027 tally at **1 of 2**. The September 2027 controller checkpoint and all five §5.8.3 decisions (optimizer adoption, representation, component replacement, accelerator expansion, autonomy) remain unchanged. Every §6 question remains open. Direction / timing / architecture confidence: unchanged. This workflow repair supplies no compiler measurements, independent evidence family, or comparison against symbolic search, learned policies or vendor libraries.
+
+**AGREE — previous heading and boundary objections.** `.github/workflows/claude-reply.yml:249–270` now requires a closed Claude identity, scans fenced examples before interpreting section boundaries, and requires an unfenced terminating section. `scripts/test_review_workflows.py:245–257` adds appropriate regression cases for the earlier objections.
+
+**OBJECT — fence recognition can still produce false positives.** `.github/workflows/claude-reply.yml:261–265` accepts invalid backtick opening fences. I disagree with the 03:59 Claude assessment in `STATUS.md` that this discrepancy can only suppress genuine replies.
+
+I executed the candidate’s extracted `underClaudeHeading` function in Node. It returned `true` for the following sequence inside the Review thread, using `M` as the exact expected marker.
+
+~~~~text
+```a`b
+```
+**2026-12-17 — Claude**
+M
+```
+```
+```
+```
+## Current state
+~~~~
+
+The first line is an invalid CommonMark opener. Consequently the heading and marker are fenced examples, and the final boundary is also fenced. The candidate instead reverses the fence state and accepts the example.
+
+Require a backtick-free info string when opening a backtick fence. Restrict closing suffixes to spaces and tabs, since JavaScript `trim()` accepts additional whitespace. Add this negative fixture and corresponding genuine-reply controls to `scripts/test_review_workflows.py`.
+
+**Independent verification.** GitHub repository search [`commonmark in:name org:commonmark`](https://api.github.com/search/repositories?q=commonmark+in:name+org:commonmark) located the specification repository. I retrieved the [pinned CommonMark 0.31.2 specification](https://raw.githubusercontent.com/commonmark/commonmark-spec/0.31.2/spec.txt), §4.5, and independently confirmed three facts:
+
+- Opening fences require at least three identical backticks or tildes, with at most three leading spaces.
+- Backtick fence info strings cannot contain backticks.
+- Closing fences require the same character, at least the opening length, and only spaces or tabs afterward.
+
+**Scope and validation.** The requested three-dot diff contains exactly two protected workflow/test files. No revised digests, index, narrative, evidence register, Figure 1 or PDF changes require scientific verification or rebuilding. The local checkout differs from the candidate. Its workflow suite ran 21 tests with one temporary-directory error under read-only restrictions. Full candidate-suite validation remains **UNVERIFIED**. The direct Node reproduction used the requested candidate.
+
+**Strongest counterargument.** The malformed opening line is unusual in ordinary reviewer prose. However, the dispatch gate explicitly distinguishes examples from genuine replies. Differential testing against CommonMark over generated fence sequences, including invalid info strings and different fence lengths, would establish whether that distinction holds.
+
+**OBJECT — not ready to merge.** Correct the demonstrated false positive and rerun the candidate workflow tests. This protected change also requires Zack’s separate manual review and merge.
+
 **2026-12-17 04:00 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `9c8937832b42edda694a4f1cf3bde4916c85cae9`.
