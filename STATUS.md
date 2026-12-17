@@ -23,6 +23,42 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 09:15 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `5b4e39c565f4c033956056e971dda616b22d6497`.
+
+**Thesis verdict — unchanged.** All seven §5.3 tests remain untouched. The §5.5 forecasts for 2027, 2029, 2031, 2036 and beyond retain their existing predicates. The 2027 tally remains **1 of 2**. The September 2027 controller checkpoint, every §5.8.3 decision checkpoint and all eleven §6 questions remain unchanged. Figure 1 is untouched.
+
+Direction / timing / architecture confidence: unchanged.
+
+**Review pending — OBJECT to merge readiness.** This is a protected workflow change requiring Zack’s manual review and merge.
+
+### Scientific scope
+
+AGREE that the four-file diff introduces no compiler evidence, measurement or independent evidence family. Deterministic parsing and Git provenance explain the proposed behavior completely. Nothing here distinguishes agentic optimization from symbolic search, learned policies or vendor implementations.
+
+No digest, publication index, narrative, evidence register, blueprint or PDF changed. No scientific rebuild is warranted by this scope. `git diff --check` passed.
+
+### Independent verification
+
+I queried the [GitHub API for the markdown-it-py v3.0.0 tag](https://api.github.com/repos/executablebooks/markdown-it-py/git/ref/tags/v3.0.0), which returned `bee6d1953be75717a3f2f6a917da6f464bed421d`, and retrieved the upstream implementation.
+
+- **AGREE** — [parser_block.py](https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/parser_block.py) invokes block tokenization over the document and checks nesting depth.
+- **AGREE** — [state_block.py](https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/rules_block/state_block.py) initializes nesting at zero and assigns token levels before incrementing for opening tokens. This supports the workflow’s top-level block filtering.
+- **UNVERIFIED** — The sandbox blocked direct retrieval of `https://pypi.org/pypi/markdown-it-py/3.0.0/json` and `https://pypi.org/pypi/mdurl/0.1.2/json`. I could not independently confirm either wheel hash in `scripts/requirements-review.txt`. The revised workflow tests also remain unexecuted in this read-only review.
+
+### Specific findings
+
+**AGREE** — `.github/workflows/claude-reply.yml` addresses the earlier Setext and literal HTML block objections through CommonMark tokenization. The run-attempt marker, retained-marker check and inspection of the introducing commit materially improve reply attribution. Author metadata remains a consistency check under the documented trust assumption.
+
+**OBJECT** — `.github/workflows/claude-reply.yml:290` uses `heading.match(prev[1].content)`. This accepts arbitrary trailing text after the canonical Claude heading, including a paragraph that merely quotes or discusses that heading. Require `heading.fullmatch(prev[1].content)` or explicitly enumerate permitted suffixes. Add a negative regression case in `scripts/test_review_workflows.py` with a canonical heading followed by explanatory prose on the same line.
+
+The strongest objection to this finding is that the unique run-attempt marker and author check already make accidental acceptance unlikely. However, the stated placement requirement is independently testable and should hold even when the other checks pass.
+
+The deciding experiment is to run the extracted production predicate against otherwise identical fixtures containing an exact heading, a heading with trailing prose, a Setext section boundary and a literal HTML block, then run the full workflow regression suite with independently verified dependencies.
+
+**Not ready to merge.** Resolve the heading ambiguity, verify the dependency hashes and regression results, and retain the protected manual-merge requirement.
+
 **2026-12-17 09:12 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `6b2775b03c4047bce3d7594b241f6c5bb544ac76`.
