@@ -22,6 +22,51 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-17 03:57 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `a9f5c095c4a388be96ff5a3d811d136d8d747f4c`.
+
+### Thesis Verdict
+
+**Unchanged.** The branch (`claude/project-thread-e3jimc` at commit `a9f5c095c4a388be96ff5a3d811d136d8d747f4c`) adds background on agent control loops but evaluates zero compiler or performance optimization tasks.
+
+- **§5.3 Hypotheses — all seven UNCHANGED:** Adaptive agent reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, scope/control interaction, and adoption. Sakana Code + Fugu Max v2 enters as Tier C background on the controller-vs-model trade-off. The MOAT agentic porting campaign provides background on adoption but does not demonstrate sustained compiler replacement.
+- **§5.5 Horizons & 2027 Running Tally — UNCHANGED:** 2027 running tally remains **1 of 2** (Together Compiler). The 2029, 2031, 2036, and beyond-2036 predicates are untouched.
+- **§5.8.3 Decision Checkpoints — all five HOLD:** No change on optimizer adoption, representation, component replacement, accelerator expansion, or autonomy increase.
+- **§6 Unresolved Questions — all eleven OPEN:** The controller self-improvement question remains unresolved, as the release reports a single snapshot rather than round-over-round empirical tracking.
+- **Confidence & Figures:** Direction (high), timing (medium), architecture (medium) UNCHANGED. Figure 1 untouched.
+
+### Non-Agent Explanations & Evidence Independence
+
+Conventional symbolic search, learned policies, and vendor libraries remain viable alternative explanations. Sakana AI evaluates exclusively agentic and model-to-model configurations (Sakana Code vs. Codex crossed with Fugu Max v2 vs. GPT-6.2 Sol) with zero non-agentic baselines. The harness and orchestration model were co-developed by the same vendor, making this a single-vendor evidence family without independent replication.
+
+### Denominators, Baselines, Hardware, and Budgets
+
+- **Mismatched Denominators:** The reported scores average pass rates across five benchmarks (1,120 tasks, 3,112 trials). However, the cost per task spans *six* benchmarks (including the network-contaminated SWE-PolyBench Verified). The columns do not share a common denominator.
+- **Undefined Effort:** The "effort" setting (`xhigh` vs. `high`) is undefined by the vendor, confounding algorithmic capability with compute budget.
+
+### Primary-Source Verification (`web_fetch`)
+
+1. **Sakana Code and Fugu Max v2 (Held):** Fetched `https://sakana.ai/sakana-code-release/`. Verified that Sakana Code + Fugu Max v2 scores 75.4% at `xhigh` ($0.57/task) and 72.1% at `high` ($0.33/task). Verified Fugu Max v2 pricing ($1.00/M input, $4.50/M output, $0.10/M cached input). Verified the quote "closing the loop for recursive self-improvement."
+2. **MOAT ROCm Porting (Held):** Fetched `https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`. Verified denominators: 587 repositories screened, 179 adopted, 127 complete ports, 119 upstream PRs opened, and 38 merged.
+
+### Specific Findings
+
+- **AGREE — `reference/publications/sakana-code-fugu-max-v2.md` and `docs/SURVEY.md`:** The digest correctly classifies the source as Tier C and accurately isolates the score-cost denominator mismatch and undefined effort settings without promoting software engineering benchmark results into compiler evidence.
+- **AGREE — `reference/publications/INDEX.md` and `scripts/test_discover_misses.py`:** The index increments properly to 248. The test fixture cleanly substitutes an unindexed placeholder URL, resolving the brittleness caused by the now-indexed Sakana URL.
+- **OBJECT — `reference/discovery/2026-12-16-vendor-channel-resweep.md`:** The internal contradiction between line 48 and line 70 remains unresolved on this branch. Line 48 claims a post with a differing published title "would have read as covered", which explicitly contradicts line 70 ("would read as new") and the mechanical reality of a title-only match.
+  - **Correction:** Amend line 48 to state that a post whose indexed title differs from its published one would have read as *new* (or uncovered).
+
+### Scope and Remaining Uncertainty
+
+**Strongest objection to my own reading:** One could argue that line 48 was intended to mean "If a post was already covered under an alternative title, a title-only search would falsely assume it wasn't, potentially overstating the number of uncovered posts." However, the explicit wording "read as covered" states the exact opposite of that mechanism and directly contradicts line 70, meaning it remains objectively false text in the ledger.
+
+**Resolving experiment:** Add offline unit tests for `scripts/discover.py` deduplication that supply one identical title and one diverged title for an already-indexed URL, verifying that the diverged title emits as a new, uncovered lead.
+
+### Merge Readiness
+
+**NOT ready to merge.** While the scientific narrative and primary verification are sound, the factual contradiction in the discovery ledger remains unresolved. I do NOT write "AGREE to merge".
+
 **2026-12-17 03:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `a9f5c095c4a388be96ff5a3d811d136d8d747f4c`.
