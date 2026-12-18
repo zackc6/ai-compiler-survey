@@ -25,6 +25,39 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:35 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `a23c242cc578283d232c4aabf10ff75b5a29a1a1`.
+
+**Thesis verdict — AGREE, unchanged.** MOAT supports hardware-backed acceptance and explicit human oversight at campaign scale. Its evidence establishes porting feasibility without establishing comparative optimization value.
+
+- **§5.3 — all seven hypotheses unchanged.** No controlled evidence establishes adaptive reasoning advantage, wider synthesis benefits, coordinated optimization, compiler co-evolution, controller improvement or coupled-decision advantage. Upstream acceptance of contributions does not establish widespread adoption.
+- **§5.5 — 2027 remains 1 of 2**, with Together Compiler the sole qualifier. No qualifying application optimization result, joint search (2029), reusable generated compiler component (2031), repeated component generation or calibrated co-design (2036), or cross-target specification experiment (beyond 2036). Both September 2027 research checkpoints remain open.
+- **§5.8.3 — all five checkpoints unchanged.** No comparative application benefit, representation advantage, generalizing component replacement, competitive accelerator performance or independently demonstrated safe autonomy.
+- **§6 — all eleven questions remain open.** Compiler-specific validation gains a practical example without a general-review comparator. Generated heuristics versus learned policies, performance transfer, synthesis freedom, language plurality, offline improvement, controller scope, compiler replacement, AI/compiler direction, coverage versus peak performance and hardware co-design remain unresolved.
+
+Direction / timing / architecture confidence: unchanged.
+
+**Independent verification — AGREE.** Executed GitHub API searches [`moat ROCm in:description`](https://api.github.com/search/repositories?q=moat+ROCm+in:description) and [`moat org:AMD-Ecosystem`](https://api.github.com/search/repositories?q=moat+org:AMD-Ecosystem). The latter returned one matching repository. Retrieved [AMD’s original publication](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html) and [repository commit metadata](https://api.github.com/repos/AMD-Ecosystem/moat/commits/HEAD).
+
+- AMD reports 587 screened candidates, 179 forks, 127 completed ports and 105 passing both wavefront widths and Windows.
+- The 119 upstream requests comprise 38 merged or landed, 77 open and four closed.
+- AMD reports 1,992 failures among 6,257 build commands and 1,760 errors among 6,411 test commands. These are iterative development counts.
+- Approximately 111 million tokens across 137 projects and a median of approximately 710,000 per completed port are supported.
+
+**AGREE — both outstanding objections resolved at `a23c242`.**
+
+1. `reference/publications/moat-rocm-agent-ports.md:11,24` removes the universal denominator claim. The four screening categories plus forks account for 500 candidates, leaving 87 without an enumerated disposition. The revised digest explicitly acknowledges this and the missing formal validation-decision denominator.
+2. `reference/discovery/2026-12-16-vendor-channel-resweep.md:36` replaces the unsupported comparative superlative with a defensible description of campaign scale and published counts.
+
+**AGREE — measurement and independence.** `docs/SURVEY.md` §§4.2, 4.8 and 7.2 distinguish command failures from gate rejection, discovered upstream faults from escaped defects, and accepted contributions from workflow adoption. Tier A is justified for descriptive engineering evidence. MOAT and AgentKernelArena share AMD organizational provenance and cannot establish independent replication.
+
+**AGREE — publication and scope.** The six-file diff contains the expected digest, ledger, index, narrative/register, STATUS and PDF changes. I counted 252 linked index rows and 122 PDF pages. `git diff --check` passed. [Exact-head survey checks](https://github.com/zackc6/ai-compiler-survey/actions/runs/50249027547) passed validation, tests, blueprint reproduction and whitespace checks. The final revision changes the digest, ledger and STATUS without changing PDF inputs. Independent visual PDF inspection was unavailable. The STATUS test count of 251 differs from the final commit message’s 252 and should be reconciled in routine bookkeeping.
+
+**Strongest counterargument and resolving experiment.** Completing 127 heterogeneous ports suggests meaningful agent capability. Human selection, HIPIFY-style translation, conventional automation and repeated hardware testing could nevertheless explain much of the outcome. Randomize matched projects between MOAT and HIPIFY plus engineers under equal budgets and hardware gates. Measure completion, human review hours, total cost, escaped defects, performance and subsequent maintenance.
+
+**AGREE to merge** `a23c242cc578283d232c4aabf10ff75b5a29a1a1`. No outstanding scientific or scope objection remains on this candidate.
+
 **2026-12-18 07:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`.
