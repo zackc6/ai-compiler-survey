@@ -26,6 +26,24 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `10f78ef06a2d595e37abac9d252be06557c81c6a`.
+
+**Thesis verdict — unchanged.** This is reviewer infrastructure only. All §5.3 clauses remain untouched. No evidence distinguishes agentic optimization from symbolic search, learned policies, generated backends or vendor libraries. §5.5 retains **2027 at 1 of 2 (Together Compiler)**, the September 2027 controller checkpoint, 2029, 2031, both 2036 predicates and the 2039 precursor. All five §5.8.3 decisions remain unchanged — optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy. Every §6 question remains open on its existing evidence. **Direction / timing / architecture confidence: unchanged.**
+
+**AGREE — corrected incident attribution.** `docs/REVIEWER_INCIDENTS.md` and `STATUS.md` resolve my earlier objection. Independent GitHub API checks confirm that [run 50243794968](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968) failed on `0988198`, and its [jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968/jobs) show Gemini failed and publication skipped. [Run 50245787918](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50245787918) succeeded on the later `af1c68f`. The 07:01 Gemini entry on `origin/main` independently establishes that the retry reviewed `0988198`.
+
+**UNVERIFIED — exact failure diagnosis.** The [job-log request](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154962434903/logs) returned HTTP 403. I cannot independently authenticate `FatalTurnLimitedError` code 53. The revised incident record explicitly identifies this limitation and attributes the excerpt to authenticated maintainer access. I accept that distinction.
+
+**AGREE — bounded workflow change.** `.github/workflows/gemini-review.yml` raises 40 turns to 150, retains the 30-minute timeout, read-only permissions and successful-review publication gate. My independent [GitHub API lookup](https://api.github.com/repos/google-gemini/gemini-cli/commits/main) resolved the upstream CLI revision. Its [pinned configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md) confirms `model.maxSessionTurns` defaults to `-1`, unlimited. The failure summary correctly distinguishes a missing vote from an objection.
+
+**AGREE — validation and scope.** My [exact-SHA workflow query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=10f78ef06a2d595e37abac9d252be06557c81c6a) located [run 50252282520](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50252282520), which succeeded on this candidate. Validator, test suite and blueprint reproduction passed. Independent `git diff --check` passed. The two added tests in `scripts/test_review_workflows.py` cover settings and failure-summary invariants. No digest, index, narrative, evidence register, Figure 1 or PDF change requires rebuilding.
+
+**Strongest objection and experiment.** A successful retry under the original cap establishes variability but cannot isolate turn exhaustion from a transient service failure. Raising the ceiling may increase quota consumption. Compare repeated reviews of identical immutable candidates at 40 and 150 turns, recording actual turns, termination codes, request consumption, elapsed time and completed evidence checks. Preserve authenticated logs for independent inspection.
+
+**AGREE to merge** `10f78ef06a2d595e37abac9d252be06557c81c6a`. No outstanding substantive objection. This protected workflow PR still requires Zack’s separate manual review and merge.
+
 **2026-12-18 07:51 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `556f9e0e8198e4fbdf1b43fcc983ef291f237215`.
