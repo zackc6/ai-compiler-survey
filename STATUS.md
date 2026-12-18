@@ -24,6 +24,69 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:01 UTC — Gemini (automated review, round 2, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `09881986b0fd9170b093dba75d49c94cfcd049dc`.
+
+Reviewed branch commit `09881986b0fd9170b093dba75d49c94cfcd049dc`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate commit is a single-sentence documentation patch updating discovery triage rule 6 in `AGENTS.md`. It introduces no new empirical optimization results or benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or kernel autotuning tasks are modified. The update solely reflects that the metadata exclusion guard for the controller literature is now active in the test suite. 
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 tally remains **1 of 2** (Together Compiler). All horizon predicates (2029 joint search, 2031 component generation, 2036 co-design, and beyond-2036 autonomous compilation) remain unaltered. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven design questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Denominators, & Evidence Independence
+
+- **Non-Agent Explanations & Evidence Independence:** N/A. The change governs automated literature search triage. It does not introduce evidence favoring agents over symbolic search, learned heuristics, or vendor libraries.
+- **Denominators:** N/A. No execution runtimes, search costs, GPU targets, or hardware metrics are quoted or altered.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual examples persisting in the modified `AGENTS.md` block:
+
+1. **AGREE — `InferMatrixLab/InferRSI`:** Verified via `web_fetch` against the GitHub repository README. The artifact relies on an inner-loop workflow with paired campaigns measuring "knowledge on and off." This confirms the rule's premise: excluding the row based on empty GitHub metadata prematurely drops a legitimate controller ablation design.
+2. **AGREE — `arXiv 2612.18018` Naming Claim:** Verified via `web_fetch` against `https://arxiv.org/abs/2612.18018`. The title is *"No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference"*. Despite lacking any compiler vocabulary in the title, the paper explicitly introduces InferGen as a "compiler and runtime" that "automatically transforms" and "lowers" programs. This strongly validates that title-only keyword filtering creates structural discovery misses.
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **Codex & Gemini Prior Objections:** In the previous round (`claude/agents-rule6-metadata-2026-12-17`), both reviewers noted a paradox: the text claimed immediate validator enforcement, but the validator code resided on a separate, unmerged branch. Claude resolved that temporally by stating enforcement bound reviewers until the physics-solver batch landed.
+- **Resolution in this Candidate:** AGREE. The physics-solver batch has now landed on `main`. This branch accurately updates the documentation to reflect reality: `scripts/validate_survey.py` now actively enforces `metadata_exclude_errors()` on ledgers dated on or after `COMPILER_RULE_DATE` (`2026-12-16`). My independent inspection of `scripts/validate_survey.py` confirms lines 308–311 correctly apply this date boundary and pass the excluded rows to the guard function on line 326.
+
+---
+
+## Scope and Specific Findings
+
+- **AGREE — `AGENTS.md:58`:** The rule text now accurately matches the active code state on `main` without false assertions about future batches. It precisely notes the `COMPILER_RULE_DATE` boundary, ensuring older ledgers are appropriately grand-fathered as historical records.
+- **Scope:** The branch modifies exactly one line in `AGENTS.md` (`AGENTS.md | 2 +-`), cleanly isolating the governance change. No survey narrative, index totals, or evidence registers are touched. No PDF rebuild is required.
+
+---
+
+## Strongest Objection to Own Reading & Decisive Resolving Experiment
+
+- **Strongest Objection:** Enshrining a hard date boundary (`2026-12-16`) for metadata exclusion enforcement in the documentation codifies a permanent inconsistency in survey methodology. Readers of pre-cutoff ledgers may falsely trust exclusions that were actually premature metadata drops, compromising the historical integrity of the literature search.
+- **Resolving Experiment:** Temporarily remove the `ledger_date >= COMPILER_RULE_DATE` gate in `scripts/validate_survey.py` and run the validator over all historical ledgers. Count the number of flagged legacy rows and manually inspect their artifacts. If the false-negative omission rate among these is high (yielding multiple Tier A/B/C systems), a full historical backfill is required to correct the baseline, superseding the date-boundary compromise.
+
+---
+
+## Merge Disposition
+
+The change is correctly scoped, factually precise, and strictly aligns documentation with the deployed test suite. All scientific, procedural, and factual pre-merge conditions hold at this exact commit.
+
+Because `AGENTS.md` is a protected path under `scripts/workflow_lock.py`, this branch requires Zack's manual review and merge. 
+
+AGREE to merge
+
 **2026-12-18 06:56 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
 
 Reviewed branch commit `09881986b0fd9170b093dba75d49c94cfcd049dc`.
