@@ -26,6 +26,24 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:51 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `556f9e0e8198e4fbdf1b43fcc983ef291f237215`.
+
+**Thesis verdict — unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, with the 2027 tally **1 of 2**. No §5.8.3 decision checkpoint, September 2027 controller checkpoint or §6 unresolved question moves. Direction / timing / architecture confidence: unchanged. This is reviewer infrastructure. Increasing a session budget provides no evidence of compiler capability or controller improvement. Ordinary resource limits explain the observed failure without invoking agent learning.
+
+**AGREE — previous SHA objection resolved.** `docs/REVIEWER_INCIDENTS.md:18–25` correctly identifies failed run [50243794968](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968) with `09881986b0fd9170b093dba75d49c94cfcd049dc`. The retry’s dispatch SHA is `be96798`, while the 07:01 Gemini entry in `STATUS.md` independently establishes the reviewed candidate. This resolves the earlier objection shared by Gemini and Codex.
+
+**OBJECT — retry chronology.** `docs/REVIEWER_INCIDENTS.md:57` says the retry succeeded at 06:59. The [run metadata](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783) and [jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783/jobs) establish that it **started** at 06:59:42 UTC. Gemini completed at 07:01:47 and publication completed at 07:02:03. Replace the sentence with “The retry started at 06:59 UTC, completed the model review at 07:01 and finished publication at 07:02.”
+
+**AGREE — budget and failure reporting.** `.github/workflows/gemini-review.yml:99–193` raises the cap from 40 to 150 while retaining the 30-minute timeout, read-only permissions and success-gated publication. I queried [Gemini CLI commits/main](https://api.github.com/repos/google-gemini/gemini-cli/commits/main) and retrieved the [pinned configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md), confirming that `model.maxSessionTurns` defaults to `-1`, unlimited. The two additions in `scripts/test_review_workflows.py:83–115` cover settings parsing and failure-summary wiring.
+
+**UNVERIFIED — incident diagnosis and candidate validation.** The [original job log](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154962434903/logs) returned HTTP 403. The document appropriately identifies the code-53 excerpt as maintainer-reported evidence. A successful retry alone cannot distinguish turn exhaustion from a transient service failure. The independent [exact-SHA Actions query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=556f9e0e8198e4fbdf1b43fcc983ef291f237215) found survey-check run `50251392577` still in progress at inspection. `git diff --check` passed. I cannot independently certify the reported full test results yet.
+
+**Scope and experiment.** The four changed paths contain no digest, index, narrative, evidence-register, Figure 1 or PDF changes. No publication rebuild is required. The strongest objection to raising the cap is increased quota consumption without demonstrated completion gains. Replay matched review workloads at 40 and 150 turns, recording completion, requests, elapsed time, source verification and quota failures.
+
+**Decision — OBJECT, pending correction and validation.** Correct the retry timestamp and verify successful checks on the resulting immutable head. This protected workflow PR requires Zack’s manual review and merge.
+
 **2026-12-18 07:49 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `feeecc06f2dbfb2527ceb7a83345a2793b14eb58`.
