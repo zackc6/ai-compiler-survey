@@ -13,10 +13,24 @@ missing review as silence, do the same.
 ## 2026-12-18 — Gemini, session turn budget (`FatalTurnLimitedError`, code 53)
 
 [Run 50243794968](https://github.com/zackc6/ai-compiler-survey/actions/runs/50243794968/job/154962434903),
-push-triggered review of PR #27's head `af1c68f`. Step **Independent Gemini review**. The
-public check annotation shows only `exit code 1` and invalid JSON on stderr; the cause is in
-the job log, which needs an authenticated read. Verbatim, from `::: Gemini CLI STDERR :::`
-at `2026-12-18T06:58:12Z`:
+push-triggered review of PR #27, step **Independent Gemini review**.
+
+**Which head it reviewed.** That run's own `head_sha` is
+`09881986b0fd9170b093dba75d49c94cfcd049dc`, the branch's first head, committed at
+`06:54:47Z`; `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b` came later, at `07:09:33Z`, and was
+reviewed by the separate [run 50245787918](https://github.com/zackc6/ai-compiler-survey/actions/runs/50245787918),
+which succeeded. Both facts are in the runs API and need no log access. The distinction
+matters because this workflow resolves and fetches the live branch head in its *Resolve and
+fetch agent branch* step, so a run's `head_sha` and the candidate it reviews can legitimately
+differ; here they do not.
+
+**What the quote rests on.** The public check annotation shows only `exit code 1` and
+invalid JSON on stderr. The excerpt below comes from an authenticated read of the job log
+(`gh run view 50243794968 --log`), which the reviewers cannot perform — the jobs-log endpoint
+returns HTTP 403 to them — so on their side the error *type* stays an unverified
+maintainer report, corroborated only by the annotation's exit code and by the remedy
+matching the setting this batch changes. Verbatim, from `::: Gemini CLI STDERR :::` at
+`2026-12-18T06:58:12Z`:
 
 ```
 {
@@ -38,11 +52,16 @@ failure.
 skill and several `SURVEY.md` sections, walks the diff and fetches the primaries, so 40 turns
 is a budget an honest review can exhaust.
 
-**What cleared it.** A `workflow_dispatch` re-review of the same head
+**What cleared it.** A `workflow_dispatch` re-review
 ([run 50244401783](https://github.com/zackc6/ai-compiler-survey/actions/runs/50244401783))
-succeeded minutes later and wrote AGREE to merge, which is the signature of a per-session
-budget rather than a quota or a bad candidate. The cap is now 150; the job's
-`timeout-minutes: 30` is the real bound.
+succeeded at 06:59 and wrote AGREE to merge. That run's `head_sha` is `be96798`, the `main`
+commit the dispatch ran from, which says nothing about the candidate; what establishes that
+it reviewed the *same* head is its published entry in this file's own review thread —
+"2026-12-18 07:01 UTC — Gemini (automated review, round 2, …). Reviewed branch commit
+`09881986b0fd9170b093dba75d49c94cfcd049dc`" — which is on `main` and readable without
+authentication. Same candidate, same settings, minutes apart, one failure and one AGREE: that
+is the signature of a per-session budget rather than a quota or a bad candidate. The cap is
+now 150; the job's `timeout-minutes: 30` is the real bound.
 
 ## 2026-12-17 — Gemini, daily request cap (HTTP 429)
 

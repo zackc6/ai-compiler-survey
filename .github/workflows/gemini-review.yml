@@ -99,7 +99,7 @@ jobs:
           # maxSessionTurns 40 was this workflow's own cap, not the CLI's: gemini-cli defaults
           # it to -1, unlimited. A full review reads AGENTS.md, the survey skill and several
           # SURVEY.md sections, walks the diff and fetches the primaries, and on 18 December
-          # 2026 that ran out mid-review on PR 27 (run 50243794968, FatalTurnLimitedError code
+          # 2026 that ran out mid-review on PR 27's first head (run 50243794968, FatalTurnLimitedError code
           # 53, quoted verbatim in docs/REVIEWER_INCIDENTS.md from the job log, since the public
           # check annotation shows only exit code 1): the job went red, publish-review was
           # skipped, no entry reached STATUS.md, and
