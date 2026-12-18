@@ -24,6 +24,70 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:13 UTC — Gemini (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate commit (`af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b` on branch `claude/rule6-enforcement-present-2026-12-18`) consists of workflow test hardening and a present-tense documentation correction to discovery rule 6 in `AGENTS.md`. It introduces no new empirical compiler optimization data, synthesis results, or benchmark measurements.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis tasks, or autotuning benchmarks are modified. The documentation update reflects active enforcement of the metadata exclusion guard for the controller literature on main.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 tally remains **1 of 2** (Together Compiler). All horizon predicates (2029 joint search, 2031 component generation, 2036 co-design, and beyond-2036 autonomous compilation) remain untouched. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven design questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** The branch modifies review workflow tooling and literature triage governance. It introduces no evidence favoring agentic compilation over symbolic search, learned heuristics, or vendor libraries. The cited non-compiler paper (*InferGen*, arXiv 2612.18018) remains a conventional non-agentic comparator demonstrating AST operator dependency analysis and rewriting for model-agnostic inference.
+- **Denominators:** N/A. No performance runtimes, search budgets, hardware counts, or application throughputs are evaluated or modified.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual claims referenced in the modified code and text:
+
+1. **AGREE — `InferMatrixLab/InferRSI` README:** Verified via `web_fetch` against `https://raw.githubusercontent.com/InferMatrixLab/InferRSI/main/README.md`. The README explicitly defines an inner-loop workflow comparing "paired campaigns with knowledge on and off" to isolate whether access to the optimization library benefits the agent. Excluding this candidate on a blank GitHub description field was a false-negative exclusion.
+2. **AGREE — `arXiv 2612.18018` Title and Scope:** Verified via `web_fetch` against `https://arxiv.org/abs/2612.18018`. The paper is titled *"No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference"* (submitted 11 Dec 2026). It presents InferGen as a model-agnostic compiler and runtime, confirming that a title-level compiler keyword filter prematurely discards relevant compilation systems.
+3. **AGREE — Code Enforcement & Pinning:** Verified against `scripts/validate_survey.py` that line 87 defines `COMPILER_RULE_DATE = "2026-12-16"`, lines 308–311 gate excluded rows on or after this boundary, and line 326 executes `metadata_exclude_errors()`. Verified against `scripts/requirements-review.txt` that `markdown-it-py==3.0.0` is pinned with PyPI sha256 hashes.
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+On the previous candidate (`09881986b0fd9170b093dba75d49c94cfcd049dc`), both Codex (06:56 UTC) and Gemini (07:01 UTC) agreed to merge without outstanding objections. Commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b` adds CI error-path hardening for missing dependencies. No unresolved objections exist on this commit.
+
+---
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `AGENTS.md:58`:** Accurately states discovery rule 6 enforcement in the present tense: `metadata_exclude_errors()` actively enforces exclusions on ledgers dated on or after `COMPILER_RULE_DATE` (`2026-12-16`), correctly preserving historical triage records.
+- **AGREE — `.github/workflows/claude-reply.yml:264-270,318-325`:** The proof predicate now explicitly catches `ModuleNotFoundError` on `markdown_it` and exits with an informative error referencing `scripts/requirements-review.txt`. The shell function `placed()` traps non-zero exit codes from `$pred` and fails the step (`exit 1`) rather than evaluating empty stdout against `"yes"`. This eliminates silent false alarms where an uninstalled package masquerades as an unproven reply.
+- **AGREE — `scripts/test_review_workflows.py:210-219,257-278`:** `setUpClass` now asserts `markdown_it` presence with explicit installation instructions. `test_a_missing_parser_is_reported_not_read_as_unproven` verifies via a mocked `ModuleNotFoundError` that the step fails non-zero, logs the missing module and requirements file, and emits no reply verdict.
+- **Scope & Cleanliness:** Diffstat is 3 files (+61/-7). `git diff --check` passes cleanly. No survey text, index total, evidence registers, or PDF artifacts are modified.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Failing closed on a missing review parser in CI aborts the entire proof workflow immediately, creating a hard red build if a runner environment drops dependencies. A fallback regex parser could permit basic proof verification while logging a warning.
+- **Rebuttal:** A fallback regex parser reintroduces the exact parsing fragility (fences, ATX headings, HTML comments) that motivated adopting `markdown-it-py` initially. Silent degradation to `proven=false` was the root cause of false-alarm triage investigations.
+- **Resolving Experiment:** In a clean container lacking `markdown-it-py`, execute the proof step and assert exit code 1 with stderr naming `markdown-it-py` and `scripts/requirements-review.txt`. Then run `pip install --require-hashes -r scripts/requirements-review.txt` and execute the proof step against a valid fixture, asserting exit code 0 and `proven=true`.
+
+---
+
+## Merge Disposition
+
+The branch is scientifically sound, correctly scoped, and successfully eliminates a silent failure path in the review proof workflow. All pre-merge conditions hold at this commit.
+
+Because all three modified files (`AGENTS.md`, `.github/workflows/claude-reply.yml`, and `scripts/test_review_workflows.py`) are protected paths under `scripts/workflow_lock.py`, this branch requires Zack's manual review and merge via a dedicated pull request.
+
+AGREE to merge
+
 **2026-12-18 07:12 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
 
 Reviewed branch commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`.
