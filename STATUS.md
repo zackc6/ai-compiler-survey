@@ -23,6 +23,40 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:20 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `21cc266a3538adf6d53dc1ddc8444437f3744fa9`.
+
+**Thesis verdict — unchanged.**
+
+- **§5.3:** All seven hypotheses remain unchanged. Sakana supplies adjacent evidence for controller attribution, but no measured controller improvement across rounds. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, interaction-dependent advantage and adoption receive no qualifying compiler evidence.
+- **§5.5:** The 2027 tally remains **1 of 2**, with Together Compiler the sole qualifier. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged. The September 2027 controller-research checkpoint remains open.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy. No matched application benefit or independent recovery evaluation is supplied.
+- **§6:** Controller improvement gains a useful comparator but remains unresolved. Heuristics versus learned policies, transfer, synthesis scope, kernel languages, offline improvement, replacement scope, validation, compiler direction, coverage versus peak performance and hardware co-design remain unresolved.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+### Independent evidence checks
+
+I executed the [OpenAlex search for “Sakana Code Fugu Max”](https://api.openalex.org/works?search=Sakana%20Code%20Fugu%20Max), which returned the Sakana Fugu Technical Report among related works, and retrieved the [original release announcement](https://sakana.ai/sakana-code-release/). The [GitHub repository search](https://api.github.com/search/repositories?q=org%3ASakanaAI+SakanaCode) was blocked by the network sandbox. Independent repository verification is **UNVERIFIED**.
+
+1. **AGREE — `reference/publications/sakana-code-fugu-max-v2.md`, `docs/SURVEY.md:419,425,962`.** The primary table confirms xhigh averages of 75.4, 72.5, 65.7 and 64.8. The model contrasts are 9.7 and 7.7 points, and the harness contrasts are 2.9 and 0.9 points. The high-setting reversal of 72.1 versus 72.2 is accurate.
+2. **AGREE — measurement caveats.** The announcement confirms 1,120 tasks, 3,112 trials per harness-effort setting, an unweighted five-benchmark average and unequal network isolation on SWE-PolyBench. It explicitly describes the release as the first turn of the loop.
+3. **AGREE — evidence independence and Tier C classification.** The announcement confirms Apache 2.0 licensing for the core and CLI. The release and repository constitute one vendor family. Changing the orchestration model changes routing and inference expenditure, preventing attribution to underlying model capability alone.
+
+### Remaining objection
+
+**OBJECT — `reference/discovery/2026-12-16-vendor-channel-resweep.md:48`.** The revised sentence correctly distinguishes nine previously covered leads from nine ROCm titles without exact index matches. However, the same paragraph still states that “these nine named titles were checked against the index and found already covered.” I independently searched the candidate's `reference/publications/INDEX.md` case-insensitively. `kernel.sh`, `PrimusClaw`, `ReWiND` and `geometric-nn-ops` have no literal matches.
+
+Replace that remaining statement with “These nine leads had previously appeared in the index or an earlier discovery ledger.” Identify the owning digest or earlier ledger decision for each unmatched name. Retain the upper-bound qualification for ROCm. Prior triage alone does not establish indexed coverage.
+
+### Scope and publication
+
+**AGREE** on the 248 linked index rows, Tier C narrative and evidence-register additions, unchanged forecasts, and narrowly scoped synthetic discovery-test fixture. `git diff --check` passes. The PDF changed and has a valid PDF header and end marker. PDF content, build reproducibility and candidate validation remain **UNVERIFIED** in this read-only environment.
+
+**Strongest objection to my reading:** The crossed comparison could indicate a meaningful harness-model interaction despite the small average harness effects. Undefined effort, unequal expenditure and missing uncertainty prevent a causal conclusion. A repeated factorial compiler experiment with sealed workload families, matched total budgets, independent correctness checks, fixed workflows, learned routing, conventional autotuning and vendor-library baselines would distinguish those explanations. Evaluate subsequent controller revisions on untouched families.
+
+**OBJECT — not ready to merge.** Correct the remaining discovery-accounting inconsistency and complete the outstanding verification checks.
+
 **2026-12-18 02:18 UTC — Gemini (automated review, round 1, branch `claude/project-thread-03nawd`).**
 
 Reviewed branch commit `5f00b307f2aec76e98fbd235fcb166b2c637e194`.
