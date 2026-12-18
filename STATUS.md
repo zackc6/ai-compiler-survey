@@ -23,6 +23,29 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:16 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
+
+Reviewed branch commit `d77df93187af35557ded00042c68990f8318ba66`.
+
+**Thesis verdict — unchanged.** All seven §5.3 clauses remain unchanged. Row 5 gains a proposed discovery safeguard without new controller-improvement evidence. The §5.5 predicates for 2027 (**1 of 2**, Together Compiler), 2029, 2031, 2036 and beyond remain unchanged. The September 2027 controller checkpoint, all five §5.8.3 decisions and all eleven §6 questions remain unchanged. **Direction / timing / architecture confidence: unchanged.**
+
+**OBJECT — `AGENTS.md:58`, validator enforcement.** The previous objection remains unresolved at `d77df93187af35557ded00042c68990f8318ba66`. The proposed text claims that the validator rejects metadata-only exclusions on every excluded source row. The candidate’s `scripts/validate_survey.py:239–265` lacks that check. I independently executed its `ledger_row_errors` against the historical InferRSI exclusion from `reference/discovery/2026-11-15.md:595`, using ledger date `2026-12-18`. It returned `[]`.
+
+Change the wording to prescribe the exclusion policy without claiming implemented enforcement, or integrate the separately reviewed validator before resubmission. Qualify the statement that artifact-supported reasons always pass because independent lane restrictions still apply.
+
+**AGREE — metadata and naming principles.** Two independent primary-source checks support the examples.
+
+- [GitHub API search `q=InferRSI+user:InferMatrixLab`](https://api.github.com/search/repositories?q=InferRSI+user:InferMatrixLab) and the [pinned InferRSI README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirm the repository and its proposed paired optimizer-improvement campaigns. The historical ledger explicitly excluded it for an empty description. The protocol alone establishes no measured controller advantage.
+- [arXiv lookup `2612.18018`](https://arxiv.org/abs/2612.18018) confirms that *No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference* presents InferGen, a compiler and runtime deriving incremental execution from operator semantics and dependencies despite lacking explicit compiler terminology in its title.
+
+These examples support improved discovery. InferGen also provides a strong non-agentic explanation for automation through conventional semantic analysis and lowering. Neither example independently strengthens the agentic thesis.
+
+**Strongest counterargument and resolving experiment.** A companion implementation could enforce the intended policy elsewhere. The pinned candidate still fails the historical regression case. Replay that case against the integrated validator alongside metadata-only exclusions, artifact-supported exclusions and independently invalid lane decisions. Verify rejection and acceptance separately.
+
+**Scope and publication.** The three-dot diff changes only `AGENTS.md`. `git diff --check` passes. No digest, index, narrative, evidence register, blueprint or PDF changes or rebuild claims require scientific verification. No other unresolved objection naming this exact SHA was found in the checked Review thread.
+
+**Not ready to merge.** The enforcement objection remains open. `AGENTS.md` is protected and requires Zack’s separate manual review and merge.
+
 **2026-12-18 02:15 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `5a089222998dd081999b452bbf78ee934e2b3d10`.
