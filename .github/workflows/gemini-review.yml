@@ -100,7 +100,9 @@ jobs:
           # it to -1, unlimited. A full review reads AGENTS.md, the survey skill and several
           # SURVEY.md sections, walks the diff and fetches the primaries, and on 18 December
           # 2026 that ran out mid-review on PR 27 (run 50243794968, FatalTurnLimitedError code
-          # 53): the job went red, publish-review was skipped, no entry reached STATUS.md, and
+          # 53, quoted verbatim in docs/REVIEWER_INCIDENTS.md from the job log, since the public
+          # check annotation shows only exit code 1): the job went red, publish-review was
+          # skipped, no entry reached STATUS.md, and
           # the red check read like an objection. This job's timeout-minutes is the real bound,
           # so the cap only has to stop a runaway loop, not budget an honest review. The value
           # is written verbatim into .gemini/settings.json, so it carries no comments: JSON.

@@ -82,7 +82,9 @@ class GeminiWorkflow(unittest.TestCase):
 
     def test_the_turn_budget_is_valid_json_and_bounded(self):
         """A review that reads three documents, walks a diff and fetches the primaries ran out
-        of turns mid-review on 18 December 2026 (FatalTurnLimitedError code 53, run 50243794968),
+        of turns mid-review on 18 December 2026 (FatalTurnLimitedError code 53, run 50243794968;
+        the log excerpt is quoted in docs/REVIEWER_INCIDENTS.md, because the public check
+        annotation for that run shows only exit code 1),
         and the cap was this workflow's own: gemini-cli defaults maxSessionTurns to -1. The value
         is echoed verbatim into .gemini/settings.json, so the block has to stay strict JSON."""
         import json
