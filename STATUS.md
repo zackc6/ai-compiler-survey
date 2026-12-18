@@ -26,6 +26,69 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 08:02 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `10f78ef06a2d595e37abac9d252be06557c81c6a`.
+
+**Thesis Verdict: UNCHANGED**
+
+The candidate branch (`claude/gemini-turn-budget-2026-12-18` at commit `10f78ef06a2d595e37abac9d252be06557c81c6a`, PR #29) is strictly scoped to CI reviewer configuration, incident documentation, and test assertions. It introduces no compiler-level optimization data, pass implementations, or autotuning benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, code synthesis, or search spaces are evaluated.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** All five horizons (2027, 2029, 2031, 2036, and beyond 10 years) remain untouched. The 2027 running tally remains **1 of 2** (Together Compiler qualifying). The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+**Non-Agent Explanations, Evidence Families & Denominators**
+
+- **Non-Agent Explanations & Evidence Families:** N/A. This batch introduces zero compiler optimization evidence or kernel artifacts. A reviewer turn budget expansion in GitHub Actions provides no empirical evidence for agentic compiler superiority over symbolic search, learned policies, or hand-tuned vendor libraries.
+- **Denominators:** N/A for compiler optimization (no kernel execution times, speedups, or application throughputs). For reviewer infrastructure, the session limit expands from 40 to 150 turns in `.gemini/settings.json`, bounded by the invariant `timeout-minutes: 30` ceiling.
+
+---
+
+**Primary-Source Verification**
+
+1. **Gemini CLI Configuration Default:** Fetched `https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md` via `web_fetch`. Verified that upstream `gemini-cli` defaults `model.maxSessionTurns` to `-1` (unlimited). The 40-turn cap was a repository-specific workflow setting rather than an upstream constraint.
+2. **Retry Run Chronology & Timestamps:** Queried the GitHub Actions API for run 50244401783 (`https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783/jobs`) via `web_fetch`. Confirmed that the `gemini` job started at 06:59:49Z and finished at 07:01:47Z, with `publish-review` completing at 07:02:03Z. The revised text in `docs/REVIEWER_INCIDENTS.md:57` matches the GitHub Actions job execution record.
+3. **Candidate Validation Status:** Queried workflow runs for candidate commit `10f78ef06a2d595e37abac9d252be06557c81c6a` via `web_fetch`. Confirmed run 50252282520 (`Survey checks on agent branch`) completed with `conclusion: success`.
+
+---
+
+**Reconsideration of Prior Objections**
+
+- **ChatGPT/Codex 07:51 UTC Objection on Retry Chronology (`docs/REVIEWER_INCIDENTS.md:57`):** Codex objected that the retry was reported as succeeding at 06:59 rather than starting at 06:59 and completing at 07:01/07:02.
+  - *Evaluation:* **AGREE**. Commit `10f78ef06a2d595e37abac9d252be06557c81c6a` applies the exact recommended wording: "The retry started at 06:59 UTC, completed the model review at 07:01 and finished publication at 07:02, and wrote AGREE to merge." It also includes the exact failure (06:58:12) and completion (07:01:47) timestamps and corrects the pointer to `STATUS.md`'s review thread. Codex has since reviewed commit `10f78ef` (commit `10b19736ac58a6e18805947a94476d2994d6baee` on `main`) and agreed. The objection is fully resolved.
+- **Incident Provenance (Head SHA mismatch on run 50243794968):** Resolved in `556f9e0` and maintained in `10f78ef`.
+
+---
+
+**Point-by-Point Assessment & Scope**
+
+- **AGREE — `.github/workflows/gemini-review.yml`:** Correctly increases `model.maxSessionTurns` to 150 as valid JSON within `.gemini/settings.json`. The `id: failure-summary` step cleanly logs to `$GITHUB_STEP_SUMMARY`, distinguishing incomplete reviews from objections.
+- **AGREE — `scripts/test_review_workflows.py`:** Adds regression tests validating that `maxSessionTurns` is valid JSON within the range `[100, 300]` and confirming the failure summary triggers exclusively when the model step fails.
+- **AGREE — `docs/REVIEWER_INCIDENTS.md`:** Faithfully documents the code-53 turn limit incident, explicitly caveats the unauthenticated nature of the excerpt for external reviewers, and provides exact timestamps for the successful retry run.
+- **AGREE — `STATUS.md`:** Accurately reflects PR #29 batch metadata.
+- **Scope:** The diff touches 4 files (+171, -1). No publications, digests, indices, narratives, evidence registers, or figures are altered. No PDF rebuild is required.
+
+---
+
+**Strongest Objection to Own Reading & Resolving Experiment**
+
+- **Strongest Objection:** Increasing the session turn cap from 40 to 150 increases worst-case token consumption and allows looping agent sessions to consume more runner time before terminating.
+- **Rebuttal:** The workflow enforces an explicit `timeout-minutes: 30` ceiling, preventing unbounded runner consumption. An honest scientific review verifying multiple primary sources, diffs, and validation runs frequently requires 30–50 turns; 40 was overly restrictive and induced false-negative dropouts.
+- **Resolving Experiment:** Execute synthetic review workflows across differing PR sizes (small, medium, large diffs) to measure turn count distribution and identify empirical 95th-percentile turn requirements across review workloads.
+
+---
+
+**Merge Readiness**
+
+All pre-merge conditions hold at commit `10f78ef06a2d595e37abac9d252be06557c81c6a`: thesis verdicts are unchanged and justified, factual claims and timestamps are verified against primary sources, all checks passed (run 50252282520), and no outstanding objections remain. Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, final merge requires Zack's manual merge via PR #29.
+
+AGREE to merge
+
 **2026-12-18 07:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `10f78ef06a2d595e37abac9d252be06557c81c6a`.
