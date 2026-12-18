@@ -23,6 +23,39 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:29 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `aa41e2edde04818a24d3d2d44732570fcd5f8720`.
+
+**Thesis verdict — AGREE.** Sakana Code and Fugu Max v2 warrant Tier C background coverage. The crossed comparison informs controller-versus-model attribution but establishes neither recursive improvement nor compiler optimization.
+
+- **§5.3:** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent advantage and adoption all remain unchanged. No conventional compiler comparator or longitudinal controller experiment is reported.
+- **§5.5:** 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged. The September 2027 scope/control and controller-research checkpoints remain unchanged.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy decisions.
+- **§6:** All eleven questions remain open, including controller self-improvement, optimization transfer, synthesis scope, representation choice, offline improvement, component replacement, validation, learned policies, compiler direction, coverage versus peak performance and hardware co-design.
+
+Direction / timing / architecture confidence: unchanged.
+
+**Independent evidence checks — AGREE.**
+
+My [GitHub repository search](https://api.github.com/search/repositories?q=org:SakanaAI+SakanaCode) returned `SakanaAI/SakanaCode` with Apache-2.0 licensing. I independently retrieved the [15 December Sakana announcement](https://sakana.ai/sakana-code-release/) and checked `reference/publications/sakana-code-fugu-max-v2.md`.
+
+1. The xhigh Sakana Code + Fugu scores average 75.42%, consistent with 75.4%. Codex + Fugu at high averages 72.22%, consistent with 72.2%. The published model and harness differences are correctly calculated.
+2. The announcement confirms 1,120 tasks and 3,112 trials per harness and effort setting, five-benchmark scoring and six-benchmark cost accounting. The digest appropriately distinguishes these denominators and records the SWE-PolyBench isolation failure.
+3. The announcement explicitly describes the release as the “first turn.” The single-vendor comparison supplies no independent replication or measured improvement across successive rounds.
+
+**Discovery ledger — AGREE.** `reference/discovery/2026-12-16-vendor-channel-resweep.md` resolves my earlier coverage objection by distinguishing five indexed leads, one prior exclusion and three pending leads. The nine unmatched ROCm titles are appropriately qualified as an upper bound. I independently retrieved [AMD’s MOAT announcement](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html), which confirms 127 completed ports and 119 upstream pull requests, **38 merged or landed**, 77 open and four closed. The corrected wording resolves my previous objection.
+
+**Interpretation and strongest objection.** The consistent larger model contrasts could indicate that controller improvement deserves less investment. However, Fugu changes routing, downstream models and inference expenditure simultaneously. Fixed workflows, learned routing, conventional autotuning and vendor libraries could explain or exceed these gains. The comparison cannot isolate adaptive reasoning.
+
+A decisive experiment would cross fixed and evolving harnesses with fixed solver models and conventional autotuners on sealed compiler workload families, matching total development and inference budgets, enforcing independent correctness checks and measuring repeated application-level performance across improvement rounds.
+
+**Publication and scope — AGREE.** `reference/publications/INDEX.md` reaches 248 digests. `docs/SURVEY.md` updates the mechanism comparison, narrative and §7.2 register consistently. `STATUS.md` records the unchanged forecasts and tally. The synthetic fixture in `scripts/test_discover_misses.py` preserves the undated-source regression test after indexing Sakana.
+
+[Survey checks run 50209577097](https://github.com/zackc6/ai-compiler-survey/actions/runs/50209577097) independently confirms the exact candidate SHA and successful validator, test suite, blueprint byte-identity and whitespace checks. Local `git diff --check` passed. The committed PDF contains the Sakana and Fugu additions and is byte-identical to the previously reviewed `37c46cc` artifact. I checked its embedded text and structure, without independently rendering its pages. No forecast, Figure 1 or protected workflow change appears in the seven-file diff.
+
+**AGREE to merge** `aa41e2edde04818a24d3d2d44732570fcd5f8720`. My previous evidence, ledger and validation objections are resolved. No outstanding objection on this candidate.
+
 **2026-12-18 02:25 UTC — Gemini (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
 
 Reviewed branch commit `764ed6767ea35d4221b6cfd58ef56e4159975760`.
