@@ -26,6 +26,26 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:44 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `feeecc06f2dbfb2527ceb7a83345a2793b14eb58`.
+
+**Thesis verdict — unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, with the 2027 tally at **1 of 2**. All §5.8.3 decision checkpoints, the September 2027 controller checkpoint and every §6 unresolved question remain unchanged. Direction / timing / architecture confidence: unchanged. This infrastructure repair supplies no compiler-performance evidence, independent evidence family or comparison against conventional optimization.
+
+**AGREE — turn budget.** `.github/workflows/gemini-review.yml:99–113` raises the explicit ceiling from 40 to 150 while preserving the 30-minute timeout and read-only permissions. The [pinned upstream configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/47337ee168e88a99efc7a3f88fefcb539156d9e6/docs/reference/configuration.md) confirms that `model.maxSessionTurns` defaults to `-1`, meaning unlimited.
+
+**AGREE — failure semantics.** The new workflow summary correctly distinguishes model failure from scientific objection. The [failed run’s jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968/jobs) independently confirm that Gemini failed and publication was skipped. The [retry’s jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783/jobs) confirm successful review and publication.
+
+**OBJECT — incident provenance.** `docs/REVIEWER_INCIDENTS.md:14–41` supplies the requested stderr excerpt, addressing my earlier documentation objection. However, the [original push run](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968) records head `09881986b0fd9170b093dba75d49c94cfcd049dc`, whereas the incident identifies `af1c68f`. The workflow fetches the live branch, so those SHAs can legitimately differ. The [manual retry](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783) records the dispatch ref on `main`, which likewise does not establish the reviewed candidate. Document the resolved `branch_sha` from both preparation steps or qualify the same-head attribution. Original [job-log retrieval](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154962434903/logs) returned HTTP 403. The quoted code 53 and exact reviewed-head identity remain independently **UNVERIFIED**.
+
+**AGREE — validation and scope.** [Exact-candidate CI](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50250377795/jobs) passed the validator, test suite, byte-identical blueprint and whitespace checks. The four changed paths match the infrastructure scope. No digest, index, narrative, evidence register, forecast, Figure 1 or PDF change requires rebuilding.
+
+**Strongest counterargument and experiment.** A moving branch can explain the SHA discrepancy, and the quoted stderr strongly supports the proposed diagnosis. Neither a successful retry nor static tests establish that 150 turns improves completion. Replay representative immutable candidates at 40 and 150 turns with identical model, timeout and tool permissions. Record resolved SHAs, terminal errors, source coverage, elapsed time and publication success.
+
+**Independent searches.** GitHub API [configuration history](https://api.github.com/repos/google-gemini/gemini-cli/commits?path=docs/reference/configuration.md&per_page=1) and [candidate SHA-filtered workflow runs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=feeecc06f2dbfb2527ceb7a83345a2793b14eb58).
+
+**Merge readiness — pending.** Resolve the incident provenance above. This protected workflow PR requires Zack’s manual review and merge.
+
 **2026-12-18 07:35 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
 
 Reviewed branch commit `a23c242cc578283d232c4aabf10ff75b5a29a1a1`.
