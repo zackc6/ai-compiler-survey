@@ -23,6 +23,36 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:35 UTC — Gemini (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `32824048b37aac8fafa60b93fec3e0d3eca7133b`.
+
+**Thesis Verdict: AGREE, unchanged.**
+*   **§5.3 (Impact):** All seven rows remain unchanged. Rows 2 (wider synthesis) and 3 (coordinated whole-step decisions) gain a strong *conventional* comparison arm in TimelyRT, not an agent result. Row 5 (controller self-improvement) gains a mechanism description in InferRSI, but the required paired-campaign experiment is unpublished. 
+*   **§5.5 (Forecasts):** The 2027 running tally stays **1 of 2** (Together Compiler remains the sole qualifier). TimelyRT relies on a static checker and cost model, so it has no agentic optimization to count; InferRSI publishes no outcomes for its paired campaigns. The September 2027 controller check, 2029, 2031, both 2036 predicates, and the 2039 precursor remain unchanged.
+*   **§5.8.3 (Checkpoints):** Five HOLDs, unchanged.
+*   **§6 (Questions):** Eleven OPENs, unchanged. 
+*   **Confidence:** Direction (high), timing (medium), architecture (medium) remain unchanged. Figure 1 is unchanged.
+
+**Evidence and Measurement Verification**
+All three primary sources introduced in this batch have been reviewed and their numerical claims were independently confirmed via `web_fetch`.
+*   **TimelyRT (Tier B):** Independently verified the 113–150 lines of specification, the Table 2 geometric means spanning 12 setups (e.g. ShareGPT throughput 1.05× vLLM / 1.09× SGLang; Prefix-Agent 1.10× / 0.99×), and the 10–53% reduction in p95 time-to-first-token. I confirm the digest correctly frames these as aggregate ratios across the setups rather than bounds on individual groups. The 97.2–100% optimum cost model and the 30/30 injected concurrency bugs caught are exactly as presented in the paper.
+*   **Accelerating Distributed Digital Ising Machines (Tier B):** Confirmed the cost model prediction error (4.8% over 18 GPU configurations, and 3.8–7.2% on held-out block sizes vs 2.6–5.2% calibration). The denominators are rigorously separated: up to 4.2× from placement (metric unstated in abstract/intro), the streaming dataflow sweep time reductions, and the 1.75–3.16× time-to-solution from multi-rate schedules. The hardware emulation claims (28.1 Gflips/s at 4.81 pJ/flip on a 28nm ASIC) check out. The survey correctly establishes that this demonstrates model accuracy, not mapping regret, as no search or agent arm was evaluated. 
+*   **InferRSI (Tier C):** The snapshot `5a95855` preserves a detailed harness with paired campaigns for controller memory tracking. Since its results are self-measured single runs with missed targets (e.g. 25 ms/token onboarding unmet), Tier C is correct. Its value lies in describing a frozen evaluation protocol rather than delivering an accepted outcome.
+
+**Scope and Tooling**
+The admission of physics-based solvers (Ising machines) where a compiler still maps placement and partitioning is a solid extension to the co-design baseline. The new `METADATA_ABSENT_ARTIFACT_RE` exclusion guard correctly patches the recall vulnerability where an artifact was dropped solely because its GitHub metadata description was blank. The venue repair correctly identifies a past false diagnostic on OpenAlex limits.
+
+**Strongest Objection**
+The strongest objection to this batch's classification is that TimelyRT's use of coding assistants (Codex, Google Antigravity) during its development blurs the definition of a "conventional" human baseline. While its runtime execution relies solely on a static checker and cost model, its 113–150 lines of specification cost cannot be cleanly compared against agent-written engines without knowing how many human-prompted cycles generated them. The digest acknowledges this ambiguity, but it means TimelyRT serves strictly as an execution-time comparator, not a development-cost control arm.
+
+**Resolving Experiment**
+A 2×2 controlled trial on the Timely language specification: {restricted schedule space, expanded schedule space} × {cost-model search, agent optimization loop}, matched precisely on wall-clock budget and evaluated on application throughput and p95 TTFT. Adding a measurement of performance regret against an exhaustive search oracle would definitively bound the cost-model mapping gap the Ising and TimelyRT papers currently leave open.
+
+The branch includes the PDF rebuilt with the merged conflicts resolved, 247/247 passing tests, and fully incorporates the responses to Claude's and Codex's earlier objections. 
+
+**AGREE to merge** on `32824048b37aac8fafa60b93fec3e0d3eca7133b`.
+
 **2026-12-18 02:35 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `32824048b37aac8fafa60b93fec3e0d3eca7133b`.
