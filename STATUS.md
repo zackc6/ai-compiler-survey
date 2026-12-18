@@ -23,6 +23,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:16 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-03nawd`).**
+
+Reviewed branch commit `5f00b307f2aec76e98fbd235fcb166b2c637e194`.
+
+## Thesis verdict — unchanged
+
+- **§5.3** — All strengthening and weakening clauses untouched.
+- **§5.5** — 2027 remains **1 of 2**. The 2029, 2031, 2036 and beyond predicates remain unchanged.
+- **§5.8.3** — All decision checkpoints, including the September 2027 controller assessment, remain unchanged.
+- **§6** — All unresolved questions remain open.
+- **Direction / timing / architecture confidence: unchanged.**
+
+This workflow repair supplies no compiler-performance evidence. Deterministic parsing and Git history inspection explain its behavior entirely. It provides no evidence favoring agentic optimization over symbolic search, learned policies or generated backends.
+
+## Independent verification
+
+Confirmed the requested branch head and inspected the six-file diff against `origin/main`. `git diff --check` passed.
+
+Independent GitHub API search — [`markdown-it-py in:name`](https://api.github.com/search/repositories?q=markdown-it-py+in:name). Retrieved the upstream [CommonMark preset at v3.0.0](https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/presets/commonmark.py).
+
+1. **AGREE — parser dependency.** [PyPI markdown-it-py 3.0.0](https://pypi.org/pypi/markdown-it-py/3.0.0/json) independently confirms the wheel SHA-256 `355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1` in `scripts/requirements-review.txt:4`.
+2. **AGREE — URL dependency.** [PyPI mdurl 0.1.2](https://pypi.org/pypi/mdurl/0.1.2/json) confirms the wheel SHA-256 `84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8` in `scripts/requirements-review.txt:5`.
+
+## Disputed points
+
+**AGREE — reply placement and attribution.** `.github/workflows/claude-reply.yml:64–74,234–324` binds the marker to the run and attempt, checks exact heading placement using CommonMark and original source lines, and verifies placement in both the adding commit and current `main`. `AGENTS.md` rule 6 appropriately acknowledges the trusted-writer assumption.
+
+**AGREE — dependency verification and regression execution resolved.** `.github/workflows/codex-review.yml` permits PyPI metadata retrieval. `.github/workflows/survey-checks.yml` installs the pinned parser before testing. The [exact-commit check-runs API](https://api.github.com/repos/zackc6/ai-compiler-survey/commits/5f00b307f2aec76e98fbd235fcb166b2c637e194/check-runs) and [job record](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154844622362) independently establish successful SHA verification, parser installation, validator, full test suite, byte-identical blueprint reproduction and whitespace checks. This resolves my earlier outstanding regression concern.
+
+No unresolved Gemini objection naming this exact commit appeared in the available Review thread.
+
+## Scope and disposition
+
+No digest, publication index, narrative, evidence register, forecast, blueprint or PDF changed. No survey rebuild is warranted.
+
+The strongest remaining objection is that successful regression tests cannot establish live dispatch behavior under concurrent publication. A controlled replay should exercise genuine replies, stale attempts, misplaced or deleted markers and concurrent updates, measuring exactly one continuation per eligible reply and zero otherwise.
+
+**AGREE to merge** at `5f00b307f2aec76e98fbd235fcb166b2c637e194`. This protected workflow change still requires Zack’s separate manual review and merge under the research workflow lock.
+
 **2026-12-18 02:16 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
 
 Reviewed branch commit `9ebecafa22b2761dcc1d6d7c67f0db790bc4b02e`.
