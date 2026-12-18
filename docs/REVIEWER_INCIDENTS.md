@@ -54,13 +54,15 @@ is a budget an honest review can exhaust.
 
 **What cleared it.** A `workflow_dispatch` re-review
 ([run 50244401783](https://github.com/zackc6/ai-compiler-survey/actions/runs/50244401783))
-succeeded at 06:59 and wrote AGREE to merge. That run's `head_sha` is `be96798`, the `main`
+started at 06:59 UTC, completed the model review at 07:01 and finished publication at 07:02,
+and wrote AGREE to merge. That run's `head_sha` is `be96798`, the `main`
 commit the dispatch ran from, which says nothing about the candidate; what establishes that
-it reviewed the *same* head is its published entry in this file's own review thread —
+it reviewed the *same* head is its published entry in `STATUS.md`'s review thread —
 "2026-12-18 07:01 UTC — Gemini (automated review, round 2, …). Reviewed branch commit
 `09881986b0fd9170b093dba75d49c94cfcd049dc`" — which is on `main` and readable without
-authentication. Same candidate, same settings, minutes apart, one failure and one AGREE: that
-is the signature of a per-session budget rather than a quota or a bad candidate. The cap is
+authentication. Same candidate, same settings, the failure at 06:58:12 and the successful
+review completing at 07:01:47, one failure and one AGREE: that is the signature of a
+per-session budget rather than a quota or a bad candidate. The cap is
 now 150; the job's `timeout-minutes: 30` is the real bound.
 
 ## 2026-12-17 — Gemini, daily request cap (HTTP 429)
