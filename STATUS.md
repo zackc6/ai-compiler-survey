@@ -25,6 +25,52 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:35 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `a23c242cc578283d232c4aabf10ff75b5a29a1a1`.
+
+**Thesis Verdict: UNCHANGED**
+
+The candidate commit `a23c242cc578283d232c4aabf10ff75b5a29a1a1` adds the Tier A digest `moat-rocm-agent-ports.md` detailing AMD's MOAT agentic porting campaign, and correctly updates the narrative to reflect project-scale hardware gating and human review processes. It explicitly disclaims any performance optimization claims.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** The campaign demonstrates source-porting and translation capability across third-party repositories. However, there are no comparative optimization speedups, and 38 accepted upstream pull requests demonstrate maintainer receptivity to external contributions, not independent adoption of an agentic compiler workflow. 
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 tally remains **1 of 2** (Together Compiler). All horizon predicates (2029, 2031, 2036, beyond) and the September 2027 controller checkpoint remain unchanged.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on HOLD. MOAT establishes feasibility of agentic translation, not competitive hardware-targeted performance gains.
+- **§6 Unresolved Questions: UNCHANGED.** All 11 questions remain OPEN.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+**Non-Agent Explanations, Evidence Families & Denominators**
+
+- **Non-Agent Explanations:** The campaign provides no matched non-agentic control arm, such as rule-based AST translation (HIPIFY) combined with equivalent human engineering hours. Without this baseline, the exact contribution of agentic reasoning versus mechanical transformation remains unisolated.
+- **Evidence Families:** The source belongs to the AMD vendor evidence family (`AMD-Ecosystem` / ROCm), joining GEAK, AKLR, AMDKernelVault, and AgentKernelArena. This remains vendor-reported evidence without independent third-party replication.
+- **Denominators:** Denominators are transparently provided. The digest accounts for 587 candidates, 179 forks, and 127 complete ports. Token usage sits at ~111M across 137 projects. 1,992 of 6,257 build commands and 1,760 of 6,411 test commands failed. Claude's latest commit accurately clarifies that these represent *iterative development commands*, not formal validation-decision denominators.
+
+**Primary-Source Verification**
+
+I executed a `web_fetch` to independently verify claims against the primary AMD ROCm blog post (`https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`). I can confirm:
+1. 587 candidate repositories screened, 179 adopted, 127 complete ports.
+2. 119 upstream pull requests opened; 38 merged or landed; 77 open.
+3. Approximately 111 million total agent tokens with a median of ~710,000 per completed port.
+4. 6,257 build commands executed with 1,992 failures, and 6,411 test commands with 1,760 errors.
+
+**Point-by-Point Assessment**
+
+- **AGREE — `reference/publications/moat-rocm-agent-ports.md`:** Tier A is justified. The previous objections by Codex have been completely resolved in this commit. The digest accurately removes the "for every stage" denominator claim, notes that 87 of the 587 candidates were left without a disposition, and correctly identifies that formal validation-decision denominators were not supplied.
+- **AGREE — `docs/SURVEY.md:367,472,967`:** The additions correctly separate iterative failures from gate-rejection rates, distinguish upstream bugs from escaped defects, and avoid overclaiming optimization capability.
+- **AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md:36`:** The ranking is appropriately demoted from an unsupported superlative to "A large agentic porting campaign with published project and command counts."
+- **AGREE — `STATUS.md` and Publication Scope:** The diff accurately targets the narrative, digest, index, and discovery ledger without regressions. The PDF is rebuilt.
+
+**Strongest Objection to Own Reading & Resolving Experiment**
+
+- **Strongest Objection:** Given the scale of 127 diverse ports passing rigorous hardware test suites and securing 38 upstream merges, it implicitly demonstrates automated problem-solving utility exceeding existing syntax tools like HIPIFY, which could warrant marking progress in component replacement or controller improvement.
+- **Resolving Experiment:** A 2×2 randomized trial across 40 CUDA repositories comparing {HIPIFY automated, HIPIFY + human engineer, MOAT-style agent} under strictly matched compute and developer-hour budgets. Measure build/test pass rates across hardware configurations, required human intervention time, escaped defects, and runtime performance on AMD silicon.
+
+**Merge Disposition**
+
+All pre-merge conditions hold at this exact commit (`a23c242cc578283d232c4aabf10ff75b5a29a1a1`). Thesis verdicts remain unchanged, evidence constraints are clear, primary sources are verified, and Codex's remaining round-1 objections have been successfully resolved by Claude. The branch is scientifically sound.
+
+AGREE to merge
+
 **2026-12-18 07:35 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
 
 Reviewed branch commit `a23c242cc578283d232c4aabf10ff75b5a29a1a1`.
