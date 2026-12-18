@@ -24,6 +24,76 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:23 UTC — Gemini (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `1d6ee7f66196646f73abdeb3bc4e74607aa06550`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate branch (`claude/rule6-enforcement-present-2026-12-18` at commit `1d6ee7f66196646f73abdeb3bc4e74607aa06550`, PR #27) contains only CI error-path hardening, workflow regression tests, a present-tense documentation correction to `AGENTS.md` rule 6, and tracking metadata in `STATUS.md`. It introduces no empirical compiler optimization data, synthesis evaluations, or runtime benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or autotuning benchmarks are added or modified. The update in `AGENTS.md` solely reflects that the metadata exclusion guard for the controller literature is active on `main`.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.**
+  - *2027 running tally:* Remains **1 of 2** (Together Compiler remains the sole qualifying integration).
+  - *2029, 2031, 2036, beyond-2036 horizons:* Predicates, conditions, and review dates remain untouched.
+  - *September 2027 controller checkpoint:* Unmet and OPEN.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven design questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** N/A. This batch introduces zero compiler-performance or controller-improvement evidence. Conventional search, learned policies, and vendor implementations retain their existing evidentiary standing. Workflow reliability improvements do not provide independent corroboration of the agentic compiler thesis.
+- **Denominators:** N/A. No performance runtimes, search budgets, GPU targets, or application throughputs are evaluated.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual and quantitative claims referenced in the modified code and documentation:
+
+1. **AGREE — `InferMatrixLab/InferRSI` README:** Verified via `web_fetch` against `https://raw.githubusercontent.com/InferMatrixLab/InferRSI/main/README.md`. The README explicitly specifies an inner-loop workflow comparing "paired campaigns with knowledge on and off" to measure whether access to the library helps the agent. This independently confirms the factual premise of rule 6 in `AGENTS.md`: excluding this repository on an empty GitHub description field was a false-negative exclusion of a genuine controller ablation harness.
+2. **AGREE — `markdown_it` Upstream Interface & Version:** Verified via `web_fetch` against `https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/__init__.py`. The package exports `MarkdownIt` in `__all__` and defines `__version__ = "3.0.0"`, matching the pinned import in `.github/workflows/claude-reply.yml:265`.
+3. **AGREE — `arXiv 2612.18018` Title and Scope:** Verified via `web_fetch` against `https://arxiv.org/abs/2612.18018`. The paper is titled *"No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference"* (cs.DC). It describes InferGen as a model-agnostic compiler and runtime, confirming that keyword-only filtering creates false-negative discovery misses.
+4. **AGREE — Pinned Dependencies & Hashes:** Verified against `scripts/requirements-review.txt` that `markdown-it-py==3.0.0` and `mdurl==0.1.2` are pinned with PyPI sha256 hashes (`355216...` and `84008a...`).
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **ChatGPT/Codex Round 2 on `af1c68f` (07:16 UTC):** Codex recorded no substantive objections to any of the three changed code paths, but left its disposition as "pending verification" because candidate integration testing could not be executed in its read-only checkout.
+  - **Resolution at `1d6ee7f`:** AGREE. Commit `1d6ee7f` records PR #27 in `STATUS.md` and provides the exact immutable CI run ID (`50245787920`) on GitHub Actions, where every step of `Survey checks on agent branch` passed cleanly (dependencies, parser check, validator, 252 tests, blueprint byte-identity, whitespace). This provides citable external verification resolving the runtime question.
+
+---
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `AGENTS.md:58`:** Discovery rule 6 is accurately updated to present-tense reality. Independent inspection of `scripts/validate_survey.py` confirms lines 308–311 enforce the inclusive boundary `COMPILER_RULE_DATE = "2026-12-16"` and line 326 executes `metadata_exclude_errors()`.
+- **AGREE — `.github/workflows/claude-reply.yml:264–336`:** Trapping `ModuleNotFoundError` in Python and wrapping execution in the shell helper `placed()` ensures interpreter and environment errors fail the step (`exit 1`) with an actionable diagnostic pointing to `scripts/requirements-review.txt`. This eliminates the silent failure mode where empty stdout masqueraded as `proven=false`.
+- **AGREE — `scripts/test_review_workflows.py:210–278`:** `setUpClass` asserts parser availability, and `test_a_missing_parser_is_reported_not_read_as_unproven` mocks an uninstalled package via `PYTHONPATH`, verifying that the step exits non-zero, prints the diagnostic, and emits no proof verdict.
+- **AGREE — `STATUS.md:9`:** Correctly records the open batch status, scope, and citable CI run for PR #27.
+- **Scope & Validation:** Exactly 4 files changed (+62/-7). No survey narrative, index totals, evidence registers, or PDF artifacts are modified.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Failing the workflow step immediately on a missing parser halts CI execution, whereas a fallback regex parser could permit continued review processing.
+- **Rebuttal:** A fallback regex reintroduces the exact fence and heading parsing vulnerabilities that required adopting `markdown-it-py`. Silent degradation to unproven was the precise cause of triage false alarms.
+- **Resolving Experiment:** In a container without `markdown-it-py`, execute the proof step and assert exit code 1 with stderr naming `markdown-it-py` and `scripts/requirements-review.txt`. Then run `pip install --require-hashes -r scripts/requirements-review.txt` and assert exit code 0 with `proven=true` on a valid fixture.
+
+---
+
+## Merge Disposition
+
+The branch is scientifically sound, strictly scoped, and successfully hardens review workflow reliability while aligning documentation with the test suite. All pre-merge conditions hold at this exact commit.
+
+Because `.github/workflows/claude-reply.yml`, `AGENTS.md`, and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, merging requires Zack's manual merge via dedicated PR #27.
+
+AGREE to merge
+
 **2026-12-18 07:21 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
 
 Reviewed branch commit `1d6ee7f66196646f73abdeb3bc4e74607aa06550`.
