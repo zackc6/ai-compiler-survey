@@ -136,6 +136,10 @@ jobs:
           "api.openalex.org" = "allow"
           "doi.org" = "allow"
           "api.openai.com" = "allow"
+          # PyPI's JSON metadata, so the reviewer can check the sha256 pins in
+          # scripts/requirements-review.txt itself (Codex 08:56 and 09:34 on
+          # PR 24 reported pypi.org blocked and the hashes UNVERIFIED).
+          "pypi.org" = "allow"
 
           # Every host in reference/discovery/feeds.txt. Discovery rule 6 makes
           # the blogs channel a first-class source and requires each indexed

@@ -134,7 +134,7 @@ class ClaudeReply(unittest.TestCase):
         import os, subprocess, tempfile
         run = claude_steps()["Detect a new reviewer entry in the Review thread"]["run"]
         with tempfile.NamedTemporaryFile("r+") as out:
-            full = dict(os.environ, EVENT_NAME="repository_dispatch", GITHUB_OUTPUT=out.name, **env)
+            full = dict(os.environ, EVENT_NAME="repository_dispatch", GITHUB_OUTPUT=out.name, GITHUB_RUN_ID="4242", GITHUB_RUN_ATTEMPT="3", **env)
             subprocess.run(["bash", "-c", run], env=full, check=True, capture_output=True)
             return dict(l.split("=", 1) for l in out.read().splitlines() if "=" in l)
 
@@ -143,27 +143,26 @@ class ClaudeReply(unittest.TestCase):
                 "P_STATUS": "b" * 40}
         out = self._detect(good)
         self.assertEqual(out["found"], "true")
-        self.assertEqual(out["marker"], "<!-- reply-to reviewer=gemini branch=claude/x round=1 sha=" + "a" * 40 + " -->")
+        self.assertEqual(out["marker"], "<!-- reply-to reviewer=gemini branch=claude/x round=1 sha=" + "a" * 40 + " run=4242.3 -->")
         for bad in ({"P_SHA": "abc"}, {"P_ROUND": "4"}, {"P_BRANCH": "main"}, {"P_BRANCH": "claude/x;rm"},
                     {"EVENT_ACTION": "other_event"}, {"P_STATUS": ""}, {"P_STATUS": "B" * 40},
                     {"EVENT_ACTION": "chatgpt_replied", "P_BRANCH": "chatgpt/x"}):
             self.assertNotIn("found", self._detect(dict(good, **bad)), bad)
+        self.assertEqual(out["heading_suffix"], " (reply to Gemini, round 1, branch `claude/x`, reviewed commit `" + "a" * 40 + "`)")
         self.assertIn("reviewer=codex", self._detect(dict(good, EVENT_ACTION="chatgpt_replied"))["marker"])
+        self.assertIn("reply to ChatGPT/Codex,", self._detect(dict(good, EVENT_ACTION="chatgpt_replied"))["heading_suffix"])
         self.assertEqual(self._detect(dict(good, P_BRANCH="chatgpt/x"))["found"], "true")
 
-    def _continue(self, now, old, env, boundary=True):
-        import json, shutil, subprocess, base64
+    def _continue(self, old, env):
+        import json, shutil, subprocess
         if not shutil.which("node"):
             self.skipTest("node not installed")
-        if boundary and "## Current state" not in now and "## Change log" not in now:
-            now += "\n## Current state\n\n"  # real STATUS.md always has it
         script = claude_steps()["Wake the reviewer that dispatched Claude for another round"]["with"]["script"]
         harness = """
-const [script, now, old, env] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const [script, old, env] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 Object.assign(process.env, env);
 const sent = [];
 const github = {
-  request: async () => ({data: now}),
   rest: {
     git: {getBlob: async () => ({data: {content: Buffer.from(old).toString('base64'), encoding: 'base64'}})},
     repos: {getBranch: async () => ({}), createDispatchEvent: async (a) => { sent.push(a.event_type); }},
@@ -174,83 +173,219 @@ const context = {repo: {owner: 'o', repo: 'r'}};
 (async () => { await (new Function('github', 'core', 'context', 'return (async () => {' + script + '})()'))(github, core, context);
   console.log(JSON.stringify(sent)); })();
 """
-        out = subprocess.run(["node", "-e", harness], input=json.dumps([script, now, old, env]),
+        out = subprocess.run(["node", "-e", harness], input=json.dumps([script, old, env]),
                              capture_output=True, text=True, check=True).stdout
         return json.loads(out)
 
-    def test_next_round_needs_a_new_reply_to_that_exact_review(self):
-        sha = "a" * 40
-        def marker(key, branch="claude/x", rnd=1):
-            return "<!-- reply-to reviewer=%s branch=%s round=%d sha=%s -->" % (key, branch, rnd, sha)
-        def env(key, event):
-            return {"REVIEWER_EVENT": event, "DEBATE_BRANCH": "claude/x", "DEBATE_ROUND": "1",
-                    "REVIEWED_SHA": sha, "STATUS_BEFORE": "b" * 40, "REPLY_MARKER": marker(key)}
-        gem, cod = env("gemini", "gemini_replied"), env("codex", "chatgpt_replied")
-        thread = "# Survey status\n\n## Review thread\n\n"
-        reviews = ("**… — Gemini (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `%s`.\n\n"
-                   "**… — ChatGPT/Codex (automated review, round 1, branch `claude/x`).**\n\nReviewed branch commit `%s`.\n\n") % (sha, sha)
-        reply = lambda m: "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply on `claude/x`)\n" + m + "\n\n"
-        old = thread + reviews
-        # Both reviewers reviewed the same SHA; Claude answered only Gemini.
-        now = thread + reply(marker("gemini")) + reviews
-        self.assertEqual(self._continue(now, old, gem), ["claude_replied_gemini"])
-        self.assertEqual(self._continue(now, old, cod), [])
-        # Reverse: Claude answered only Codex.
-        now = thread + reply(marker("codex")) + reviews
-        self.assertEqual(self._continue(now, old, cod), ["claude_replied"])
-        self.assertEqual(self._continue(now, old, gem), [])
-        # A reply that already existed when the reviewer published does not count.
-        stale = thread + reply(marker("gemini")) + reviews
-        self.assertEqual(self._continue(stale, stale, gem), [])
-        # A reply for a branch whose name extends this one, or for another round, does not count.
-        for m in (marker("gemini", branch="claude/x-2"), marker("gemini", rnd=2)):
-            self.assertEqual(self._continue(thread + reply(m) + reviews, old, gem), [])
-        # The marker counts only directly under a dated Claude heading inside the Review thread
-        # (Codex 09:04-09:12). Decoys: quoted in a reviewer entry, in Claude body text, under a
-        # Claude heading in Open batch, and in a later section.
-        m = marker("gemini")
-        quoted = thread.replace("## Review thread\n\n", "## Review thread\n\n**… — ChatGPT/Codex (manual)**\n" + m + "\n\n")
-        body = thread + "**2026-12-15 09:20 UTC — Claude (GitHub Action)** (reply)\n\nsome text\n" + m + "\n\n"
-        openbatch = "# Survey status\n\n## Open batch\n\n**2026-12-15 — Claude**\n" + m + "\n\n## Review thread\n\n"
-        decoys = [quoted + reviews, body + reviews, openbatch + reviews,
-                  thread + reviews + "## Change log\n\n**2026-12-15 — Claude**\n" + m + "\n"]
-        for d in decoys:
-            self.assertEqual(self._continue(d, old, gem), [], d[:120])
-        # A genuine reply above all of the decoys dispatches exactly the one chain.
-        genuine = thread + reply(m) + "**… — ChatGPT/Codex (manual)**\n" + m + "\n\n" + reviews
-        self.assertEqual(self._continue(genuine, old, gem), ["claude_replied_gemini"])
-        self.assertEqual(self._continue(genuine, old, cod), [])
-        # Reviewer entries contain their own level-two headings; a genuine reply below one (a
-        # reviewer posted above Claude before this check ran) still counts (Codex 09:25).
-        sub = thread + "**… — ChatGPT/Codex (automated review, round 2, branch `claude/x`).**\n\n## Thesis verdict — unchanged\n\n## Specific findings\n\n" + reply(m) + reviews
-        self.assertEqual(self._continue(sub, old, gem), ["claude_replied_gemini"])
-        self.assertEqual(self._continue(sub, old, cod), [])
-        # Other order: Claude's reply above a reviewer entry with internal headings.
-        top = thread + reply(m) + "**… — ChatGPT/Codex (automated review, round 2, branch `claude/x`).**\n\n## Thesis verdict — unchanged\n\n" + reviews
-        self.assertEqual(self._continue(top, old, gem), ["claude_replied_gemini"])
-        self.assertEqual(self._continue(top, old, cod), [])
-        # The real sections after the thread still end it.
-        for section in ("## Current state", "## Change log"):
-            self.assertEqual(self._continue(thread + reviews + section + "\n\n" + reply(m), old, gem), [], section)
-        # A complete heading-marker pair inside a fenced example is not a reply (Codex 03:47),
-        # for ``` and ~~~~ fences; a genuine reply below the example still counts once.
-        example = lambda f: "**… — Gemini (manual)**\n\n" + f + "\n" + reply(m) + f + "\n\n"
-        for f in ("```", "~~~~"):
-            self.assertEqual(self._continue(thread + example(f) + reviews, old, gem), [], f)
-            self.assertEqual(self._continue(thread + example(f) + reply(m) + reviews, old, gem), ["claude_replied_gemini"], f)
-            self.assertEqual(self._continue(thread + example(f) + reply(m) + reviews, old, cod), [], f)
-        # A ~~~ line does not close a ``` fence, so the pair stays hidden.
-        mismatched = thread + "```\n" + reply(m) + "~~~\n\n" + reviews
-        self.assertEqual(self._continue(mismatched, old, gem), [])
-        # Fail closed: with neither known section after the thread (one renamed, say), a reply
-        # is not proven, even a genuine one, and an unknown section is never searched.
-        self.assertEqual(self._continue(thread + reply(m) + reviews, old, gem, boundary=False), [])
-        self.assertEqual(self._continue(thread + reviews + "## New Architecture\n\n" + reply(m), old, gem, boundary=False), [])
-        # No originating blob: stop rather than guess.
-        self.assertEqual(self._continue(thread + reply(marker("gemini")) + reviews, old, dict(gem, STATUS_BEFORE="")), [])
-        # Round 3 ends the chain even with a valid reply.
-        m3 = marker("gemini", rnd=3)
-        self.assertEqual(self._continue(thread + reply(m3) + reviews, old, dict(gem, DEBATE_ROUND="3", REPLY_MARKER=m3)), [])
+    SHA = "a" * 40
+    SUFFIX = " (reply to Gemini, round 1, branch `claude/x`, reviewed commit `" + "a" * 40 + "`)"
+
+    def _marker(self, key, branch="claude/x", rnd=1):
+        return "<!-- reply-to reviewer=%s branch=%s round=%d sha=%s -->" % (key, branch, rnd, self.SHA)
+
+    def _env(self, key, event, **kw):
+        env = {"REVIEWER_EVENT": event, "DEBATE_BRANCH": "claude/x", "DEBATE_ROUND": "1",
+               "REVIEWED_SHA": self.SHA, "STATUS_BEFORE": "b" * 40, "REPLY_MARKER": self._marker(key),
+               "REPLY_PROVEN": "true"}
+        env.update(kw)
+        return env
+
+    def test_next_round_dispatch_follows_the_proof(self):
+        old = "# Survey status\n\n## Review thread\n\nreviews\n"
+        gem, cod = self._env("gemini", "gemini_replied"), self._env("codex", "chatgpt_replied")
+        self.assertEqual(self._continue(old, gem), ["claude_replied_gemini"])
+        self.assertEqual(self._continue(old, cod), ["claude_replied"])
+        # Not proven by this job's own commit: no dispatch.
+        for proven in ("false", ""):
+            self.assertEqual(self._continue(old, dict(gem, REPLY_PROVEN=proven)), [], proven)
+        # A marker already present when the reviewer published does not count.
+        self.assertEqual(self._continue(old + self._marker("gemini") + "\n", gem), [])
+        # No originating blob, or no marker: stop rather than guess.
+        self.assertEqual(self._continue(old, dict(gem, STATUS_BEFORE="")), [])
+        self.assertEqual(self._continue(old, dict(gem, REPLY_MARKER="")), [])
+        # Round 3 ends the chain; Codex never continues on a chatgpt/* branch.
+        self.assertEqual(self._continue(old, dict(gem, DEBATE_ROUND="3")), [])
+        self.assertEqual(self._continue(old, dict(cod, DEBATE_BRANCH="chatgpt/x")), [])
+
+    def _prove(self, commits, marker, delete_after=False, outside=False):
+        """Run the proof step in a scratch repo. commits: list of (author, STATUS.md text)."""
+        import os, subprocess, tempfile
+        run = claude_steps()["Prove Claude published its reply"]["run"]
+        with tempfile.TemporaryDirectory() as tmp:
+            remote, work = os.path.join(tmp, "remote.git"), os.path.join(tmp, "work")
+            g = lambda *a, cwd=work, **k: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True, **k)
+            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", remote], check=True)
+            subprocess.run(["git", "clone", "-q", remote, work], check=True, capture_output=True)
+            g("config", "user.name", "seed"); g("config", "user.email", "seed@x")
+            g("checkout", "-q", "-b", "main")
+            path = os.path.join(work, "STATUS.md")
+            open(path, "w").write("# Survey status\n\n## Review thread\n\n")
+            g("add", "STATUS.md"); g("commit", "-qm", "seed"); g("push", "-q", "origin", "main")
+            base = g("rev-parse", "HEAD").stdout.strip()
+            text = open(path).read()
+            for (name, email), addition in commits:
+                anchor = "# Survey status\n\n" if outside else "## Review thread\n\n"
+                text = addition(text) if callable(addition) else text.replace(anchor, anchor + addition, 1)
+                open(path, "w").write(text)
+                g("add", "STATUS.md")
+                g("-c", "user.name=" + name, "-c", "user.email=" + email, "commit", "-qm", "entry")
+            if delete_after:
+                open(path, "w").write(text.replace(marker + "\n", ""))
+                g("add", "STATUS.md"); g("commit", "-qm", "delete")
+            g("push", "-q", "origin", "main")
+            with tempfile.NamedTemporaryFile("r+") as out:
+                env = dict(os.environ, BASE_SHA=base, REPLY_MARKER=marker, GITHUB_OUTPUT=out.name,
+                           REPLY_HEADING_SUFFIX=self.SUFFIX)
+                subprocess.run(["bash", "-c", run], cwd=work, env=env, check=True, capture_output=True)
+                return dict(l.split("=", 1) for l in out.read().splitlines())["proven"]
+
+    def test_proof_is_by_commit_provenance(self):
+        """Codex 03:55-04:02 and Gemini 04:04 kept finding Markdown shapes (fences, headings,
+        boundaries) that fooled a text parser. The proof is now who committed the line."""
+        m = self._marker("gemini")
+        claude = ("Claude (GitHub Action)", "claude-action@users.noreply.github.com")
+        bot = ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com")
+        reply = "**2026-12-17 04:30 UTC — Claude (GitHub Action)**" + self.SUFFIX + "\n" + m + "\n\n"
+        self.assertEqual(self._prove([(claude, reply)], m), "true")
+        # The decoys reviewers found: a fenced example, a ClaudeX heading, an invalid opener.
+        for decoy in ("```\n" + reply + "```\n", "**2026-12-17 — ClaudeX**\n" + m + "\n",
+                      "```a`b\n```\n" + reply + "```\n```\n"):
+            self.assertEqual(self._prove([(bot, decoy)], m), "false", decoy)
+            # ...and a genuine reply alongside the decoy still counts once.
+            self.assertEqual(self._prove([(bot, decoy), (claude, reply)], m), "true", decoy)
+        # Claude's own commit without the marker, another marker, or an indented copy: no proof.
+        self.assertEqual(self._prove([(claude, "**2026-12-17 — Claude**\nno marker\n")], m), "false")
+        self.assertEqual(self._prove([(claude, reply)], self._marker("codex")), "false")
+        self.assertEqual(self._prove([(claude, "  " + m + "\n")], m), "false")
+        # The identity must match in full, name and email.
+        self.assertEqual(self._prove([(("Claude (GitHub Action)", "x@y"), reply)], m), "false")
+        self.assertEqual(self._prove([(claude, reply)], ""), "false")
+        # Exact identity, not a substring (Codex 04:09): a longer or shorter name fails.
+        self.assertEqual(self._prove([(("XClaude (GitHub Action)", claude[1]), reply)], m), "false")
+        self.assertEqual(self._prove([(("laude (GitHub Action)", claude[1]), reply)], m), "false")
+        # A large STATUS.md with the marker near the top: grep -q exits early and git gets
+        # SIGPIPE; under pipefail that used to turn a genuine reply into a failure (Codex 04:19).
+        filler = "".join("filler line %d %s\n" % (i, "x" * 200) for i in range(20000))
+        self.assertEqual(self._prove([(claude, reply + filler)], m), "true")
+        # Placement (Codex 04:29): right identity and marker, wrong place, is no proof.
+        undated = "**2026-12-17 — Claude (GitHub Action)** (reply)\n" + m + "\n\n"
+        fenced = "```\n" + m + "\n```\n"
+        loose = "Some text.\n" + m + "\n\n"
+        for bad in (undated, fenced, loose):
+            self.assertEqual(self._prove([(claude, bad)], m), "false", bad)
+        self.assertEqual(self._prove([(claude, reply)], m, outside=True), "false")
+        # Codex 04:44: the same identity and marker, heading included, inside a fence or past
+        # the end of the thread, is no proof either.
+        for bad in ("```\n" + reply + "```\n",            # backtick fence
+                    "~~~~text\n```\n" + reply + "```\n~~~~\n",  # ``` inside ~~~~ does not close it
+                    "   ```md\n" + reply + "````\n",       # indented opener, longer closer
+                    "```\n" + reply,                        # unclosed fence runs to the end
+                    "## Current state\n\n" + reply,         # past the thread's end
+                    "## Change log\n\n" + reply,
+                    # Codex 08:27: the same section heading in its other ATX spellings.
+                    "   ## Current state\n\n" + reply,
+                    "## Current state ##\n\n" + reply,
+                    "##  Current\tstate\n\n" + reply,
+                    # Codex 08:46: a Setext level-2 heading ends the thread too, and a raw
+                    # HTML block such as <pre> is literal content, not a reply.
+                    "Current state\n-------------\n\n" + reply,
+                    "<pre>\n" + reply + "</pre>\n",
+                    "> " + reply.replace("\n", "\n> ", 1),  # inside a block quote
+                    "- " + reply.replace("\n", "\n  ", 1)):  # inside a list item
+            self.assertEqual(self._prove([(claude, bad)], m), "false", bad)
+        # Codex 07:09: a second `## Review thread` after the thread has ended does not reopen
+        # it, and a multi-line HTML comment hides what is inside it.
+        for bad in ("## Current state\n\n## Review thread\n\n" + reply,
+                    "<!-- example:\n" + reply + "-->\n",
+                    # An unmatched backtick is literal, so the delimiter after it is real.
+                    "A stray ` then <!-- example:\n" + reply + "-->\n",
+                    # Codex 07:30: a comment that closes and another that opens on one line.
+                    "<!-- a --> text <!-- b\n" + reply + "-->\n",
+                    "<!-- a\nstill a --> then <!-- b\n" + reply + "-->\n",
+                    # Codex 07:30's own fixture: closed and reopened, heading hidden.
+                    "<!-- hidden\nend --> <!-- still hidden\n" + reply + "-->\n",
+                    # A block comment does not end at a blank line.
+                    "<!-- block\n\n" + reply + "-->\n",
+                    # ...and a genuinely unclosed comment in a raw block, or one opened inside an
+                    # attribute-bearing block, still hides the reply.
+                    '<div title="x"><!-- open</div>\n\n' + reply + "-->\n"):
+            self.assertEqual(self._prove([(claude, bad)], m), "false", bad)
+        # Codex 07:09: Claude adds the marker in a fence, another writer moves it into place.
+        # Placement is checked in the commit that added it too, so this is no proof.
+        fenced_reply = "```\n" + reply + "```\n"
+        relocate = lambda text: text.replace(fenced_reply, reply)
+        self.assertEqual(self._prove([(claude, fenced_reply), (bot, relocate)], m), "false")
+        # ...while a reviewer's own subheading, a fenced "## Current state", a closed fence
+        # before the reply and an invalid backtick opener (not a fence) leave the reply valid.
+        for good in ("## Thesis verdict\n\n" + reply,
+                     "<pre>\nliteral\n</pre>\n\n" + reply,       # a closed HTML block before it
+                     "Thesis verdict\n--------------\n\n" + reply,  # a Setext subheading
+                     # Codex 08:56: a delimiter inside a quoted attribute opens no comment.
+                     '<div title="<!--">example</div>\n\n' + reply,
+                     '<div title="-->">x</div>\n\n' + reply,
+                     "<!-- open\nclosed -->\n\n" + reply,
+                     "#### Current state\n\n" + reply,   # a deeper heading is a subheading
+                     "    ## Current state\n\n" + reply,  # four spaces: code, not a heading
+                     "~~~\n## Current state\n~~~\n\n" + reply,
+                     "```\ncode\n```\n\n" + reply,
+                     "```a`b\n\n" + reply,  # not a fence: a paragraph, then the reply
+                     # Codex 07:22: a literal delimiter in a code span is not a comment.
+                     "Here is the literal `<!--` token.\n\n" + reply,
+                     "Use ``<!-- x`` or `` ` `` here.\n\n" + reply,
+                     "One-line <!-- note --> comment.\n\n" + reply,
+                     # Codex 08:12: backticks inside a comment do not hide its `-->`.
+                     "<!-- block\nsee `x --> y` here\n\n" + reply,
+                     "text <!-- a `--> b` c\n\n" + reply,
+                     # ...and the valid controls: both comments closed on the line, or a
+                     # multi-line comment closed before the reply.
+                     "<!-- a --> text <!-- b -->\n\n" + reply,
+                     "<!-- a\nstill a --> then <!-- b --> done\n\n" + reply,
+                     # A mid-line opener never closed (as in a reviewer quoting a regex) ends at
+                     # the paragraph's blank line, so a reply below it still counts.
+                     "Use `re.sub(r\"(`+).*?\\1\", \"\", line)` before `<!--`, e.g. x <!-- y\n\n" + reply):
+            self.assertEqual(self._prove([(claude, good)], m), "true", good)
+        # Codex 09:15: the heading must be the whole line. Prose after it, a different suffix,
+        # or the bare heading without the payload's suffix is a quotation, not a reply.
+        head = "**2026-12-17 04:30 UTC — Claude (GitHub Action)**"
+        for bad_head in (head + self.SUFFIX + " was the format we discussed above.",
+                         head + " (reply)", head,
+                         head + self.SUFFIX.replace("round 1", "round 2"),
+                         "See " + head + self.SUFFIX,
+                         # Codex 09:24: padding is normalized away by the parser, not by us.
+                         "   " + head + self.SUFFIX, head + self.SUFFIX + "  "):
+            self.assertEqual(self._prove([(claude, bad_head + "\n" + m + "\n\n")], m), "false", bad_head)
+        # The marker line is compared raw too: indented or padded, it is not the line.
+        for bad_m in ("  " + m, m + " "):
+            self.assertEqual(self._prove([(claude, head + self.SUFFIX + "\n" + bad_m + "\n\n")], m), "false", bad_m)
+        # The reply must survive on main (Codex 04:09/04:10): added then deleted is no proof.
+        self.assertEqual(self._prove([(claude, reply)], m, delete_after=True), "false")
+
+    def test_placement_parser_is_pinned_and_installed_before_claude(self):
+        """Codex 08:46 asked for a tested Markdown parser; it must be hash-pinned and in place
+        before Claude can touch the tree."""
+        import pathlib
+        st = claude_steps()
+        names = list(st)
+        inst = st["Install the reply-placement parser"]["run"]
+        self.assertIn("--require-hashes", inst)
+        self.assertIn("-r scripts/requirements-review.txt", inst)
+        self.assertLess(names.index("Install the reply-placement parser"), names.index("Claude reviews and replies"))
+        req = (pathlib.Path(__file__).parent / "requirements-review.txt").read_text()
+        pins = [l for l in req.splitlines() if l and not l.startswith("#")]
+        self.assertEqual(len(pins), 2)
+        for l in pins:
+            self.assertRegex(l, r"^[a-z-]+==[0-9.]+ --hash=sha256:[0-9a-f]{64}$")
+        self.assertIn("from markdown_it import MarkdownIt", st["Prove Claude published its reply"]["run"])
+
+    def test_claude_commits_under_the_proved_identity(self):
+        st = claude_steps()
+        names = list(st)
+        ident = st["Commit identity for Claude's own commits"]["run"]
+        self.assertIn('user.name "Claude (GitHub Action)"', ident)
+        self.assertIn('user.email "claude-action@users.noreply.github.com"', ident)
+        self.assertLess(names.index("Commit identity for Claude's own commits"), names.index("Claude reviews and replies"))
+        self.assertLess(names.index("Prove Claude published its reply"),
+                        names.index("Wake the reviewer that dispatched Claude for another round"))
 
     def test_merge_squashes_the_approved_sha(self):
         prompt = " ".join(claude_steps()["Claude reviews and replies"]["with"]["prompt"].split())
@@ -262,6 +397,7 @@ const context = {repo: {owner: 'o', repo: 'r'}};
     def test_prompt_carries_the_reply_marker(self):
         prompt = claude_steps()["Claude reviews and replies"]["with"]["prompt"]
         self.assertIn("steps.detect.outputs.marker", prompt)
+        self.assertIn("steps.detect.outputs.heading_suffix", prompt)
 
 
 class ReviewerAllowlist(unittest.TestCase):
@@ -325,6 +461,10 @@ class ReviewerAllowlist(unittest.TestCase):
     def test_every_feed_host_is_allowed(self):
         missing = sorted(self._feed_hosts() - self._allowed())
         self.assertEqual(missing, [], f"hosts in feeds.txt the reviewer cannot fetch: {missing}")
+
+    def test_reviewer_can_check_the_pinned_wheel_hashes(self):
+        """Hash pins the reviewer cannot look up are pins it cannot verify (Codex 09:34)."""
+        self.assertIn('"pypi.org" = "allow"', (WF / "codex-review.yml").read_text(encoding="utf-8"))
 
     def test_primary_source_hosts_are_allowed(self):
         for host in ("arxiv.org", "github.com", "raw.githubusercontent.com",
