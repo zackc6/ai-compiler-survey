@@ -96,6 +96,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2010s+ | code | Correctness lineage | Google | GitHub | [Souper: A superoptimizer for LLVM IR](souper.md) | [source](https://github.com/google/souper) |
 | 2013 | paper | Correctness lineage | Stanford University | ACM ASPLOS 2013 | [Stochastic Superoptimization (STOKE)](stoke-asplos13.md) | [source](https://theory.stanford.edu/~aiken/publications/papers/asplos13.pdf) |
 
+| 2026 | company | Source control & review agents | AMD (AMD-Ecosystem) | ROCm blog · GitHub | [MOAT: Porting 100+ CUDA Projects to ROCm with AI Agents](moat-rocm-agent-ports.md) ★ A | [source](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html) |
 | 2026 | paper | Source control & review agents | CUHK (cuhk-s3) | arXiv | [Archer: Towards Agentic Review for Compiler Optimizations](archer-paper.md) | [source](https://arxiv.org/html/2607.01808) |
 | 2026 | paper | Source control & review agents | SUSTech · ETH Zurich · CUHK | arXiv | [Agentic Harness for Real-World Compilers (llvm-harness)](llvm-harness.md) ★ job (c) harness | [source](https://arxiv.org/abs/2603.20075) |
 | 2026 | code | Source control & review agents | CUHK (cuhk-s3) | GitHub | [cuhk-s3/Archer (GitHub)](archer-github.md) | [source](https://github.com/cuhk-s3/Archer) |
@@ -264,7 +265,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 | 2026 | company | Controller improvement | Sakana AI | sakana.ai · GitHub | [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](sakana-code-fugu-max-v2.md) 2×2 harness-by-model comparison, no compiler task | [source](https://sakana.ai/sakana-code-release/) |
 
-**Total:** 251 digests
+**Total:** 252 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
