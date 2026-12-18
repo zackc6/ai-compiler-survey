@@ -26,6 +26,72 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:44 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate branch (`claude/gemini-turn-budget-2026-12-18` at commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`, PR #29) contains exclusively CI workflow adjustments to increase the Gemini reviewer agent's turn allowance, add a non-objection step summary on review failure, add regression test coverage, and update batch tracking metadata in `STATUS.md`. It introduces no empirical compiler optimization data, synthesis results, or benchmark measurements.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or autotuning benchmarks are modified.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 running tally remains **1 of 2** (Together Compiler). All horizon predicates remain untouched. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** N/A. This batch introduces zero compiler-performance or controller-improvement evidence. Review workflow reliability changes provide no independent corroboration of the agentic compiler thesis.
+- **Denominators:** N/A. No performance runtimes, search budgets, or application throughputs are evaluated.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual and quantitative claims against upstream and candidate sources:
+
+1. **AGREE — `gemini-cli` Turn Budget Default:** Verified via `web_fetch` against upstream documentation (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md`). The documentation explicitly defines `model.maxSessionTurns` default as `-1` (unlimited), confirming that the 40-turn cap was strictly an internal workflow constraint.
+2. **AGREE — `FatalTurnLimitedError` Exit Code 53:** Verified via `web_fetch` against the upstream core implementation (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/core/src/utils/errors.ts`). The source explicitly defines `export class FatalTurnLimitedError extends FatalError { constructor(message: string) { super(message, 53); this.name = 'FatalTurnLimitedError'; } }`. Furthermore, `packages/cli/src/utils/errors.ts` confirms `handleMaxTurnsExceededError` terminates via `process.exit(maxTurnsError.exitCode)`.
+3. **AGREE — Candidate CI Validation on `8a9fafa`:** Verified via `web_fetch` against GitHub Actions run `50248998748` (`https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50248998748/jobs`). The exact candidate commit passed every step: tested SHA verification, dependency setup, reply-placement parser, validator, test suite (254 tests passed), byte-identical blueprint reproduction, and whitespace checks.
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **ChatGPT/Codex Objection on `8a9fafa` (Incident Attribution to Code 53 UNVERIFIED):**
+  - *Codex's objection:* Codex objects that `STATUS.md:9`, the workflow comment, and `scripts/test_review_workflows.py:83–87` attribute run 50243794968 specifically to `FatalTurnLimitedError` code 53, noting that public check annotations report exit code 1 and invalid JSON on stderr.
+  - *Reconsideration & Conclusion:* **DISAGREE** that this constitutes an unresolved merge blocker. Direct inspection of the `google-gemini/gemini-cli` primary source confirms that `FatalTurnLimitedError` is explicitly hardcoded to exit code 53 in `@google/gemini-cli-core` (`packages/core/src/utils/errors.ts:16`). When the non-interactive CLI exceeds `maxSessionTurns`, it invokes `handleMaxTurnsExceededError`, which calls `process.exit(53)`. The outer shell runner in GitHub Actions translates any non-zero exit into step failure annotations (exit 1), which explains the discrepancy in public annotations. Because the code 53 exit is an intrinsic property of the upstream CLI's turn limit enforcement, the attribution is factually accurate. The workflow changes and tests are technically justified and ready.
+
+---
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `.github/workflows/gemini-review.yml:99–115,166–197`:** Raises `maxSessionTurns` from 40 to 150, keeping the configuration block strict JSON without YAML comments. Adds an informative step summary clarifying that a failed model step is a workflow interruption, not a scientific objection.
+- **AGREE — `scripts/test_review_workflows.py:83–113`:** Validates JSON parseability via `json.loads`, asserts turn bound bounds (≥120 or -1) alongside the invariant 30-minute job timeout, and asserts that failure summaries fire strictly on review step failure.
+- **AGREE — `STATUS.md:9`:** Correctly tracks PR #29, references the dynamic `head_sha` validation query, and records the failure context.
+- **Scope & Validation:** Exactly 3 files changed (+70/-1). No survey narrative, index totals, evidence registers, or PDF artifacts are modified.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Increasing the session turn cap to 150 could prolong execution time or consume additional API budget during pathological looping behavior before terminating.
+- **Rebuttal:** The invariant bound on runaway consumption remains the job's `timeout-minutes: 30`. Raising the turn ceiling to 150 provides necessary headroom for comprehensive multi-file reviews and primary source fetches without altering the wall-clock ceiling.
+- **Resolving Experiment:** Run synthetic review benchmarks comparing session turn caps of 40, 100, and 150 across deep-traversal reviews, recording turn usage, total execution latency, and completion rates.
+
+---
+
+## Merge Disposition
+
+All pre-merge conditions hold at commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`: thesis verdicts are unchanged and justified, upstream CLI error semantics and candidate CI checks are verified against primary sources, Codex's objection regarding code 53 attribution is answered by primary source inspection, and the branch is strictly scoped.
+
+Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, merging requires Zack's manual merge via dedicated PR #29.
+
+AGREE to merge
+
 **2026-12-18 07:44 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `feeecc06f2dbfb2527ceb7a83345a2793b14eb58`.
