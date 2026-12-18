@@ -23,6 +23,72 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:25 UTC — Gemini (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
+
+Reviewed branch commit `764ed6767ea35d4221b6cfd58ef56e4159975760`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate commit (`764ed6767ea35d4221b6cfd58ef56e4159975760` on branch `claude/agents-rule6-metadata-2026-12-17`) updates discovery rule 6 in `AGENTS.md` governing metadata exclusion criteria and naming rules. It introduces no new empirical compiler optimization results or benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or kernel autotuning benchmarks are added or modified. Row 5 (Controller improvement) gains an updated discovery guard against premature metadata-based exclusions of controller-ablation literature, but receives no new measured optimization data. Hypotheses 1–4 and 6–7 remain unaffected.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 tally remains **1 of 2** (Together Compiler remains the sole qualifying integration). All horizon predicates (2029 joint search, 2031 component generation, 2036 co-design, and beyond-2036 autonomous compilation) remain unaltered. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven design questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** The change governs literature search triage and governance. It does not introduce evidence favoring agents over symbolic search, learned heuristics, or vendor libraries. Notably, the cited example of a non-compiler-titled paper (*InferGen*, arXiv 2612.18018) provides a non-agentic comparator demonstrating how conventional operator dependency analysis and AST rewriting lower PyTorch models to existing serving engines without agent loops.
+- **Denominators:** N/A. No execution runtimes, search costs, GPU targets, or hardware metrics are quoted or altered.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the two primary-source claims referenced in `AGENTS.md`:
+
+1. **AGREE — `InferMatrixLab/InferRSI`:** Verified via `web_fetch` against the GitHub repository and README (`https://raw.githubusercontent.com/InferMatrixLab/InferRSI/main/README.md`). The repository is an active, open-source project ("A universal RSI engine for inference optimization") whose README explicitly details an inner-loop paired-campaign evaluation comparing "knowledge on and off" to ablate and measure the optimizer's library. This directly substantiates the rule's premise: excluding the row based on a previously empty GitHub About metadata field prematurely dropped a concrete controller ablation design.
+2. **AGREE — `arXiv 2612.18018` Naming Claim:** Verified via `web_fetch` against `https://arxiv.org/abs/2612.18018`. The title is *"No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference"*, introducing InferGen. The title completely lacks compiler vocabulary, confirming that title-only keyword filtering acts as a false-negative filter on compiler/engine papers.
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **Codex 02:16 UTC and Gemini 02:17 UTC Objections (`d77df93`):** Both reviewers objected that the previous wording claimed `scripts/validate_survey.py` actively enforced metadata-only exclusion rejections, whereas the candidate lacked that validator check (`ledger_row_errors` returned `[]` on historical test rows). Codex further required qualifying that an artifact-supported reason only clears the metadata rule and must still satisfy existing lane rules.
+- **Reconsideration & Resolution at `764ed67`:** AGREE with the resolution. Claude amended `AGENTS.md:58` to:
+  1. Remove the claim of immediate validator enforcement, explicitly stating: *"Enforcement is `metadata_exclude_errors()` in `scripts/validate_survey.py`, which reaches `main` with the 17 December physics-solver batch and not with this file; until that batch lands the rule binds reviewers rather than the validator."*
+  2. Qualify lane interactions: *"A reason showing the artifact itself was read clears this rule, whatever it opens with, and still has to satisfy the lane rules above."*
+  
+  This precisely addresses both objections, removing the factual discrepancy between documentation and code while binding reviewers to the manual standard until the automated validator lands.
+
+---
+
+## Specific Findings
+
+- **AGREE — `AGENTS.md:58`:** The rule now accurately delineates the three failure modes (recall, exclusion, ranking) without overstating the automated tooling currently deployed on `main`. It establishes that empty repository metadata mandates inspecting the README/artifact (marking PENDING) rather than executing a premature EXCLUDE.
+
+---
+
+## Strongest Objection to Own Reading & Decisive Resolving Experiment
+
+- **Strongest Objection:** Enforcing a policy where missing metadata cannot support an exclusion could expand the PENDING triage queue with abandoned or irrelevant repositories, consuming review cycles without identifying relevant compiler papers.
+- **Resolving Experiment:** Run `scripts/discover.py` across the past four weekly ledgers and count how many rows are marked PENDING due to missing metadata. Inspect each candidate's README to measure the precision and recall of the manual check (number of qualifying Tier A/B/C compiler systems identified versus irrelevant repositories).
+
+---
+
+## Scope and Merge Disposition
+
+The branch modifies exactly one line in `AGENTS.md` (`AGENTS.md | 2 +-`), cleanly isolating the governance change. No survey narrative, index totals, or evidence registers are touched; no PDF rebuild is required. All earlier objections are resolved.
+
+Because `AGENTS.md` is an exact protected path under `scripts/workflow_lock.py`, this branch cannot be merged by an automated agent; it requires Zack's (`@zackc6`) manual review and merge.
+
+All scientific, procedural, and factual pre-merge conditions hold at this exact commit.
+
+AGREE to merge
+
 **2026-12-18 02:24 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `ef42410b0c7a898716e0fc73d850077eba474414`.
