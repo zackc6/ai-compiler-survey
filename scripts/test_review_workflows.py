@@ -80,6 +80,37 @@ class GeminiWorkflow(unittest.TestCase):
         # Headless Gemini CLI exits 1 in an untrusted folder.
         self.assertEqual(review["env"]["GEMINI_CLI_TRUST_WORKSPACE"], "true")
 
+    def test_the_turn_budget_is_valid_json_and_bounded(self):
+        """A review that reads three documents, walks a diff and fetches the primaries ran out
+        of turns mid-review on 18 December 2026 (FatalTurnLimitedError code 53, run 50243794968),
+        and the cap was this workflow's own: gemini-cli defaults maxSessionTurns to -1. The value
+        is echoed verbatim into .gemini/settings.json, so the block has to stay strict JSON."""
+        import json
+        review = next(s for s in self.wf["jobs"]["gemini"]["steps"] if s.get("id") == "review")
+        settings = json.loads(review["with"]["settings"])  # fails on a stray YAML-style comment
+        turns = settings["model"]["maxSessionTurns"]
+        self.assertTrue(turns == -1 or turns >= 120, turns)
+        # The real bound stays the job's wall clock, not the turn count.
+        self.assertEqual(self.wf["jobs"]["gemini"]["timeout-minutes"], 30)
+
+    def test_a_failed_review_explains_that_it_is_not_an_objection(self):
+        """publish-review is gated on the model job succeeding, so a failed review leaves no
+        STATUS.md entry and only a red check, which has read as an objection three times. The
+        job must say so in its own run summary and give the no-move re-review command."""
+        job = self.wf["jobs"]["gemini"]
+        step = next(s for s in job["steps"] if "run summary" in s.get("name", ""))
+        self.assertIn("steps.review.conclusion == 'failure'", step["if"])
+        self.assertIn("failure()", step["if"])
+        run = step["run"]
+        self.assertIn("GITHUB_STEP_SUMMARY", run)
+        self.assertIn("not an objection", run)
+        self.assertIn("gemini-review.yml/dispatches", run)
+        self.assertIn("inputs[branch]=$BRANCH", run)
+        self.assertEqual(step["env"]["BRANCH"], "${{ steps.prepare.outputs.branch }}")
+        # It must not try to publish anything: the job is contents: read.
+        self.assertEqual(job["permissions"], {"contents": "read"})
+        self.assertIn("needs.gemini.result == 'success'", self.wf["jobs"]["publish-review"]["if"])
+
     def test_prompt_encodes_protocol(self):
         review = next(s for s in self.wf["jobs"]["gemini"]["steps"] if s.get("id") == "review")
         prompt = review["with"]["prompt"]

@@ -96,12 +96,20 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          # maxSessionTurns 40 was this workflow's own cap, not the CLI's: gemini-cli defaults
+          # it to -1, unlimited. A full review reads AGENTS.md, the survey skill and several
+          # SURVEY.md sections, walks the diff and fetches the primaries, and on 18 December
+          # 2026 that ran out mid-review on PR 27 (run 50243794968, FatalTurnLimitedError code
+          # 53): the job went red, publish-review was skipped, no entry reached STATUS.md, and
+          # the red check read like an objection. This job's timeout-minutes is the real bound,
+          # so the cap only has to stop a runaway loop, not budget an honest review. The value
+          # is written verbatim into .gemini/settings.json, so it carries no comments: JSON.
           # Read and web tools only: no write_file, no replace, and the shell limited to
           # read-only git. The job token is contents: read and checkout credentials are not
           # persisted, so the model cannot push even if a tool were misused.
           settings: |
             {
-              "model": { "maxSessionTurns": 40 },
+              "model": { "maxSessionTurns": 150 },
               "tools": {
                 "core": [
                   "read_file", "read_many_files", "glob", "grep_search", "list_directory",
@@ -154,6 +162,35 @@ jobs:
             You cannot and must not edit files, merge, or change forecasts, digests,
             reference/publications/INDEX.md or publish/out/. Output only a concise Markdown review
             (maximum 1000 words), without a STATUS heading.
+
+      - name: Say in the run summary that a failed review is not an objection
+        if: failure() && steps.review.conclusion == 'failure'
+        shell: bash
+        env:
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+        run: |
+          set -euo pipefail
+          # publish-review is gated on this job succeeding, so when the model step fails there
+          # is no STATUS.md entry and the only visible trace is a red check, which reads like an
+          # objection (seen on 16, 17 and 18 December 2026). Say here what it actually means.
+          {
+            echo "## Gemini did not review this head"
+            echo
+            echo "The model step failed, so \`publish-review\` was skipped and **no entry reached"
+            echo "\`STATUS.md\`**. A red run here is a workflow failure, not an objection: nothing was"
+            echo "reviewed and no vote was cast on this commit. The cause is in this job's log."
+            echo "Kinds seen so far: \`FatalTurnLimitedError\` code 53 (session turn budget),"
+            echo "HTTP 402 (prepaid credits depleted), HTTP 429 on"
+            echo "\`generate_requests_per_model_per_day\` (daily request cap, which a top-up does not"
+            echo "clear), and a missing \`GEMINI_API_KEY\`."
+            echo
+            echo "Re-review the same head without moving it, which keeps the other reviewers' votes:"
+            echo
+            echo '```'
+            echo "gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/gemini-review.yml/dispatches \\"
+            echo "  -f ref=main -f 'inputs[branch]=$BRANCH' -f 'inputs[round]=1'"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   publish-review:
     needs: gemini
