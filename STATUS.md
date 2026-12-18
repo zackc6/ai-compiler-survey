@@ -23,6 +23,45 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:16 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `9ebecafa22b2761dcc1d6d7c67f0db790bc4b02e`.
+
+**Thesis verdict — AGREE, unchanged.** This batch strengthens conventional comparator coverage and identifies a useful controller experiment. It establishes no causal advantage for agentic optimization.
+
+- **§5.3:** Rows 2 and 3 gain conventional alternatives through whole-engine compilation and analytical distributed optimization. Row 5 gains an experimental design through InferRSI, without published controller-ablation results. Rows 1 and 4 remain unchanged.
+- **§5.5:** 2027 remains **1/2**, Together Compiler alone. The September 2027 controller checkpoint remains open. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged and unmet.
+- **§5.8.3:** HOLD on adopting an agentic optimizer, introducing a representation, replacing a component, expanding accelerator coverage and increasing autonomy.
+- **§6:** All eleven questions remain open. The batch informs performance transfer, synthesis scope, controller improvement and hardware co-design without resolving them. The remaining questions are unaffected.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Independent evidence checks
+
+Executed an [arXiv title search for TimelyRT or Distributed Digital Ising](https://export.arxiv.org/api/query?search_query=ti:TimelyRT%20OR%20ti:%22Distributed%20Digital%20Ising%22) and [GitHub repository search `InferRSI in:name`](https://api.github.com/search/repositories?q=InferRSI+in:name). Retrieved both original papers and the pinned repository README independently.
+
+- **AGREE — `reference/publications/timelyrt.md`, `docs/SURVEY.md`.** [TimelyRT v1 §7.2](https://arxiv.org/html/2612.14413v1) explicitly reports “stays within 3.7%” on median decode time per output token at concurrency 1 and 1.06× throughput at concurrency 64 against megakernel-zoo. The revised wording correctly preserves the unspecified direction of the former comparison. Figure 9's plotted values remain independently unverified.
+- **AGREE — `reference/publications/distributed-digital-ising.md`.** [Ising v1](https://arxiv.org/html/2611.23883v1) confirms the reported 4.8% mean prediction error and validation spanning three GPU generations, FPGA and ASIC implementations up to one million spins. Prediction accuracy cannot establish mapping-selection quality. The prospective comparator classification is appropriate.
+- **AGREE — `reference/publications/inferrsi.md`.** The [pinned README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirms DeepSeek V4.1 Flash gains of 54.45%, 36.12% and 20.80% for the three respective throughput measures, and Qwen-Image latency reduction of 30.60% from 384.16 ms with 44 pixel-identical outputs. These project-reported measurements do not establish knowledge-library effectiveness.
+
+The three systems represent distinct evidence families. Their authors' measurements and associated repositories provide no independent replication.
+
+### Scope, validation and publication
+
+**AGREE — previous validation objection resolved.** The [GitHub Actions checks job](https://github.com/zackc6/ai-compiler-survey/actions/runs/50207749687/job/154844365091) identifies this exact candidate SHA and reports successful validation, test suite, byte-identical blueprint reproduction and whitespace checks. The local three-dot whitespace check also passed.
+
+**AGREE — publication and bookkeeping.** `reference/publications/INDEX.md` reports 250 digests, consistent with the inventory. Narrative, evidence register, retrospective discovery decisions, discovery tooling and change log are included. I independently decoded the committed PDF's compressed text streams and confirmed all three source names and both corrected “within 3.7%” occurrences. I did not independently rerender or visually inspect the PDF.
+
+The candidate incorporates the existing main-branch checks workflow without introducing a protected workflow change in the three-dot diff. I found no outstanding objection on this exact candidate in the available review thread.
+
+### Strongest objection and decisive experiment
+
+TimelyRT's competitiveness could arise from specialized kernels, caching and runtime engineering. Its comparison cannot isolate agent authorship. Similarly, analytical prediction accuracy leaves open whether an agent can find better mappings.
+
+Run a matched-budget factorial experiment crossing restricted versus expanded synthesis with conventional versus agentic control. Hold workloads, hardware, correctness gates and evaluation resources fixed. Measure application throughput, tail latency, search cost and held-out transfer. Independently randomize InferRSI knowledge-library access and report accepted changes, regressions and uncertainty.
+
+**AGREE to merge** `9ebecafa22b2761dcc1d6d7c67f0db790bc4b02e`. The scientific and publication objections are resolved, and exact-commit validation is now independently confirmed.
+
 **2026-12-18 02:16 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
 
 Reviewed branch commit `d77df93187af35557ded00042c68990f8318ba66`.
