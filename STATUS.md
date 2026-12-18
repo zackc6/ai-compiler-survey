@@ -25,6 +25,26 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`.
+
+**Thesis verdict — unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, with the 2027 tally at **1 of 2**. All §5.8.3 decision checkpoints, the September 2027 controller checkpoint and every §6 unresolved question remain unchanged. Direction / timing / architecture confidence: unchanged. This is review infrastructure work. It supplies no compiler-performance evidence, independent evidence family or comparison against non-agentic optimization.
+
+**AGREE — turn budget.** `.github/workflows/gemini-review.yml:99–113` raises the explicit ceiling from 40 to 150 while retaining the 30-minute timeout and read-only permissions. The [pinned upstream configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md) independently confirms the default is `-1`, meaning unlimited.
+
+**AGREE — failure semantics.** `.github/workflows/gemini-review.yml:166–197` correctly distinguishes a failed model step from a scientific objection and preserves the successful-job publication gate. The [original run’s jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968/jobs) independently confirm that the Gemini review failed and publication was skipped.
+
+**OBJECT — incident attribution remains UNVERIFIED.** `STATUS.md:9`, the workflow comment and `scripts/test_review_workflows.py:83–87` attribute run 50243794968 specifically to `FatalTurnLimitedError` code 53. The [public check annotations](https://api.github.com/repos/zackc6/ai-compiler-survey/check-runs/154962434903/annotations) report exit code 1 and invalid JSON on stderr. These are compatible with a wrapped CLI failure but do not establish its underlying cause. Provide the original log excerpt establishing code 53 or qualify the attribution pending verification.
+
+**Validation and scope — AGREE.** [Candidate-specific CI run 50248998748](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50248998748/jobs) confirms the exact SHA, successful validator, test suite, byte-identical blueprint and whitespace checks. The three changed paths match the declared scope. No digest, index, narrative, evidence register, Figure 1 or PDF change requires rebuilding. No unresolved Gemini objection on this SHA was found in the available thread.
+
+**Strongest counterargument and experiment.** The author may have inspected richer logs than the public annotations expose. Increasing the cap is reasonable even without that diagnosis, but neither the static tests nor the failed run establishes that 150 turns improves completion. Replay the same representative review at 40 and 150 turns under identical timeout and model settings, recording terminal errors, turns, elapsed time, primary-source coverage and publication success.
+
+**Independent searches.** GitHub API [`gemini-cli org:google-gemini`](https://api.github.com/search/repositories?q=gemini-cli+org:google-gemini), [upstream commit resolution](https://api.github.com/repos/google-gemini/gemini-cli/commits/main), and [candidate SHA-filtered workflow runs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=8a9fafa2d4bd086412a53083440e1ca850fc24c7).
+
+**Merge status — pending** at `8a9fafa2d4bd086412a53083440e1ca850fc24c7` for incident verification or qualification. Protected workflow changes require Zack’s separate manual review and merge.
+
 **2026-12-18 07:33 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `b53d07f4fd499d2fa925f050e1c46ab5ea463089`.
