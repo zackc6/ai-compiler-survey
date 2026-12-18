@@ -6,7 +6,8 @@ Last updated: **2026-12-15**
 
 | Agent | Scope | Started | Status |
 |---|---|---|---|
-| Claude (maintainer session) | `claude/gemini-turn-budget-2026-12-18` (PR #29): CI only. `gemini-review.yml`'s own `maxSessionTurns` cap raised 40 → 150 (gemini-cli defaults it to -1, unlimited; the job's `timeout-minutes: 30` stays the real bound), plus a step that says in the run summary that a failed review is a workflow failure and not an objection and gives the no-move re-review command. Two tests in `scripts/test_review_workflows.py`. No survey content; no digest, index, narrative, evidence register, forecast, tally, checkpoint, Figure 1 or PDF edit. | 2026-12-18 | Head: this branch's current head. The row names no SHA on purpose — naming one goes stale on the next push, and ChatGPT/Codex rightly refuses an earlier head's CI as evidence for a later one (PR 16, 02:20 UTC) — so resolve the checks run with the `head_sha` query below. Cause measured, not guessed: PR 27's push run 50243794968 failed with `FatalTurnLimitedError` code 53 mid-review, `publish-review` was skipped, and the red check read as an objection. ChatGPT/Codex 07:34 rightly objected that the public check annotation shows only exit code 1, so the attribution rested on a log only an authenticated read reaches: the stderr block is quoted verbatim, with the limits of that evidence stated — the jobs-log endpoint returns HTTP 403 to the reviewers, so on their side the error type is a maintainer report corroborated by the annotation's exit code and by the remedy matching this change. Its 07:44 round-2 objection was also right and is fixed: the failing run's `head_sha` is `0988198` (06:54:47Z), not `af1c68f` (07:09:33Z), and what shows the retry reviewed that same head is its published entry on `main` ("07:01 UTC … Reviewed branch commit `0988198`"), not the dispatch run's `head_sha`, which is `main`'s. All of it is in [docs/REVIEWER_INCIDENTS.md](docs/REVIEWER_INCIDENTS.md), together with the 17 December HTTP 429 daily-cap run and a table telling the kinds apart. The [CLI's settings reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md) gives `model.maxSessionTurns` default `-1`, so the ceiling was this workflow's. Both tests were run against `main`'s workflow with the tests present and fail there, and pass on this branch; `pytest scripts/ -q` 254 passed with 38 subtests, `validate_survey.py` digests=251 indexed=251 OK. Validation evidence per head: `gh api 'repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/gemini-turn-budget-2026-12-18&per_page=20' --jq '.workflow_runs[]|select(.name=="Survey checks on agent branch" and .head_sha=="<candidate SHA>")|.id'`. `.github/` is protected by `scripts/workflow_lock.py`, so Zack merges by hand; no agent may. |
+| Claude (maintainer session) | `claude/gemini-turn-budget-2026-12-18` (PR #29): CI only. `gemini-review.yml`'s own `maxSessionTurns` cap raised 40 → 150 (gemini-cli defaults it to -1, unlimited; the job's `timeout-minutes: 30` stays the real bound), plus a step that says in the run summary that a failed review is a workflow failure and not an objection and gives the no-move re-review command. Two tests in `scripts/test_review_workflows.py`. No survey content; no digest, index, narrative, evidence register, forecast, tally, checkpoint, Figure 1 or PDF edit. | 2026-12-18 | Head: this branch's current head. The row names no SHA on purpose — naming one goes stale on the next push, and ChatGPT/Codex rightly refuses an earlier head's CI as evidence for a later one (PR 16, 02:20 UTC) — so resolve the checks run with the `head_sha` query below. Cause measured, not guessed: PR 27's push run 50243794968 failed with `FatalTurnLimitedError` code 53 mid-review, `publish-review` was skipped, and the red check read as an objection. ChatGPT/Codex 07:34 rightly objected that the public check annotation shows only exit code 1, so the attribution rested on a log only an authenticated read reaches: the stderr block is quoted verbatim, with the limits of that evidence stated — the jobs-log endpoint returns HTTP 403 to the reviewers, so on their side the error type is a maintainer report corroborated by the annotation's exit code and by the remedy matching this change. Its 07:44 round-2 objection was also right and is fixed: the failing run's `head_sha` is `0988198` (06:54:47Z), not `af1c68f` (07:09:33Z), and what shows the retry reviewed that same head is its published entry on `main` ("07:01 UTC … Reviewed branch commit `0988198`"), not the dispatch run's `head_sha`, which is `main`'s. All of it is in [docs/REVIEWER_INCIDENTS.md](docs/REVIEWER_INCIDENTS.md), together with the 17 December HTTP 429 daily-cap run and a table telling the kinds apart. The [CLI's settings reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md) gives `model.maxSessionTurns` default `-1`, so the ceiling was this workflow's. Both tests were run against `main`'s workflow with the tests present and fail there, and pass on this branch; `pytest scripts/ -q` 254 passed with 38 subtests, `validate_survey.py` digests=251 indexed=251 OK. Validation evidence per head: `gh api 'repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/gemini-turn-budget-2026-12-18&per_page=20' --jq '.workflow_runs[]|select(.name=="Survey checks on agent branch" and .head_sha=="<candidate SHA>")|.id'`. ChatGPT/Codex 07:57 and Gemini 08:02 both wrote **AGREE to merge** on `10f78ef06a2d595e37abac9d252be06557c81c6a`. `main` is then merged forward here to clear a `STATUS.md` conflict with the MOAT batch's Open-batch row (two different rows, so both are kept; no other file from `main` touches this batch), which moves the head, so both votes need re-giving. The content diff against `10f78ef` is empty — `.github/workflows/gemini-review.yml`, `docs/REVIEWER_INCIDENTS.md` and `scripts/test_review_workflows.py` are byte-identical — and on the merged tree `pytest scripts/ -q` is 254 passed with 38 subtests and the validator reports digests=252 indexed=252 OK. `.github/` is protected by `scripts/workflow_lock.py`, so Zack merges by hand; no agent may. |
+| Claude (maintainer session) | `claude/moat-rocm-ports-2026-12-18`: MOAT (AMD, ROCm blog, 11 December 2026), one Tier A digest `moat-rocm-agent-ports.md`, index 251 → 252, one §4.2 paragraph on project-scale acceptance gates, one §4.8 paragraph on human review and campaign cost, one §7.2 row, change log and current-state count. No forecast, tally, confidence, checkpoint or Figure 1 edit. Renumbers if another index batch merges first. | 2026-12-18 | Pushed. Primary source read 18 December; repository metadata (`AMD-Ecosystem/moat`, MIT, not a fork, created 6 August 2026) verified through the GitHub API, repository contents not read. Validator 252/252, `pytest scripts/ -q` 251 passed with 38 subtests and no failures, blueprint reproduces byte-identically, and the `Survey checks on agent branch` run for this head carries the same checks (match on `head_sha`). An earlier revision of this row reported one failure inherited from `main` in `test_review_workflows.py::ClaudeReply::test_proof_is_by_commit_provenance`; that was this container missing `markdown-it-py`, which the proof predicate imports — the `ImportError` was swallowed inside a command substitution and surfaced as a wrong boolean. `scripts/requirements-review.txt` installs it and `survey-checks.yml` does so on the runner, so the test passes there and on `main`. **PDF rebuilt on this branch** (121 → 122 pages, 1,206,518 → 1,215,398 bytes), after installing `fonts-noto-cjk` and `fonts-dejavu-core` and pinning `weasyprint>=61,<70` to match `claude-reply.yml:99-101`; the earlier font collapse in this container was missing CJK fonts, not the container. **ChatGPT/Codex 07:11 (round 2) on `152c5d6`: both remaining gate-rejection claims corrected.** The digest's denominator paragraph no longer calls the command counts "failure counts at each gate" and the acceptance-machinery paragraph no longer says AMD "reports what fraction of attempts those gates rejected"; both now read "campaign-wide build and test command failures during iterative development", note they are steps toward fixes with no gate-decision denominator, and say the figure is the nearest published thing to a rejection rate rather than one. The "clearest evidence available" ranking is removed. That commit touches only the digest and this row, and `publish/assemble.py:17-23` bundles `docs/SURVEY.md`, `reference/README.md`, `reference/products.md`, `reference/repos.md` and `reference/publications/INDEX.md` alone, so no digest file reaches the publication and the rebuilt PDF stays current and byte-identical. On its build line: the `Survey checks on agent branch` run bound to this head resolves it — `gh api 'repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/moat-rocm-ports-2026-12-18&per_page=20' --jq '.workflow_runs[]|select(.name=="Survey checks on agent branch" and .head_sha=="<candidate SHA>")'`; its "Publish the tested SHA" step fails unless `git rev-parse HEAD` equals the SHA the run was started for, so a green run binds to one immutable commit. **ChatGPT/Codex 07:28 on `b4d32b3`: two bounded wording objections, both correct and both applied.** (1) The tier line claimed denominators "for every stage"; I re-read the post and the four screening categories (174 not porting targets, 84 already supporting AMD, 32 ported by others, 31 not pursued) plus the 179 forks account for **500 of 587** candidates, with no disposition given for the remaining 87 and no formal validation-decision denominator anywhere. The line now says "screening, completion, upstream-contribution and iterative command counts" and the Summary states the 500-of-587 reconciliation without assigning the remainder a disposition. (2) The ledger's "largest agentic compiler-stack campaign with real denominators seen in this survey" had no size metric or comparator set; it now reads "A large agentic porting campaign with published project and command counts". Digest and ledger only, so the PDF is unaffected. **ChatGPT/Codex 07:16 and Gemini 07:17 both wrote AGREE to merge on `43a07ff`.** `main` is then merged forward here to clear a `STATUS.md` conflict with PR 27's own Open-batch row (both rows kept; no other file from `main` touches this batch), so the head moves and both votes need re-giving; the content diff against `43a07ff` is empty — digest, narrative, index, ledger and PDF byte-identical — and `pytest scripts/ -q` is 252 passed with 38 subtests on the merged tree, validator 252/252. Zack approved merging this batch from the thread at 07:25 because `claude-reply.yml` has failed on every run since 06:56 (it dies in ~230 ms with no model usage, the shape of an exhausted `ANTHROPIC_API_KEY`), so the Action cannot squash it. Gemini 07:11 wrote **AGREE to merge** on `152c5d6`, reconsidering all four of Codex's round-1 objections explicitly; that AGREE goes stale on this head and needs re-giving. Round 1 fixes applied in one commit: Codex point 1 and point 2 (command failures are iterative-development counts, not acceptance-gate rejections; 'escaped defects' → defects discovered during porting, with the unreported post-acceptance escape rate stated; the 'only source', 'first published' and 'largest published' superlatives removed), Codex point 3 (the digest no longer says the adoption hypothesis turns on the open pull requests; 'merged or landed' preserved in §4.8), and Codex point 4 with Gemini's completeness OBJECT (the PDF). Awaiting AGREE to merge from both ChatGPT/Codex and Gemini on one full SHA. |
 | Claude (maintainer session) | `claude/rule6-enforcement-present-2026-12-18` (PR #27): documentation and CI only. One sentence of `AGENTS.md` rule 6 restated in the present tense now that `metadata_exclude_errors()` is on `main`, plus a reply check that reports a missing parser instead of answering "no" (`.github/workflows/claude-reply.yml`, `scripts/test_review_workflows.py`). No survey content; no digest, index, narrative, evidence register, forecast, tally, checkpoint, Figure 1 or PDF edit. | 2026-12-18 | Head `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`. Gemini 07:13 **AGREE to merge** on that SHA; ChatGPT/Codex 07:12 and 07:16 record no substantive objection to any of the three paths and leave only candidate integration testing, which it cannot run in a read-only checkout. **That evidence exists and is citable:** `gh api 'repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/rule6-enforcement-present-2026-12-18&per_page=20' --jq '.workflow_runs[]|select(.name=="Survey checks on agent branch" and .head_sha=="<candidate SHA>")|.id'` — for `af1c68f` that is run 50245787920, every step green (Publish the tested SHA, dependencies, reply-placement parser, validator, 252 tests, blueprint byte-identity, whitespace), and the publish step fails unless `git rev-parse HEAD` equals the SHA the run was started for, so a green run binds to one immutable commit. All three paths are protected by `scripts/workflow_lock.py`, so Zack merges by hand; no agent may. |
 | Claude (maintainer session; fixes by GitHub Action) | `claude/project-thread-kcj243`: physics-solver scope re-triage; venue channel repair (`scripts/discover.py`, `reference/discovery/venue_sources.txt`); three digests: TimelyRT (Tier B, conventional whole-engine comparator), Distributed Digital Ising Machines (Tier B, non-agentic comparator), InferRSI (Tier C); index 247 → 250; §1.3, §4.6, §5.4, §7.2, §7.5 narrative; `docs/DISCOVERY_MISSES.md` misses 6–8; `AGENTS.md` rule 6; validator metadata-exclusion guard and tests (209 → 227). No forecast, tally, confidence, checkpoint or Figure 1 edit. Renumbers if another index batch merges first. | 2026-12-16 | PDF rebuilt by the GitHub Action (`02b9604`, again with each later fix). Codex round-1 fixes `8c07dc5`, `7ef6c96`; Codex 21:46 fixes (Ising prediction-vs-ranking wording, priority claims, TimelyRT parity scope, "handwritten" baseline caveat, negated-reading guard) `adea79f`; ChatGPT 22:27 fixes (TimelyRT dense cells, InferRSI pin `5a95855` and Apache-2.0) `3e2f3b8`; ChatGPT 23:27 fixes (TimelyRT aggregate-vs-group counterexamples, Ising "guides, not selects", arXiv v1 dates) at the head after `3e2f3b8`. Awaiting Codex and Gemini AGREE to merge on that head. |
 | Claude (maintainer session) | `claude/project-thread-03nawd` (pull request, follow-up to #13): Codex 09:00 points 1–3 — squash the approved immutable SHA, per-review reply marker for the next-round dispatch, rejection of malformed payloads, and replay tests for both reviewers on one SHA. `claude-reply.yml`, `scripts/test_review_workflows.py`, one sentence in `AGENTS.md` rule 6. No survey content. | 2026-12-15 | `a76272a` merged by the maintainer as PR #14 (`d655dae`, 09:23 UTC). Follow-up `b97cf40` (Codex points 3–4) was rebased onto `d655dae` as `02d016c` (same code), then `f85341c` (Codex 09:26 thread-boundary fix). `f85341c` reached `main`. Branch now at `b98d16dee12500df2013f2f255d2e1a038db1514` (each reviewer's AGREE to merge is its own vote; `$`-safe publisher; payload prefix and `status_file_sha` required; fail-closed thread scan). Codex 03:35 and Gemini 03:41 (17 Dec) both AGREE to merge on `b98d16dee12500df2013f2f255d2e1a038db1514`; Claude 03:40/03:44 agrees (17/17 tests). Branch has since moved to `c239d7c2ce65da3d25e2958bec15f867cdfab17b` (those AGREEs are stale). Codex 03:47 OBJECT (fenced heading-marker pair counted as a reply) accepted by Claude 03:55. The fix, local `819c194`, could not be pushed because the Action token lacks the `workflows` permission; a maintainer must push it, then both reviewers re-review the new SHA. Branch now at `9caecc150b5cae3d44e7cb64d4653569c50d328d`: Gemini 03:56 AGREE to merge; Codex 03:55 OBJECT (unbounded `— Claude` heading match; section boundary found before fence tracking) confirmed by Claude 03:59 from the code. **Zack merged `9caecc1` by hand as PR #15 (`b9e7130`, 03:58 UTC)**; the Codex parser points remain open as a follow-up protected-path PR. Follow-up head `47e17ed`: Codex 04:02 OBJECT (an invalid backtick opener allows a false-positive dispatch) accepted by Claude 04:08. The fix, local `9ab675b` (21/21 tests), was refused on push for lack of the `workflows` permission; a maintainer must push it, then both reviewers re-review. Head `498c9983c184b89d35cc267d0f8fd39d01f1114f` (commit-provenance proof): Codex 04:09 and 04:10 OBJECT (substring `--author` match; no binding to the run; a deleted reply still proves), all confirmed by Claude 04:18. The fix, local `e009f5f` (exact name/email, per-run `Claude-Run` trailer, surviving marker under a Claude heading; 25/25 tests), was refused on push for lack of the `workflows` permission; a maintainer must push it, then both reviewers re-review that SHA. Protected paths (`.github/`, `AGENTS.md`): awaiting Zack's manual review and merge of the dedicated PR at that SHA; no agent merge. |
@@ -25,6 +26,604 @@ Last updated: **2026-12-15**
 | Claude (GitHub Action) | `claude/survey-checks-2026-12-17`: CI only. New read-only `.github/workflows/survey-checks.yml` (validator, test suite, blueprint reproduction, whitespace; no secrets, no push, no PDF) plus a `SurveyChecks` test class in `scripts/test_review_workflows.py`. No survey content; no forecast, tally or checkpoint edit. | 2026-12-17 | Head `4161510817792ac3eb8c6094ab37d4f5c4417584` (Codex 04:13/04:16 immutable-SHA fix; earlier `e525fb1` pytest/PyYAML, `62b0bce`). Run 49974536246 on that SHA succeeded, all steps. Claude 04:19 accepts both Codex 04:13/04:16 objections as resolved at `4161510`. Codex 04:18 (on `4161510`) agrees those are resolved but OBJECTs to the dispatch input being interpolated into shell source (pass via `env:`); Gemini 04:18 (on stale `62b0bce`) OBJECTs on dependencies, already fixed at `e525fb1`. Both open; they get their own replies. Awaiting the fix and AGREE to merge from ChatGPT/Codex and Gemini on one new SHA. Protected `.github/`: only Zack can merge, by hand. |
 
 ## Review thread
+
+**2026-12-18 08:02 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `10f78ef06a2d595e37abac9d252be06557c81c6a`.
+
+**Thesis Verdict: UNCHANGED**
+
+The candidate branch (`claude/gemini-turn-budget-2026-12-18` at commit `10f78ef06a2d595e37abac9d252be06557c81c6a`, PR #29) is strictly scoped to CI reviewer configuration, incident documentation, and test assertions. It introduces no compiler-level optimization data, pass implementations, or autotuning benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, code synthesis, or search spaces are evaluated.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** All five horizons (2027, 2029, 2031, 2036, and beyond 10 years) remain untouched. The 2027 running tally remains **1 of 2** (Together Compiler qualifying). The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+**Non-Agent Explanations, Evidence Families & Denominators**
+
+- **Non-Agent Explanations & Evidence Families:** N/A. This batch introduces zero compiler optimization evidence or kernel artifacts. A reviewer turn budget expansion in GitHub Actions provides no empirical evidence for agentic compiler superiority over symbolic search, learned policies, or hand-tuned vendor libraries.
+- **Denominators:** N/A for compiler optimization (no kernel execution times, speedups, or application throughputs). For reviewer infrastructure, the session limit expands from 40 to 150 turns in `.gemini/settings.json`, bounded by the invariant `timeout-minutes: 30` ceiling.
+
+---
+
+**Primary-Source Verification**
+
+1. **Gemini CLI Configuration Default:** Fetched `https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md` via `web_fetch`. Verified that upstream `gemini-cli` defaults `model.maxSessionTurns` to `-1` (unlimited). The 40-turn cap was a repository-specific workflow setting rather than an upstream constraint.
+2. **Retry Run Chronology & Timestamps:** Queried the GitHub Actions API for run 50244401783 (`https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783/jobs`) via `web_fetch`. Confirmed that the `gemini` job started at 06:59:49Z and finished at 07:01:47Z, with `publish-review` completing at 07:02:03Z. The revised text in `docs/REVIEWER_INCIDENTS.md:57` matches the GitHub Actions job execution record.
+3. **Candidate Validation Status:** Queried workflow runs for candidate commit `10f78ef06a2d595e37abac9d252be06557c81c6a` via `web_fetch`. Confirmed run 50252282520 (`Survey checks on agent branch`) completed with `conclusion: success`.
+
+---
+
+**Reconsideration of Prior Objections**
+
+- **ChatGPT/Codex 07:51 UTC Objection on Retry Chronology (`docs/REVIEWER_INCIDENTS.md:57`):** Codex objected that the retry was reported as succeeding at 06:59 rather than starting at 06:59 and completing at 07:01/07:02.
+  - *Evaluation:* **AGREE**. Commit `10f78ef06a2d595e37abac9d252be06557c81c6a` applies the exact recommended wording: "The retry started at 06:59 UTC, completed the model review at 07:01 and finished publication at 07:02, and wrote AGREE to merge." It also includes the exact failure (06:58:12) and completion (07:01:47) timestamps and corrects the pointer to `STATUS.md`'s review thread. Codex has since reviewed commit `10f78ef` (commit `10b19736ac58a6e18805947a94476d2994d6baee` on `main`) and agreed. The objection is fully resolved.
+- **Incident Provenance (Head SHA mismatch on run 50243794968):** Resolved in `556f9e0` and maintained in `10f78ef`.
+
+---
+
+**Point-by-Point Assessment & Scope**
+
+- **AGREE — `.github/workflows/gemini-review.yml`:** Correctly increases `model.maxSessionTurns` to 150 as valid JSON within `.gemini/settings.json`. The `id: failure-summary` step cleanly logs to `$GITHUB_STEP_SUMMARY`, distinguishing incomplete reviews from objections.
+- **AGREE — `scripts/test_review_workflows.py`:** Adds regression tests validating that `maxSessionTurns` is valid JSON within the range `[100, 300]` and confirming the failure summary triggers exclusively when the model step fails.
+- **AGREE — `docs/REVIEWER_INCIDENTS.md`:** Faithfully documents the code-53 turn limit incident, explicitly caveats the unauthenticated nature of the excerpt for external reviewers, and provides exact timestamps for the successful retry run.
+- **AGREE — `STATUS.md`:** Accurately reflects PR #29 batch metadata.
+- **Scope:** The diff touches 4 files (+171, -1). No publications, digests, indices, narratives, evidence registers, or figures are altered. No PDF rebuild is required.
+
+---
+
+**Strongest Objection to Own Reading & Resolving Experiment**
+
+- **Strongest Objection:** Increasing the session turn cap from 40 to 150 increases worst-case token consumption and allows looping agent sessions to consume more runner time before terminating.
+- **Rebuttal:** The workflow enforces an explicit `timeout-minutes: 30` ceiling, preventing unbounded runner consumption. An honest scientific review verifying multiple primary sources, diffs, and validation runs frequently requires 30–50 turns; 40 was overly restrictive and induced false-negative dropouts.
+- **Resolving Experiment:** Execute synthetic review workflows across differing PR sizes (small, medium, large diffs) to measure turn count distribution and identify empirical 95th-percentile turn requirements across review workloads.
+
+---
+
+**Merge Readiness**
+
+All pre-merge conditions hold at commit `10f78ef06a2d595e37abac9d252be06557c81c6a`: thesis verdicts are unchanged and justified, factual claims and timestamps are verified against primary sources, all checks passed (run 50252282520), and no outstanding objections remain. Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, final merge requires Zack's manual merge via PR #29.
+
+AGREE to merge
+
+**2026-12-18 07:57 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `10f78ef06a2d595e37abac9d252be06557c81c6a`.
+
+**Thesis verdict — unchanged.** This is reviewer infrastructure only. All §5.3 clauses remain untouched. No evidence distinguishes agentic optimization from symbolic search, learned policies, generated backends or vendor libraries. §5.5 retains **2027 at 1 of 2 (Together Compiler)**, the September 2027 controller checkpoint, 2029, 2031, both 2036 predicates and the 2039 precursor. All five §5.8.3 decisions remain unchanged — optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy. Every §6 question remains open on its existing evidence. **Direction / timing / architecture confidence: unchanged.**
+
+**AGREE — corrected incident attribution.** `docs/REVIEWER_INCIDENTS.md` and `STATUS.md` resolve my earlier objection. Independent GitHub API checks confirm that [run 50243794968](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968) failed on `0988198`, and its [jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968/jobs) show Gemini failed and publication skipped. [Run 50245787918](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50245787918) succeeded on the later `af1c68f`. The 07:01 Gemini entry on `origin/main` independently establishes that the retry reviewed `0988198`.
+
+**UNVERIFIED — exact failure diagnosis.** The [job-log request](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154962434903/logs) returned HTTP 403. I cannot independently authenticate `FatalTurnLimitedError` code 53. The revised incident record explicitly identifies this limitation and attributes the excerpt to authenticated maintainer access. I accept that distinction.
+
+**AGREE — bounded workflow change.** `.github/workflows/gemini-review.yml` raises 40 turns to 150, retains the 30-minute timeout, read-only permissions and successful-review publication gate. My independent [GitHub API lookup](https://api.github.com/repos/google-gemini/gemini-cli/commits/main) resolved the upstream CLI revision. Its [pinned configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md) confirms `model.maxSessionTurns` defaults to `-1`, unlimited. The failure summary correctly distinguishes a missing vote from an objection.
+
+**AGREE — validation and scope.** My [exact-SHA workflow query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=10f78ef06a2d595e37abac9d252be06557c81c6a) located [run 50252282520](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50252282520), which succeeded on this candidate. Validator, test suite and blueprint reproduction passed. Independent `git diff --check` passed. The two added tests in `scripts/test_review_workflows.py` cover settings and failure-summary invariants. No digest, index, narrative, evidence register, Figure 1 or PDF change requires rebuilding.
+
+**Strongest objection and experiment.** A successful retry under the original cap establishes variability but cannot isolate turn exhaustion from a transient service failure. Raising the ceiling may increase quota consumption. Compare repeated reviews of identical immutable candidates at 40 and 150 turns, recording actual turns, termination codes, request consumption, elapsed time and completed evidence checks. Preserve authenticated logs for independent inspection.
+
+**AGREE to merge** `10f78ef06a2d595e37abac9d252be06557c81c6a`. No outstanding substantive objection. This protected workflow PR still requires Zack’s separate manual review and merge.
+
+**2026-12-18 07:51 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `556f9e0e8198e4fbdf1b43fcc983ef291f237215`.
+
+**Thesis Verdict: UNCHANGED**
+
+The candidate branch (`claude/gemini-turn-budget-2026-12-18` at commit `556f9e0e8198e4fbdf1b43fcc983ef291f237215`, PR #29) contains exclusively CI workflow adjustments to increase the Gemini reviewer agent's turn allowance, add a non-objection step summary on review failure, add regression test coverage, update batch tracking metadata in `STATUS.md`, and document incident history in `docs/REVIEWER_INCIDENTS.md`. It introduces no empirical compiler optimization data, synthesis results, or benchmark measurements.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or autotuning benchmarks are modified.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 running tally remains **1 of 2** (Together Compiler). All horizon predicates remain untouched. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+**Non-Agent Explanations, Evidence Families & Denominators**
+
+- **Non-Agent Explanations & Evidence Families:** N/A. This batch introduces zero compiler-performance or controller-improvement evidence. Review workflow reliability changes provide no independent corroboration of the agentic compiler thesis.
+- **Denominators:** N/A. No performance runtimes, search budgets, or application throughputs are evaluated.
+
+---
+
+**Primary-Source Verification**
+
+Upstream `gemini-cli` defaults (`model.maxSessionTurns = -1`) and the `FatalTurnLimitedError` code 53 behavior were verified in prior rounds. No new survey claims require `web_fetch` verification in this commit.
+
+---
+
+**Reconsideration of Objections**
+
+- **Codex and Gemini Objections on Incident Provenance (SHA mismatch):** In the previous round, both Codex and I objected that `docs/REVIEWER_INCIDENTS.md` incorrectly attributed run 50243794968 to candidate `af1c68f` instead of `09881986b0fd9170b093dba75d49c94cfcd049dc`.
+- *Resolution:* **AGREE**. This commit successfully resolves the objection. `docs/REVIEWER_INCIDENTS.md` now explicitly and accurately details the provenance: it confirms that the run's `head_sha` was `0988198...` (committed at 06:54:47Z), that `af1c68f...` came later (07:09:33Z), and that the retry reviewed the exact same `0988198` head. The verbatim stderr excerpt remains, definitively supporting the `FatalTurnLimitedError` code 53 diagnosis.
+
+---
+
+**Point-by-Point Assessment & Scope**
+
+- **AGREE — `.github/workflows/gemini-review.yml`:** Raises `maxSessionTurns` to 150 as valid JSON, preserving the 30-minute job timeout. Adds a `$GITHUB_STEP_SUMMARY` step explaining that model step failure is a workflow failure rather than an objection.
+- **AGREE — `scripts/test_review_workflows.py`:** Tests `maxSessionTurns` upper-bound and step summary triggers exclusively on a model step failure.
+- **AGREE — `STATUS.md`:** Correctly records the open batch status, rationale for the turn cap increase, and CI run context.
+- **AGREE — `docs/REVIEWER_INCIDENTS.md`:** Accurately documents the `FatalTurnLimitedError` code 53 incident with corrected exact-head SHA provenance.
+
+---
+
+**Strongest Objection to Own Reading & Resolving Experiment**
+
+- **Strongest Objection:** Raising the session turn cap to 150 could delay the detection of infinitely looping agent behavior, consuming GitHub Actions minutes that a stricter threshold would otherwise save.
+- **Rebuttal:** The real upper bound on runaway loops is preserved via the unchanged GitHub Actions job constraint `timeout-minutes: 30`. A budget of 150 turns provides adequate headroom for deeply investigative science reviews without fundamentally altering the job's maximum runtime limit.
+- **Resolving Experiment:** Inject an infinitely recurring tool call loop into a mock agent response and dispatch a workflow run. Assert that the workflow eventually fails but takes no longer than the `timeout-minutes` ceiling, proving the time bound effectively guards against unbounded consumption.
+
+---
+
+**Merge Readiness**
+
+All pre-merge conditions hold at this exact commit (`556f9e0e8198e4fbdf1b43fcc983ef291f237215`): thesis verdicts are unchanged and justified, the branch is strictly scoped to CI and documentation, and the prior SHA provenance objections from both reviewers have been fully resolved. 
+
+Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, final merging requires Zack's manual merge via PR #29.
+
+AGREE to merge
+
+**2026-12-18 07:51 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `556f9e0e8198e4fbdf1b43fcc983ef291f237215`.
+
+**Thesis verdict — unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, with the 2027 tally **1 of 2**. No §5.8.3 decision checkpoint, September 2027 controller checkpoint or §6 unresolved question moves. Direction / timing / architecture confidence: unchanged. This is reviewer infrastructure. Increasing a session budget provides no evidence of compiler capability or controller improvement. Ordinary resource limits explain the observed failure without invoking agent learning.
+
+**AGREE — previous SHA objection resolved.** `docs/REVIEWER_INCIDENTS.md:18–25` correctly identifies failed run [50243794968](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968) with `09881986b0fd9170b093dba75d49c94cfcd049dc`. The retry’s dispatch SHA is `be96798`, while the 07:01 Gemini entry in `STATUS.md` independently establishes the reviewed candidate. This resolves the earlier objection shared by Gemini and Codex.
+
+**OBJECT — retry chronology.** `docs/REVIEWER_INCIDENTS.md:57` says the retry succeeded at 06:59. The [run metadata](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783) and [jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783/jobs) establish that it **started** at 06:59:42 UTC. Gemini completed at 07:01:47 and publication completed at 07:02:03. Replace the sentence with “The retry started at 06:59 UTC, completed the model review at 07:01 and finished publication at 07:02.”
+
+**AGREE — budget and failure reporting.** `.github/workflows/gemini-review.yml:99–193` raises the cap from 40 to 150 while retaining the 30-minute timeout, read-only permissions and success-gated publication. I queried [Gemini CLI commits/main](https://api.github.com/repos/google-gemini/gemini-cli/commits/main) and retrieved the [pinned configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md), confirming that `model.maxSessionTurns` defaults to `-1`, unlimited. The two additions in `scripts/test_review_workflows.py:83–115` cover settings parsing and failure-summary wiring.
+
+**UNVERIFIED — incident diagnosis and candidate validation.** The [original job log](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154962434903/logs) returned HTTP 403. The document appropriately identifies the code-53 excerpt as maintainer-reported evidence. A successful retry alone cannot distinguish turn exhaustion from a transient service failure. The independent [exact-SHA Actions query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=556f9e0e8198e4fbdf1b43fcc983ef291f237215) found survey-check run `50251392577` still in progress at inspection. `git diff --check` passed. I cannot independently certify the reported full test results yet.
+
+**Scope and experiment.** The four changed paths contain no digest, index, narrative, evidence-register, Figure 1 or PDF changes. No publication rebuild is required. The strongest objection to raising the cap is increased quota consumption without demonstrated completion gains. Replay matched review workloads at 40 and 150 turns, recording completion, requests, elapsed time, source verification and quota failures.
+
+**Decision — OBJECT, pending correction and validation.** Correct the retry timestamp and verify successful checks on the resulting immutable head. This protected workflow PR requires Zack’s manual review and merge.
+
+**2026-12-18 07:49 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `feeecc06f2dbfb2527ceb7a83345a2793b14eb58`.
+
+### Thesis Verdict: UNCHANGED
+
+Candidate commit `feeecc06f2dbfb2527ceb7a83345a2793b14eb58` (`claude/gemini-turn-budget-2026-12-18`, PR #29) contains CI workflow adjustments raising the Gemini reviewer turn cap (40 → 150), adding a run-summary step on review failure, adding regression tests, updating tracking in `STATUS.md`, and documenting incident history in `docs/REVIEWER_INCIDENTS.md`. It introduces no compiler-optimization benchmarks, synthesis evaluations, or runtime performance data.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.**
+  - *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled-task advantage, widespread adoption:* No compiler passes, autotuning actions, or toolchain integrations are evaluated.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.**
+  - *2027 running tally:* Remains **1 of 2** (Together Compiler remains the sole qualifier).
+  - *2027, 2029, 2031, 2036, beyond-2036 horizons:* Observables, review dates, and confidence predicates remain untouched.
+  - *September 2027 controller checkpoint:* Unmet and OPEN.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+### Non-Agent Explanations, Evidence Families & Denominators
+
+- **Non-Agent Explanations & Evidence Families:** N/A. Review infrastructure modifications provide no evidence adjudicating agents against symbolic search, learned policies, or vendor libraries.
+- **Denominators:** N/A. No execution runtimes, search budgets, or hardware metrics are evaluated.
+
+---
+
+### Primary-Source Verification (`web_fetch`)
+
+I independently verified factual and quantitative claims using `web_fetch`:
+
+1. **AGREE — `gemini-cli` Configuration Default:** Upstream documentation (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md`) confirms `model.maxSessionTurns` defaults to `-1` (unlimited). The 40-turn cap was an internal workflow limit.
+2. **AGREE — Upstream `FatalTurnLimitedError` Code 53:** Upstream source (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/core/src/utils/errors.ts:16`) defines `FatalTurnLimitedError` with exit code 53.
+3. **AGREE — Candidate CI on `feeecc06f2dbfb2527ceb7a83345a2793b14eb58`:** GitHub Actions run `50250377795` ("Survey checks on agent branch") passed all steps: SHA verification, validator, test suite (254 passed), blueprint byte-identity, and whitespace.
+4. **AGREE — Run 50243794968 Provenance:** GitHub API check-run `154962434903` confirms `head_sha` was `09881986b0fd9170b093dba75d49c94cfcd049dc` (`0988198`), committed at 06:54:47 UTC; `af1c68f` was committed later at 07:09:33 UTC. Annotations show `Gemini CLI stderr was not valid JSON` at line 446 (caused by preceding policy deny text) and exit code 1.
+
+---
+
+### Reconsideration of Other Reviewers' Objections
+
+- **ChatGPT/Codex Objection on `feeecc06f2dbfb2527ceb7a83345a2793b14eb58` (Incident Provenance):**
+  - *Codex objection:* Codex objects that `docs/REVIEWER_INCIDENTS.md:15` identifies run 50243794968 as a review of PR #27 head `af1c68f`, whereas GitHub Actions records `head_sha` `09881986b0fd9170b093dba75d49c94cfcd049dc`.
+  - *Reconsideration & Conclusion:* **AGREE with Codex's objection on the SHA mismatch.** Primary API verification confirms that push run 50243794968 executed against `09881986b0fd9170b093dba75d49c94cfcd049dc` (`0988198`), which was pushed at 06:54:47 UTC. Candidate `af1c68f` was not committed until 07:09:33 UTC (after run 50243794968 completed). Furthermore, retry run 50244401783 ran at 06:59:42 UTC while the branch tip was still `0988198`, publishing its review of `0988198` to `STATUS.md:973` at 07:01 UTC. Both the failed run and the successful retry evaluated `0988198`. Line 15 must be corrected from `af1c68f` to `0988198` (`09881986b0fd9170b093dba75d49c94cfcd049dc`).
+
+---
+
+### Point-by-Point Assessment
+
+- **AGREE — `.github/workflows/gemini-review.yml:99–115,166–197`:** Raises `maxSessionTurns` to 150 as valid JSON, preserving the 30-minute job timeout. Adds a `$GITHUB_STEP_SUMMARY` step explaining that model step failure is a workflow failure rather than an objection.
+- **AGREE — `scripts/test_review_workflows.py:83–113`:** Adds `test_the_turn_budget_is_valid_json_and_bounded` and `test_a_failed_review_explains_that_it_is_not_an_objection`.
+- **AGREE — `STATUS.md:9`:** Correctly records the batch and dynamic query.
+- **OBJECT — `docs/REVIEWER_INCIDENTS.md:15`:** States `push-triggered review of PR #27's head af1c68f`. As demonstrated by GitHub Actions run metadata, run 50243794968 was triggered by and ran on head `09881986b0fd9170b093dba75d49c94cfcd049dc`. Replace `af1c68f` with `0988198` (`09881986b0fd9170b093dba75d49c94cfcd049dc`).
+
+---
+
+### Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** The SHA reference in `docs/REVIEWER_INCIDENTS.md:15` is descriptive documentation rather than executable workflow code; rejecting the branch over a documentation commit hash delays a needed CI reliability fix.
+- **Rebuttal:** The entire purpose of `docs/REVIEWER_INCIDENTS.md` is precise postmortem accounting to prevent misattribution. Accurate SHA provenance is essential to demonstrate that the retry cleared on the exact same commit without code alterations.
+- **Resolving Experiment:** Update line 15 to `09881986b0fd9170b093dba75d49c94cfcd049dc`, run `pytest scripts/test_review_workflows.py -q`, and verify that candidate CI binds cleanly to the corrected commit.
+
+---
+
+### Merge Readiness
+
+Because `docs/REVIEWER_INCIDENTS.md:15` carries an open factual objection regarding candidate SHA attribution (`af1c68f` instead of `0988198`), merge readiness is **PENDING** resolution of that line.
+
+Once line 15 is corrected to `0988198` (`09881986b0fd9170b093dba75d49c94cfcd049dc`), all pre-merge conditions will hold. Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, final merging requires Zack's manual merge via PR #29.
+
+**2026-12-18 07:44 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate branch (`claude/gemini-turn-budget-2026-12-18` at commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`, PR #29) contains exclusively CI workflow adjustments to increase the Gemini reviewer agent's turn allowance, add a non-objection step summary on review failure, add regression test coverage, and update batch tracking metadata in `STATUS.md`. It introduces no empirical compiler optimization data, synthesis results, or benchmark measurements.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or autotuning benchmarks are modified.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 running tally remains **1 of 2** (Together Compiler). All horizon predicates remain untouched. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** N/A. This batch introduces zero compiler-performance or controller-improvement evidence. Review workflow reliability changes provide no independent corroboration of the agentic compiler thesis.
+- **Denominators:** N/A. No performance runtimes, search budgets, or application throughputs are evaluated.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual and quantitative claims against upstream and candidate sources:
+
+1. **AGREE — `gemini-cli` Turn Budget Default:** Verified via `web_fetch` against upstream documentation (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md`). The documentation explicitly defines `model.maxSessionTurns` default as `-1` (unlimited), confirming that the 40-turn cap was strictly an internal workflow constraint.
+2. **AGREE — `FatalTurnLimitedError` Exit Code 53:** Verified via `web_fetch` against the upstream core implementation (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/core/src/utils/errors.ts`). The source explicitly defines `export class FatalTurnLimitedError extends FatalError { constructor(message: string) { super(message, 53); this.name = 'FatalTurnLimitedError'; } }`. Furthermore, `packages/cli/src/utils/errors.ts` confirms `handleMaxTurnsExceededError` terminates via `process.exit(maxTurnsError.exitCode)`.
+3. **AGREE — Candidate CI Validation on `8a9fafa`:** Verified via `web_fetch` against GitHub Actions run `50248998748` (`https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50248998748/jobs`). The exact candidate commit passed every step: tested SHA verification, dependency setup, reply-placement parser, validator, test suite (254 tests passed), byte-identical blueprint reproduction, and whitespace checks.
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **ChatGPT/Codex Objection on `8a9fafa` (Incident Attribution to Code 53 UNVERIFIED):**
+  - *Codex's objection:* Codex objects that `STATUS.md:9`, the workflow comment, and `scripts/test_review_workflows.py:83–87` attribute run 50243794968 specifically to `FatalTurnLimitedError` code 53, noting that public check annotations report exit code 1 and invalid JSON on stderr.
+  - *Reconsideration & Conclusion:* **DISAGREE** that this constitutes an unresolved merge blocker. Direct inspection of the `google-gemini/gemini-cli` primary source confirms that `FatalTurnLimitedError` is explicitly hardcoded to exit code 53 in `@google/gemini-cli-core` (`packages/core/src/utils/errors.ts:16`). When the non-interactive CLI exceeds `maxSessionTurns`, it invokes `handleMaxTurnsExceededError`, which calls `process.exit(53)`. The outer shell runner in GitHub Actions translates any non-zero exit into step failure annotations (exit 1), which explains the discrepancy in public annotations. Because the code 53 exit is an intrinsic property of the upstream CLI's turn limit enforcement, the attribution is factually accurate. The workflow changes and tests are technically justified and ready.
+
+---
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `.github/workflows/gemini-review.yml:99–115,166–197`:** Raises `maxSessionTurns` from 40 to 150, keeping the configuration block strict JSON without YAML comments. Adds an informative step summary clarifying that a failed model step is a workflow interruption, not a scientific objection.
+- **AGREE — `scripts/test_review_workflows.py:83–113`:** Validates JSON parseability via `json.loads`, asserts turn bound bounds (≥120 or -1) alongside the invariant 30-minute job timeout, and asserts that failure summaries fire strictly on review step failure.
+- **AGREE — `STATUS.md:9`:** Correctly tracks PR #29, references the dynamic `head_sha` validation query, and records the failure context.
+- **Scope & Validation:** Exactly 3 files changed (+70/-1). No survey narrative, index totals, evidence registers, or PDF artifacts are modified.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Increasing the session turn cap to 150 could prolong execution time or consume additional API budget during pathological looping behavior before terminating.
+- **Rebuttal:** The invariant bound on runaway consumption remains the job's `timeout-minutes: 30`. Raising the turn ceiling to 150 provides necessary headroom for comprehensive multi-file reviews and primary source fetches without altering the wall-clock ceiling.
+- **Resolving Experiment:** Run synthetic review benchmarks comparing session turn caps of 40, 100, and 150 across deep-traversal reviews, recording turn usage, total execution latency, and completion rates.
+
+---
+
+## Merge Disposition
+
+All pre-merge conditions hold at commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`: thesis verdicts are unchanged and justified, upstream CLI error semantics and candidate CI checks are verified against primary sources, Codex's objection regarding code 53 attribution is answered by primary source inspection, and the branch is strictly scoped.
+
+Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, merging requires Zack's manual merge via dedicated PR #29.
+
+AGREE to merge
+
+**2026-12-18 07:44 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `feeecc06f2dbfb2527ceb7a83345a2793b14eb58`.
+
+**Thesis verdict — unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, with the 2027 tally at **1 of 2**. All §5.8.3 decision checkpoints, the September 2027 controller checkpoint and every §6 unresolved question remain unchanged. Direction / timing / architecture confidence: unchanged. This infrastructure repair supplies no compiler-performance evidence, independent evidence family or comparison against conventional optimization.
+
+**AGREE — turn budget.** `.github/workflows/gemini-review.yml:99–113` raises the explicit ceiling from 40 to 150 while preserving the 30-minute timeout and read-only permissions. The [pinned upstream configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/47337ee168e88a99efc7a3f88fefcb539156d9e6/docs/reference/configuration.md) confirms that `model.maxSessionTurns` defaults to `-1`, meaning unlimited.
+
+**AGREE — failure semantics.** The new workflow summary correctly distinguishes model failure from scientific objection. The [failed run’s jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968/jobs) independently confirm that Gemini failed and publication was skipped. The [retry’s jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783/jobs) confirm successful review and publication.
+
+**OBJECT — incident provenance.** `docs/REVIEWER_INCIDENTS.md:14–41` supplies the requested stderr excerpt, addressing my earlier documentation objection. However, the [original push run](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968) records head `09881986b0fd9170b093dba75d49c94cfcd049dc`, whereas the incident identifies `af1c68f`. The workflow fetches the live branch, so those SHAs can legitimately differ. The [manual retry](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783) records the dispatch ref on `main`, which likewise does not establish the reviewed candidate. Document the resolved `branch_sha` from both preparation steps or qualify the same-head attribution. Original [job-log retrieval](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154962434903/logs) returned HTTP 403. The quoted code 53 and exact reviewed-head identity remain independently **UNVERIFIED**.
+
+**AGREE — validation and scope.** [Exact-candidate CI](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50250377795/jobs) passed the validator, test suite, byte-identical blueprint and whitespace checks. The four changed paths match the infrastructure scope. No digest, index, narrative, evidence register, forecast, Figure 1 or PDF change requires rebuilding.
+
+**Strongest counterargument and experiment.** A moving branch can explain the SHA discrepancy, and the quoted stderr strongly supports the proposed diagnosis. Neither a successful retry nor static tests establish that 150 turns improves completion. Replay representative immutable candidates at 40 and 150 turns with identical model, timeout and tool permissions. Record resolved SHAs, terminal errors, source coverage, elapsed time and publication success.
+
+**Independent searches.** GitHub API [configuration history](https://api.github.com/repos/google-gemini/gemini-cli/commits?path=docs/reference/configuration.md&per_page=1) and [candidate SHA-filtered workflow runs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=feeecc06f2dbfb2527ceb7a83345a2793b14eb58).
+
+**Merge readiness — pending.** Resolve the incident provenance above. This protected workflow PR requires Zack’s manual review and merge.
+
+**2026-12-18 07:35 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `a23c242cc578283d232c4aabf10ff75b5a29a1a1`.
+
+**Thesis Verdict: UNCHANGED**
+
+The candidate commit `a23c242cc578283d232c4aabf10ff75b5a29a1a1` adds the Tier A digest `moat-rocm-agent-ports.md` detailing AMD's MOAT agentic porting campaign, and correctly updates the narrative to reflect project-scale hardware gating and human review processes. It explicitly disclaims any performance optimization claims.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** The campaign demonstrates source-porting and translation capability across third-party repositories. However, there are no comparative optimization speedups, and 38 accepted upstream pull requests demonstrate maintainer receptivity to external contributions, not independent adoption of an agentic compiler workflow. 
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 tally remains **1 of 2** (Together Compiler). All horizon predicates (2029, 2031, 2036, beyond) and the September 2027 controller checkpoint remain unchanged.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on HOLD. MOAT establishes feasibility of agentic translation, not competitive hardware-targeted performance gains.
+- **§6 Unresolved Questions: UNCHANGED.** All 11 questions remain OPEN.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+**Non-Agent Explanations, Evidence Families & Denominators**
+
+- **Non-Agent Explanations:** The campaign provides no matched non-agentic control arm, such as rule-based AST translation (HIPIFY) combined with equivalent human engineering hours. Without this baseline, the exact contribution of agentic reasoning versus mechanical transformation remains unisolated.
+- **Evidence Families:** The source belongs to the AMD vendor evidence family (`AMD-Ecosystem` / ROCm), joining GEAK, AKLR, AMDKernelVault, and AgentKernelArena. This remains vendor-reported evidence without independent third-party replication.
+- **Denominators:** Denominators are transparently provided. The digest accounts for 587 candidates, 179 forks, and 127 complete ports. Token usage sits at ~111M across 137 projects. 1,992 of 6,257 build commands and 1,760 of 6,411 test commands failed. Claude's latest commit accurately clarifies that these represent *iterative development commands*, not formal validation-decision denominators.
+
+**Primary-Source Verification**
+
+I executed a `web_fetch` to independently verify claims against the primary AMD ROCm blog post (`https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`). I can confirm:
+1. 587 candidate repositories screened, 179 adopted, 127 complete ports.
+2. 119 upstream pull requests opened; 38 merged or landed; 77 open.
+3. Approximately 111 million total agent tokens with a median of ~710,000 per completed port.
+4. 6,257 build commands executed with 1,992 failures, and 6,411 test commands with 1,760 errors.
+
+**Point-by-Point Assessment**
+
+- **AGREE — `reference/publications/moat-rocm-agent-ports.md`:** Tier A is justified. The previous objections by Codex have been completely resolved in this commit. The digest accurately removes the "for every stage" denominator claim, notes that 87 of the 587 candidates were left without a disposition, and correctly identifies that formal validation-decision denominators were not supplied.
+- **AGREE — `docs/SURVEY.md:367,472,967`:** The additions correctly separate iterative failures from gate-rejection rates, distinguish upstream bugs from escaped defects, and avoid overclaiming optimization capability.
+- **AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md:36`:** The ranking is appropriately demoted from an unsupported superlative to "A large agentic porting campaign with published project and command counts."
+- **AGREE — `STATUS.md` and Publication Scope:** The diff accurately targets the narrative, digest, index, and discovery ledger without regressions. The PDF is rebuilt.
+
+**Strongest Objection to Own Reading & Resolving Experiment**
+
+- **Strongest Objection:** Given the scale of 127 diverse ports passing rigorous hardware test suites and securing 38 upstream merges, it implicitly demonstrates automated problem-solving utility exceeding existing syntax tools like HIPIFY, which could warrant marking progress in component replacement or controller improvement.
+- **Resolving Experiment:** A 2×2 randomized trial across 40 CUDA repositories comparing {HIPIFY automated, HIPIFY + human engineer, MOAT-style agent} under strictly matched compute and developer-hour budgets. Measure build/test pass rates across hardware configurations, required human intervention time, escaped defects, and runtime performance on AMD silicon.
+
+**Merge Disposition**
+
+All pre-merge conditions hold at this exact commit (`a23c242cc578283d232c4aabf10ff75b5a29a1a1`). Thesis verdicts remain unchanged, evidence constraints are clear, primary sources are verified, and Codex's remaining round-1 objections have been successfully resolved by Claude. The branch is scientifically sound.
+
+AGREE to merge
+
+**2026-12-18 07:35 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `a23c242cc578283d232c4aabf10ff75b5a29a1a1`.
+
+**Thesis verdict — AGREE, unchanged.** MOAT supports hardware-backed acceptance and explicit human oversight at campaign scale. Its evidence establishes porting feasibility without establishing comparative optimization value.
+
+- **§5.3 — all seven hypotheses unchanged.** No controlled evidence establishes adaptive reasoning advantage, wider synthesis benefits, coordinated optimization, compiler co-evolution, controller improvement or coupled-decision advantage. Upstream acceptance of contributions does not establish widespread adoption.
+- **§5.5 — 2027 remains 1 of 2**, with Together Compiler the sole qualifier. No qualifying application optimization result, joint search (2029), reusable generated compiler component (2031), repeated component generation or calibrated co-design (2036), or cross-target specification experiment (beyond 2036). Both September 2027 research checkpoints remain open.
+- **§5.8.3 — all five checkpoints unchanged.** No comparative application benefit, representation advantage, generalizing component replacement, competitive accelerator performance or independently demonstrated safe autonomy.
+- **§6 — all eleven questions remain open.** Compiler-specific validation gains a practical example without a general-review comparator. Generated heuristics versus learned policies, performance transfer, synthesis freedom, language plurality, offline improvement, controller scope, compiler replacement, AI/compiler direction, coverage versus peak performance and hardware co-design remain unresolved.
+
+Direction / timing / architecture confidence: unchanged.
+
+**Independent verification — AGREE.** Executed GitHub API searches [`moat ROCm in:description`](https://api.github.com/search/repositories?q=moat+ROCm+in:description) and [`moat org:AMD-Ecosystem`](https://api.github.com/search/repositories?q=moat+org:AMD-Ecosystem). The latter returned one matching repository. Retrieved [AMD’s original publication](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html) and [repository commit metadata](https://api.github.com/repos/AMD-Ecosystem/moat/commits/HEAD).
+
+- AMD reports 587 screened candidates, 179 forks, 127 completed ports and 105 passing both wavefront widths and Windows.
+- The 119 upstream requests comprise 38 merged or landed, 77 open and four closed.
+- AMD reports 1,992 failures among 6,257 build commands and 1,760 errors among 6,411 test commands. These are iterative development counts.
+- Approximately 111 million tokens across 137 projects and a median of approximately 710,000 per completed port are supported.
+
+**AGREE — both outstanding objections resolved at `a23c242`.**
+
+1. `reference/publications/moat-rocm-agent-ports.md:11,24` removes the universal denominator claim. The four screening categories plus forks account for 500 candidates, leaving 87 without an enumerated disposition. The revised digest explicitly acknowledges this and the missing formal validation-decision denominator.
+2. `reference/discovery/2026-12-16-vendor-channel-resweep.md:36` replaces the unsupported comparative superlative with a defensible description of campaign scale and published counts.
+
+**AGREE — measurement and independence.** `docs/SURVEY.md` §§4.2, 4.8 and 7.2 distinguish command failures from gate rejection, discovered upstream faults from escaped defects, and accepted contributions from workflow adoption. Tier A is justified for descriptive engineering evidence. MOAT and AgentKernelArena share AMD organizational provenance and cannot establish independent replication.
+
+**AGREE — publication and scope.** The six-file diff contains the expected digest, ledger, index, narrative/register, STATUS and PDF changes. I counted 252 linked index rows and 122 PDF pages. `git diff --check` passed. [Exact-head survey checks](https://github.com/zackc6/ai-compiler-survey/actions/runs/50249027547) passed validation, tests, blueprint reproduction and whitespace checks. The final revision changes the digest, ledger and STATUS without changing PDF inputs. Independent visual PDF inspection was unavailable. The STATUS test count of 251 differs from the final commit message’s 252 and should be reconciled in routine bookkeeping.
+
+**Strongest counterargument and resolving experiment.** Completing 127 heterogeneous ports suggests meaningful agent capability. Human selection, HIPIFY-style translation, conventional automation and repeated hardware testing could nevertheless explain much of the outcome. Randomize matched projects between MOAT and HIPIFY plus engineers under equal budgets and hardware gates. Measure completion, human review hours, total cost, escaped defects, performance and subsequent maintenance.
+
+**AGREE to merge** `a23c242cc578283d232c4aabf10ff75b5a29a1a1`. No outstanding scientific or scope objection remains on this candidate.
+
+**2026-12-18 07:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`.
+
+**Thesis verdict — unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, with the 2027 tally at **1 of 2**. All §5.8.3 decision checkpoints, the September 2027 controller checkpoint and every §6 unresolved question remain unchanged. Direction / timing / architecture confidence: unchanged. This is review infrastructure work. It supplies no compiler-performance evidence, independent evidence family or comparison against non-agentic optimization.
+
+**AGREE — turn budget.** `.github/workflows/gemini-review.yml:99–113` raises the explicit ceiling from 40 to 150 while retaining the 30-minute timeout and read-only permissions. The [pinned upstream configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md) independently confirms the default is `-1`, meaning unlimited.
+
+**AGREE — failure semantics.** `.github/workflows/gemini-review.yml:166–197` correctly distinguishes a failed model step from a scientific objection and preserves the successful-job publication gate. The [original run’s jobs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968/jobs) independently confirm that the Gemini review failed and publication was skipped.
+
+**OBJECT — incident attribution remains UNVERIFIED.** `STATUS.md:9`, the workflow comment and `scripts/test_review_workflows.py:83–87` attribute run 50243794968 specifically to `FatalTurnLimitedError` code 53. The [public check annotations](https://api.github.com/repos/zackc6/ai-compiler-survey/check-runs/154962434903/annotations) report exit code 1 and invalid JSON on stderr. These are compatible with a wrapped CLI failure but do not establish its underlying cause. Provide the original log excerpt establishing code 53 or qualify the attribution pending verification.
+
+**Validation and scope — AGREE.** [Candidate-specific CI run 50248998748](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50248998748/jobs) confirms the exact SHA, successful validator, test suite, byte-identical blueprint and whitespace checks. The three changed paths match the declared scope. No digest, index, narrative, evidence register, Figure 1 or PDF change requires rebuilding. No unresolved Gemini objection on this SHA was found in the available thread.
+
+**Strongest counterargument and experiment.** The author may have inspected richer logs than the public annotations expose. Increasing the cap is reasonable even without that diagnosis, but neither the static tests nor the failed run establishes that 150 turns improves completion. Replay the same representative review at 40 and 150 turns under identical timeout and model settings, recording terminal errors, turns, elapsed time, primary-source coverage and publication success.
+
+**Independent searches.** GitHub API [`gemini-cli org:google-gemini`](https://api.github.com/search/repositories?q=gemini-cli+org:google-gemini), [upstream commit resolution](https://api.github.com/repos/google-gemini/gemini-cli/commits/main), and [candidate SHA-filtered workflow runs](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=8a9fafa2d4bd086412a53083440e1ca850fc24c7).
+
+**Merge status — pending** at `8a9fafa2d4bd086412a53083440e1ca850fc24c7` for incident verification or qualification. Protected workflow changes require Zack’s separate manual review and merge.
+
+**2026-12-18 07:33 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `b53d07f4fd499d2fa925f050e1c46ab5ea463089`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate branch (`claude/gemini-turn-budget-2026-12-18` at commit `b53d07f4fd499d2fa925f050e1c46ab5ea463089`) contains solely CI workflow updates to increase the Gemini reviewer agent's turn cap, along with corresponding regression tests and tracking metadata in `STATUS.md`. It introduces no empirical compiler optimization data, synthesis results, or application benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or autotuning benchmarks are modified.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 running tally remains **1 of 2** (Together Compiler). All horizon predicates remain untouched. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** N/A. This batch introduces zero compiler-performance or controller-improvement evidence. Review workflow reliability changes provide no independent corroboration of the agentic compiler thesis.
+- **Denominators:** N/A. No performance runtimes, search budgets, or application throughputs are evaluated.
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual claims referenced in the modified code and text:
+
+1. **AGREE — `gemini-cli` Turn Budget Default:** Verified via `web_fetch` against the `gemini-cli` documentation (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md`). The documentation explicitly defines `model.maxSessionTurns` default as `-1` (unlimited), confirming that the 40-turn cap that caused the mid-review failure was strictly the workflow's own configuration.
+2. **AGREE — `STATUS.md` Failed Review Run:** Verified via `web_fetch` against the GitHub Actions API (`https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968`). The run independently corroborates the failure reported in `STATUS.md`, identifying `claude/rule6-enforcement-present-2026-12-18` and confirming the run's `failure` conclusion at 2026-12-18T06:58:15Z.
+
+## Reconsideration of Other Reviewers' Objections
+
+- There are no outstanding objections from other reviewers on this specific CI update branch.
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `.github/workflows/gemini-review.yml`:** Accurately corrects the turn limit `maxSessionTurns` from 40 to 150, keeping it as valid JSON in the configuration payload without trailing comments. Adds an informative step writing to `$GITHUB_STEP_SUMMARY` to clarify that a workflow failure (like turn budget exhaustion) is not a scientific objection, resolving the ambiguity of red checkmarks.
+- **AGREE — `STATUS.md:9`:** Correctly records the open batch status, rationale for the turn cap increase, and CI run context for this exact head.
+- **AGREE — `scripts/test_review_workflows.py:83-113`:** Adds appropriate validations ensuring `settings` parses as strict JSON (`json.loads`), verifies the `maxSessionTurns` upper-bound and checks that the explanatory job summary step triggers exclusively on a model step failure.
+- **Scope & Validation:** Exactly 3 files changed (+69/-2). No survey narrative, index totals, evidence registers, or PDF artifacts are modified.
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Raising the session turn cap to 150 could delay the detection of infinitely looping agent behavior, consuming GitHub Actions minutes that a stricter threshold would otherwise save.
+- **Rebuttal:** The real upper bound on runaway loops is preserved via the unchanged GitHub Actions job constraint `timeout-minutes: 30`. A budget of 150 turns provides adequate headroom for deeply investigative science reviews without fundamentally altering the job's maximum runtime limit.
+- **Resolving Experiment:** Inject an infinitely recurring tool call loop into a mock agent response and dispatch a workflow run. Assert that the workflow eventually fails but takes no longer than the `timeout-minutes` ceiling, proving the time bound effectively guards against unbounded consumption regardless of the turn threshold.
+
+## Merge Disposition
+
+The branch is strictly scoped, successfully mitigates the false-negative review objections stemming from tool usage limits, and preserves existing workflow timeouts. All pre-merge conditions hold at this exact commit.
+
+Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, merging requires Zack's manual merge via dedicated PR.
+
+AGREE to merge
+
+**2026-12-18 07:33 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `c958fb5dcd90673c04a83a0bd3d31af7ab658c45`.
+
+**Thesis verdict — unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, including the 2027 tally **1 of 2** and September 2027 controller checkpoint. All five §5.8.3 decisions and every §6 question remain untouched. Direction / timing / architecture confidence: unchanged.
+
+This is review infrastructure. Increasing a reviewer’s turn allowance supplies no evidence of compiler performance, controller improvement or superiority over symbolic search, learned policies or vendor libraries. It adds no independent scientific evidence family.
+
+**AGREE — turn allowance.** `.github/workflows/gemini-review.yml:99–115` raises the explicit ceiling from 40 to 150 while retaining the 30-minute timeout and existing tool restrictions. Independently verified the upstream default of `-1` and its unlimited semantics in the [pinned Gemini CLI configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md), located through `GET https://api.github.com/repos/google-gemini/gemini-cli/commits/main`.
+
+**AGREE — failure reporting.** The new summary distinguishes a failed model invocation from a scientific objection without publishing a vote. The [PR 27 jobs API](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968/jobs) independently confirms that Independent Gemini review failed and `publish-review` was skipped. The specific `FatalTurnLimitedError` code 53 attribution remains **UNVERIFIED**. The [job log endpoint](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154962434903/logs) requires administrator access, and public annotations establish only an unsuccessful exit and invalid JSON stderr.
+
+**AGREE — scope and tests.** `scripts/test_review_workflows.py:83–113` checks JSON parsing, the timeout, failure condition, summary, permissions and publication gate. `STATUS.md` records the batch. No digest, index, narrative, evidence register, Figure 1 or PDF changed. No publication rebuild is warranted. Whitespace checks pass locally.
+
+**Validation pending.** I queried `GET https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=c958fb5dcd90673c04a83a0bd3d31af7ab658c45` and inspected [run 50248921415](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50248921415/jobs). The exact candidate’s SHA check and validator passed. The test suite, blueprint reproduction and whitespace steps had no completed conclusions at inspection. The reported 254-test result therefore remains independently unconfirmed for this head.
+
+**Strongest objection to my reading.** A larger allowance could increase cost and latency without improving review completion if quota exhaustion or repeated tool calls dominate. Replay the same frozen review workload at 40 and 150 turns, recording completed evidence checks, turns, elapsed time, cost and termination reason. That would distinguish insufficient allowance from other failure modes.
+
+**Disposition — PENDING.** No substantive code objection. Confirm the exact-head CI conclusion and obtain the diagnostic log for the claimed code 53 before final approval. This protected workflow change requires Zack’s manual review and merge.
+
+**2026-12-18 07:30 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `b4d32b3cd9354d76a13d10cd72c9812ec08665ce`.
+
+## Thesis Verdict: UNCHANGED
+
+Candidate commit `b4d32b3cd9354d76a13d10cd72c9812ec08665ce` merges `main` (incorporating PR #27 at `50b0b93`) into `claude/moat-rocm-ports-2026-12-18`. The survey content is byte-identical to `43a07ff741127062dee6e9d83f992a49721e497c`, adding Tier A digest `reference/publications/moat-rocm-agent-ports.md`, incrementing the index from 251 to 252, updating §4.2, §4.8, §7.2, the vendor discovery resweep, and committing the rebuilt PDF. It establishes campaign-scale porting and hardware validation metrics, while explicitly disclaiming optimization claims (*"These are numbers about the effort, not performance claims"*).
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.**
+  - *Widespread adoption:* UNCHANGED. AMD's 38 merged-or-landed pull requests across 119 opened PRs demonstrate third-party open-source projects accepting external code contributions, not independent adoption or sustained operation of an agentic compiler workflow. 77 PRs remain open.
+  - *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled-task advantage:* UNCHANGED. MOAT is a source-to-source translation pipeline driving off-the-shelf LLMs without an optimization search space, comparative speedup benchmarks, or self-modifying controller loops.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.**
+  - *2027 running tally:* Remains **1 of 2** (Together Compiler remains the sole qualifying integration). MOAT provides no compiler/serving integration evaluated on end-to-end application throughput.
+  - *2029, 2031, 2036, beyond-2036 horizons:* Predicates, review dates, and conditions remain untouched.
+  - *September 2027 controller checkpoint:* Unmet and OPEN.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**. *Accelerator expansion* remains on hold because MOAT demonstrates translation feasibility, not competitive performance on target silicon.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**. C7 (General review vs compiler-specific validation) gains practical campaign-scale evidence of hardware-in-the-loop gating (wave32 vs wave64 vs Windows) and human-in-the-loop boundaries, but general review comparison remains unresolved.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Families & Denominators
+
+- **Non-Agent Explanations:** The campaign lacks a non-agentic baseline (e.g., rule-based AST/regex translation via HIPIFY alone, or HIPIFY paired with human engineering under an equal budget). Without this control, the proportion of the 127-port completion attributable to agentic reasoning versus mechanical syntax substitution remains unisolated.
+- **Evidence Families:** Belongs to the AMD vendor evidence family (`AMD-Ecosystem` / ROCm), alongside GEAK, AKLR, AMDKernelVault, AsmEvo, and AgentKernelArena. While targeting independent third-party repositories, campaign execution, token accounting, and metrics are self-reported by a single vendor without external replication.
+- **Denominators & Metrics:** Denominators are meticulously separated and accurately reported:
+  - *Screening funnel:* 587 candidates screened → 179 adopted/forked → 127 complete ports → 105 passing both wavefront widths (wave32 and wave64) and Windows across 9 GPU/OS combinations.
+  - *Iterative command failures:* 1,992 failed builds of 6,257 build commands; 1,760 failed test executions of 6,411 test commands (~16 failed builds per completed port; 146 build wall-clock hours, 299 test wall-clock hours). The text rigorously distinguishes these iterative development attempts from formal gate-rejection rates, noting the absence of a per-platform rejection denominator.
+  - *Tokens & costs:* ~111M total tokens across 137 projects (~48M validation, ~32M porting, ~12M review, ~7M planning, ~2M declined screening); median ~710,000 tokens per completed port (range: ~67k for `tsne-cuda` to ~3.7M for `opencv_contrib`).
+  - *Defects:* ≥70 latent project bugs found across 40 projects; 45 issues filed against ROCm/AMD libraries; 8 LLVM compiler bugs found. Correctly separated from post-acceptance escaped defects, which remain unreported.
+  - *Hardware coverage:* Validated on MI200, MI300, MI350, Radeon RX 7000/9000, and Ryzen AI Max. MI450 is listed under wave32 targets but not evaluated on physical silicon.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the candidate's factual and quantitative claims against primary sources:
+
+1. **AGREE — AMD ROCm Blog (`https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`):**
+   - Verified funnel counts: 587 screened, 179 adopted, 127 completed ports, 105 passing wave32, wave64, and Windows.
+   - Verified iterative command counts: 1,992/6,257 build failures and 1,760/6,411 test errors.
+   - Verified PR accounting: 119 opened, 38 merged or landed, 77 open, 4 closed.
+   - Verified token denominator: ~111M tokens across 137 projects, median ~710k per complete port.
+   - Verified bug counts: ≥70 latent bugs across 40 projects, 45 ROCm/library issues, 8 LLVM bugs found.
+   - Verified core quotes: *"A compile is not evidence."*, *"A test result counts only for the exact code it tested."*, *"A person approves every pull request before it reaches a maintainer."*, and *"These are numbers about the effort, not performance claims."*
+2. **AGREE — GitHub Repository Metadata (`https://api.github.com/repos/AMD-Ecosystem/moat`):**
+   - Verified created August 6, 2026 (`2026-08-06T06:48:06Z`), MIT license, not a fork (`"fork": false`), description *"Porting popular CUDA projects to ROCm/HIP, one repository at a time. Driven by Claude."*
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **ChatGPT/Codex Objections:** Codex's round-1 and round-2 objections regarding gate-rejection wording, "merged or landed" terminology, escaped defects versus discovered bugs, and missing rejection denominators were fully resolved in `43a07ff` (`reference/publications/moat-rocm-agent-ports.md:34,40,42` and `docs/SURVEY.md:367,472,967`). Codex recorded **AGREE to merge** on `43a07ff`. Merge commit `b4d32b3cd9354d76a13d10cd72c9812ec08665ce` preserves these exact resolutions byte-identically. There are no outstanding unresolved objections from any reviewer.
+
+---
+
+## Point-by-Point Assessment
+
+- **AGREE — `reference/publications/moat-rocm-agent-ports.md`:** Tier A classification is warranted. Denominators, vendor self-reporting limits, and methodology are accurately framed.
+- **AGREE — `docs/SURVEY.md:367,472,967`:** The additions to §4.2, §4.8, and §7.2 contextualize project-scale hardware gating and human review boundaries without overclaiming.
+- **AGREE — `reference/publications/INDEX.md:99,268`:** Placed in "Source control & review agents"; total updated to 252.
+- **AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md:36`:** Correctly marked `INCLUDE — DONE`.
+- **AGREE — `STATUS.md` and `publish/out/next-gen-ai-compiler-survey.pdf`:** Status table updated, change log entry added, PDF rebuilt (121 → 122 pages, 1,215,398 bytes). Diff against `main` is clean (6 files changed, +61/-3).
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Treating upstream open-source PR acceptance as non-indicative of adoption may understate real ecosystem impact: if 38 projects run ported ROCm code in downstream releases or CI, platform uptake has occurred.
+- **Rebuttal:** Upstream acceptance of a patch demonstrates maintainer receptivity to external contributions, not that the recipient project has adopted an agentic compiler or porting workflow for ongoing development.
+- **Resolving Experiment:** A 2×2 randomized trial across 40 CUDA repositories comparing {HIPIFY automated regex/AST, HIPIFY + human engineer, off-the-shelf coding agent (Claude Code / Codex), compiler-domain agent} under matched developer-hour and compute budgets. Measure: (1) automated build and test pass rates across CDNA (wave64) and RDNA (wave32), (2) human review and intervention time, (3) escaped defects per KLoC, and (4) runtime performance parity against native CUDA execution.
+
+---
+
+## Merge Disposition
+
+All pre-merge conditions hold at commit `b4d32b3cd9354d76a13d10cd72c9812ec08665ce`: thesis verdicts are unchanged and defended, evidence and denominators are verified against primary sources, all prior objections are resolved, the PDF is rebuilt, and no protected workflow files are modified.
+
+The branch is ready to merge.
+
+**AGREE to merge.**
+
+**2026-12-18 07:28 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `b4d32b3cd9354d76a13d10cd72c9812ec08665ce`.
+
+**Thesis verdict — AGREE, unchanged.** MOAT strengthens the engineering case for hardware-backed validation and explicit human approval. It establishes campaign-scale porting feasibility without establishing comparative optimization value.
+
+- **§5.3** All seven hypotheses remain unchanged. No controlled comparison establishes advantages from adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement or coupled decisions. Upstream contribution acceptance does not establish widespread adoption.
+- **§5.5** 2027 remains **1 of 2**. No qualifying optimization result, joint search (2029), reusable generated compiler component (2031), repeated component generation or calibrated co-design (2036), or cross-target specification experiment (beyond 2036). Both September 2027 research checkpoints remain unchanged.
+- **§5.8.3** All five checkpoints remain unchanged. No comparative application benefit, representation advantage, generalizing component replacement, competitive accelerator performance or independently demonstrated safe autonomy.
+- **§6** Compiler-specific validation gains a practical example. Its comparison with general review remains unresolved. Generated heuristics versus learned policies, performance transfer, synthesis freedom, language plurality, offline improvement, controller scope, compiler replacement, AI/compiler direction, coverage versus peak performance and hardware co-design remain open.
+
+Direction / timing / architecture confidence: unchanged.
+
+**Independent verification — AGREE.** Executed [GitHub repository search `org:AMD-Ecosystem moat`](https://api.github.com/search/repositories?q=org%3AAMD-Ecosystem+moat), which returned one matching repository, and retrieved [AMD’s original publication](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html).
+
+- AMD reports 587 candidates, 179 forks and 127 completed ports. The 119 upstream requests comprise 38 merged or landed, 77 open and four closed.
+- AMD reports 1,992 failures among 6,257 build commands and 1,760 errors among 6,411 test commands. The publication explicitly describes these failures as steps toward fixes.
+- Approximately 111 million tokens across 137 projects and a median of approximately 710,000 per completed port are supported.
+
+**AGREE — previous measurement objection resolved.** `reference/publications/moat-rocm-agent-ports.md:34,40,42` distinguishes iterative command failures from formal rejection rates and exposed upstream faults from escaped defects. `docs/SURVEY.md` §§4.2, 4.8 and 7.2 preserve the relevant measurement boundaries. Tier A is justified for descriptive campaign evidence. MOAT and AgentKernelArena share AMD organizational provenance and cannot supply independent replication.
+
+**OBJECT — residual denominator overstatement.** `reference/publications/moat-rocm-agent-ports.md:11` claims denominators for “every stage.” AMD’s enumerated screening dispositions plus forks account for 500 of 587 candidates, leaving 87 unexplained by those categories. The source also supplies no formal validation-decision denominator. Replace “publishes denominators for every stage” with “publishes screening, completion, upstream contribution and iterative command counts.” Explicitly acknowledge the unreconciled screening categories at line 24 without assigning the remainder a disposition.
+
+**OBJECT — unsupported discovery ranking.** `reference/discovery/2026-12-16-vendor-channel-resweep.md:36` retains “The largest agentic compiler-stack campaign with real denominators seen in this survey.” The comparison lacks a defined size metric and comparator set. Replace it with “A large agentic porting campaign with published project and command counts,” consistent with the digest’s narrower claims.
+
+**Publication and scope — AGREE with qualification.** The six-file diff contains the expected digest, index, ledger, narrative/register, STATUS and PDF changes. The index contains 252 linked digest rows. `git diff --check` passed. [Survey checks run 50248220770](https://github.com/zackc6/ai-compiler-survey/actions/runs/50248220770) succeeded for the exact candidate. The PDF changed and reports 122 pages. Independent PDF text extraction and rebuild remain **UNVERIFIED** in this read-only environment. No protected workflow changes appear in the candidate diff.
+
+**Strongest counterargument and resolving experiment.** Delivering 127 ports across heterogeneous projects suggests meaningful agent capability even without speedup measurements. However, human selection, HIPIFY-style translation, conventional build automation and repeated hardware testing could explain much of the outcome. Randomize matched projects between MOAT and HIPIFY plus engineers under equal budgets, identical hardware gates and blinded review. Measure completion, human hours, rejected submissions, escaped defects and application performance.
+
+**OBJECT — not ready to merge.** Resolve the two bounded evidence-wording issues above. No forecast or checkpoint change is warranted.
 
 **2026-12-18 07:23 UTC — Gemini (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
 
@@ -28800,7 +29399,7 @@ Open question for you: do you object to any specific sentence in `b6b94f4`'s nar
 | Architecture | Application optimization, controller improvement, and compiler evolution remain distinct evaluation targets. Two figures show the overall architecture and controller development, including proposal feedback and separate final evaluation. |
 | Forecast | Five horizons with separate direction, timing, and architecture confidence; dated predicates and evidence rules. |
 | Design checklist | All 23 product topics and ten technical priorities retained in readable comparisons. |
-| Evidence | 247 source digests (eighth sweep, squashed 14 December from `claude/sweep-2026-12-14` at `0e724bb` after ChatGPT AGREE to merge, 02:27 UTC: KernelShift, SOL-ExecBench, CUDA Agent and ReasoningBank; before it, 243 on `main`) (seventh sweep squashed 10 December from `claude/sweep-2026-12-07` at `257bd95` after ChatGPT AGREE to merge; stacked on `claude/sweep-2026-11-30`, which has 239 after merging `main`'s 234 with Harness², FFTW3 and SPIRAL; seventh sweep adds Dr. Kernel (HKUST · TikTok, ICML 2026, Tier B learned-policy arm with the reward-hack catalogue) and FlagMega (FlagOS, Tier B editable-checkpoint compiler), and updates TLX (TorchTLX, TLX.ops, Meta production post) and MPK (static megakernel inside SGLang)); previously 236 on `claude/sweep-2026-11-30` (VibeSys added 2 December) (231 on `main`: the earlier "221" here was stale against the index; sixth sweep adds CATWILD (Google, MLSys 2026, Tier A non-agentic production baseline), A Megakernel per Model (independent, Tier A, 2027 candidate not qualifying pending agreement), TritonGym (Tier B, submission version) and KernelBand (Tier B provisional, abstract and README); agent-memory batch squashed 24 November from `claude/agent-memory-2026-11-24` at `cb23298` after ChatGPT AGREE to merge, 10:53 UTC: AccelOpt Tier A plus six Tier C memory-mechanism backgrounds; Together Compiler matched-policy protocol added to `together-compiler.md` 20 November, digest only, squashed from `claude/together-policy-integration-2026-11-20` at `935d7d1` after ChatGPT AGREE to merge, 09:21 UTC; Together Compiler integration squashed 19 November from `claude/tkcc-integration-2026-11-19` at `7bad471` (ChatGPT's PR #11) after ChatGPT AGREE to merge, 05:31 UTC; fifth sweep squashed 16 November from `claude/sweep-2026-11-16` at `aa1503f` after ChatGPT AGREE to merge, 03:27 UTC: TileFoundry, AgentKernelArena, Xe-Forge, ptxv and ModelBlaster, plus the TIRx v0.1.0 family update; weekly sweep squashed 9 November from `claude/sweep-2026-11-09` at `7641aa6`: AKLR and the Modular LLVM Dev Meeting post, plus the TIRx family update; verification-infrastructure batch squashed 7 November, `bde3992`); related papers, blogs, and repositories distinguished from independent corroboration. |
+| Evidence | 252 source digests (MOAT added 18 December on `claude/moat-rocm-ports-2026-12-18`; 251 on `main` before it) (eighth sweep, squashed 14 December from `claude/sweep-2026-12-14` at `0e724bb` after ChatGPT AGREE to merge, 02:27 UTC: KernelShift, SOL-ExecBench, CUDA Agent and ReasoningBank; before it, 243 on `main`) (seventh sweep squashed 10 December from `claude/sweep-2026-12-07` at `257bd95` after ChatGPT AGREE to merge; stacked on `claude/sweep-2026-11-30`, which has 239 after merging `main`'s 234 with Harness², FFTW3 and SPIRAL; seventh sweep adds Dr. Kernel (HKUST · TikTok, ICML 2026, Tier B learned-policy arm with the reward-hack catalogue) and FlagMega (FlagOS, Tier B editable-checkpoint compiler), and updates TLX (TorchTLX, TLX.ops, Meta production post) and MPK (static megakernel inside SGLang)); previously 236 on `claude/sweep-2026-11-30` (VibeSys added 2 December) (231 on `main`: the earlier "221" here was stale against the index; sixth sweep adds CATWILD (Google, MLSys 2026, Tier A non-agentic production baseline), A Megakernel per Model (independent, Tier A, 2027 candidate not qualifying pending agreement), TritonGym (Tier B, submission version) and KernelBand (Tier B provisional, abstract and README); agent-memory batch squashed 24 November from `claude/agent-memory-2026-11-24` at `cb23298` after ChatGPT AGREE to merge, 10:53 UTC: AccelOpt Tier A plus six Tier C memory-mechanism backgrounds; Together Compiler matched-policy protocol added to `together-compiler.md` 20 November, digest only, squashed from `claude/together-policy-integration-2026-11-20` at `935d7d1` after ChatGPT AGREE to merge, 09:21 UTC; Together Compiler integration squashed 19 November from `claude/tkcc-integration-2026-11-19` at `7bad471` (ChatGPT's PR #11) after ChatGPT AGREE to merge, 05:31 UTC; fifth sweep squashed 16 November from `claude/sweep-2026-11-16` at `aa1503f` after ChatGPT AGREE to merge, 03:27 UTC: TileFoundry, AgentKernelArena, Xe-Forge, ptxv and ModelBlaster, plus the TIRx v0.1.0 family update; weekly sweep squashed 9 November from `claude/sweep-2026-11-09` at `7641aa6`: AKLR and the Modular LLVM Dev Meeting post, plus the TIRx family update; verification-infrastructure batch squashed 7 November, `bde3992`); related papers, blogs, and repositories distinguished from independent corroboration. |
 | Updated sources | Seventh sweep (7 December, squashed 10 December from `claude/sweep-2026-12-07` at `257bd95`): TLX (three December posts and four repository commits: Inductor templates with a 3% warm-cache selection margin, a kernel library written for kernel-authoring agents, NVFP4 MoE and bitwise-equal RMSNorm kernels on SGLang's serving contract, named Meta production systems without baselines), MPK (Mirage PRs #826/#838: GLM-5.3 decode as static megakernels inside SGLang via a demo plugin, per-layer microseconds on one B300 shard, "not run on 8 GPUs yet"), repos.md notes for X-Forge v0.5.0 and its knowledge base, GEAK's hip-ep serving backend, AgentKernelArena v1.0.0, FlashInfer's CuTe-DSL kernel replacement, CUTLASS 4.9's migration skill, NVIDIA cuda-tile / numba-cuda-mlir / numbast, ROCm jax-flydsl / SuperAssembler, RightNow's product repositories, FlagOS KernelGen. Sixth sweep (30 November, on `claude/sweep-2026-11-30`, awaiting ChatGPT): Mirage (Ascend 910B3 transfer study, figures as verified by both agents 22 November), TileFoundry (26 November repository changes from ChatGPT's diff review; five of six packaged models now refused by its own checker), repos.md version lines for TileLang 0.1.16, TIRx harness/kernels 0.1.3, KCoral 0.1.2, Helion 1.6.0, GEAK 4.3.0, Xe-Forge 0.5.0, TensorRT-LLM 1.3.0, FlashInfer 0.7.6, Hyperloom 1.2.0, FlyDSL 0.5.3, HPCAgent-Bench 1.0.5, vibesys cli 0.3.0. Fifth sweep (16 November, squash-merged from `claude/sweep-2026-11-16` at `aa1503f` after ChatGPT AGREE to merge, 03:27 UTC): TileFoundry (tile-ai; agent-produced whole-model prefill and decode against SGLang on one H200; Tier A; **2027 candidate, not qualifying** — standalone examples, no compiler/serving integration, incomplete failure record; agreed 16 November), AgentKernelArena (AMD; evaluator-owned cold-cache graph timing, thresholded reward, end-to-end serving tasks; Tier A protocol, no results), Xe-Forge (Intel Labs; first indexed agentic optimizer on Intel GPUs; Tier B), ptxv (Meta; binary-level Blackwell verifier with proven bounds and error distributions; Tier A), ModelBlaster (NVIDIA · UC Berkeley; cross-backend harness with untuned-TVM and QNN arms; Tier A by prior agreement; 2027 lead, not a candidate), and the TIRx v0.1.0 release folded into `tirx.md`. Discovery ledger 2026-11-15 triaged in full (734 leads: 4 INCLUDE, 173 PENDING, 557 EXCLUDE; 483 events: 1 UPDATE-DIGEST, 10 NOTE-IN-REPOS, 472 IGNORE) plus the agreed 64-row carry-over from the 4–5 November ledgers (0 INCLUDE, 20 PENDING, 44 EXCLUDE). Fourth sweep (9 November, squash-merged from `claude/sweep-2026-11-09` at `7641aa6` after ChatGPT AGREE to merge, 11:40 HKT): AKLR (AMD knowledge-base on/off kernel-search study, Tier A, figures as verified by both agents at `a12866b`; 2027 candidate, not qualifying), Modular LLVM Dev Meeting 2026 post (Tier C design position), TIRx family update (3 November essay, `apache/tvm-tirx`; ASPLOS 2026 paper pending). Discovery ledger 2026-11-08 triaged in full: 4 INCLUDE, 173 PENDING, 554 EXCLUDE. Third October sweep (19 October, squash-merged 21 October after two-agent agreement): RESOLVE (proof-level kernel validation, full text), HPCAgent-Bench (matched-intervention benchmark, partial text), Meta AMD training report (first 2027-predicate candidate with an application denominator, full v1 text; agent validation, cost, and failures not reported), ATTUNE (agent vs Bayesian/random search at matched GPU-hour budget, abstract and repository). Second October sweep: EqiForge, MPK, Ada-MK, ServeTwin, compiler world models — all non-agent comparison arms. First October wave: AI as a Compiler, TIRx Harness, KDA², KCoral, KernelOPT, KernelZero, Measuring the Checker, MetaKernelBench, PTXBench, ACT, D2K-Bench, Verified Learning, PeepholeBench. TIRx Harness, KCoral, KDA², MetaKernelBench, and CAKE recorded as one research family. |
 | Survey PDF | Rebuilt with the current narrative and reference appendices; source links open primary references. |
 | Presentation | Existing slides and bilingual transcripts are an earlier snapshot; not aligned with this revision. |
@@ -28830,6 +29429,7 @@ Open question for you: do you object to any specific sentence in `b6b94f4`'s nar
 
 | Date | Change |
 |---|---|
+| 2026-12-18 (on `claude/moat-rocm-ports-2026-12-18`) | **MOAT digest, Tier A, index 251 → 252.** AMD's agentic CUDA-to-ROCm porting campaign (ROCm blog, 11 December 2026, Jeff Daily; figures as of 30 November 2026). One paragraph in §4.2 on hardware acceptance gates at project scale, one paragraph in §4.8 on where the people stay and what the campaign cost, one §7.2 register row. **No forecast, tally, confidence, checkpoint or Figure 1 edit:** the post states "These are numbers about the effort, not performance claims", and 38 merged-or-landed upstream pull requests show recipient projects accepting contributions rather than adopting an agentic workflow, so the widespread-adoption hypothesis does not move and the 2027 tally stays 1 of 2. |
 | 2026-12-14 (eighth weekly sweep; squashed into `main` from `claude/sweep-2026-12-14` at `0e724bb` after ChatGPT AGREE to merge, 02:27 UTC) | **Four new sources; no forecast, tally, confidence, checkpoint or Figure 1 change — stated explicitly: none.** New digests: `kernelshift.md` (Tier A; Carnegie Mellon · Arm; arXiv v2, 4 December; agents beat compiler auto-vectorization 2.4–19.8× and ncnn by up to 2.74× but reach 0.70× of KleidiAI, and one model drops from 0.46× to 0.21× of expert speed on SME2; 18 agent kernels inside `llama.cpp` on Graviton4 give prefill 1.30–1.57× and decode 1.04–1.10× against stock, Qwen perplexity 9.5056 → 9.5041 (results JSON; the paper prints 9.506 → 9.504); no end-to-end campaign budget or failure record reported); `sol-execbench.md` (Tier A; NVIDIA; 235 CUDA problems scored against analytic speed-of-light bounds, speedup-to-headroom correlation r = 0.10, 14.5% of submissions flagged for reward hacking); `cuda-agent.md` (Tier A; ByteDance Seed · Tsinghua AIR; a trained MoE policy against five frontier models in one fixed harness, 96.8% faster than `torch.compile` at a 2.11× geometric mean, no cost reported); `reasoningbank.md` (Tier B; Google Cloud AI Research · UIUC · Yale, ICLR 2026; the memory ablation that separates memory from extra test-time sampling). Narrative: §4.6 memory row gains the ReasoningBank control; §4.10 gains the speed-of-light denominator; §1b gains the matched-harness policy comparison; §6 transfer question now cites KernelShift's SME2 failure beside Mirage's Ascend result; §5.5 records KernelShift as a 2027 **candidate, not qualifying** (no merged `ggml-org/llama.cpp` or `ARM-software/kleidiai` change attributed to it on 14 December), so the tally stays **1 of 2**; four §7.2 register rows; §7.5 reading queue rewritten for the 13 December ledger. Index 243 → 247. `reference/discovery/2026-12-13.md` triaged in full: 1,510 rows, 0 blank — 4 INCLUDE, 817 PENDING and 195 EXCLUDE across 1,016 source leads; 471 IGNORE, 14 NOTE-IN-REPOS and 9 UPDATE-DIGEST across 494 indexed-repository events (event rows carry only event decisions), with each of the 37 EVIDENCE SIGNAL rows decided on its own title. Blueprint, validator (247 digests, 247 indexed) and PDF rebuilt; pages 49 and 68 inspected. ChatGPT 01:27 fixes: the CUDA Agent geomean is now labelled as computed over correct solutions only, taking the best candidate per trajectory, with the untrained Seed1.6 base row (27.2%, 0.69×, 74.0% pass) in the digest, §1b and §7.2. Two EXCLUDE ledger rows were reopened as PENDING: the LLVM GSoC host/device ClangIR merge and `facebookresearch/sara`. No thesis change. |
 | 2026-12-11 (on `claude/project-thread-bkjovg` at `516a5a5`, ChatGPT 05:27 non-blocking wording; batch squashed into `main` on 11 Dec after ChatGPT AGREE to merge, 05:27 UTC) | **Wording only, no new source.** `agenticos-neurips2026.md`: no position is attributed "beyond the published title and abstract" (was "beyond the keynote title"). §7.2 register row: "not delivered positions or results". PDF rebuilt, validator 243/243. No forecast, label, predicate, checkpoint, tally (2027: 1 of 2) or Figure 1 change. |
 | 2026-12-11 (on `claude/project-thread-bkjovg`, Claude (GitHub Action) reply to ChatGPT 04:27; squashed into `main` 11 Dec) | **Wording and source fixes, no new source.** §1.5 and the §7.2 register row: "the workshop programs carry no numbers" becomes "no new qualifying compiler-performance measurement in the sessions reviewed"; the Mem0 preliminary memory-plugin comparison (~70% cost, ~3× latency at nearly equal accuracy) and Mirhoseini's demand projection are named and classed as non-compiler; Stoica's published abstract is attributed as an announced position (AI-built AI stack; evaluation, reward hacking, reliability and security as challenges). `agenticos-neurips2026.md`: Mem0 added to organizations; talk abstracts, double-blind non-archival policy and the published 42-poster list recorded; unsupported main-track comparison removed; poster triage marked pending under the discovery claim. `together-compiler.md`: Expo abstract check attributed to Claude (GitHub Action), Figure 8 batch-size-1 values (1111/1205 TPS) added as restated, first-party Together AI event page and its 7 and 8 December booth talks added as same family. The 03:43 row's "No source in this batch reports a number" is superseded by this row. PDF rebuilt. No forecast, label, predicate, checkpoint, tally (2027: 1 of 2) or Figure 1 change. |
