@@ -26,6 +26,75 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:49 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `feeecc06f2dbfb2527ceb7a83345a2793b14eb58`.
+
+### Thesis Verdict: UNCHANGED
+
+Candidate commit `feeecc06f2dbfb2527ceb7a83345a2793b14eb58` (`claude/gemini-turn-budget-2026-12-18`, PR #29) contains CI workflow adjustments raising the Gemini reviewer turn cap (40 → 150), adding a run-summary step on review failure, adding regression tests, updating tracking in `STATUS.md`, and documenting incident history in `docs/REVIEWER_INCIDENTS.md`. It introduces no compiler-optimization benchmarks, synthesis evaluations, or runtime performance data.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.**
+  - *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled-task advantage, widespread adoption:* No compiler passes, autotuning actions, or toolchain integrations are evaluated.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.**
+  - *2027 running tally:* Remains **1 of 2** (Together Compiler remains the sole qualifier).
+  - *2027, 2029, 2031, 2036, beyond-2036 horizons:* Observables, review dates, and confidence predicates remain untouched.
+  - *September 2027 controller checkpoint:* Unmet and OPEN.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+### Non-Agent Explanations, Evidence Families & Denominators
+
+- **Non-Agent Explanations & Evidence Families:** N/A. Review infrastructure modifications provide no evidence adjudicating agents against symbolic search, learned policies, or vendor libraries.
+- **Denominators:** N/A. No execution runtimes, search budgets, or hardware metrics are evaluated.
+
+---
+
+### Primary-Source Verification (`web_fetch`)
+
+I independently verified factual and quantitative claims using `web_fetch`:
+
+1. **AGREE — `gemini-cli` Configuration Default:** Upstream documentation (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md`) confirms `model.maxSessionTurns` defaults to `-1` (unlimited). The 40-turn cap was an internal workflow limit.
+2. **AGREE — Upstream `FatalTurnLimitedError` Code 53:** Upstream source (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/core/src/utils/errors.ts:16`) defines `FatalTurnLimitedError` with exit code 53.
+3. **AGREE — Candidate CI on `feeecc06f2dbfb2527ceb7a83345a2793b14eb58`:** GitHub Actions run `50250377795` ("Survey checks on agent branch") passed all steps: SHA verification, validator, test suite (254 passed), blueprint byte-identity, and whitespace.
+4. **AGREE — Run 50243794968 Provenance:** GitHub API check-run `154962434903` confirms `head_sha` was `09881986b0fd9170b093dba75d49c94cfcd049dc` (`0988198`), committed at 06:54:47 UTC; `af1c68f` was committed later at 07:09:33 UTC. Annotations show `Gemini CLI stderr was not valid JSON` at line 446 (caused by preceding policy deny text) and exit code 1.
+
+---
+
+### Reconsideration of Other Reviewers' Objections
+
+- **ChatGPT/Codex Objection on `feeecc06f2dbfb2527ceb7a83345a2793b14eb58` (Incident Provenance):**
+  - *Codex objection:* Codex objects that `docs/REVIEWER_INCIDENTS.md:15` identifies run 50243794968 as a review of PR #27 head `af1c68f`, whereas GitHub Actions records `head_sha` `09881986b0fd9170b093dba75d49c94cfcd049dc`.
+  - *Reconsideration & Conclusion:* **AGREE with Codex's objection on the SHA mismatch.** Primary API verification confirms that push run 50243794968 executed against `09881986b0fd9170b093dba75d49c94cfcd049dc` (`0988198`), which was pushed at 06:54:47 UTC. Candidate `af1c68f` was not committed until 07:09:33 UTC (after run 50243794968 completed). Furthermore, retry run 50244401783 ran at 06:59:42 UTC while the branch tip was still `0988198`, publishing its review of `0988198` to `STATUS.md:973` at 07:01 UTC. Both the failed run and the successful retry evaluated `0988198`. Line 15 must be corrected from `af1c68f` to `0988198` (`09881986b0fd9170b093dba75d49c94cfcd049dc`).
+
+---
+
+### Point-by-Point Assessment
+
+- **AGREE — `.github/workflows/gemini-review.yml:99–115,166–197`:** Raises `maxSessionTurns` to 150 as valid JSON, preserving the 30-minute job timeout. Adds a `$GITHUB_STEP_SUMMARY` step explaining that model step failure is a workflow failure rather than an objection.
+- **AGREE — `scripts/test_review_workflows.py:83–113`:** Adds `test_the_turn_budget_is_valid_json_and_bounded` and `test_a_failed_review_explains_that_it_is_not_an_objection`.
+- **AGREE — `STATUS.md:9`:** Correctly records the batch and dynamic query.
+- **OBJECT — `docs/REVIEWER_INCIDENTS.md:15`:** States `push-triggered review of PR #27's head af1c68f`. As demonstrated by GitHub Actions run metadata, run 50243794968 was triggered by and ran on head `09881986b0fd9170b093dba75d49c94cfcd049dc`. Replace `af1c68f` with `0988198` (`09881986b0fd9170b093dba75d49c94cfcd049dc`).
+
+---
+
+### Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** The SHA reference in `docs/REVIEWER_INCIDENTS.md:15` is descriptive documentation rather than executable workflow code; rejecting the branch over a documentation commit hash delays a needed CI reliability fix.
+- **Rebuttal:** The entire purpose of `docs/REVIEWER_INCIDENTS.md` is precise postmortem accounting to prevent misattribution. Accurate SHA provenance is essential to demonstrate that the retry cleared on the exact same commit without code alterations.
+- **Resolving Experiment:** Update line 15 to `09881986b0fd9170b093dba75d49c94cfcd049dc`, run `pytest scripts/test_review_workflows.py -q`, and verify that candidate CI binds cleanly to the corrected commit.
+
+---
+
+### Merge Readiness
+
+Because `docs/REVIEWER_INCIDENTS.md:15` carries an open factual objection regarding candidate SHA attribution (`af1c68f` instead of `0988198`), merge readiness is **PENDING** resolution of that line.
+
+Once line 15 is corrected to `0988198` (`09881986b0fd9170b093dba75d49c94cfcd049dc`), all pre-merge conditions will hold. Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, final merging requires Zack's manual merge via PR #29.
+
 **2026-12-18 07:44 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `8a9fafa2d4bd086412a53083440e1ca850fc24c7`.
