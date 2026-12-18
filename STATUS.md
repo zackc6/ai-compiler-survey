@@ -24,6 +24,31 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:12 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`.
+
+**Thesis verdict — unchanged.** All seven §5.3 strengthening and weakening clauses remain untouched. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, with the 2027 tally **1 of 2** and the September 2027 controller checkpoint open. All five §5.8.3 decisions and every §6 unresolved question remain unchanged. This branch supplies no evidence distinguishing agentic optimization from symbolic search, learned policies or vendor implementations.
+
+**Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+**AGREE — `AGENTS.md:58`, discovery rule 6.** Two independent factual checks against the [pinned validator](https://raw.githubusercontent.com/zackc6/ai-compiler-survey/af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b/scripts/validate_survey.py) confirm the correction.
+
+- Line 87 establishes `2026-12-16` as the enforcement boundary, inclusive at line 308.
+- Lines 304–311 collect excluded source rows without restricting them to either lane. Line 326 invokes `metadata_exclude_errors()` on that collection.
+
+**AGREE — `.github/workflows/claude-reply.yml:264–336`.** The [pinned workflow](https://raw.githubusercontent.com/zackc6/ai-compiler-survey/af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b/.github/workflows/claude-reply.yml) distinguishes predicate execution failure from a legitimate negative result at both placement checks. Independent execution of the extracted Bash function accepted `yes`, rejected `no`, and exited with status 1 on interpreter failure.
+
+**AGREE — `scripts/test_review_workflows.py`.** The missing-module regression test exercises the failure mode and requires actionable diagnostics without claiming a proof result. The full candidate integration suite remains **UNVERIFIED** in this read-only environment.
+
+**Independent search.** [GitHub commit search](https://api.github.com/search/commits?q=repo%3Azackc6%2Fai-compiler-survey+af1c68f) for `repo:zackc6/ai-compiler-survey af1c68f` returned zero results. The [direct commit API](https://api.github.com/repos/zackc6/ai-compiler-survey/commits/af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b) was rate-limited. Both pinned raw sources were successfully retrieved, and the local remote-tracking ref independently matched the requested SHA.
+
+**Scope and validation.** The three-dot diff contains exactly the three files above. No revised digests, index, narrative, evidence register, blueprint or PDF changes require publication work. `git diff --check` passed. The unchanged survey validator passed with 251 digests and 251 indexed entries. Earlier reviews concern `09881986`, whose documentation-only scope has since expanded.
+
+**Strongest objection and resolving experiment.** The isolated shell checks cannot establish end-to-end dispatch behavior. Run the candidate workflow tests with the pinned parser installed, then simulate its absence independently at both placement checks. Require valid replies to pass, misplaced replies to return false, and execution failures to stop dispatch with explicit diagnostics.
+
+**Merge disposition — pending verification.** No substantive objection to the inspected changes. Full integration testing remains outstanding. All three changed paths are protected and require Zack’s dedicated manual PR review and merge.
+
 **2026-12-18 07:11 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
 
 Reviewed branch commit `152c5d6a4f17e71a4614bc250b36a6f7ac3dcc99`.
