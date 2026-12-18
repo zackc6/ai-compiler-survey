@@ -398,9 +398,15 @@ class UndatedRowsAreGuarded(unittest.TestCase):
         """End to end: an undated blog lead must come out of the writer as a guarded row."""
         import tempfile
         from unittest import mock
-        rows = [{"channel": "blog", "id": "https://sakana.ai/sakana-code-release/",
-                 "title": "Sakana AI blog: Sakana Code and Fugu Max v2", "date": "",
-                 "url": "https://sakana.ai/sakana-code-release/", "why": "org feed; terms: indexed org"}]
+        # The lead must be one the index does not already cover, or dedup drops it
+        # before the writer sees it and the guard is never exercised. The Sakana
+        # Code release was the original fixture; it is indexed since 17 Dec 2026
+        # (reference/publications/sakana-code-fugu-max-v2.md), so this uses an
+        # undated placeholder post from the same indexed organization instead.
+        rows = [{"channel": "blog", "id": "https://sakana.ai/undated-test-post/",
+                 "title": "Sakana AI blog: an undated post used only by this test",
+                 "date": "", "url": "https://sakana.ai/undated-test-post/",
+                 "why": "org feed; terms: indexed org"}]
         out = Path(tempfile.mkdtemp()) / "l.md"
         with mock.patch.object(sys, "argv", ["discover.py", "--channels", "blogs", "--since",
                                              "2026-12-01", "--out", str(out)]), \
@@ -408,7 +414,7 @@ class UndatedRowsAreGuarded(unittest.TestCase):
                 mock.patch.object(d, "get", side_effect=AssertionError("no network in this test")):
             d.main()
         row = [ln for ln in out.read_text(encoding="utf-8").splitlines()
-               if "sakana-code-release" in ln and v.is_source_row(ln)]
+               if "undated-test-post" in ln and v.is_source_row(ln)]
         self.assertTrue(row, "the undated row is not a guarded source row")
         self.assertIn("ORG LANE", row[0])
 
