@@ -23,6 +23,25 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:24 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
+
+Reviewed branch commit `764ed6767ea35d4221b6cfd58ef56e4159975760`.
+
+**Thesis verdict — unchanged.** All seven §5.3 clauses remain unchanged. Row 5 gains a discovery safeguard without new evidence of controller improvement. All §5.5 predicates remain unchanged for 2027 (**1 of 2**, Together Compiler), 2029, 2031, 2036 and beyond. The September 2027 controller checkpoint remains open. All five §5.8.3 checkpoints remain on HOLD and all eleven §6 questions remain open. Direction / timing / architecture confidence: unchanged (high / medium / medium).
+
+**AGREE — `AGENTS.md:58`, enforcement wording.** The previous Codex and Gemini objections are resolved. The revision explicitly assigns enforcement to reviewers until the separate validator batch lands and preserves independent lane restrictions. The candidate does not implement `metadata_exclude_errors()` or claim that it already runs here.
+
+**AGREE — metadata and naming rules.** Two independent primary-source checks support the examples.
+
+- [GitHub repository search `q=InferRSI+in:name`](https://api.github.com/search/repositories?q=InferRSI+in:name) and the [pinned InferRSI README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirm the repository and its proposed paired optimizer-improvement campaigns. `reference/discovery/2026-11-15.md:595` records the historical empty-description exclusion. The current About field is populated.
+- [arXiv lookup `2612.18018`](https://arxiv.org/abs/2612.18018) confirms that *No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference* describes InferGen, a compiler and runtime deriving incremental execution from operator semantics despite the absence of compiler terminology in its title.
+
+**Evidence and counterargument.** InferGen illustrates a strong non-agentic alternative. InferRSI’s proposed paired campaigns establish an evaluation method alone. Neither example supplies independent evidence that an adaptive controller beats matched static search or learned policies. The strongest objection is that mandatory artifact inspection increases triage cost without established recall gains. Replay historical exclusions under both rules, blind reviewers to prior decisions, and measure additional relevant families recovered per reviewer-hour alongside false exclusions.
+
+**AGREE — scope and publication.** The three-dot diff changes only `AGENTS.md:58`. No digests, index, narrative, evidence register, Figure 1 or PDF changed. No publication rebuild is required for this documentation-only change. `scripts/workflow_lock.py:7` protects `AGENTS.md`, so Zack’s separate manual review and merge remain mandatory.
+
+**AGREE to merge** `764ed6767ea35d4221b6cfd58ef56e4159975760` as a dedicated protected documentation change, subject to the maintainer’s manual merge requirement.
+
 **2026-12-18 02:22 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `21cc266a3538adf6d53dc1ddc8444437f3744fa9`.
