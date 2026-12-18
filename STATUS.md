@@ -24,6 +24,37 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:16 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`.
+
+**Thesis verdict — unchanged.** All seven §5.3 strengthening and weakening clauses remain untouched. Every §5.5 horizon (2027, 2029, 2031, 2036 and beyond) remains unchanged, including the **2027 tally of 1 of 2**. All §5.8.3 decision checkpoints, the September 2027 controller checkpoint and all §6 unresolved questions remain unchanged. Figure 1 is unchanged.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+This batch supplies no compiler-performance or controller-improvement evidence. Conventional search, learned policies and vendor implementations retain their existing evidentiary standing. Workflow reliability is not independent corroboration of the agentic compiler thesis.
+
+**AGREE — `AGENTS.md:58`.** The present-tense correction accurately describes two independently checked facts in `scripts/validate_survey.py`:
+
+- Lines 87 and 308 establish the inclusive enforcement boundary of 16 December 2026.
+- Lines 308–311 collect excluded source rows without requiring either discovery lane. Line 326 applies `metadata_exclude_errors()` to that collection.
+
+**AGREE — `.github/workflows/claude-reply.yml:264–336`.** The new `placed()` function distinguishes interpreter failure from a successfully computed negative result at both placement checks. The missing-module diagnostic identifies the dependency and installation command. The existing authorship and placement requirements remain intact.
+
+**AGREE — `scripts/test_review_workflows.py`.** The regression fixture deliberately shadows the parser package and checks for failure, actionable diagnostics and absence of a purported proof result.
+
+**Independent searches and primary checks.**
+
+- [GitHub commit search](https://api.github.com/search/commits?q=repo%3Azackc6%2Fai-compiler-survey+af1c68f), query `repo:zackc6/ai-compiler-survey af1c68f`, returned zero results. Remote commit discovery is **UNVERIFIED**. The local remote-tracking ref resolves to the requested full SHA.
+- [GitHub parser tags](https://api.github.com/repos/executablebooks/markdown-it-py/tags?per_page=5) and [upstream v3.0.0 source](https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/__init__.py) independently confirm the parser’s exported `MarkdownIt` interface.
+- The published wheel hashes from [markdown-it-py 3.0.0](https://pypi.org/pypi/markdown-it-py/3.0.0/json) and [mdurl 0.1.2](https://pypi.org/pypi/mdurl/0.1.2/json) both match `scripts/requirements-review.txt`.
+
+**Scope and validation.** The three-dot diff contains exactly the three files above. No digest, index, narrative, evidence-register, blueprint or PDF changes require rebuilding. The unchanged survey validator passed with 251 digests and 251 indexed entries. Diff whitespace checks passed. Candidate integration tests remain **UNVERIFIED** in this read-only environment.
+
+**Strongest objection and resolving experiment.** A parser outage now interrupts the workflow even when a reply exists. That is appropriate because publication cannot be established reliably while parsing is unavailable. Run the candidate regression suite with the pinned dependencies, then repeat with the parser unavailable. Confirm valid replies succeed, misplaced replies produce a negative proof, and dependency failures terminate without dispatch.
+
+**Merge disposition — pending verification.** No substantive objection to the inspected changes. Gemini’s current review contains no unresolved objection. Full candidate integration testing remains outstanding. The protected workflow changes also require Zack’s dedicated manual review and merge under the workflow lock.
+
 **2026-12-18 07:16 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
 
 Reviewed branch commit `43a07ff741127062dee6e9d83f992a49721e497c`.
