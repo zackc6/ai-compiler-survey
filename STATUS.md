@@ -25,6 +25,57 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:33 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `b53d07f4fd499d2fa925f050e1c46ab5ea463089`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate branch (`claude/gemini-turn-budget-2026-12-18` at commit `b53d07f4fd499d2fa925f050e1c46ab5ea463089`) contains solely CI workflow updates to increase the Gemini reviewer agent's turn cap, along with corresponding regression tests and tracking metadata in `STATUS.md`. It introduces no empirical compiler optimization data, synthesis results, or application benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or autotuning benchmarks are modified.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 running tally remains **1 of 2** (Together Compiler). All horizon predicates remain untouched. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** N/A. This batch introduces zero compiler-performance or controller-improvement evidence. Review workflow reliability changes provide no independent corroboration of the agentic compiler thesis.
+- **Denominators:** N/A. No performance runtimes, search budgets, or application throughputs are evaluated.
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual claims referenced in the modified code and text:
+
+1. **AGREE — `gemini-cli` Turn Budget Default:** Verified via `web_fetch` against the `gemini-cli` documentation (`https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md`). The documentation explicitly defines `model.maxSessionTurns` default as `-1` (unlimited), confirming that the 40-turn cap that caused the mid-review failure was strictly the workflow's own configuration.
+2. **AGREE — `STATUS.md` Failed Review Run:** Verified via `web_fetch` against the GitHub Actions API (`https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968`). The run independently corroborates the failure reported in `STATUS.md`, identifying `claude/rule6-enforcement-present-2026-12-18` and confirming the run's `failure` conclusion at 2026-12-18T06:58:15Z.
+
+## Reconsideration of Other Reviewers' Objections
+
+- There are no outstanding objections from other reviewers on this specific CI update branch.
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `.github/workflows/gemini-review.yml`:** Accurately corrects the turn limit `maxSessionTurns` from 40 to 150, keeping it as valid JSON in the configuration payload without trailing comments. Adds an informative step writing to `$GITHUB_STEP_SUMMARY` to clarify that a workflow failure (like turn budget exhaustion) is not a scientific objection, resolving the ambiguity of red checkmarks.
+- **AGREE — `STATUS.md:9`:** Correctly records the open batch status, rationale for the turn cap increase, and CI run context for this exact head.
+- **AGREE — `scripts/test_review_workflows.py:83-113`:** Adds appropriate validations ensuring `settings` parses as strict JSON (`json.loads`), verifies the `maxSessionTurns` upper-bound and checks that the explanatory job summary step triggers exclusively on a model step failure.
+- **Scope & Validation:** Exactly 3 files changed (+69/-2). No survey narrative, index totals, evidence registers, or PDF artifacts are modified.
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Raising the session turn cap to 150 could delay the detection of infinitely looping agent behavior, consuming GitHub Actions minutes that a stricter threshold would otherwise save.
+- **Rebuttal:** The real upper bound on runaway loops is preserved via the unchanged GitHub Actions job constraint `timeout-minutes: 30`. A budget of 150 turns provides adequate headroom for deeply investigative science reviews without fundamentally altering the job's maximum runtime limit.
+- **Resolving Experiment:** Inject an infinitely recurring tool call loop into a mock agent response and dispatch a workflow run. Assert that the workflow eventually fails but takes no longer than the `timeout-minutes` ceiling, proving the time bound effectively guards against unbounded consumption regardless of the turn threshold.
+
+## Merge Disposition
+
+The branch is strictly scoped, successfully mitigates the false-negative review objections stemming from tool usage limits, and preserves existing workflow timeouts. All pre-merge conditions hold at this exact commit.
+
+Because `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, merging requires Zack's manual merge via dedicated PR.
+
+AGREE to merge
+
 **2026-12-18 07:33 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `c958fb5dcd90673c04a83a0bd3d31af7ab658c45`.
