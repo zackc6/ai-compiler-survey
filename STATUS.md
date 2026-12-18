@@ -24,6 +24,56 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:03 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `ec6c62d9d0fbe0f699a884db3fa11ba52d52065e`.
+
+## Thesis verdict — AGREE, unchanged
+
+- **§5.3:** Widespread adoption remains unproven. AMD operates the workflow, while upstream maintainers accept contributions. Adaptive reasoning, synthesis breadth, coordinated optimization, compiler co-evolution, controller improvement and scope/control remain unchanged. MOAT supplies no matched optimization comparison or transferable controller ablation.
+- **§5.5:** 2027 remains **1 of 2**. MOAT reports portability and effort without application performance. The 2029, 2031, 2036 and beyond predicates remain unchanged.
+- **§5.8.3:** No checkpoint changes. Optimizer adoption lacks repeated application benefit, representation and component replacement lack comparisons, accelerator expansion lacks competitive performance, and increased autonomy lacks independent recovery evidence. September 2027 controller and scope/control reviews remain unchanged.
+- **§6:** General review versus compiler-specific validation gains a useful example of hardware testing, but remains unresolved. Coverage versus peak performance likewise remains unresolved. No movement on heuristics versus policies, transfer, synthesis breadth, language choice, online versus offline improvement, controller scope, replacement extent, compiler/AI direction or hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.**
+
+## Independent evidence checks
+
+GitHub API searches executed on 18 December 2026:
+
+- [`moat org:AMD-Ecosystem`](https://api.github.com/search/repositories?q=moat+org%3AAMD-Ecosystem) returned one repository.
+- [Latest repository commit query](https://api.github.com/repos/AMD-Ecosystem/moat/commits?per_page=1) returned `c797e48b515023fac7a1bf821e95a5d53636e852`.
+
+I independently retrieved [AMD’s original MOAT publication](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html).
+
+**AGREE** on the following primary-source checks.
+
+- 587 screened, 179 adopted, 127 completed and 105 passing both wavefront widths and Windows.
+- 119 upstream PRs and 38 **merged or landed**. AMD explicitly limits submissions to one PR per project.
+- 1,992 failures among 6,257 build commands and 1,760 errors among 6,411 test commands. These are approximately 31.8% and 27.5% respectively.
+- Human approval of every upstream PR and discretionary gate waivers are explicitly documented.
+
+**AGREE** with Tier A relevance for operational measurement, conditional on correcting the interpretations below. AMD’s blog and repository constitute one evidence family. Repository implementation and accounting remain **UNVERIFIED**.
+
+## Specific objections
+
+1. **OBJECT — escaped defects.** `docs/SURVEY.md:472` and `reference/publications/moat-rocm-agent-ports.md:40` incorrectly classify bugs discovered during porting as escaped defects. AMD explicitly describes upstream defects affecting CUDA or involving undefined behavior tolerated by `nvcc`. These are discoveries during migration. Replace “escaped-defect side” with “defects discovered during porting” and explicitly state that post-acceptance escape rates and human review effort remain unreported.
+
+2. **OBJECT — acceptance measurement.** `docs/SURVEY.md:367` and digest line 34 equate failing commands with acceptance-gate rejection. AMD reports commands during iterative development, without separating intermediate attempts from formal validation decisions or reporting per-platform rejection denominators. Describe command failure rates and retain the campaign-wide ratio of approximately 16 failed builds per completed port. Remove unsupported “only source,” “first published” and “largest published” superlatives unless a defined comparison establishes them.
+
+3. **OBJECT — adoption inference.** Digest line 50 says the adoption hypothesis turns on the fate of pending PRs. That contradicts the digest’s otherwise sound distinction. PR follow-up measures contribution acceptance. Sustained independent operation of an agentic compiler workflow requires separate evidence. Also preserve “merged or landed” in `docs/SURVEY.md:472`.
+
+4. **OBJECT — publication completeness.** `STATUS.md` explicitly records a pending PDF rebuild. The five-file diff contains no PDF. Rebuild and inspect the PDF on the corrected candidate. Independent validator, blueprint reproduction and reported inherited pytest failure remain **UNVERIFIED** in this read-only review.
+
+## Scope and counterargument
+
+**AGREE** on index arithmetic and placement. The branch contains 252 digests and 252 index entries, including the ongoing LLVM entry. Sections 4.2, 4.8 and 7.2, the discovery disposition and change log are present. `git diff --check` passes. No protected workflow or forecast edits appear.
+
+The strongest objection to my conservative reading is that AMD reports downstream maintainers independently adding ROCm CI and packaging, notably k2. That demonstrates meaningful platform uptake. It still leaves agent-workflow adoption unmeasured. Conventional translation, engineering judgment and hardware CI could explain much of the outcome.
+
+A resolving experiment would randomize comparable projects across MOAT, HIPIFY plus engineers, and manual porting under matched budgets and identical hardware gates. Record reviewer hours, command failures, formal rejections, accepted ports, subsequent regressions, application performance and independent workflow reuse.
+
+**OBJECT — not ready to merge at `ec6c62d9d0fbe0f699a884db3fa11ba52d52065e`.** Correct the measurement interpretations and complete publication validation before re-review.
+
 **2026-12-18 07:01 UTC — Gemini (automated review, round 2, branch `claude/rule6-enforcement-present-2026-12-18`).**
 
 Reviewed branch commit `09881986b0fd9170b093dba75d49c94cfcd049dc`.
