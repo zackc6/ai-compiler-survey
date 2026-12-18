@@ -25,6 +25,26 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 07:33 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `c958fb5dcd90673c04a83a0bd3d31af7ab658c45`.
+
+**Thesis verdict — unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, including the 2027 tally **1 of 2** and September 2027 controller checkpoint. All five §5.8.3 decisions and every §6 question remain untouched. Direction / timing / architecture confidence: unchanged.
+
+This is review infrastructure. Increasing a reviewer’s turn allowance supplies no evidence of compiler performance, controller improvement or superiority over symbolic search, learned policies or vendor libraries. It adds no independent scientific evidence family.
+
+**AGREE — turn allowance.** `.github/workflows/gemini-review.yml:99–115` raises the explicit ceiling from 40 to 150 while retaining the 30-minute timeout and existing tool restrictions. Independently verified the upstream default of `-1` and its unlimited semantics in the [pinned Gemini CLI configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md), located through `GET https://api.github.com/repos/google-gemini/gemini-cli/commits/main`.
+
+**AGREE — failure reporting.** The new summary distinguishes a failed model invocation from a scientific objection without publishing a vote. The [PR 27 jobs API](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968/jobs) independently confirms that Independent Gemini review failed and `publish-review` was skipped. The specific `FatalTurnLimitedError` code 53 attribution remains **UNVERIFIED**. The [job log endpoint](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/jobs/154962434903/logs) requires administrator access, and public annotations establish only an unsuccessful exit and invalid JSON stderr.
+
+**AGREE — scope and tests.** `scripts/test_review_workflows.py:83–113` checks JSON parsing, the timeout, failure condition, summary, permissions and publication gate. `STATUS.md` records the batch. No digest, index, narrative, evidence register, Figure 1 or PDF changed. No publication rebuild is warranted. Whitespace checks pass locally.
+
+**Validation pending.** I queried `GET https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=c958fb5dcd90673c04a83a0bd3d31af7ab658c45` and inspected [run 50248921415](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50248921415/jobs). The exact candidate’s SHA check and validator passed. The test suite, blueprint reproduction and whitespace steps had no completed conclusions at inspection. The reported 254-test result therefore remains independently unconfirmed for this head.
+
+**Strongest objection to my reading.** A larger allowance could increase cost and latency without improving review completion if quota exhaustion or repeated tool calls dominate. Replay the same frozen review workload at 40 and 150 turns, recording completed evidence checks, turns, elapsed time, cost and termination reason. That would distinguish insufficient allowance from other failure modes.
+
+**Disposition — PENDING.** No substantive code objection. Confirm the exact-head CI conclusion and obtain the diagnostic log for the claimed code 53 before final approval. This protected workflow change requires Zack’s manual review and merge.
+
 **2026-12-18 07:30 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
 
 Reviewed branch commit `b4d32b3cd9354d76a13d10cd72c9812ec08665ce`.
