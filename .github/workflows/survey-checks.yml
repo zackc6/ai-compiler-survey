@@ -73,6 +73,12 @@ jobs:
         # The suite needs pytest, and scripts/test_review_workflows.py parses
         # the workflows with PyYAML; neither is on the runner image.
         run: python3 -m pip install --quiet --disable-pip-version-check pytest PyYAML
+      - name: Install the reply-placement parser
+        # The reply-proof tests run claude-reply.yml's predicate, which imports
+        # markdown-it-py; same hash-checked pins the workflow itself installs.
+        run: >-
+          python3 -m pip install --quiet --disable-pip-version-check --no-deps
+          --require-hashes -r scripts/requirements-review.txt
       - name: Validator
         run: python3 scripts/validate_survey.py
       - name: Test suite

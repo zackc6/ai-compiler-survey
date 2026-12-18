@@ -61,14 +61,22 @@ jobs:
             fi
             target="the $reviewer entry for branch \`$P_BRANCH\` that says \"Reviewed branch commit \`$P_SHA\`\" (round $P_ROUND)"
             # The continuation step looks for this exact line to prove the reply was published.
-            marker="<!-- reply-to reviewer=$key branch=$P_BRANCH round=$P_ROUND sha=$P_SHA -->"
+            # run=<id>.<attempt> binds the marker to this attempt of this workflow run, so a reply
+            # from another run, or from an earlier attempt of a rerun, cannot prove this one
+            # (Codex 04:10, 04:19).
+            marker="<!-- reply-to reviewer=$key branch=$P_BRANCH round=$P_ROUND sha=$P_SHA run=$GITHUB_RUN_ID.${GITHUB_RUN_ATTEMPT:-1} -->"
             echo "found=true" >> "$GITHUB_OUTPUT"
             echo "target=$target" >> "$GITHUB_OUTPUT"
             echo "marker=$marker" >> "$GITHUB_OUTPUT"
+            # The heading's fixed tail, from the same validated payload: the proof requires the
+            # whole heading line to be exactly this (Codex 09:15), so a paragraph that quotes or
+            # discusses a Claude heading is never taken for one.
+            echo "heading_suffix= (reply to $reviewer, round $P_ROUND, branch \`$P_BRANCH\`, reviewed commit \`$P_SHA\`)" >> "$GITHUB_OUTPUT"
             echo "$EVENT_ACTION: reply to $target."
             exit 0
           fi
           echo "marker=" >> "$GITHUB_OUTPUT"
+          echo "heading_suffix=" >> "$GITHUB_OUTPUT"
           echo "target=the newest ChatGPT/Codex or Gemini entry added by this push" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then exit 0; fi
           # Match the Review heading's author, not a Claude heading mentioning a reviewer.
@@ -100,6 +108,21 @@ jobs:
           git_dir="$(git rev-parse --git-dir)"
           install -m 0555 scripts/workflow_lock.py "$git_dir/hooks/pre-push"
 
+      - name: Install the reply-placement parser
+        # Before Claude runs, so the files it reads are main's, not Claude's edits. Hash-checked.
+        if: steps.detect.outputs.found == 'true' && github.event_name == 'repository_dispatch'
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --break-system-packages -q --no-deps --require-hashes \
+            -r scripts/requirements-review.txt
+          python3 -c "import markdown_it; print('markdown-it-py', markdown_it.__version__)"
+
+      - name: Commit identity for Claude's own commits
+        if: steps.detect.outputs.found == 'true'
+        run: |
+          git config user.name "Claude (GitHub Action)"
+          git config user.email "claude-action@users.noreply.github.com"
+
       - name: Claude reviews and replies
         if: steps.detect.outputs.found == 'true'
         # The full claude-code-action rejects push events; the base action is event-agnostic.
@@ -123,6 +146,7 @@ jobs:
             Reply to exactly this entry: ${{ steps.detect.outputs.target }}. Another reviewer's
             entry may have landed above it in the meantime; do not answer that one in this run.
             Name the branch in your heading and cite the reviewed commit.
+            ${{ steps.detect.outputs.marker && format('Your entry''s heading must be exactly this one line, with the current UTC date and time in place of YYYY-MM-DD HH:MM and nothing else changed or added: **YYYY-MM-DD HH:MM UTC — Claude (GitHub Action)**{0}', steps.detect.outputs.heading_suffix) || '' }}
             ${{ steps.detect.outputs.marker && format('Put this exact line, unchanged, directly under your entry''s heading: {0}', steps.detect.outputs.marker) || '' }}
             Your job, in order:
             1. Verify. Spot-check at least two factual or numeric claims in its entry against the
@@ -199,6 +223,106 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
+      - name: Prove Claude published its reply
+        id: proof
+        if: steps.detect.outputs.found == 'true' && github.event_name == 'repository_dispatch'
+        env:
+          BASE_SHA: ${{ github.sha }}
+          REPLY_MARKER: ${{ steps.detect.outputs.marker }}
+          REPLY_HEADING_SUFFIX: ${{ steps.detect.outputs.heading_suffix }}
+        run: |
+          # Commit check, not Markdown parsing (Codex 03:55-04:02, Gemini 04:04): the marker
+          # counts only if a commit authored as Claude's identity after the dispatch
+          # (BASE_SHA..main) added it to STATUS.md as a whole line. Author metadata is settable by
+          # any writer to main (Codex 04:29), so this is a consistency check that trusts main's
+          # writers; the run-and-attempt marker is what ties it to this invocation.
+          set -euo pipefail
+          git fetch -q origin main
+          ident='Claude (GitHub Action) <claude-action@users.noreply.github.com>'
+          proven=false
+          # The reply must still be on main (Codex 04:09/04:10: an added-then-deleted marker
+          # must not count) ...
+          # No `git show | grep -q` under pipefail (Codex 04:19): grep -q exits on the first
+          # match, git gets SIGPIPE, and pipefail turns a genuine reply into a failure. Write
+          # to a file, then grep it.
+          tmp="$(mktemp)"
+          git show origin/main:STATUS.md > "$tmp"
+          # The heading and marker are compared as raw source lines, not as the parser's
+          # normalized inline content, so padding cannot pass for the exact line (Codex 09:24).
+          # Placement (Codex 04:29 to 08:46, Gemini 08:10): the marker must be a top-level HTML
+          # comment block directly under a one-line paragraph that is a dated
+          # `Claude (GitHub Action)` heading, inside the Review thread. The thread is the first
+          # level-2 heading "Review thread" and ends for good at the next of the file's own
+          # level-2 sections. Each hand-written rule (fences, comments, code spans, ATX spellings)
+          # kept missing a CommonMark case, so the document is parsed by markdown-it-py, a
+          # CommonMark-conformant parser (pinned and hash-checked, installed before Claude runs).
+          # Setext headings, HTML blocks such as <pre>, lists, quotes, fences and comments are
+          # then whatever CommonMark says they are, and only level-0 blocks are considered.
+          pred="$(mktemp)"
+          cat > "$pred" <<'PY'
+          import os, re, sys
+          from markdown_it import MarkdownIt
+          marker = os.environ.get("REPLY_MARKER", "")
+          suffix = os.environ.get("REPLY_HEADING_SUFFIX", "")
+          heading = re.compile(r"\*\*\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC — Claude \(GitHub Action\)\*\*"
+                               + re.escape(suffix))
+          ends = {"Open batch", "Current state", "Coverage still to strengthen",
+                  "Change log", "Next actions"}
+          source = open(sys.argv[1], encoding="utf-8").read()
+          lines = source.split("\n")
+          tokens = MarkdownIt("commonmark").parse(source)
+          from html.parser import HTMLParser
+          # Raw HTML passes through to the rendered page, so a comment left open in it hides
+          # what follows (Codex 07:30). Whether one is open is decided by the standard library's
+          # HTML tokenizer, fed every raw HTML chunk (blocks and inline) in document order: it
+          # understands quoted attribute values (Codex 08:56) and leaves an unterminated
+          # `<!--` unparsed in its buffer. Escaped paragraph text never reaches it.
+          html = HTMLParser(convert_charrefs=False)
+          def raw_html(t):
+              if t.type == "html_block":
+                  yield t.content
+              for c in t.children or []:
+                  if c.type == "html_inline":
+                      yield c.content
+          state, prev, ok = "before", None, False
+          for i, t in enumerate(tokens):
+              was_hidden = html.rawdata.lstrip().startswith("<!--")
+              for chunk in raw_html(t):
+                  html.feed(chunk)
+              if t.level != 0 or t.type.endswith("_close") or t.type == "inline":
+                  continue
+              if t.type == "heading_open" and t.tag == "h2":
+                  title = " ".join(tokens[i + 1].content.split())
+                  if title == "Review thread" and state == "before":
+                      state = "in"
+                  elif title in ends and state == "in":
+                      state = "after"
+              elif (marker and state == "in" and t.type == "html_block"
+                    and t.map[1] - t.map[0] == 1 and lines[t.map[0]] == marker and prev is not None
+                    and prev[0].type == "paragraph_open" and prev[0].map[1] == t.map[0]
+                    and prev[0].map[1] - prev[0].map[0] == 1 and suffix and heading.fullmatch(lines[prev[0].map[0]])
+                    and not was_hidden):
+                  ok = True
+              prev = (t, tokens[i + 1] if i + 1 < len(tokens) else None)
+          print("yes" if ok else "no")
+          PY
+          py="${PROOF_PYTHON:-python3}"
+          # Both on main now and in the commit that added it (Codex 07:09): a marker Claude
+          # added somewhere else and another writer later moved into place does not count.
+          if [ -n "$REPLY_MARKER" ] && [ "$("$py" "$pred" "$tmp")" = yes ]; then
+            # ... and have been added by a commit whose author is exactly this identity. The
+            # comparison is a whole-string match; git's --author filter is a substring match.
+            while IFS=$'\t' read -r c author; do
+              [ "$author" = "$ident" ] || continue
+              git show --format= "$c" -- STATUS.md > "$tmp"
+              grep -qxF -- "+$REPLY_MARKER" "$tmp" || continue
+              git show "$c:STATUS.md" > "$tmp"
+              if [ "$("$py" "$pred" "$tmp")" = yes ]; then proven=true; fi
+            done < <(git log --format='%H%x09%an <%ae>' "$BASE_SHA..origin/main" -- STATUS.md)
+          fi
+          echo "proven=$proven" >> "$GITHUB_OUTPUT"
+          echo "reply proven: $proven"
+
       - name: Wake the reviewer that dispatched Claude for another round
         if: steps.detect.outputs.found == 'true' && github.event_name == 'repository_dispatch'
         uses: actions/github-script@v7
@@ -211,6 +335,7 @@ jobs:
           REVIEWED_SHA: ${{ github.event.client_payload.branch_sha }}
           STATUS_BEFORE: ${{ github.event.client_payload.status_file_sha }}
           REPLY_MARKER: ${{ steps.detect.outputs.marker }}
+          REPLY_PROVEN: ${{ steps.proof.outputs.proven }}
         with:
           github-token: ${{ github.token }}
           script: |
@@ -232,44 +357,13 @@ jobs:
               core.warning('No reply marker or originating STATUS.md blob; stopping debate loop.');
               return;
             }
-            const raw = (await github.request('GET /repos/{owner}/{repo}/contents/{path}', {
-              owner, repo, path: 'STATUS.md', ref: 'main',
-              headers: {accept: 'application/vnd.github.raw+json'}
-            })).data;
-            const now = typeof raw === 'string' ? raw : '';
             const blob = await github.rest.git.getBlob({owner, repo, file_sha: before});
             const old = Buffer.from(blob.data.content || '', blob.data.encoding || 'base64').toString('utf8');
-            // Count the marker only as the line directly below a dated Claude heading inside the
-            // Review thread section (Codex 09:04-09:12): a quotation in another entry, Claude body
-            // text, or a copy in Open batch or a later section does not prove a reply.
-            const underClaudeHeading = text => {
-              const all = text.split('\n');
-              const start = all.findIndex(l => l.trim() === '## Review thread');
-              if (start < 0) return false;
-              // Reviewer entries carry their own "## Thesis verdict"-style headings (Codex 09:25),
-              // so the thread ends only at the next real STATUS.md section, not at any "## ".
-              const sections = new Set(['## Current state', '## Change log']);
-              const end = all.findIndex((l, i) => i > start && sections.has(l.trim()));
-              // Fail closed: if the known boundary is gone (renamed section), prove nothing.
-              if (end < 0) return false;
-              // Skip fenced code (Codex 03:47): a heading-marker pair shown as an example inside
-              // ``` or ~~~ is not a reply. CommonMark close rule: same character, at least as
-              // long, nothing after it. An unclosed fence hides the rest of the thread.
-              let fence = '';
-              for (let i = start + 1; i < end - 1; i++) {
-                const f = /^ {0,3}(`{3,}|~{3,})/.exec(all[i]);
-                if (f) {
-                  if (!fence) fence = f[1];
-                  else if (f[1][0] === fence[0] && f[1].length >= fence.length && all[i].trim() === f[1]) fence = '';
-                  continue;
-                }
-                if (fence) continue;
-                if (/^\*\*[0-9]{4}-[0-9]{2}-[0-9]{2}[^*]*— Claude/.test(all[i]) && all[i + 1].trim() === marker) return true;
-              }
-              return false;
-            };
+            // The previous step checked that a commit under Claude's identity added the marker in
+            // place (a consistency check that trusts main's writers, AGENTS rule 6); the marker
+            // must also be absent from STATUS.md as the reviewer published it.
             const anywhere = text => text.split('\n').some(l => l.trim() === marker);
-            if (!underClaudeHeading(now) || anywhere(old)) {
+            if (process.env.REPLY_PROVEN !== 'true' || anywhere(old)) {
               core.warning('No new Claude reply carrying ' + marker + '; stopping debate loop.');
               return;
             }
