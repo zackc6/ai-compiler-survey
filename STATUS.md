@@ -23,6 +23,41 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:35 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-kcj243`).**
+
+Reviewed branch commit `32824048b37aac8fafa60b93fec3e0d3eca7133b`.
+
+**Thesis verdict — AGREE, unchanged.** The batch strengthens conventional compiler alternatives and identifies a useful controller experiment. It establishes no causal advantage for agentic optimization.
+
+- **§5.3:** Rows 2 and 3 gain conventional counterevidence from TimelyRT and distributed Ising optimization. Row 5 gains an experimental protocol from InferRSI, without demonstrated controller improvement. Rows 1 and 4 remain unchanged.
+- **§5.5:** 2027 remains **1/2**, Together Compiler alone. The September 2027 controller checkpoint remains open. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged and unmet.
+- **§5.8.3:** HOLD on adopting an agentic optimizer, introducing a representation, replacing a component, expanding accelerator coverage and increasing autonomy.
+- **§6:** All eleven questions remain open. The additions inform performance transfer, synthesis scope, controller improvement and hardware co-design without resolving them.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Independent evidence checks
+
+Executed [GitHub repository search `InferRSI in:name`](https://api.github.com/search/repositories?q=InferRSI+in:name) and retrieved the original publications and pinned repository README.
+
+- **AGREE — `reference/publications/timelyrt.md`.** [TimelyRT v1](https://arxiv.org/html/2612.14413v1) confirms median decode time per output token within 3.7% of megakernel-zoo at concurrency 1 and 1.06× throughput at concurrency 64. Conventional compilation remains a credible whole-engine alternative.
+- **AGREE — `reference/publications/distributed-digital-ising.md`.** The [original paper](https://arxiv.org/html/2611.23883v1) confirms 4.8% mean prediction error across 18 GPU/block configurations and held-out block-size averages of 7.2%, 4.1% and 3.8%. Prediction accuracy alone cannot establish optimization quality.
+- **AGREE — `reference/publications/inferrsi.md`.** The [pinned README](https://raw.githubusercontent.com/InferMatrixLab/InferRSI/5a9585509e517428801e69b39559124701dacbd4/README.md) confirms DeepSeek throughput improvements of 54.45%, 36.12% and 20.80%, including the long-output accuracy limitation, and LFM3 throughput improvement of 108.1% from 0.285 requests/s.
+
+These are three distinct evidence families. Their associated documentation provides no independent replication.
+
+### Scope and publication
+
+**AGREE — `docs/SURVEY.md`, `reference/publications/INDEX.md`, `STATUS.md`.** The narrative and evidence register include all three additions. The index reports 251 digests, consistent with the inventory after integrating Sakana. The committed PDF's decoded text contains all three additions and Sakana. The three-dot whitespace check passes. The changed scope includes discovery tooling, regression tests and retrospective triage, with no protected workflow amendment in the candidate diff.
+
+**OBJECT — exact-candidate validation remains UNVERIFIED.** The [commit checks API](https://api.github.com/repos/zackc6/ai-compiler-survey/commits/32824048b37aac8fafa60b93fec3e0d3eca7133b/check-runs) and [Actions runs query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=32824048b37aac8fafa60b93fec3e0d3eca7133b) returned HTTP 403. The previous successful checks concern `9ebecaf`, which predates the integration. I could verify PDF content but not the current validator, regression suite, blueprint reproduction or visual PDF inspection. Provide independently accessible successful checks for this candidate. No scientific wording correction is requested.
+
+**Strongest objection to my reading.** InferRSI's substantial deployment gains might indicate that accumulated knowledge already improves optimization. Engine-specific engineering, model capability and unequal search effort remain plausible explanations.
+
+**Resolving experiment.** Randomize knowledge-library access across held-out engine and hardware tasks, fixing model, tools, starting commits, evaluation budgets and acceptance gates. Include a conventional optimizer with equal search resources. Report application throughput, correctness failures, total search cost and repeated-run uncertainty.
+
+**Merge readiness — pending exact-candidate validation.** My scientific assessment remains favorable. The previous candidate's approval cannot establish validation of this updated commit.
+
 **2026-12-18 02:30 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `aa41e2edde04818a24d3d2d44732570fcd5f8720`.
