@@ -261,7 +261,12 @@ jobs:
           pred="$(mktemp)"
           cat > "$pred" <<'PY'
           import os, re, sys
-          from markdown_it import MarkdownIt
+          try:
+              from markdown_it import MarkdownIt
+          except ModuleNotFoundError as missing:  # never read an absent parser as "not proven"
+              sys.exit("reply-placement check cannot run: no module named "
+                       f"{missing.name!r}. Install the pinned review dependencies: "
+                       "pip install --require-hashes -r scripts/requirements-review.txt")
           marker = os.environ.get("REPLY_MARKER", "")
           suffix = os.environ.get("REPLY_HEADING_SUFFIX", "")
           heading = re.compile(r"\*\*\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC — Claude \(GitHub Action\)\*\*"
@@ -307,9 +312,20 @@ jobs:
           print("yes" if ok else "no")
           PY
           py="${PROOF_PYTHON:-python3}"
+          # A predicate that cannot run is not a predicate that says "no": an ImportError used
+          # to leave stdout empty, which compared unequal to "yes" and read as an unproven
+          # reply. Fail the step instead, with whatever the script printed (Zack, 18 Dec).
+          placed() {
+            local out
+            if ! out="$("$py" "$pred" "$1")"; then
+              echo "::error::the reply-placement predicate failed to run; see the message above" >&2
+              exit 1
+            fi
+            [ "$out" = yes ]
+          }
           # Both on main now and in the commit that added it (Codex 07:09): a marker Claude
           # added somewhere else and another writer later moved into place does not count.
-          if [ -n "$REPLY_MARKER" ] && [ "$("$py" "$pred" "$tmp")" = yes ]; then
+          if [ -n "$REPLY_MARKER" ] && placed "$tmp"; then
             # ... and have been added by a commit whose author is exactly this identity. The
             # comparison is a whole-string match; git's --author filter is a substring match.
             while IFS=$'\t' read -r c author; do
@@ -317,7 +333,7 @@ jobs:
               git show --format= "$c" -- STATUS.md > "$tmp"
               grep -qxF -- "+$REPLY_MARKER" "$tmp" || continue
               git show "$c:STATUS.md" > "$tmp"
-              if [ "$("$py" "$pred" "$tmp")" = yes ]; then proven=true; fi
+              if placed "$tmp"; then proven=true; fi
             done < <(git log --format='%H%x09%an <%ae>' "$BASE_SHA..origin/main" -- STATUS.md)
           fi
           echo "proven=$proven" >> "$GITHUB_OUTPUT"

@@ -207,7 +207,19 @@ const context = {repo: {owner: 'o', repo: 'r'}};
         self.assertEqual(self._continue(old, dict(gem, DEBATE_ROUND="3")), [])
         self.assertEqual(self._continue(old, dict(cod, DEBATE_BRANCH="chatgpt/x")), [])
 
-    def _prove(self, commits, marker, delete_after=False, outside=False):
+    @classmethod
+    def setUpClass(cls):
+        """Say which package is missing. An absent markdown-it-py used to surface only as
+        proven=false, which reads exactly like a broken reply check (Zack, 18 December)."""
+        import importlib.util
+        if importlib.util.find_spec("markdown_it") is None:
+            raise AssertionError(
+                "markdown-it-py is not installed, so the reply-placement predicate cannot run "
+                "and every proof in this class would read as 'not proven'. Install the pinned "
+                "review dependencies: pip install --require-hashes -r scripts/requirements-review.txt")
+
+    def _prove(self, commits, marker, delete_after=False, outside=False, extra=None,
+               expect_failure=False):
         """Run the proof step in a scratch repo. commits: list of (author, STATUS.md text)."""
         import os, subprocess, tempfile
         run = claude_steps()["Prove Claude published its reply"]["run"]
@@ -235,9 +247,35 @@ const context = {repo: {owner: 'o', repo: 'r'}};
             g("push", "-q", "origin", "main")
             with tempfile.NamedTemporaryFile("r+") as out:
                 env = dict(os.environ, BASE_SHA=base, REPLY_MARKER=marker, GITHUB_OUTPUT=out.name,
-                           REPLY_HEADING_SUFFIX=self.SUFFIX)
-                subprocess.run(["bash", "-c", run], cwd=work, env=env, check=True, capture_output=True)
+                           REPLY_HEADING_SUFFIX=self.SUFFIX, **(extra or {}))
+                done = subprocess.run(["bash", "-c", run], cwd=work, env=env,
+                                      check=not expect_failure, capture_output=True, text=True)
+                if expect_failure:
+                    return done
                 return dict(l.split("=", 1) for l in out.read().splitlines())["proven"]
+
+    def test_a_missing_parser_is_reported_not_read_as_unproven(self):
+        """The 18 December false alarm: with markdown-it-py absent the predicate exited on an
+        ImportError, printed nothing on stdout, and the shell compared "" against "yes" — so a
+        broken check looked exactly like a reply that was never published. It must now say
+        which module is missing and fail the step."""
+        import pathlib, tempfile
+        m = self._marker("gemini")
+        claude = ("Claude (GitHub Action)", "claude-action@users.noreply.github.com")
+        reply = "**2026-12-17 04:30 UTC — Claude (GitHub Action)**" + self.SUFFIX + "\n" + m + "\n\n"
+        with tempfile.TemporaryDirectory() as hide:
+            pkg = pathlib.Path(hide, "markdown_it")
+            pkg.mkdir()
+            # Importable, and raises exactly what a missing wheel raises.
+            (pkg / "__init__.py").write_text(
+                'raise ModuleNotFoundError("No module named \'markdown_it\'", name="markdown_it")\n')
+            done = self._prove([(claude, reply)], m, extra={"PYTHONPATH": hide}, expect_failure=True)
+        self.assertNotEqual(done.returncode, 0, done.stdout)
+        said = done.stdout + done.stderr
+        self.assertIn("markdown_it", said, said)
+        self.assertIn("scripts/requirements-review.txt", said, said)
+        # And it must not have claimed an answer either way.
+        self.assertNotIn("reply proven:", said, said)
 
     def test_proof_is_by_commit_provenance(self):
         """Codex 03:55-04:02 and Gemini 04:04 kept finding Markdown shapes (fences, headings,

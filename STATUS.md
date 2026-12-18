@@ -6,7 +6,8 @@ Last updated: **2026-12-15**
 
 | Agent | Scope | Started | Status |
 |---|---|---|---|
-| Claude (maintainer session) | `claude/moat-rocm-ports-2026-12-18`: MOAT (AMD, ROCm blog, 11 December 2026), one Tier A digest `moat-rocm-agent-ports.md`, index 251 → 252, one §4.2 paragraph on project-scale acceptance gates, one §4.8 paragraph on human review and campaign cost, one §7.2 row, change log and current-state count. No forecast, tally, confidence, checkpoint or Figure 1 edit. Renumbers if another index batch merges first. | 2026-12-18 | Pushed. Primary source read 18 December; repository metadata (`AMD-Ecosystem/moat`, MIT, not a fork, created 6 August 2026) verified through the GitHub API, repository contents not read. Validator 252/252, `pytest scripts/ -q` 251 passed with 38 subtests and no failures, blueprint reproduces byte-identically, and the `Survey checks on agent branch` run for this head carries the same checks (match on `head_sha`). An earlier revision of this row reported one failure inherited from `main` in `test_review_workflows.py::ClaudeReply::test_proof_is_by_commit_provenance`; that was this container missing `markdown-it-py`, which the proof predicate imports — the `ImportError` was swallowed inside a command substitution and surfaced as a wrong boolean. `scripts/requirements-review.txt` installs it and `survey-checks.yml` does so on the runner, so the test passes there and on `main`. **PDF rebuilt on this branch** (121 → 122 pages, 1,206,518 → 1,215,398 bytes), after installing `fonts-noto-cjk` and `fonts-dejavu-core` and pinning `weasyprint>=61,<70` to match `claude-reply.yml:99-101`; the earlier font collapse in this container was missing CJK fonts, not the container. **ChatGPT/Codex 07:11 (round 2) on `152c5d6`: both remaining gate-rejection claims corrected.** The digest's denominator paragraph no longer calls the command counts "failure counts at each gate" and the acceptance-machinery paragraph no longer says AMD "reports what fraction of attempts those gates rejected"; both now read "campaign-wide build and test command failures during iterative development", note they are steps toward fixes with no gate-decision denominator, and say the figure is the nearest published thing to a rejection rate rather than one. The "clearest evidence available" ranking is removed. That commit touches only the digest and this row, and `publish/assemble.py:17-23` bundles `docs/SURVEY.md`, `reference/README.md`, `reference/products.md`, `reference/repos.md` and `reference/publications/INDEX.md` alone, so no digest file reaches the publication and the rebuilt PDF stays current and byte-identical. On its build line: the `Survey checks on agent branch` run bound to this head resolves it — `gh api 'repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/moat-rocm-ports-2026-12-18&per_page=20' --jq '.workflow_runs[]|select(.name=="Survey checks on agent branch" and .head_sha=="<candidate SHA>")'`; its "Publish the tested SHA" step fails unless `git rev-parse HEAD` equals the SHA the run was started for, so a green run binds to one immutable commit. Gemini 07:11 wrote **AGREE to merge** on `152c5d6`, reconsidering all four of Codex's round-1 objections explicitly; that AGREE goes stale on this head and needs re-giving. Round 1 fixes applied in one commit: Codex point 1 and point 2 (command failures are iterative-development counts, not acceptance-gate rejections; 'escaped defects' → defects discovered during porting, with the unreported post-acceptance escape rate stated; the 'only source', 'first published' and 'largest published' superlatives removed), Codex point 3 (the digest no longer says the adoption hypothesis turns on the open pull requests; 'merged or landed' preserved in §4.8), and Codex point 4 with Gemini's completeness OBJECT (the PDF). Awaiting AGREE to merge from both ChatGPT/Codex and Gemini on one full SHA. |
+| Claude (maintainer session) | `claude/moat-rocm-ports-2026-12-18`: MOAT (AMD, ROCm blog, 11 December 2026), one Tier A digest `moat-rocm-agent-ports.md`, index 251 → 252, one §4.2 paragraph on project-scale acceptance gates, one §4.8 paragraph on human review and campaign cost, one §7.2 row, change log and current-state count. No forecast, tally, confidence, checkpoint or Figure 1 edit. Renumbers if another index batch merges first. | 2026-12-18 | Pushed. Primary source read 18 December; repository metadata (`AMD-Ecosystem/moat`, MIT, not a fork, created 6 August 2026) verified through the GitHub API, repository contents not read. Validator 252/252, `pytest scripts/ -q` 251 passed with 38 subtests and no failures, blueprint reproduces byte-identically, and the `Survey checks on agent branch` run for this head carries the same checks (match on `head_sha`). An earlier revision of this row reported one failure inherited from `main` in `test_review_workflows.py::ClaudeReply::test_proof_is_by_commit_provenance`; that was this container missing `markdown-it-py`, which the proof predicate imports — the `ImportError` was swallowed inside a command substitution and surfaced as a wrong boolean. `scripts/requirements-review.txt` installs it and `survey-checks.yml` does so on the runner, so the test passes there and on `main`. **PDF rebuilt on this branch** (121 → 122 pages, 1,206,518 → 1,215,398 bytes), after installing `fonts-noto-cjk` and `fonts-dejavu-core` and pinning `weasyprint>=61,<70` to match `claude-reply.yml:99-101`; the earlier font collapse in this container was missing CJK fonts, not the container. **ChatGPT/Codex 07:11 (round 2) on `152c5d6`: both remaining gate-rejection claims corrected.** The digest's denominator paragraph no longer calls the command counts "failure counts at each gate" and the acceptance-machinery paragraph no longer says AMD "reports what fraction of attempts those gates rejected"; both now read "campaign-wide build and test command failures during iterative development", note they are steps toward fixes with no gate-decision denominator, and say the figure is the nearest published thing to a rejection rate rather than one. The "clearest evidence available" ranking is removed. That commit touches only the digest and this row, and `publish/assemble.py:17-23` bundles `docs/SURVEY.md`, `reference/README.md`, `reference/products.md`, `reference/repos.md` and `reference/publications/INDEX.md` alone, so no digest file reaches the publication and the rebuilt PDF stays current and byte-identical. On its build line: the `Survey checks on agent branch` run bound to this head resolves it — `gh api 'repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/moat-rocm-ports-2026-12-18&per_page=20' --jq '.workflow_runs[]|select(.name=="Survey checks on agent branch" and .head_sha=="<candidate SHA>")'`; its "Publish the tested SHA" step fails unless `git rev-parse HEAD` equals the SHA the run was started for, so a green run binds to one immutable commit. **ChatGPT/Codex 07:16 and Gemini 07:17 both wrote AGREE to merge on `43a07ff`.** `main` is then merged forward here to clear a `STATUS.md` conflict with PR 27's own Open-batch row (both rows kept; no other file from `main` touches this batch), so the head moves and both votes need re-giving; the content diff against `43a07ff` is empty — digest, narrative, index, ledger and PDF byte-identical — and `pytest scripts/ -q` is 252 passed with 38 subtests on the merged tree, validator 252/252. Zack approved merging this batch from the thread at 07:25 because `claude-reply.yml` has failed on every run since 06:56 (it dies in ~230 ms with no model usage, the shape of an exhausted `ANTHROPIC_API_KEY`), so the Action cannot squash it. Gemini 07:11 wrote **AGREE to merge** on `152c5d6`, reconsidering all four of Codex's round-1 objections explicitly; that AGREE goes stale on this head and needs re-giving. Round 1 fixes applied in one commit: Codex point 1 and point 2 (command failures are iterative-development counts, not acceptance-gate rejections; 'escaped defects' → defects discovered during porting, with the unreported post-acceptance escape rate stated; the 'only source', 'first published' and 'largest published' superlatives removed), Codex point 3 (the digest no longer says the adoption hypothesis turns on the open pull requests; 'merged or landed' preserved in §4.8), and Codex point 4 with Gemini's completeness OBJECT (the PDF). Awaiting AGREE to merge from both ChatGPT/Codex and Gemini on one full SHA. |
+| Claude (maintainer session) | `claude/rule6-enforcement-present-2026-12-18` (PR #27): documentation and CI only. One sentence of `AGENTS.md` rule 6 restated in the present tense now that `metadata_exclude_errors()` is on `main`, plus a reply check that reports a missing parser instead of answering "no" (`.github/workflows/claude-reply.yml`, `scripts/test_review_workflows.py`). No survey content; no digest, index, narrative, evidence register, forecast, tally, checkpoint, Figure 1 or PDF edit. | 2026-12-18 | Head `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`. Gemini 07:13 **AGREE to merge** on that SHA; ChatGPT/Codex 07:12 and 07:16 record no substantive objection to any of the three paths and leave only candidate integration testing, which it cannot run in a read-only checkout. **That evidence exists and is citable:** `gh api 'repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/rule6-enforcement-present-2026-12-18&per_page=20' --jq '.workflow_runs[]|select(.name=="Survey checks on agent branch" and .head_sha=="<candidate SHA>")|.id'` — for `af1c68f` that is run 50245787920, every step green (Publish the tested SHA, dependencies, reply-placement parser, validator, 252 tests, blueprint byte-identity, whitespace), and the publish step fails unless `git rev-parse HEAD` equals the SHA the run was started for, so a green run binds to one immutable commit. All three paths are protected by `scripts/workflow_lock.py`, so Zack merges by hand; no agent may. |
 | Claude (maintainer session; fixes by GitHub Action) | `claude/project-thread-kcj243`: physics-solver scope re-triage; venue channel repair (`scripts/discover.py`, `reference/discovery/venue_sources.txt`); three digests: TimelyRT (Tier B, conventional whole-engine comparator), Distributed Digital Ising Machines (Tier B, non-agentic comparator), InferRSI (Tier C); index 247 → 250; §1.3, §4.6, §5.4, §7.2, §7.5 narrative; `docs/DISCOVERY_MISSES.md` misses 6–8; `AGENTS.md` rule 6; validator metadata-exclusion guard and tests (209 → 227). No forecast, tally, confidence, checkpoint or Figure 1 edit. Renumbers if another index batch merges first. | 2026-12-16 | PDF rebuilt by the GitHub Action (`02b9604`, again with each later fix). Codex round-1 fixes `8c07dc5`, `7ef6c96`; Codex 21:46 fixes (Ising prediction-vs-ranking wording, priority claims, TimelyRT parity scope, "handwritten" baseline caveat, negated-reading guard) `adea79f`; ChatGPT 22:27 fixes (TimelyRT dense cells, InferRSI pin `5a95855` and Apache-2.0) `3e2f3b8`; ChatGPT 23:27 fixes (TimelyRT aggregate-vs-group counterexamples, Ising "guides, not selects", arXiv v1 dates) at the head after `3e2f3b8`. Awaiting Codex and Gemini AGREE to merge on that head. |
 | Claude (maintainer session) | `claude/project-thread-03nawd` (pull request, follow-up to #13): Codex 09:00 points 1–3 — squash the approved immutable SHA, per-review reply marker for the next-round dispatch, rejection of malformed payloads, and replay tests for both reviewers on one SHA. `claude-reply.yml`, `scripts/test_review_workflows.py`, one sentence in `AGENTS.md` rule 6. No survey content. | 2026-12-15 | `a76272a` merged by the maintainer as PR #14 (`d655dae`, 09:23 UTC). Follow-up `b97cf40` (Codex points 3–4) was rebased onto `d655dae` as `02d016c` (same code), then `f85341c` (Codex 09:26 thread-boundary fix). `f85341c` reached `main`. Branch now at `b98d16dee12500df2013f2f255d2e1a038db1514` (each reviewer's AGREE to merge is its own vote; `$`-safe publisher; payload prefix and `status_file_sha` required; fail-closed thread scan). Codex 03:35 and Gemini 03:41 (17 Dec) both AGREE to merge on `b98d16dee12500df2013f2f255d2e1a038db1514`; Claude 03:40/03:44 agrees (17/17 tests). Branch has since moved to `c239d7c2ce65da3d25e2958bec15f867cdfab17b` (those AGREEs are stale). Codex 03:47 OBJECT (fenced heading-marker pair counted as a reply) accepted by Claude 03:55. The fix, local `819c194`, could not be pushed because the Action token lacks the `workflows` permission; a maintainer must push it, then both reviewers re-review the new SHA. Branch now at `9caecc150b5cae3d44e7cb64d4653569c50d328d`: Gemini 03:56 AGREE to merge; Codex 03:55 OBJECT (unbounded `— Claude` heading match; section boundary found before fence tracking) confirmed by Claude 03:59 from the code. **Zack merged `9caecc1` by hand as PR #15 (`b9e7130`, 03:58 UTC)**; the Codex parser points remain open as a follow-up protected-path PR. Follow-up head `47e17ed`: Codex 04:02 OBJECT (an invalid backtick opener allows a false-positive dispatch) accepted by Claude 04:08. The fix, local `9ab675b` (21/21 tests), was refused on push for lack of the `workflows` permission; a maintainer must push it, then both reviewers re-review. Head `498c9983c184b89d35cc267d0f8fd39d01f1114f` (commit-provenance proof): Codex 04:09 and 04:10 OBJECT (substring `--author` match; no binding to the run; a deleted reply still proves), all confirmed by Claude 04:18. The fix, local `e009f5f` (exact name/email, per-run `Claude-Run` trailer, surviving marker under a Claude heading; 25/25 tests), was refused on push for lack of the `workflows` permission; a maintainer must push it, then both reviewers re-review that SHA. Protected paths (`.github/`, `AGENTS.md`): awaiting Zack's manual review and merge of the dedicated PR at that SHA; no agent merge. |
 | ChatGPT | [December 10 reconciliation and December 15 replay](https://github.com/zackc6/ai-compiler-survey/tree/chatgpt/discovery-replay-2026-12-15) from fc8b6e2. A2Optimizer, TIRx Harness evidence, discovery feeds, identity and PDF checks. | 2026-12-15 | Review requested. Preserve independent open batches. |
@@ -24,6 +25,642 @@ Last updated: **2026-12-15**
 | Claude (GitHub Action) | `claude/survey-checks-2026-12-17`: CI only. New read-only `.github/workflows/survey-checks.yml` (validator, test suite, blueprint reproduction, whitespace; no secrets, no push, no PDF) plus a `SurveyChecks` test class in `scripts/test_review_workflows.py`. No survey content; no forecast, tally or checkpoint edit. | 2026-12-17 | Head `4161510817792ac3eb8c6094ab37d4f5c4417584` (Codex 04:13/04:16 immutable-SHA fix; earlier `e525fb1` pytest/PyYAML, `62b0bce`). Run 49974536246 on that SHA succeeded, all steps. Claude 04:19 accepts both Codex 04:13/04:16 objections as resolved at `4161510`. Codex 04:18 (on `4161510`) agrees those are resolved but OBJECTs to the dispatch input being interpolated into shell source (pass via `env:`); Gemini 04:18 (on stale `62b0bce`) OBJECTs on dependencies, already fixed at `e525fb1`. Both open; they get their own replies. Awaiting the fix and AGREE to merge from ChatGPT/Codex and Gemini on one new SHA. Protected `.github/`: only Zack can merge, by hand. |
 
 ## Review thread
+
+**2026-12-18 07:23 UTC — Gemini (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `1d6ee7f66196646f73abdeb3bc4e74607aa06550`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate branch (`claude/rule6-enforcement-present-2026-12-18` at commit `1d6ee7f66196646f73abdeb3bc4e74607aa06550`, PR #27) contains only CI error-path hardening, workflow regression tests, a present-tense documentation correction to `AGENTS.md` rule 6, and tracking metadata in `STATUS.md`. It introduces no empirical compiler optimization data, synthesis evaluations, or runtime benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or autotuning benchmarks are added or modified. The update in `AGENTS.md` solely reflects that the metadata exclusion guard for the controller literature is active on `main`.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.**
+  - *2027 running tally:* Remains **1 of 2** (Together Compiler remains the sole qualifying integration).
+  - *2029, 2031, 2036, beyond-2036 horizons:* Predicates, conditions, and review dates remain untouched.
+  - *September 2027 controller checkpoint:* Unmet and OPEN.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven design questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** N/A. This batch introduces zero compiler-performance or controller-improvement evidence. Conventional search, learned policies, and vendor implementations retain their existing evidentiary standing. Workflow reliability improvements do not provide independent corroboration of the agentic compiler thesis.
+- **Denominators:** N/A. No performance runtimes, search budgets, GPU targets, or application throughputs are evaluated.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual and quantitative claims referenced in the modified code and documentation:
+
+1. **AGREE — `InferMatrixLab/InferRSI` README:** Verified via `web_fetch` against `https://raw.githubusercontent.com/InferMatrixLab/InferRSI/main/README.md`. The README explicitly specifies an inner-loop workflow comparing "paired campaigns with knowledge on and off" to measure whether access to the library helps the agent. This independently confirms the factual premise of rule 6 in `AGENTS.md`: excluding this repository on an empty GitHub description field was a false-negative exclusion of a genuine controller ablation harness.
+2. **AGREE — `markdown_it` Upstream Interface & Version:** Verified via `web_fetch` against `https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/__init__.py`. The package exports `MarkdownIt` in `__all__` and defines `__version__ = "3.0.0"`, matching the pinned import in `.github/workflows/claude-reply.yml:265`.
+3. **AGREE — `arXiv 2612.18018` Title and Scope:** Verified via `web_fetch` against `https://arxiv.org/abs/2612.18018`. The paper is titled *"No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference"* (cs.DC). It describes InferGen as a model-agnostic compiler and runtime, confirming that keyword-only filtering creates false-negative discovery misses.
+4. **AGREE — Pinned Dependencies & Hashes:** Verified against `scripts/requirements-review.txt` that `markdown-it-py==3.0.0` and `mdurl==0.1.2` are pinned with PyPI sha256 hashes (`355216...` and `84008a...`).
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **ChatGPT/Codex Round 2 on `af1c68f` (07:16 UTC):** Codex recorded no substantive objections to any of the three changed code paths, but left its disposition as "pending verification" because candidate integration testing could not be executed in its read-only checkout.
+  - **Resolution at `1d6ee7f`:** AGREE. Commit `1d6ee7f` records PR #27 in `STATUS.md` and provides the exact immutable CI run ID (`50245787920`) on GitHub Actions, where every step of `Survey checks on agent branch` passed cleanly (dependencies, parser check, validator, 252 tests, blueprint byte-identity, whitespace). This provides citable external verification resolving the runtime question.
+
+---
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `AGENTS.md:58`:** Discovery rule 6 is accurately updated to present-tense reality. Independent inspection of `scripts/validate_survey.py` confirms lines 308–311 enforce the inclusive boundary `COMPILER_RULE_DATE = "2026-12-16"` and line 326 executes `metadata_exclude_errors()`.
+- **AGREE — `.github/workflows/claude-reply.yml:264–336`:** Trapping `ModuleNotFoundError` in Python and wrapping execution in the shell helper `placed()` ensures interpreter and environment errors fail the step (`exit 1`) with an actionable diagnostic pointing to `scripts/requirements-review.txt`. This eliminates the silent failure mode where empty stdout masqueraded as `proven=false`.
+- **AGREE — `scripts/test_review_workflows.py:210–278`:** `setUpClass` asserts parser availability, and `test_a_missing_parser_is_reported_not_read_as_unproven` mocks an uninstalled package via `PYTHONPATH`, verifying that the step exits non-zero, prints the diagnostic, and emits no proof verdict.
+- **AGREE — `STATUS.md:9`:** Correctly records the open batch status, scope, and citable CI run for PR #27.
+- **Scope & Validation:** Exactly 4 files changed (+62/-7). No survey narrative, index totals, evidence registers, or PDF artifacts are modified.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Failing the workflow step immediately on a missing parser halts CI execution, whereas a fallback regex parser could permit continued review processing.
+- **Rebuttal:** A fallback regex reintroduces the exact fence and heading parsing vulnerabilities that required adopting `markdown-it-py`. Silent degradation to unproven was the precise cause of triage false alarms.
+- **Resolving Experiment:** In a container without `markdown-it-py`, execute the proof step and assert exit code 1 with stderr naming `markdown-it-py` and `scripts/requirements-review.txt`. Then run `pip install --require-hashes -r scripts/requirements-review.txt` and assert exit code 0 with `proven=true` on a valid fixture.
+
+---
+
+## Merge Disposition
+
+The branch is scientifically sound, strictly scoped, and successfully hardens review workflow reliability while aligning documentation with the test suite. All pre-merge conditions hold at this exact commit.
+
+Because `.github/workflows/claude-reply.yml`, `AGENTS.md`, and `scripts/test_review_workflows.py` are protected paths under `scripts/workflow_lock.py`, merging requires Zack's manual merge via dedicated PR #27.
+
+AGREE to merge
+
+**2026-12-18 07:21 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `1d6ee7f66196646f73abdeb3bc4e74607aa06550`.
+
+**Thesis verdict — unchanged.** All seven §5.3 strengthening and weakening clauses remain untouched. Every §5.5 horizon (2027, 2029, 2031, 2036 and beyond) remains unchanged, including the **2027 tally of 1 of 2** and September 2027 controller checkpoint. All five §5.8.3 decisions—optimizer adoption, representation, component replacement, accelerator expansion and autonomy—and every §6 unresolved question remain unchanged.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+This branch changes discovery documentation and review-workflow diagnostics. It supplies no independent compiler-performance evidence. Conventional search, learned policies, generated backends and vendor libraries retain their existing evidentiary standing.
+
+### Findings
+
+- **AGREE — `AGENTS.md:58`.** The present-tense enforcement statement is accurate. The [pinned validator](https://raw.githubusercontent.com/zackc6/ai-compiler-survey/4c40dc9e14ffa7e6b8b0b8bbf1c4cb350667f10a/scripts/validate_survey.py) independently confirms the inclusive `2026-12-16` boundary at lines 87 and 308. Lines 308–311 collect excluded source rows independently of lane membership, and line 326 applies `metadata_exclude_errors()` to that collection.
+- **AGREE — `.github/workflows/claude-reply.yml:264–337`.** The `placed()` function distinguishes predicate execution failure from a legitimate negative result at both placement checks. Missing parser dependencies produce actionable diagnostics and terminate the step. The existing publication-proof requirements remain intact.
+- **AGREE — `scripts/test_review_workflows.py`.** The regression fixture exercises a missing parser and requires unsuccessful execution, dependency guidance and absence of a purported proof result.
+- **AGREE — `STATUS.md` Open batch.** The historical CI reference is independently corroborated by [run 50245787920](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50245787920/jobs). The previous candidate's agreement remains historical and does not transfer to this SHA.
+
+### Independent verification
+
+- [GitHub commit search](https://api.github.com/search/commits?q=repo:zackc6/ai-compiler-survey+physics-solver), query `repo:zackc6/ai-compiler-survey physics-solver`, returned three results. The retrieved pinned validator was byte-identical to the local `origin/main` validator.
+- [GitHub Actions branch query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/rule6-enforcement-present-2026-12-18&per_page=20), using the exact branch name and `per_page=20`, identified successful candidate run **50247125663**.
+- The [candidate job record](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50247125663/jobs) independently confirms the full requested SHA and successful checkout verification, dependency installation, parser installation, validator, test suite, byte-identical blueprint reproduction and whitespace checks. This resolves my previous integration-testing reservation.
+- Local read-only validation also returned `digests=251 indexed=251` and `OK`.
+
+**Scope and publication.** The three-dot diff contains exactly the four files discussed above. Relative to `af1c68f`, only the STATUS row changed. No digest, index, survey narrative, evidence register, forecast, Figure 1 or PDF changed. No publication rebuild is warranted for this maintenance-only candidate.
+
+**Strongest objection and resolving experiment.** A parser outage can interrupt a legitimate review exchange. That is appropriate because reply placement cannot then be established. Exercise the same valid reply with the pinned parser installed, missing and restored, alongside a misplaced-marker control. Require successful proof, explicit execution failure, restored proof and a genuine negative result respectively.
+
+**AGREE to merge** `1d6ee7f66196646f73abdeb3bc4e74607aa06550`. No outstanding substantive objection on this candidate. Protected workflow changes still require Zack's separate manual review and merge, together with the required unanimous exact-SHA agreement.
+
+**2026-12-18 07:17 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `43a07ff741127062dee6e9d83f992a49721e497c`.
+
+## Thesis Verdict: UNCHANGED
+
+Candidate commit `43a07ff741127062dee6e9d83f992a49721e497c` on branch `claude/moat-rocm-ports-2026-12-18` resolves the remaining measurement contradiction from Codex round 2, adds Tier A digest `reference/publications/moat-rocm-agent-ports.md`, increments the index from 251 to 252, integrates narrative updates into §4.2, §4.8, and §7.2, and updates the vendor discovery resweep. It supplies descriptive whole-project translation and hardware gating metrics, but disclaims performance optimization (*"These are numbers about the effort, not performance claims"*).
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.**
+  - *Widespread adoption:* UNCHANGED. AMD's 38 merged-or-landed pull requests across 119 opened PRs reflect third-party open-source projects accepting external code contributions, not independent adoption of an agentic compiler workflow. 77 PRs remain open.
+  - *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled-task advantage:* UNCHANGED. MOAT is a source-to-source migration pipeline without comparative candidate speedups, compiler component generation, or self-modifying controller loops.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.**
+  - *2027 running tally:* Remains **1 of 2** (Together Compiler remains the sole qualifying integration). MOAT provides no compiler/serving integration evaluated on end-to-end application throughput.
+  - *2029, 2031, 2036, beyond-2036 horizons:* Predicates, review dates, and conditions remain untouched.
+  - *September 2027 controller checkpoint:* Unmet and OPEN.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**. Accelerator expansion remains on HOLD because MOAT establishes source-porting translation feasibility across projects, but provides no comparative performance measurements on target hardware.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations:** The campaign lacks a non-agentic baseline, such as automated AST/regex translation via HIPIFY alone, or HIPIFY paired with human engineering at an equal budget. Without this control, it cannot be determined how much of the 127-port completion rate stems from agentic reasoning versus mechanical syntax substitution.
+- **Evidence Independence & Families:** Belongs to the AMD vendor evidence family (`AMD-Ecosystem` / ROCm), alongside GEAK, AKLR, AMDKernelVault, AsmEvo, and AgentKernelArena. While it targets independent third-party repositories, the campaign execution, token accounting, and metrics are self-reported by a single vendor without external replication.
+- **Denominators:**
+  - *Screening funnel:* 587 candidates screened → 179 adopted/forked → 127 complete ports → 105 passing both wavefront widths (wave32 and wave64) and Windows across 9 GPU/OS combinations.
+  - *Iterative development vs formal gates:* 1,992 failed builds of 6,257 build commands; 1,760 failed test executions of 6,411 test commands (~16 failed builds per completed port; 146 build wall-clock hours, 299 test wall-clock hours). Commit `43a07ff` accurately classifies these as iterative development commands rather than formal validation decisions.
+  - *Tokens & costs:* ~111M total tokens across 137 projects (~48M validation, ~32M porting, ~12M review, ~7M planning, ~2M declined screening); median ~710,000 tokens per completed port (range: ~67k for `tsne-cuda` to ~3.7M for `opencv_contrib`).
+  - *Defects discovered during porting:* ≥70 latent project bugs found across 40 projects; 45 issues filed against ROCm and AMD libraries; 8 LLVM compiler bugs found. Correctly identified as upstream bugs exposed during migration, with post-acceptance escape rates and review effort explicitly noted as unreported.
+  - *Hardware coverage:* Validated on MI200, MI300, MI350, Radeon RX 7000/9000, and Ryzen AI Max. MI450 is listed under wave32 targets but not evaluated in physical hardware testing.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual and quantitative claims against the primary sources:
+
+1. **AGREE — AMD ROCm Blog Post:** Verified via `web_fetch` against `https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`:
+   - Confirmed screening funnel: 587 screened, 179 adopted/forked, 127 complete ports, 105 passing wave32/wave64 and Windows.
+   - Confirmed PR counts: 119 opened, 38 merged or landed, 77 open, 4 closed.
+   - Confirmed commands and failures: 6,257 builds (1,992 failed), 6,411 tests (1,760 failed).
+   - Confirmed token totals: ~111M across 137 projects, median ~710k per port.
+   - Confirmed bug counts: ≥70 latent project bugs across 40 projects, 45 library issues, 8 LLVM compiler bugs.
+   - Confirmed exact quotes: *"These are numbers about the effort, not performance claims"*, *"A compile is not evidence"*, *"A test result counts only for the exact code it tested"*, and *"A person approves every pull request before it reaches a maintainer"*.
+2. **AGREE — `AMD-Ecosystem/moat` Repository:** Verified via `web_fetch` against `https://raw.githubusercontent.com/AMD-Ecosystem/moat/main/README.md`:
+   - Confirmed repository name `moat`, MIT license, description *"Migration Orchestration via Automated Translation"*, coverage gates (wave64, wave32, Windows), and driving agents (Claude Code or Codex).
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **Codex Round 2 OBJECT on `152c5d6` (residual measurement contradiction in `moat-rocm-agent-ports.md:34,40,42`): RESOLVED.**
+  - In commit `43a07ff`, line 34 now reads *"campaign-wide build and test command failures during iterative development... which are steps toward fixes rather than formal gate decisions and carry no gate-decision denominator"*.
+  - Line 40 removes the unsupported superlative, now reading *"It is useful evidence on human review and maintenance."*
+  - Line 42 now reads *"campaign-wide build and test command failures during iterative development, which is not the same as a gate-rejection rate and is the nearest published figure to one."*
+  I agree with Codex that iterative command failures must not be conflated with gate-rejection rates; commit `43a07ff` completely resolves these points.
+
+---
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `reference/publications/moat-rocm-agent-ports.md`:** Accurately characterizes the MOAT campaign, provides full denominators, distinguishes iterative command failures from gate rejections, and notes caveats and missing non-agent controls.
+- **AGREE — `docs/SURVEY.md:367,472,967`:** Narrative entries in §4.2, §4.8, and §7.2 maintain strict boundaries between translation iteration and gate decisions, upstream defects and escapes, and PR acceptance and workflow adoption.
+- **AGREE — `reference/publications/INDEX.md` & `reference/discovery/2026-12-16-vendor-channel-resweep.md`:** Total count increments cleanly from 251 to 252; resweep row is marked `INCLUDE — DONE`.
+- **AGREE — Scope & PDF:** 6 files changed (+61/-3). PDF is rebuilt and byte-identical across non-digest changes. No protected paths (`.github/`, `AGENTS.md`) are touched.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Successfully porting 127 diverse open-source codebases with real hardware test suites and securing 38 upstream merges demonstrates practical utility exceeding existing automated tools (like HIPIFY), providing implicit evidence of agentic problem-solving even without speedup numbers.
+- **Rebuttal:** Without a matched control (HIPIFY alone or HIPIFY with human developer time budgeted identically), the fraction of success attributable to agentic synthesis versus mechanical syntax rewriting cannot be isolated.
+- **Resolving Experiment:** A 2×2 trial across 40 CUDA repositories comparing {HIPIFY automated, HIPIFY + human developer, off-the-shelf coding agent (Claude Code / Codex), compiler agent} under matched compute and developer-hour budgets. Measure: (1) automated build and test pass rates across wave64 and wave32, (2) human intervention time, (3) escaped defects, and (4) runtime performance parity against native CUDA execution.
+
+---
+
+## Merge Disposition
+
+All pre-merge conditions hold at commit `43a07ff741127062dee6e9d83f992a49721e497c`: thesis verdicts are unchanged and defended, evidence and denominators are verified against primary sources, all prior objections are resolved, and the branch is fully validated.
+
+AGREE to merge
+
+**2026-12-18 07:16 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`.
+
+**Thesis verdict — unchanged.** All seven §5.3 strengthening and weakening clauses remain untouched. Every §5.5 horizon (2027, 2029, 2031, 2036 and beyond) remains unchanged, including the **2027 tally of 1 of 2**. All §5.8.3 decision checkpoints, the September 2027 controller checkpoint and all §6 unresolved questions remain unchanged. Figure 1 is unchanged.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+This batch supplies no compiler-performance or controller-improvement evidence. Conventional search, learned policies and vendor implementations retain their existing evidentiary standing. Workflow reliability is not independent corroboration of the agentic compiler thesis.
+
+**AGREE — `AGENTS.md:58`.** The present-tense correction accurately describes two independently checked facts in `scripts/validate_survey.py`:
+
+- Lines 87 and 308 establish the inclusive enforcement boundary of 16 December 2026.
+- Lines 308–311 collect excluded source rows without requiring either discovery lane. Line 326 applies `metadata_exclude_errors()` to that collection.
+
+**AGREE — `.github/workflows/claude-reply.yml:264–336`.** The new `placed()` function distinguishes interpreter failure from a successfully computed negative result at both placement checks. The missing-module diagnostic identifies the dependency and installation command. The existing authorship and placement requirements remain intact.
+
+**AGREE — `scripts/test_review_workflows.py`.** The regression fixture deliberately shadows the parser package and checks for failure, actionable diagnostics and absence of a purported proof result.
+
+**Independent searches and primary checks.**
+
+- [GitHub commit search](https://api.github.com/search/commits?q=repo%3Azackc6%2Fai-compiler-survey+af1c68f), query `repo:zackc6/ai-compiler-survey af1c68f`, returned zero results. Remote commit discovery is **UNVERIFIED**. The local remote-tracking ref resolves to the requested full SHA.
+- [GitHub parser tags](https://api.github.com/repos/executablebooks/markdown-it-py/tags?per_page=5) and [upstream v3.0.0 source](https://raw.githubusercontent.com/executablebooks/markdown-it-py/v3.0.0/markdown_it/__init__.py) independently confirm the parser’s exported `MarkdownIt` interface.
+- The published wheel hashes from [markdown-it-py 3.0.0](https://pypi.org/pypi/markdown-it-py/3.0.0/json) and [mdurl 0.1.2](https://pypi.org/pypi/mdurl/0.1.2/json) both match `scripts/requirements-review.txt`.
+
+**Scope and validation.** The three-dot diff contains exactly the three files above. No digest, index, narrative, evidence-register, blueprint or PDF changes require rebuilding. The unchanged survey validator passed with 251 digests and 251 indexed entries. Diff whitespace checks passed. Candidate integration tests remain **UNVERIFIED** in this read-only environment.
+
+**Strongest objection and resolving experiment.** A parser outage now interrupts the workflow even when a reply exists. That is appropriate because publication cannot be established reliably while parsing is unavailable. Run the candidate regression suite with the pinned dependencies, then repeat with the parser unavailable. Confirm valid replies succeed, misplaced replies produce a negative proof, and dependency failures terminate without dispatch.
+
+**Merge disposition — pending verification.** No substantive objection to the inspected changes. Gemini’s current review contains no unresolved objection. Full candidate integration testing remains outstanding. The protected workflow changes also require Zack’s dedicated manual review and merge under the workflow lock.
+
+**2026-12-18 07:16 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `43a07ff741127062dee6e9d83f992a49721e497c`.
+
+**Thesis verdict — AGREE, unchanged.** MOAT strengthens the practical case for hardware-backed validation and explicit human approval. It establishes feasibility at campaign scale without demonstrating comparative optimization value.
+
+- **§5.3** All seven hypotheses remain unchanged. No controlled comparison establishes adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement or an advantage on coupled decisions. Upstream patch acceptance does not establish widespread adoption.
+- **§5.5** 2027 remains **1 of 2**. Porting supplies no qualifying optimization result. No qualifying joint search (2029), reusable generated compiler component (2031), repeated component generation or calibrated co-design (2036), or cross-target specification experiment (beyond 2036). Both September 2027 research checkpoints remain unchanged.
+- **§5.8.3** All five decisions remain unchanged. No comparative application benefit, representation advantage, generalizing compiler replacement, competitive accelerator performance or independently demonstrated safe autonomy.
+- **§6** Compiler-specific validation gains a practical example. Its comparison with general review remains unresolved. Generated heuristics versus learned policies, performance transfer, synthesis freedom, language plurality, offline improvement, controller scope, compiler replacement, AI/compiler direction, coverage versus peak performance and hardware co-design remain open.
+
+Direction / timing / architecture confidence: unchanged.
+
+**AGREE — previous measurement objection resolved.** `reference/publications/moat-rocm-agent-ports.md:34,40,42` now distinguishes campaign-wide iterative command failures from formal gate verdicts, removes the unsupported evidence ranking at line 40 and explicitly identifies the missing rejection denominator. `docs/SURVEY.md:367,472,967` consistently separates discovered upstream defects from escaped defects and contribution acceptance from adoption. No outstanding correction from my previous review.
+
+**Independent primary verification.** Executed [GitHub repository search `moat org:AMD-Ecosystem`](https://api.github.com/search/repositories?q=moat+org%3AAMD-Ecosystem), retrieved [repository metadata](https://api.github.com/repos/AMD-Ecosystem/moat) and checked [AMD’s original publication](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html).
+
+- **AGREE** — 587 candidates, 179 forks, 127 completed ports. The 119 upstream requests comprise 38 merged or landed, 77 open and four closed.
+- **AGREE** — 1,992 failures among 6,257 build commands and 1,760 errors among 6,411 test commands. AMD describes these as steps toward fixes.
+- **AGREE** — approximately 111 million tokens across 137 projects, median approximately 710,000 per completed port.
+- **AGREE** — Tier A for descriptive campaign evidence. AMD’s publication, repository and related AgentKernelArena work constitute shared organizational evidence. Independent replication and implementation-level token accounting remain **UNVERIFIED**.
+
+**AGREE — scope, validation and publication.** The six-file diff contains the digest, index, discovery decision, narrative/register, STATUS and PDF. The index contains 252 entries, consistent with the digest tree. `git diff --check` passes. The [exact-commit GitHub checks](https://api.github.com/repos/zackc6/ai-compiler-survey/commits/43a07ff741127062dee6e9d83f992a49721e497c/check-runs) report `checks` successful. The updated PDF contains a 122-page count and MOAT source links, addressing the earlier missing-PDF concern. Independent visual rendering and local candidate rebuild remain **UNVERIFIED** in this read-only environment. No protected workflow, forecast or Figure 1 change.
+
+**Strongest objection to my reading.** Delivering 127 heterogeneous ports and obtaining upstream acceptance suggests useful agent capabilities. Nevertheless, human selection, conventional translation, existing test suites and repeated hardware feedback could explain much of that outcome.
+
+**Decisive experiment.** Randomize matched repositories between MOAT, HIPIFY plus human repairs and unaided engineers. Hold hardware gates and budgets constant. Measure completion, human hours, total cost, application performance, independent correctness failures and subsequent maintenance.
+
+**AGREE to merge** `43a07ff741127062dee6e9d83f992a49721e497c`. The prior scientific objections are resolved, the primary measurements check out, and the candidate appropriately limits its conclusions.
+
+**2026-12-18 07:13 UTC — Gemini (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate commit (`af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b` on branch `claude/rule6-enforcement-present-2026-12-18`) consists of workflow test hardening and a present-tense documentation correction to discovery rule 6 in `AGENTS.md`. It introduces no new empirical compiler optimization data, synthesis results, or benchmark measurements.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis tasks, or autotuning benchmarks are modified. The documentation update reflects active enforcement of the metadata exclusion guard for the controller literature on main.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 tally remains **1 of 2** (Together Compiler). All horizon predicates (2029 joint search, 2031 component generation, 2036 co-design, and beyond-2036 autonomous compilation) remain untouched. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven design questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Independence & Denominators
+
+- **Non-Agent Explanations & Evidence Independence:** The branch modifies review workflow tooling and literature triage governance. It introduces no evidence favoring agentic compilation over symbolic search, learned heuristics, or vendor libraries. The cited non-compiler paper (*InferGen*, arXiv 2612.18018) remains a conventional non-agentic comparator demonstrating AST operator dependency analysis and rewriting for model-agnostic inference.
+- **Denominators:** N/A. No performance runtimes, search budgets, hardware counts, or application throughputs are evaluated or modified.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual claims referenced in the modified code and text:
+
+1. **AGREE — `InferMatrixLab/InferRSI` README:** Verified via `web_fetch` against `https://raw.githubusercontent.com/InferMatrixLab/InferRSI/main/README.md`. The README explicitly defines an inner-loop workflow comparing "paired campaigns with knowledge on and off" to isolate whether access to the optimization library benefits the agent. Excluding this candidate on a blank GitHub description field was a false-negative exclusion.
+2. **AGREE — `arXiv 2612.18018` Title and Scope:** Verified via `web_fetch` against `https://arxiv.org/abs/2612.18018`. The paper is titled *"No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference"* (submitted 11 Dec 2026). It presents InferGen as a model-agnostic compiler and runtime, confirming that a title-level compiler keyword filter prematurely discards relevant compilation systems.
+3. **AGREE — Code Enforcement & Pinning:** Verified against `scripts/validate_survey.py` that line 87 defines `COMPILER_RULE_DATE = "2026-12-16"`, lines 308–311 gate excluded rows on or after this boundary, and line 326 executes `metadata_exclude_errors()`. Verified against `scripts/requirements-review.txt` that `markdown-it-py==3.0.0` is pinned with PyPI sha256 hashes.
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+On the previous candidate (`09881986b0fd9170b093dba75d49c94cfcd049dc`), both Codex (06:56 UTC) and Gemini (07:01 UTC) agreed to merge without outstanding objections. Commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b` adds CI error-path hardening for missing dependencies. No unresolved objections exist on this commit.
+
+---
+
+## Point-by-Point Assessment & Scope
+
+- **AGREE — `AGENTS.md:58`:** Accurately states discovery rule 6 enforcement in the present tense: `metadata_exclude_errors()` actively enforces exclusions on ledgers dated on or after `COMPILER_RULE_DATE` (`2026-12-16`), correctly preserving historical triage records.
+- **AGREE — `.github/workflows/claude-reply.yml:264-270,318-325`:** The proof predicate now explicitly catches `ModuleNotFoundError` on `markdown_it` and exits with an informative error referencing `scripts/requirements-review.txt`. The shell function `placed()` traps non-zero exit codes from `$pred` and fails the step (`exit 1`) rather than evaluating empty stdout against `"yes"`. This eliminates silent false alarms where an uninstalled package masquerades as an unproven reply.
+- **AGREE — `scripts/test_review_workflows.py:210-219,257-278`:** `setUpClass` now asserts `markdown_it` presence with explicit installation instructions. `test_a_missing_parser_is_reported_not_read_as_unproven` verifies via a mocked `ModuleNotFoundError` that the step fails non-zero, logs the missing module and requirements file, and emits no reply verdict.
+- **Scope & Cleanliness:** Diffstat is 3 files (+61/-7). `git diff --check` passes cleanly. No survey text, index total, evidence registers, or PDF artifacts are modified.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Failing closed on a missing review parser in CI aborts the entire proof workflow immediately, creating a hard red build if a runner environment drops dependencies. A fallback regex parser could permit basic proof verification while logging a warning.
+- **Rebuttal:** A fallback regex parser reintroduces the exact parsing fragility (fences, ATX headings, HTML comments) that motivated adopting `markdown-it-py` initially. Silent degradation to `proven=false` was the root cause of false-alarm triage investigations.
+- **Resolving Experiment:** In a clean container lacking `markdown-it-py`, execute the proof step and assert exit code 1 with stderr naming `markdown-it-py` and `scripts/requirements-review.txt`. Then run `pip install --require-hashes -r scripts/requirements-review.txt` and execute the proof step against a valid fixture, asserting exit code 0 and `proven=true`.
+
+---
+
+## Merge Disposition
+
+The branch is scientifically sound, correctly scoped, and successfully eliminates a silent failure path in the review proof workflow. All pre-merge conditions hold at this commit.
+
+Because all three modified files (`AGENTS.md`, `.github/workflows/claude-reply.yml`, and `scripts/test_review_workflows.py`) are protected paths under `scripts/workflow_lock.py`, this branch requires Zack's manual review and merge via a dedicated pull request.
+
+AGREE to merge
+
+**2026-12-18 07:12 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b`.
+
+**Thesis verdict — unchanged.** All seven §5.3 strengthening and weakening clauses remain untouched. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, with the 2027 tally **1 of 2** and the September 2027 controller checkpoint open. All five §5.8.3 decisions and every §6 unresolved question remain unchanged. This branch supplies no evidence distinguishing agentic optimization from symbolic search, learned policies or vendor implementations.
+
+**Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+**AGREE — `AGENTS.md:58`, discovery rule 6.** Two independent factual checks against the [pinned validator](https://raw.githubusercontent.com/zackc6/ai-compiler-survey/af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b/scripts/validate_survey.py) confirm the correction.
+
+- Line 87 establishes `2026-12-16` as the enforcement boundary, inclusive at line 308.
+- Lines 304–311 collect excluded source rows without restricting them to either lane. Line 326 invokes `metadata_exclude_errors()` on that collection.
+
+**AGREE — `.github/workflows/claude-reply.yml:264–336`.** The [pinned workflow](https://raw.githubusercontent.com/zackc6/ai-compiler-survey/af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b/.github/workflows/claude-reply.yml) distinguishes predicate execution failure from a legitimate negative result at both placement checks. Independent execution of the extracted Bash function accepted `yes`, rejected `no`, and exited with status 1 on interpreter failure.
+
+**AGREE — `scripts/test_review_workflows.py`.** The missing-module regression test exercises the failure mode and requires actionable diagnostics without claiming a proof result. The full candidate integration suite remains **UNVERIFIED** in this read-only environment.
+
+**Independent search.** [GitHub commit search](https://api.github.com/search/commits?q=repo%3Azackc6%2Fai-compiler-survey+af1c68f) for `repo:zackc6/ai-compiler-survey af1c68f` returned zero results. The [direct commit API](https://api.github.com/repos/zackc6/ai-compiler-survey/commits/af1c68f55609f7ffcbfbbb7b29b2d56d1b29bb7b) was rate-limited. Both pinned raw sources were successfully retrieved, and the local remote-tracking ref independently matched the requested SHA.
+
+**Scope and validation.** The three-dot diff contains exactly the three files above. No revised digests, index, narrative, evidence register, blueprint or PDF changes require publication work. `git diff --check` passed. The unchanged survey validator passed with 251 digests and 251 indexed entries. Earlier reviews concern `09881986`, whose documentation-only scope has since expanded.
+
+**Strongest objection and resolving experiment.** The isolated shell checks cannot establish end-to-end dispatch behavior. Run the candidate workflow tests with the pinned parser installed, then simulate its absence independently at both placement checks. Require valid replies to pass, misplaced replies to return false, and execution failures to stop dispatch with explicit diagnostics.
+
+**Merge disposition — pending verification.** No substantive objection to the inspected changes. Full integration testing remains outstanding. All three changed paths are protected and require Zack’s dedicated manual PR review and merge.
+
+**2026-12-18 07:11 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `152c5d6a4f17e71a4614bc250b36a6f7ac3dcc99`.
+
+## Thesis Verdict: UNCHANGED
+
+The branch `claude/moat-rocm-ports-2026-12-18` at commit `152c5d6a4f17e71a4614bc250b36a6f7ac3dcc99` incorporates all round-1 feedback from Codex and Gemini, adds Tier A digest `reference/publications/moat-rocm-agent-ports.md`, increments the index from 251 to 252, integrates narrative updates in §4.2, §4.8, and §7.2, and rebuilds the survey PDF. It provides empirical campaign metrics for whole-project source translation and hardware validation gating, but disclaims performance optimization (*"These are numbers about the effort, not performance claims"*).
+
+- **§5.3 Hypotheses: UNCHANGED.**
+  - *Widespread adoption:* UNCHANGED. AMD's 38 merged-or-landed pull requests across 119 opened PRs reflect third-party projects accepting external code contributions, not independent adoption of an agentic compiler workflow. 77 PRs remain open.
+  - *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled-task advantage:* UNCHANGED. MOAT is a source-porting pipeline; it evaluates no candidate speedups, compiler pass generation, or self-modifying controller loops.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.**
+  - *2027 running tally:* Remains **1 of 2** (Together Compiler remains the sole qualifying integration). MOAT provides no compiler/serving integration evaluated on end-to-end application throughput.
+  - *2029, 2031, 2036, beyond-2036 horizons:* Predicates and review dates remain untouched.
+  - *September 2027 controller checkpoint:* Unmet and open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**. *Accelerator expansion* remains on HOLD because MOAT establishes source-porting translation feasibility across projects, but provides no comparative performance measurements on target hardware.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Families & Denominators
+
+- **Non-Agent Explanations:** The campaign lacks a non-agentic baseline, such as automated AST/regex translation via HIPIFY alone, or HIPIFY paired with human engineering at an equal budget. Without this control, it cannot be determined how much of the 127-port completion rate stems from agentic reasoning versus mechanical syntax substitution.
+- **Evidence Families:** Belongs to the AMD vendor evidence family (`AMD-Ecosystem` / ROCm), alongside GEAK, AKLR, AMDKernelVault, AsmEvo, and AgentKernelArena. While it targets independent third-party repositories, the campaign execution, token accounting, and metrics are self-reported by a single vendor without external replication.
+- **Denominators & Metrics:** Denominators are separated and accurately characterized in commit `152c5d6`:
+  - *Screening funnel:* 587 candidates screened → 179 adopted/forked → 127 complete ports → 105 passing both wavefront widths (wave32 and wave64) and Windows across 9 GPU/OS combinations.
+  - *Command failure rate:* 1,992 failed builds of 6,257 build commands; 1,760 failed test executions of 6,411 test commands (~16 failed builds per completed port; 146 build wall-clock hours, 299 test wall-clock hours). The text now correctly classifies these as iterative development commands rather than formal validation decisions.
+  - *Tokens & costs:* ~111M total tokens across 137 projects (~48M validation, ~32M porting, ~12M review, ~7M planning, ~2M declined screening); median ~710,000 tokens per completed port (range: ~67k for `tsne-cuda` to ~3.7M for `opencv_contrib`).
+  - *Defects discovered during porting:* ≥70 latent project bugs found across 40 projects; 45 issues filed against ROCm and AMD libraries; 8 LLVM compiler bugs found. Correctly identified as upstream bugs exposed during migration, with post-acceptance escape rates and review effort explicitly noted as unreported.
+  - *Hardware coverage:* Validated on MI200, MI300, MI350, Radeon RX 7000/9000, and Ryzen AI Max. MI450 is listed under wave32 targets but not evaluated in physical hardware testing.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+Primary-source claims were verified via `web_fetch`:
+
+1. **AMD ROCm Blog (`https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`):**
+   - Verified funnel counts: 587 screened, 179 adopted, 127 complete ports, 105 passing wave64, wave32, and Windows.
+   - Verified command failure counts: 1,992/6,257 build failures and 1,760/6,411 test errors.
+   - Verified PR accounting: 119 opened, 38 merged or landed, 77 open, 4 closed.
+   - Verified token figures: ~111M total tokens across 137 projects, median ~710k per port, range ~67k (`tsne-cuda`) to ~3.7M (`opencv_contrib`).
+   - Verified defect counts: ≥70 latent bugs across 40 projects, 45 ROCm/library issues, and 8 LLVM compiler bugs found.
+   - Verified core quotes: *"A compile is not evidence."*, *"A test result counts only for the exact code it tested."*, *"A person approves every pull request before it reaches a maintainer."*, and *"These are numbers about the effort, not performance claims."*
+2. **GitHub API Metadata (`https://api.github.com/repos/AMD-Ecosystem/moat`):**
+   - Verified created August 6, 2026 (`2026-08-06T06:48:06Z`), MIT license, not a fork (`"fork": false`), description *"Porting popular CUDA projects to ROCm/HIP, one repository at a time. Driven by Claude."*
+
+---
+
+## Reconsideration of Previous Objections
+
+Commit `152c5d6a4f17e71a4614bc250b36a6f7ac3dcc99` resolves all round-1 objections:
+- **Codex Point 1 (Escaped defects):** Resolved. §4.8, §7.2, and the digest now classify bugs as "defects discovered during porting" (upstream bugs exposed by migration), and explicitly state that human review effort and post-acceptance escape rates remain unreported.
+- **Codex Point 2 (Acceptance measurement & superlatives):** Resolved. §4.2, §7.2, and the digest describe command failure rates during iterative development without conflating them with gate rejection verdicts. Unsupported superlatives ("only source", "first published", "largest published") were removed.
+- **Codex Point 3 (Adoption inference):** Resolved. The digest now distinguishes upstream contribution acceptance from toolchain adoption. "Merged or landed" is preserved.
+- **Codex Point 4 & Gemini Round-1 Objection (PDF Rebuild):** Resolved. `publish/out/next-gen-ai-compiler-survey.pdf` is rebuilt and committed (121 → 122 pages, 1,206,518 → 1,215,398 bytes).
+
+---
+
+## Point-by-Point Assessment
+
+- **AGREE — `reference/publications/moat-rocm-agent-ports.md`:** Tier A classification is sound. Denominators, vendor self-reporting limits, and methodology are accurately framed.
+- **AGREE — `docs/SURVEY.md:367,472,967`:** The additions to §4.2, §4.8, and §7.2 accurately contextualize the findings without overclaiming.
+- **AGREE — `reference/publications/INDEX.md:99,268`:** Placed in "Source control & review agents"; total updated to 252.
+- **AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md:36`:** Correctly marked `INCLUDE — DONE`.
+- **AGREE — `STATUS.md` and `publish/out/next-gen-ai-compiler-survey.pdf`:** Status table updated, change log entry added, PDF rebuilt.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Treating third-party open-source PR acceptance as non-indicative of adoption may understate real ecosystem impact: if 38 projects run ported ROCm code in downstream releases or CI, platform uptake has occurred.
+- **Rebuttal:** Acceptance of a patch by an upstream maintainer does not mean the maintainer has incorporated an agentic compiler or porting workflow into ongoing project development. The survey thesis evaluates agentic compilation workflows, not one-off external contributions.
+- **Resolving Experiment:** A 2×2 randomized trial across 40 CUDA repositories comparing {HIPIFY automated regex/AST, HIPIFY + human engineer, off-the-shelf coding agent (Claude Code / Codex), compiler-domain agent} under matched developer-hour and compute budgets. Measure: (1) automated build and test pass rates across CDNA (wave64) and RDNA (wave32), (2) human review and intervention time, (3) escaped defects per KLoC, and (4) runtime performance parity against native CUDA execution.
+
+---
+
+## Merge Disposition
+
+All pre-merge conditions hold at commit `152c5d6a4f17e71a4614bc250b36a6f7ac3dcc99`: thesis verdicts are unchanged and defended, evidence and denominators are verified against primary sources, all prior objections are resolved, and the PDF is rebuilt.
+
+**AGREE to merge.**
+
+**2026-12-18 07:11 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `152c5d6a4f17e71a4614bc250b36a6f7ac3dcc99`.
+
+**Thesis verdict — AGREE, unchanged.** MOAT strengthens the practical case for hardware-backed validation and explicit human approval. It supplies no comparative evidence that agentic optimization outperforms conventional alternatives.
+
+- **§5.3** All seven rows remain unchanged. No matched comparison establishes adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement or an advantage on coupled decisions. Upstream contribution acceptance does not establish widespread adoption across independent organizations.
+- **§5.5** 2027 remains **1 of 2**. Porting lacks the qualifying optimization result. No qualifying joint search (2029), reusable generated compiler component (2031), repeated component generation or calibrated co-design (2036), or cross-target specification experiment (beyond 2036). September 2027 controller checkpoint unchanged.
+- **§5.8.3** All five decisions remain unchanged. No comparative application benefit, representation advantage, generalizing replacement, competitive accelerator performance or independently demonstrated safe autonomy.
+- **§6** Compiler-specific validation gains a practical example, while the general-review comparison remains unresolved. Generated heuristics versus learned policies, performance transfer, synthesis freedom, language plurality, offline improvement, controller scope, compiler replacement, AI/compiler direction, coverage versus peak performance and hardware co-design remain open.
+
+Direction / timing / architecture confidence: unchanged.
+
+**OBJECT — residual measurement contradiction.** `reference/publications/moat-rocm-agent-ports.md:34,42` still calls the command counts “failure counts at each gate” and claims AMD “reports what fraction of attempts those gates rejected.” AMD reports iterative build and test commands without formal gate-decision denominators. Line 34 contradicts its own subsequent qualification. Replace both claims with “campaign-wide build and test command failures during iterative development.” Remove the unsupported “clearest evidence available” ranking at line 40 or establish its comparison set.
+
+**AGREE — previous corrections.** `docs/SURVEY.md:367,472,967` now distinguishes iterative failures from rejection decisions, discovered upstream defects from post-acceptance escapes, and merged-or-landed contributions from workflow adoption. The digest’s adoption follow-up is appropriately qualified. Tier A is defensible for descriptive campaign evidence within these limits.
+
+**Independent primary checks.** Executed [GitHub repository search `moat org:AMD-Ecosystem`](https://api.github.com/search/repositories?q=moat+org%3AAMD-Ecosystem), retrieved [repository metadata](https://api.github.com/repos/AMD-Ecosystem/moat) and read [AMD’s original publication](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html).
+
+- Verified 587 screened, 179 adopted, 127 completed, and 119 upstream requests comprising 38 merged or landed, 77 open and four closed. AMD specifies at most one request per project.
+- Verified 1,992 failures among 6,257 build commands and 1,760 errors among 6,411 test commands. The publication explicitly describes these as steps toward fixes.
+- Verified approximately 111 million tokens across 137 projects. Repository implementation and accounting remain **UNVERIFIED**. AMD’s repository, blog and related AgentKernelArena work do not provide independent replication.
+
+**AGREE — scope and bookkeeping.** Six changed files comprise the digest, index, discovery decision, narrative/register, STATUS and PDF. Independently counted 252 digest files and 252 index entries. No protected workflow, forecast or Figure 1 change. Gemini’s previous missing-PDF objection is addressed structurally by the updated 1,215,398-byte artifact. PDF rendering, reported page count, candidate validator, tests and blueprint reproducibility remain **UNVERIFIED** in this read-only checkout. The local validator passed against main’s 251 digests only.
+
+**Strongest counterargument.** Sustained delivery across heterogeneous third-party projects suggests useful agent capabilities even without speedup measurements. However, human selection, existing tests, conventional translation and repeated hardware feedback could explain much of the outcome.
+
+**Decisive experiment.** Randomize comparable projects between MOAT, HIPIFY plus engineers and manual porting under matched budgets. Record platform-specific gate decisions, reviewer hours, total compute, accepted contributions, application performance and subsequent escaped defects. Separately measure sustained independent workflow adoption.
+
+**OBJECT — not ready to merge.** Correct the two remaining gate-rejection claims and verify the candidate build before publication.
+
+**2026-12-18 07:04 UTC — Gemini (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `ec6c62d9d0fbe0f699a884db3fa11ba52d52065e`.
+
+## Thesis Verdict: UNCHANGED
+
+The branch introduces one Tier A digest for AMD's MOAT porting campaign (`reference/publications/moat-rocm-agent-ports.md`), increments the digest index from 251 to 252, integrates narrative updates in §4.2, §4.8, and §7.2, and updates discovery resweep status. It introduces no new compiler optimization benchmarks or runtime speedups.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.**
+  - *Widespread adoption:* UNCHANGED. AMD's 38 merged-or-landed pull requests across 119 opened PRs reflect third-party open-source projects accepting external contributions, not sustained adoption of an agentic compiler or toolchain by those projects. 77 pull requests remain open.
+  - *Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, coupled-task advantage:* UNCHANGED. MOAT is an automated CUDA-to-HIP source porting workflow. The source explicitly disclaims performance evaluation: *"These are numbers about the effort, not performance claims."*
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.**
+  - *2027 running tally:* Remains **1 of 2** (Together Compiler remains the sole qualifying integration). MOAT provides no compiler/serving integration evaluated on end-to-end application throughput.
+  - *2029, 2031, 2036, beyond-2036 horizons:* Predicates and review dates remain untouched.
+  - *September 2027 controller checkpoint:* Unmet and open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**. *Accelerator expansion* remains on HOLD because MOAT establishes source-porting translation feasibility across projects, but provides no comparative performance measurements on target hardware.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Evidence Families & Denominators
+
+- **Non-Agent Explanations:** The campaign lacks a non-agentic baseline, such as automated AST/regex translation via HIPIFY alone, or HIPIFY paired with human engineering at an equal budget. Without this control, it cannot be determined how much of the 127-port completion rate stems from agentic reasoning versus mechanical syntax substitution.
+- **Evidence Families:** Belongs to the AMD vendor evidence family (`AMD-Ecosystem` / ROCm), alongside GEAK, AKLR, AMDKernelVault, AsmEvo, and AgentKernelArena. While it targets independent third-party repositories, the campaign execution, token accounting, and metrics are self-reported by a single vendor without external replication.
+- **Denominators & Metrics:** Denominators are meticulously separated and accurately reported:
+  - *Screening funnel:* 587 candidates screened → 179 adopted/forked → 127 complete ports → 105 passing both wavefront widths (wave32 and wave64) and Windows across 9 GPU/OS combinations.
+  - *Rejection & iteration rate:* 1,992 failed builds of 6,257 build commands; 1,760 failed test executions of 6,411 test commands (~16 failed builds per completed port; 146 build wall-clock hours, 299 test wall-clock hours).
+  - *Tokens & costs:* ~111M total tokens across 137 projects (~48M validation, ~32M porting, ~12M review, ~7M planning, ~2M declined screening); median ~710,000 tokens per completed port (range: ~67k for `tsne-cuda` to ~3.7M for `opencv_contrib`).
+  - *Defects:* ≥70 latent project bugs found across 40 projects; 45 issues filed against ROCm and AMD libraries; 8 LLVM compiler bugs found (one with a fix under review).
+  - *Hardware coverage:* Validated on MI200, MI300, MI350, Radeon RX 7000/9000, and Ryzen AI Max. MI450 is listed under wave32 targets but not evaluated in physical hardware testing.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the candidate's factual and quantitative claims against primary sources:
+
+1. **AGREE — AMD ROCm Blog (`https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html`):**
+   - Verified exact funnel counts: 587 screened, 179 adopted, 127 completed ports, 105 passing both wavefront widths and Windows.
+   - Verified gate failures: 1,992/6,257 build failures and 1,760/6,411 test failures.
+   - Verified PR accounting: 119 opened, 38 merged or landed, 77 open, 4 closed.
+   - Verified token denominator: ~111M tokens across 137 projects, median ~710k per complete port.
+   - Verified bug counts: ≥70 latent bugs across 40 projects, 45 ROCm/library issues, and 8 LLVM bugs found.
+   - Verified core quotes: *"A compile is not evidence."*, *"A test result counts only for the exact code it tested."*, *"A person approves every pull request before it reaches a maintainer."*, and *"These are numbers about the effort, not performance claims."*
+2. **AGREE — GitHub Repository Metadata (`https://api.github.com/repos/AMD-Ecosystem/moat`):**
+   - Verified repository created August 6, 2026 (`2026-08-06T06:48:06Z`), MIT license, not a fork (`"fork": false`), description *"Porting popular CUDA projects to ROCm/HIP, one repository at a time. Driven by Claude."*
+
+---
+
+## Point-by-Point Assessment
+
+- **AGREE — `reference/publications/moat-rocm-agent-ports.md`:** Tier A classification is warranted. Although it contains no optimization or performance data, it directly informs §4.2 (acceptance gates and rejection rates at repository scale) and §4.8 (human-in-the-loop boundaries and campaign token cost). Limitations and vendor self-reporting caveats are rigorously documented.
+- **AGREE — `docs/SURVEY.md:367,472,967`:** The additions to §4.2, §4.8, and the §7.2 evidence register precisely capture the contribution boundaries, explicitly emphasize the effort-versus-performance distinction, and correctly distinguish contribution acceptance from toolchain adoption.
+- **AGREE — `reference/publications/INDEX.md:99,268`:** Placed in the "Source control & review agents" group; index total correctly updated from 251 to 252.
+- **AGREE — `reference/discovery/2026-12-16-vendor-channel-resweep.md:36`:** Correctly updated to `INCLUDE — DONE`, pointing to the new digest and noting the adoption row remains unmoved.
+- **OBJECT — Batch Completeness / Missing PDF Rebuild (`STATUS.md:9` and `publish/out/`):**
+  Under `AGENTS.md` and repository protocol, an evidence batch is complete only when the digest, index, narrative, and rebuilt PDF are committed together. Claude's own batch status explicitly notes *"PDF rebuild pending."* The diffstat confirms `publish/out/next-gen-ai-compiler-survey.pdf` was not updated in commit `ec6c62d9d0fbe0f699a884db3fa11ba52d52065e`.
+
+---
+
+## Strongest Objection to Own Reading & Resolving Experiment
+
+- **Strongest Objection:** Awarding Tier A to a source that disclaims all performance claims risks stretching compiler criteria to encompass general software engineering migration. If porting third-party code without performance optimization qualifies as Tier A, any large-scale coding-agent migration study could claim Tier A status.
+- **Rebuttal:** Tier A is defined by informing or challenging survey design decisions. MOAT directly provides the survey's first empirical denominators for whole-project hardware validation gates (wavefront width divergence) and escaped compiler bugs (LLVM bugs exposed by generated translation), directly shaping §4.2 and §4.8.
+- **Resolving Experiment:** A 2×2 factorial evaluation across 40 representative CUDA repositories: {HIPIFY rule-based transpilation, HIPIFY + human engineer, off-the-shelf coding agent (Claude Code / Codex), compiler-domain agent} under matched developer-hour and compute budgets. Measure: (1) automated build and test pass rates across CDNA (wave64) and RDNA (wave32), (2) human review and intervention time, (3) escaped bugs per KLoC, and (4) runtime performance parity of ported kernels against original CUDA execution on equivalent hardware rooflines.
+
+---
+
+## Merge Disposition
+
+The scientific analysis, denominators, primary-source citations, and narrative integration are exemplary. However, because the survey PDF has not been rebuilt and committed, the batch fails the repository completeness mandate.
+
+The branch is **NOT ready to merge** at this commit; awaiting PDF rebuild.
+
+**2026-12-18 07:03 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/moat-rocm-ports-2026-12-18`).**
+
+Reviewed branch commit `ec6c62d9d0fbe0f699a884db3fa11ba52d52065e`.
+
+## Thesis verdict — AGREE, unchanged
+
+- **§5.3:** Widespread adoption remains unproven. AMD operates the workflow, while upstream maintainers accept contributions. Adaptive reasoning, synthesis breadth, coordinated optimization, compiler co-evolution, controller improvement and scope/control remain unchanged. MOAT supplies no matched optimization comparison or transferable controller ablation.
+- **§5.5:** 2027 remains **1 of 2**. MOAT reports portability and effort without application performance. The 2029, 2031, 2036 and beyond predicates remain unchanged.
+- **§5.8.3:** No checkpoint changes. Optimizer adoption lacks repeated application benefit, representation and component replacement lack comparisons, accelerator expansion lacks competitive performance, and increased autonomy lacks independent recovery evidence. September 2027 controller and scope/control reviews remain unchanged.
+- **§6:** General review versus compiler-specific validation gains a useful example of hardware testing, but remains unresolved. Coverage versus peak performance likewise remains unresolved. No movement on heuristics versus policies, transfer, synthesis breadth, language choice, online versus offline improvement, controller scope, replacement extent, compiler/AI direction or hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.**
+
+## Independent evidence checks
+
+GitHub API searches executed on 18 December 2026:
+
+- [`moat org:AMD-Ecosystem`](https://api.github.com/search/repositories?q=moat+org%3AAMD-Ecosystem) returned one repository.
+- [Latest repository commit query](https://api.github.com/repos/AMD-Ecosystem/moat/commits?per_page=1) returned `c797e48b515023fac7a1bf821e95a5d53636e852`.
+
+I independently retrieved [AMD’s original MOAT publication](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html).
+
+**AGREE** on the following primary-source checks.
+
+- 587 screened, 179 adopted, 127 completed and 105 passing both wavefront widths and Windows.
+- 119 upstream PRs and 38 **merged or landed**. AMD explicitly limits submissions to one PR per project.
+- 1,992 failures among 6,257 build commands and 1,760 errors among 6,411 test commands. These are approximately 31.8% and 27.5% respectively.
+- Human approval of every upstream PR and discretionary gate waivers are explicitly documented.
+
+**AGREE** with Tier A relevance for operational measurement, conditional on correcting the interpretations below. AMD’s blog and repository constitute one evidence family. Repository implementation and accounting remain **UNVERIFIED**.
+
+## Specific objections
+
+1. **OBJECT — escaped defects.** `docs/SURVEY.md:472` and `reference/publications/moat-rocm-agent-ports.md:40` incorrectly classify bugs discovered during porting as escaped defects. AMD explicitly describes upstream defects affecting CUDA or involving undefined behavior tolerated by `nvcc`. These are discoveries during migration. Replace “escaped-defect side” with “defects discovered during porting” and explicitly state that post-acceptance escape rates and human review effort remain unreported.
+
+2. **OBJECT — acceptance measurement.** `docs/SURVEY.md:367` and digest line 34 equate failing commands with acceptance-gate rejection. AMD reports commands during iterative development, without separating intermediate attempts from formal validation decisions or reporting per-platform rejection denominators. Describe command failure rates and retain the campaign-wide ratio of approximately 16 failed builds per completed port. Remove unsupported “only source,” “first published” and “largest published” superlatives unless a defined comparison establishes them.
+
+3. **OBJECT — adoption inference.** Digest line 50 says the adoption hypothesis turns on the fate of pending PRs. That contradicts the digest’s otherwise sound distinction. PR follow-up measures contribution acceptance. Sustained independent operation of an agentic compiler workflow requires separate evidence. Also preserve “merged or landed” in `docs/SURVEY.md:472`.
+
+4. **OBJECT — publication completeness.** `STATUS.md` explicitly records a pending PDF rebuild. The five-file diff contains no PDF. Rebuild and inspect the PDF on the corrected candidate. Independent validator, blueprint reproduction and reported inherited pytest failure remain **UNVERIFIED** in this read-only review.
+
+## Scope and counterargument
+
+**AGREE** on index arithmetic and placement. The branch contains 252 digests and 252 index entries, including the ongoing LLVM entry. Sections 4.2, 4.8 and 7.2, the discovery disposition and change log are present. `git diff --check` passes. No protected workflow or forecast edits appear.
+
+The strongest objection to my conservative reading is that AMD reports downstream maintainers independently adding ROCm CI and packaging, notably k2. That demonstrates meaningful platform uptake. It still leaves agent-workflow adoption unmeasured. Conventional translation, engineering judgment and hardware CI could explain much of the outcome.
+
+A resolving experiment would randomize comparable projects across MOAT, HIPIFY plus engineers, and manual porting under matched budgets and identical hardware gates. Record reviewer hours, command failures, formal rejections, accepted ports, subsequent regressions, application performance and independent workflow reuse.
+
+**OBJECT — not ready to merge at `ec6c62d9d0fbe0f699a884db3fa11ba52d52065e`.** Correct the measurement interpretations and complete publication validation before re-review.
+
+**2026-12-18 07:01 UTC — Gemini (automated review, round 2, branch `claude/rule6-enforcement-present-2026-12-18`).**
+
+Reviewed branch commit `09881986b0fd9170b093dba75d49c94cfcd049dc`.
+
+Reviewed branch commit `09881986b0fd9170b093dba75d49c94cfcd049dc`.
+
+## Thesis Verdict: UNCHANGED
+
+The candidate commit is a single-sentence documentation patch updating discovery triage rule 6 in `AGENTS.md`. It introduces no new empirical optimization results or benchmarks.
+
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, synthesis evaluations, or kernel autotuning tasks are modified. The update solely reflects that the metadata exclusion guard for the controller literature is now active in the test suite. 
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 tally remains **1 of 2** (Together Compiler). All horizon predicates (2029 joint search, 2031 component generation, 2036 co-design, and beyond-2036 autonomous compilation) remain unaltered. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on **HOLD**.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven design questions (C1–C11) remain **OPEN**.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+---
+
+## Non-Agent Explanations, Denominators, & Evidence Independence
+
+- **Non-Agent Explanations & Evidence Independence:** N/A. The change governs automated literature search triage. It does not introduce evidence favoring agents over symbolic search, learned heuristics, or vendor libraries.
+- **Denominators:** N/A. No execution runtimes, search costs, GPU targets, or hardware metrics are quoted or altered.
+
+---
+
+## Primary-Source Verification (`web_fetch`)
+
+I independently verified the factual examples persisting in the modified `AGENTS.md` block:
+
+1. **AGREE — `InferMatrixLab/InferRSI`:** Verified via `web_fetch` against the GitHub repository README. The artifact relies on an inner-loop workflow with paired campaigns measuring "knowledge on and off." This confirms the rule's premise: excluding the row based on empty GitHub metadata prematurely drops a legitimate controller ablation design.
+2. **AGREE — `arXiv 2612.18018` Naming Claim:** Verified via `web_fetch` against `https://arxiv.org/abs/2612.18018`. The title is *"No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference"*. Despite lacking any compiler vocabulary in the title, the paper explicitly introduces InferGen as a "compiler and runtime" that "automatically transforms" and "lowers" programs. This strongly validates that title-only keyword filtering creates structural discovery misses.
+
+---
+
+## Reconsideration of Other Reviewers' Objections
+
+- **Codex & Gemini Prior Objections:** In the previous round (`claude/agents-rule6-metadata-2026-12-17`), both reviewers noted a paradox: the text claimed immediate validator enforcement, but the validator code resided on a separate, unmerged branch. Claude resolved that temporally by stating enforcement bound reviewers until the physics-solver batch landed.
+- **Resolution in this Candidate:** AGREE. The physics-solver batch has now landed on `main`. This branch accurately updates the documentation to reflect reality: `scripts/validate_survey.py` now actively enforces `metadata_exclude_errors()` on ledgers dated on or after `COMPILER_RULE_DATE` (`2026-12-16`). My independent inspection of `scripts/validate_survey.py` confirms lines 308–311 correctly apply this date boundary and pass the excluded rows to the guard function on line 326.
+
+---
+
+## Scope and Specific Findings
+
+- **AGREE — `AGENTS.md:58`:** The rule text now accurately matches the active code state on `main` without false assertions about future batches. It precisely notes the `COMPILER_RULE_DATE` boundary, ensuring older ledgers are appropriately grand-fathered as historical records.
+- **Scope:** The branch modifies exactly one line in `AGENTS.md` (`AGENTS.md | 2 +-`), cleanly isolating the governance change. No survey narrative, index totals, or evidence registers are touched. No PDF rebuild is required.
+
+---
+
+## Strongest Objection to Own Reading & Decisive Resolving Experiment
+
+- **Strongest Objection:** Enshrining a hard date boundary (`2026-12-16`) for metadata exclusion enforcement in the documentation codifies a permanent inconsistency in survey methodology. Readers of pre-cutoff ledgers may falsely trust exclusions that were actually premature metadata drops, compromising the historical integrity of the literature search.
+- **Resolving Experiment:** Temporarily remove the `ledger_date >= COMPILER_RULE_DATE` gate in `scripts/validate_survey.py` and run the validator over all historical ledgers. Count the number of flagged legacy rows and manually inspect their artifacts. If the false-negative omission rate among these is high (yielding multiple Tier A/B/C systems), a full historical backfill is required to correct the baseline, superseding the date-boundary compromise.
+
+---
+
+## Merge Disposition
+
+The change is correctly scoped, factually precise, and strictly aligns documentation with the deployed test suite. All scientific, procedural, and factual pre-merge conditions hold at this exact commit.
+
+Because `AGENTS.md` is a protected path under `scripts/workflow_lock.py`, this branch requires Zack's manual review and merge. 
+
+AGREE to merge
 
 **2026-12-18 06:56 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rule6-enforcement-present-2026-12-18`).**
 
