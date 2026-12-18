@@ -128,6 +128,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2025/26 | paper | HW codesign & accelerator bring-up | Meta | arXiv | [Agentic Operator Generation for ML ASICs (TritorX)](tritorx.md) ★ bring-up / codesign | [source](https://arxiv.org/abs/2512.10977) |
 | 2025/26 | paper | HW codesign & accelerator bring-up | Meta | ISCA 2026 · arXiv | [KernelEvolve: Scaling Agentic Kernel Coding for Heterogeneous AI Accelerators at Meta](kernelevolve.md) ★ multi-HW prod | [source](https://arxiv.org/abs/2512.23236) |
 | 2026 | company | HW codesign & accelerator bring-up | Meta | Engineering at Meta | [Meta Engineering blog: KernelEvolve / Ranking Engineer Agent](kernelevolve-blog.md) | [source](https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/) |
+| 2026 | paper | HW codesign & accelerator bring-up | Carnegie Mellon University · University of Pittsburgh · University of California, Santa Barbara | arXiv | [Accelerating Distributed Digital Ising Machines](distributed-digital-ising.md) ★ non-agent mapping model | [source](https://arxiv.org/abs/2611.23883) |
 | 2026 | paper | HW codesign & accelerator bring-up | Huawei Technologies | arXiv | [Compiler-Grounded Hierarchical Diagnosis for Triton on NPUs](compiler-grounded-triton-npu.md) ★ Ascend | [source](https://arxiv.org/abs/2607.23089) |
 | 2026 | paper | HW codesign & accelerator bring-up | University of Michigan · The University of Texas at Austin | arXiv | [Rethinking Agentic Kernel Generation for Emerging Accelerators (Zomboss)](zomboss.md) ★ compile-once mapping contract | [source](https://arxiv.org/abs/2608.00894) |
 | 2026 | paper | HW codesign & accelerator bring-up | Gimlet Labs | MLArchSys @ ISCA 2026 · arXiv | [KForge: Cross-Platform Kernel Generation for AI Accelerators](kforge.md) ★ multi-DSL | [source](https://arxiv.org/abs/2606.02963) |
@@ -178,6 +179,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 
 | 2025 | paper | Structured and distributed compilation | Carnegie Mellon University · Peking University · Pennsylvania State University · Purdue University · Weizmann Institute of Science | USENIX OSDI 2025 | [Mirage: A Multi-Level Superoptimizer for Tensor Programs](mirage.md) | [source](https://arxiv.org/abs/2405.05751v3) |
 | 2026 | paper | Structured and distributed compilation | Carnegie Mellon University · Tsinghua University · Weizmann Institute of Science | arXiv | [Prism: Symbolic Superoptimization of Tensor Programs](prism.md) | [source](https://arxiv.org/abs/2604.15272v1) |
+| 2026 | paper | Structured and distributed compilation | Peking University | arXiv | [TimelyRT: Compiling LLM Serving Engines with Explicit Time](timelyrt.md) ★ conventional whole-engine arm | [source](https://arxiv.org/abs/2612.14413) |
 | 2026 | paper | Structured and distributed compilation | Zhejiang University | arXiv | [Unleashing the Power of Equality Saturation for Tensor Program Superoptimization (EqiForge)](eqiforge.md) ★ non-agent alternative | [source](https://arxiv.org/abs/2609.12330) |
 | 2025/26 | paper | Structured and distributed compilation | Carnegie Mellon University · Tsinghua University · NVIDIA · University of Michigan · Peking University | USENIX OSDI 2026 · arXiv | [MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs](mpk.md) ★ scope expansion without an agent | [source](https://arxiv.org/abs/2512.22219) |
 | 2026 | paper | Structured and distributed compilation | Baidu | arXiv | [Ada-MK: Adaptive MegaKernel Optimization via Automated DAG-based Search for LLM Inference](ada-mk.md) | [source](https://arxiv.org/abs/2605.11581) |
@@ -232,6 +234,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Company infra | Meta | arXiv · MICRO 2026 | [Architecting for Hardware Diversity: Meta's End-to-End Co-Design for High-Performance AI Training on AMD GPUs](meta-hardware-diversity-amd.md) ★ 2027-predicate candidate (full v1 text read; agent validation, cost, and failures not reported) | [source](https://arxiv.org/abs/2610.22230) |
 | 2026 | paper | Agent control-plane substrate | Amazon | arXiv | [ATTUNE: Agentic Throughput Tuning for LLM Training](attune.md) | [source](https://arxiv.org/abs/2610.17528) |
 
+| 2026 | code | Controller improvement | InferMatrixLab | GitHub | [InferMatrixLab/InferRSI: a CLI workbench for inference optimization with coding agents](inferrsi.md) | [source](https://github.com/InferMatrixLab/InferRSI) |
 | 2024/25 | paper | Controller improvement | University of British Columbia · Vector Institute | ICLR 2025 · arXiv | [Automated Design of Agentic Systems](adas.md) | [source](https://arxiv.org/abs/2408.08435v2) |
 | 2024/25 | paper | Controller improvement | DeepWisdom · HKUST (Guangzhou) · Renmin University of China · Nanjing University · Fudan University · KAUST · Université de Montréal / Mila · HKUST | ICLR 2025 · arXiv | [AFlow: Automating Agentic Workflow Generation](aflow.md) | [source](https://arxiv.org/abs/2410.10762v4) |
 | 2025/26 | paper | Controller improvement | UC Berkeley · Stanford University · BespokeLabs.ai · University of Notre Dame · Databricks · MIT | ICLR 2026 · arXiv | [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](gepa.md) | [source](https://arxiv.org/abs/2507.19457v2) |
@@ -261,7 +264,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 | 2026 | company | Controller improvement | Sakana AI | sakana.ai · GitHub | [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](sakana-code-fugu-max-v2.md) 2×2 harness-by-model comparison, no compiler task | [source](https://sakana.ai/sakana-code-release/) |
 
-**Total:** 248 digests
+**Total:** 251 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 

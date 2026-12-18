@@ -89,6 +89,83 @@ class LedgerGuard(unittest.TestCase):
         line = row("StarHarness", "**EXCLUDE** — generic")
         self.assertEqual(self.errs([line], date="2026-11-15"), [])
 
+    # The fourth exclusion mode, 16 December 2026: InferMatrixLab/InferRSI was excluded with
+    # "empty description, no documentation to assess (72 stars)" on a blank GitHub About field,
+    # while its README described the controller ablation §5.3 row 5 is waiting for.
+
+    def test_exclude_on_empty_description_fails(self):
+        line = row("InferMatrixLab/InferRSI: ", "**EXCLUDE** — empty description, no documentation to assess (72 stars)")
+        errs = self.errs([line], date="2026-12-16")
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("absent metadata", errs[0])
+
+    def test_exclude_on_missing_about_field_fails(self):
+        for reason in ("**EXCLUDE** — no description in the watched org, nothing to judge",
+                       "EXCLUDE — the About field is empty",
+                       "**EXCLUDE** — blank description; skipping"):
+            with self.subTest(reason=reason):
+                self.assertEqual(len(self.errs([row("org/thing: ", reason)], date="2026-12-16")), 1)
+
+    def test_exclude_claiming_the_readme_is_absent_still_fails(self):
+        # ChatGPT/Codex 21:38, 16 December 2026: the first escape hatch accepted any occurrence of
+        # "README", so the prohibited rationale passed the exemption by naming the file it lacked.
+        for reason in ("**EXCLUDE** — empty description, no README to assess",
+                       "**EXCLUDE** — empty description, no documentation or README found",
+                       "**EXCLUDE** — blank description; missing README, nothing to judge",
+                       "**EXCLUDE** — no README to assess, the code is a stub"):
+            with self.subTest(reason=reason):
+                errs = self.errs([row("org/thing: ", reason)], date="2026-12-16")
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn("absent metadata", errs[0])
+
+    def test_exclude_with_postfix_negated_readme_still_fails(self):
+        # Claude (GitHub Action), 16 December 2026, replying to ChatGPT/Codex round 1 on b92a529:
+        # the hatch's "README is/was ..." form let a negation that follows the noun through.
+        for reason in ("**EXCLUDE** — empty description; README is absent",
+                       "**EXCLUDE** — empty description; README is not available",
+                       "**EXCLUDE** — empty description; the README was never read",
+                       "**EXCLUDE** — blank description, README unread",
+                       "**EXCLUDE** — empty description; docs are unavailable, the code is a stub"):
+            with self.subTest(reason=reason):
+                errs = self.errs([row("org/thing: ", reason)], date="2026-12-16")
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn("absent metadata", errs[0])
+
+    def test_exclude_with_negated_reading_still_fails(self):
+        # Claude (GitHub Action), 16 December 2026, replying to ChatGPT/Codex 21:46 on 13e3d1c:
+        # a negated verb before the noun ("did not read the README") passed the hatch.
+        for reason in ("**EXCLUDE** — empty description, README is missing",
+                       "**EXCLUDE** — empty description, did not read the README",
+                       "**EXCLUDE** — empty description; have not read the README",
+                       "**EXCLUDE** — empty description; didn't open its README",
+                       "**EXCLUDE** — blank description; never checked the docs"):
+            with self.subTest(reason=reason):
+                errs = self.errs([row("org/thing: ", reason)], date="2026-12-16")
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn("absent metadata", errs[0])
+
+    def test_exclude_with_affirmative_inspection_passes(self):
+        for reason in ("**EXCLUDE** — empty description; read the README on 2026-12-16: a fork of vLLM, no changes",
+                       "**EXCLUDE** — blank about field; per its README this is a dataset mirror",
+                       "**EXCLUDE** — no description; the code is a thin wrapper, repository read at `a1b2c3d`"):
+            with self.subTest(reason=reason):
+                self.assertEqual(self.errs([row("org/thing: ", reason)], date="2026-12-16"), [])
+
+    def test_exclude_that_read_the_readme_passes(self):
+        # The escape hatch: an empty About field is fine as context once somebody read the artifact.
+        line = row("org/thing: ", "**EXCLUDE** — empty description, but the README is a three-line "
+                                  "wrapper around torch.compile with no evaluation")
+        self.assertEqual(self.errs([line], date="2026-12-16"), [])
+
+    def test_pending_on_empty_description_passes(self):
+        # How the same situation was handled correctly: ucb-bar/atlas-kernels and tile-ai/TileSight.
+        line = row("ucb-bar/atlas-kernels: ", "**PENDING** — empty description; read the README")
+        self.assertEqual(self.errs([line], date="2026-12-16"), [])
+
+    def test_metadata_guard_does_not_apply_before_the_rule_date(self):
+        line = row("InferMatrixLab/InferRSI: ", "**EXCLUDE** — empty description, no documentation to assess (72 stars)")
+        self.assertEqual(self.errs([line], date="2026-11-15"), [])
+
     def test_repo_event_rows_not_source_rows(self):
         # Indexed-repo event rows begin with a date too, but use IGNORE/NOTE-IN-REPOS/UPDATE-DIGEST.
         line = "| 2026-11-20 | uw-syfi/vibesys #4354 add the megakernel blog workloads | commit | **IGNORE** — maintenance |"

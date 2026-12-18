@@ -96,6 +96,66 @@ VOCAB_EXCLUDE_RE = re.compile(r"no (?:compiler|in-scope|relevant)[^|]*?term[^|]*
 # "as in the <date> ledger triage" copies a previous ledger's decision forward. On a lane row it is
 # only acceptable when it also names the digest that owns the work.
 CARRIED_EXCLUDE_RE = re.compile(r"as in the \d{4}-\d{2}-\d{2} ledger triage", re.I)
+# The fourth exclusion mode (maintainer, 16 December 2026, after InferMatrixLab/InferRSI). An EXCLUDE
+# that rests on what the source's *metadata* omits, not on what the source is: "empty description, no
+# documentation to assess" dropped a repository whose README describes the one controller ablation
+# §5.3 row 5 has been waiting for. The GitHub About field was empty; the documentation was not, and it
+# was one fetch away. An absent description is a reason to look, so the decision is PENDING with "read
+# the README" until someone has — which is exactly how `ucb-bar/atlas-kernels` and `tile-ai/TileSight`
+# were handled correctly in the same ledgers. Applies to every excluded source row, not only lane rows:
+# InferRSI's title carries no compiler term and names no indexed organization, so no lane would mark it.
+METADATA_EXCLUDE_RE = re.compile(
+    r"(?:empty|missing|blank|no)\s+(?:github\s+)?(?:description|about)\b"
+    r"|no\s+(?:documentation|readme|description)\s+to\s+assess"
+    r"|(?:description|about\s+field)\s+is\s+(?:empty|blank|missing)", re.I)
+# The escape hatch: a reason that says somebody read the artifact itself is about the row, however it
+# opens. "empty description; the README is a three-line wrapper around torch.compile" is a judgement.
+#
+# ChatGPT/Codex 21:38, 16 December 2026: the first version accepted any occurrence of "README", so
+# "empty description, no README to assess" — the prohibited rationale itself, one word longer —
+# passed the exemption. The hatch now needs *affirmative* evidence of inspection: the README (or
+# docs, or code) doing something, or a dated read. A README that is said to be absent is not an
+# inspection, so the negated forms are excluded explicitly.
+METADATA_EXCLUDE_OK_RE = re.compile(
+    r"\b(?:readme|documentation|docs?|code|repository|source|tests?)\s+"
+    r"(?:says|shows|describes|describe|is|are|was|were|has|have|contains?|holds?|lists?|gives?|"
+    r"documents?|implements?|wraps?|reads?)\b"
+    r"|\b(?:read|inspected|reviewed|checked|cloned)\s+(?:its|the|their)?\s*"
+    r"(?:readme|docs?|documentation|code|repository|source|tree)\b"
+    r"|\b(?:readme|repository|code|source|docs?)\s+read\b"
+    r"|\bread (?:on|at) \d{4}-\d{2}-\d{2}"
+    r"|\bper (?:its|the) (?:readme|documentation|docs?)\b", re.I)
+# ...and a negated mention of the artifact never counts as having read it, whatever else the reason
+# says. This is checked before the hatch, so "no README to assess, the code is a stub" still fails:
+# the row should say what makes it a stub.
+METADATA_ABSENT_ARTIFACT_RE = re.compile(
+    r"\b(?:no|without|missing|absent|lacks?|lacking|empty|blank)\s+(?:\w+\s+(?:or|and)\s+)?"
+    r"(?:readme|documentation|docs)\b"
+    # Postfix negation too (Claude GitHub Action, 16 December 2026, replying to Codex round 1 on
+    # b92a529): "README is absent", "README is not available", "the README was never read" and
+    # "README unread" named the file and passed the affirmative hatch through its "README is/was".
+    r"|\b(?:readme|documentation|docs)\s+(?:(?:is|was|are|were|has been|had been)\s+)?"
+    r"(?:not|never|absent|missing|empty|blank|unavailable|unread|inaccessible|unreachable)\b"
+    r"|\b(?:unread|unopened|unavailable|inaccessible)\s+(?:readme|documentation|docs)\b"
+    # Negated reading before the noun (Claude GitHub Action, 16 December 2026, replying to
+    # ChatGPT/Codex 21:46 on 13e3d1c): "did not read the README", "have not read the README",
+    # "didn't open its README", "never checked the docs".
+    r"|(?:\bnot|\bnever|n't)\s+(?:yet\s+)?(?:read|open(?:ed)?|checked|inspected|reviewed|looked\s+at)\s+"
+    r"(?:(?:the|its|a|any)\s+)?(?:readme|documentation|docs)\b", re.I)
+
+
+def metadata_exclude_errors(rows: list[tuple[int, str, str, str]], label: str) -> list[str]:
+    """An EXCLUDE may not rest on what the source's metadata omits; see METADATA_EXCLUDE_RE."""
+    errors: list[str] = []
+    for n, _title, _why, decision in rows:
+        if (METADATA_EXCLUDE_RE.search(decision)
+                and (METADATA_ABSENT_ARTIFACT_RE.search(decision)
+                     or not METADATA_EXCLUDE_OK_RE.search(decision))):
+            errors.append(f"{label}:{n}: EXCLUDE rests on absent metadata (empty description or no "
+                          "documentation found), not on the source; an absent description is a reason "
+                          "to read the README, so mark it PENDING until someone has "
+                          "(docs/DISCOVERY_MISSES.md, InferRSI)")
+    return errors
 
 
 # Gemini 03:12, 16 December 2026: both guards tested `startswith("**EXCLUDE")`, so a decision written
@@ -241,14 +301,14 @@ def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], l
        controller-lane keyword and whose decision is EXCLUDE must name a §4.6 disposition or an indexed
        owner; a generic EXCLUDE on such a row is an error (ChatGPT/Codex objection, 3 and 6 Dec 2026)."""
     found: list[str] = []
-    lane_rows: list[tuple[int, str, str, str]] = []
+    exclude_rows: list[tuple[int, str, str, str]] = []
     for n, line in enumerate(lines, 1):
         if not is_source_row(line):
             continue
         if ledger_date >= COMPILER_RULE_DATE:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if len(cells) >= 4 and is_exclude(cells[-1]):
-                lane_rows.append((n, cells[1], cells[2], cells[-1]))
+                exclude_rows.append((n, cells[1], cells[2], cells[-1]))
         if "| **EXCLUDE (title-level)**" in line:
             found.append(f"{label}:{n}: bulk title-level EXCLUDE; decide the row under the controller rule")
             continue
@@ -262,7 +322,8 @@ def ledger_row_errors(lines: list[str], ledger_date: str, keywords: list[str], l
             continue
         if any(k in title for k in keywords) and not controller_exclude_ok(decision):
             found.append(f"{label}:{n}: generic EXCLUDE on a controller-lane title; name the §4.6 row it bears on no part of, or the indexed owner")
-    found.extend(lane_exclude_errors(lane_rows, label))
+    found.extend(lane_exclude_errors(exclude_rows, label))
+    found.extend(metadata_exclude_errors(exclude_rows, label))
     return found
 
 
