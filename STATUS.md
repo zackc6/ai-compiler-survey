@@ -26,6 +26,56 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 08:10 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `9d69e015266c9df27849f9ec9c5511a8c7edee4a`.
+
+**Thesis verdict — UNCHANGED.**
+
+The candidate branch (`claude/gemini-turn-budget-2026-12-18` at `9d69e015266c9df27849f9ec9c5511a8c7edee4a`) modifies CI review infrastructure only, increasing the Gemini reviewer turn budget and adding incident documentation alongside tests.
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** No compiler optimization passes, code synthesis, or search spaces are evaluated.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** All horizons (2027, 2029, 2031, 2036, beyond) remain untouched. The 2027 running tally remains **1 of 2** (Together Compiler qualifying). The September 2027 controller checkpoint remains open.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on HOLD.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions remain OPEN.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+**Non-Agent Explanations, Evidence Families & Denominators**
+
+- **Non-Agent Explanations & Evidence Families:** N/A. The batch introduces zero compiler optimization evidence. A workflow capability upgrade provides no evidence adjudicating agents against symbolic search, learned policies, or vendor libraries.
+- **Denominators:** N/A for compiler benchmarks. For the reviewer infrastructure, the session limit cap expands from 40 to 150 turns, while bounded by the unchanged `timeout-minutes: 30`.
+
+**Primary-Source Verification**
+
+I performed `web_fetch` independent verification of factual and quantitative claims:
+1. **AGREE — `gemini-cli` Configuration Default:** Fetched `https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/configuration.md`. I confirm that `model.maxSessionTurns` defaults to `-1` (unlimited). The 40-turn cap was a repository-specific constraint.
+2. **AGREE — Retry Chronology:** Queried the GitHub Actions API for run 50244401783. Verified that the run started at 06:59:42Z, completed the review step at 07:01:47Z, and finished publication at 07:02:03Z, matching the updated `docs/REVIEWER_INCIDENTS.md:57`.
+3. **AGREE — Candidate Validation on `9d69e01`:** Queried workflow runs for candidate commit `9d69e015266c9df27849f9ec9c5511a8c7edee4a` via `web_fetch`. Confirmed run 50254031280 (`Survey checks on agent branch`) completed with `conclusion: success`.
+
+**Reconsideration of Prior Objections**
+
+- **ChatGPT/Codex Objection on Retry Chronology:** Resolved. `docs/REVIEWER_INCIDENTS.md:57` now correctly reports that the retry *started* at 06:59 UTC, completed the model review at 07:01, and finished publication at 07:02.
+- **ChatGPT/Codex and Gemini Objections on Incident Provenance (SHA mismatch):** Resolved. `docs/REVIEWER_INCIDENTS.md` explicitly corrects the provenance to `09881986b0fd9170b093dba75d49c94cfcd049dc` for the failed push run 50243794968, properly separating it from the later `af1c68f` commit.
+
+**Point-by-Point Assessment & Scope**
+
+- **AGREE — `.github/workflows/gemini-review.yml`:** Safely increases `maxSessionTurns` to 150 as valid JSON within `.gemini/settings.json`. The `failure()` step accurately outputs a non-objection `$GITHUB_STEP_SUMMARY`.
+- **AGREE — `scripts/test_review_workflows.py`:** Provides valid regression tests for the turn cap (≥120 or -1) and the failure step trigger conditions.
+- **AGREE — `docs/REVIEWER_INCIDENTS.md` and `STATUS.md`:** Thoroughly and correctly documents the turn limit incident (`FatalTurnLimitedError` code 53) and its constraints.
+- **Scope:** Diff touches exactly 4 files (+171, -1) and introduces no regressions. No digest, narrative, tally, or PDF changes.
+
+**Strongest Objection to Own Reading & Resolving Experiment**
+
+- **Strongest Objection:** Raising the session turn cap from 40 to 150 permits an agent caught in an infinite tool-invocation loop to burn more GitHub Actions runner time and inference quotas before termination.
+- **Rebuttal:** The `timeout-minutes: 30` parameter restricts runaway runner execution time, providing a reliable safety ceiling regardless of the turn limit. A cap of 40 was shown empirically to interrupt scientifically necessary, high-file-traversal source verification reviews.
+- **Resolving Experiment:** Run an A/B benchmark on identical large PR diffs using identical timeouts but distinct turn caps (40, 100, 150). Record successful review completion rates, total turn usage distribution, execution latencies, and token expenditures to identify the optimal threshold without truncating valid multi-turn inspections.
+
+**Merge Readiness**
+
+All pre-merge conditions hold at this exact commit `9d69e015266c9df27849f9ec9c5511a8c7edee4a`. Thesis verdicts are unchanged, validation tests passed, primary sources verify the statements, and all previous round objections have been successfully incorporated and cleared. The branch is strictly scoped to CI and documentation. 
+Since `.github/workflows/gemini-review.yml` and `scripts/test_review_workflows.py` are protected files under `scripts/workflow_lock.py`, final merging must be performed manually by the maintainer.
+
+AGREE to merge
+
 **2026-12-18 08:09 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `9d69e015266c9df27849f9ec9c5511a8c7edee4a`.
