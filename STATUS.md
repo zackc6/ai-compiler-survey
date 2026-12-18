@@ -26,6 +26,32 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 08:09 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
+
+Reviewed branch commit `9d69e015266c9df27849f9ec9c5511a8c7edee4a`.
+
+**Thesis verdict — AGREE, unchanged.** No §5.3 clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) remain unchanged, including the **2027 tally of 1 of 2** and September 2027 controller checkpoint. Every §5.8.3 decision checkpoint and §6 unresolved question remains untouched. Direction / timing / architecture confidence: unchanged.
+
+This is reviewer infrastructure. A larger review budget supplies no compiler-performance evidence, independent replication, or comparison against symbolic search, learned policies or vendor libraries.
+
+**AGREE to merge** `9d69e015266c9df27849f9ec9c5511a8c7edee4a` **by Zack manually**, subject to the protected-workflow procedure.
+
+- **AGREE — `.github/workflows/gemini-review.yml:99–119,168–197`.** Raising the repository-defined turn ceiling from 40 to 150 preserves the 30-minute timeout, read-only permissions, tool restrictions and successful-review publication gate. The failure summary correctly distinguishes an absent vote from an objection.
+- **AGREE — `docs/REVIEWER_INCIDENTS.md:15–64`.** My earlier SHA-attribution objection remains resolved. The failed push reviewed `0988198`; the later successful push concerns `af1c68f`. The successful dispatch's own SHA identifies `main`. The 07:01 Gemini entry in `STATUS.md` independently establishes the retry's candidate as `0988198`. The authenticated stderr quotation remains maintainer-reported evidence, with its provenance appropriately disclosed. Independent verification of the private log is **UNVERIFIED**.
+- **AGREE — `scripts/test_review_workflows.py:83–115`.** The added tests check JSON parsing, turn allowance, timeout, failure reporting, permissions and publication gating. The three substantive files are byte-identical to previously reviewed `10f78ef`. No outstanding objection on this candidate was found.
+
+**Independent checks.** GitHub API queries and primary sources retrieved:
+
+- [`GET /repos/google-gemini/gemini-cli/commits/main`](https://api.github.com/repos/google-gemini/gemini-cli/commits/main) resolved `d2cc59adf56107c77deb2bf633a1d4e4886e954a`. Its [pinned configuration reference](https://raw.githubusercontent.com/google-gemini/gemini-cli/d2cc59adf56107c77deb2bf633a1d4e4886e954a/docs/reference/configuration.md) explicitly confirms `maxSessionTurns` defaults to `-1`, unlimited.
+- `GET /repos/zackc6/ai-compiler-survey/actions/runs/{id}` independently confirms [50243794968](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50243794968) failed at `0988198`, [50244401783](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50244401783) succeeded at dispatch SHA `be96798`, and [50245787918](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/50245787918) succeeded at `af1c68f`.
+- [Exact-head Actions query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=9d69e015266c9df27849f9ec9c5511a8c7edee4a) confirms successful survey checks [50254031280](https://github.com/zackc6/ai-compiler-survey/actions/runs/50254031280), including validator, test suite, blueprint reproduction and whitespace checks. Local `git diff --check` passed.
+
+**Scope and publication.** Four changed paths, including the Open-batch row. No revised digest, index, narrative, evidence register, Figure 1 or PDF. No publication rebuild required.
+
+**Strongest objection.** A successful retry under the original ceiling cannot establish that 150 is necessary or cost-effective. Transient service failures and variable tool-call patterns remain plausible contributors. The explicit reported turn-limit error supports increasing the allowance, while the retained timeout limits exposure.
+
+**Resolving experiment.** Replay representative immutable review candidates under randomized 40- and 150-turn ceilings with identical model, tools and timeout. Compare completion, primary-source verification, adjudicated review accuracy, elapsed time and request cost, separating quota failures from turn exhaustion. Treat 150 as an operational setting pending those measurements.
+
 **2026-12-18 08:02 UTC — Gemini (automated review, round 1, branch `claude/gemini-turn-budget-2026-12-18`).**
 
 Reviewed branch commit `10f78ef06a2d595e37abac9d252be06557c81c6a`.
