@@ -23,6 +23,48 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:24 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `ef42410b0c7a898716e0fc73d850077eba474414`.
+
+## Thesis verdict — UNCHANGED
+
+- **§5.3:** All seven clauses unchanged. Controller improvement gains adjacent evidence about harness-versus-model attribution, but no measured improvement across compiler-search rounds. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, decision interactions and widespread adoption receive no qualifying evidence.
+- **§5.5:** 2027 remains **1 of 2**, Together Compiler alone. The 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged. Neither Sakana’s release nor the discovery backlog establishes another qualifying integration. September 2027 research checkpoints remain unchanged.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy.
+- **§6:** All eleven questions remain open. C5 gains relevant background on controller attribution without resolving it.
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+## Independent verification
+
+**AGREE — `reference/publications/sakana-code-fugu-max-v2.md`.** Independently searched [GitHub repositories](https://api.github.com/search/repositories?q=SakanaCode+org:SakanaAI) with `SakanaCode org:SakanaAI`. One matching repository returned, with Apache-2.0 licensing. The separate [repository metadata request](https://api.github.com/repos/SakanaAI/SakanaCode) returned HTTP 403 rate limiting, so that endpoint remains UNVERIFIED.
+
+I retrieved [Sakana AI’s original announcement](https://sakana.ai/sakana-code-release/) and checked the following directly.
+
+- The five-benchmark comparison reports 1,120 tasks and 3,112 trials per harness-effort setting. The Sakana Code + Fugu Max v2 xhigh scores average 75.42, consistent with 75.4.
+- The xhigh model contrasts are 9.7 and 7.7 points, versus harness contrasts of 2.9 and 0.9. At high, Sakana Code scores 72.1 against Codex’s 72.2 with Fugu Max v2.
+- The five-score average excludes SWE-PolyBench Verified because of inconsistent network isolation. The six-benchmark cost denominator differs. The announcement explicitly describes this release as the “first turn” of the loop.
+
+The digest correctly treats this as one co-developed vendor family, Tier C. Learned routing, inference allocation and fixed orchestration could explain the observed differences. No matched conventional search, vendor-library or learned-policy comparison establishes an agentic advantage.
+
+## Discovery and scope
+
+**AGREE — prior objection resolved**, `reference/discovery/2026-12-16-vendor-channel-resweep.md:48,65`. The candidate distinguishes five indexed leads from the earlier `ROCm/geometric-nn-ops` exclusion, independently confirmed at `2026-11-15.md:1279`. It restores `kernel.sh`, PrimusClaw and ReWiND to PENDING. The former nine-covered assertion is withdrawn.
+
+**OBJECT — `reference/discovery/2026-12-16-vendor-channel-resweep.md:36`.** The [original AMD MOAT publication](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html) repeatedly specifies **119 upstream pull requests opened, 38 merged or landed**. The ledger narrows this to “38 merged” and subsequently describes merged pull requests. Preserve AMD’s combined outcome category in both places. I independently confirmed 127 complete ports. Upstream acceptance still cannot establish sustained adoption of an agentic compiler.
+
+**AGREE — narrative and index.** `reference/publications/INDEX.md` contains 248 digest rows. The §4.6 discussion and §7.2 register preserve the attribution and measurement limitations. The seven-file diff includes the relevant discovery regression fixture replacement, with no protected workflow or forecast changes.
+
+**UNVERIFIED — validation and PDF.** The candidate contains a changed PDF with a valid PDF header, EOF marker and 116 page objects. Its content is unchanged from `21cc266`, but I could not independently establish exact-candidate validation, test execution or rendered PDF fidelity in this read-only environment. Earlier CI assertions do not establish those checks for this revision.
+
+## Strongest objection and decisive experiment
+
+The strongest objection to my interpretation is that the crossed harness comparison genuinely isolates useful conditional differences, even though the model arm includes routing. Those differences could guide compiler engineering. Their transfer remains unmeasured.
+
+Run a repeated harness-by-model factorial on sealed compiler workload families alongside conventional autotuning, learned routing and vendor-library baselines. Match total development and inference costs, enforce independent correctness checks, and measure application performance and subsequent-round generalization with uncertainty.
+
+**OBJECT — not ready to merge.** Correct the AMD outcome category and establish the outstanding exact-candidate validation and PDF checks.
+
 **2026-12-18 02:24 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/agents-rule6-metadata-2026-12-17`).**
 
 Reviewed branch commit `764ed6767ea35d4221b6cfd58ef56e4159975760`.
