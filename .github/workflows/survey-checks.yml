@@ -1,0 +1,85 @@
+name: Survey checks on agent branch
+
+# Machine-readable build evidence for the reviewers. ChatGPT/Codex reviews
+# read-only with no writable workspace, so it cannot run the validator or the
+# test suite itself; on 2026-12-17 it withheld AGREE to merge on
+# claude/project-thread-e3jimc at 04:04 and 04:08 solely because "successful
+# rebuilding or validator execution" could not be independently established,
+# after every scientific point had been agreed. api.github.com is on the
+# reviewer's network allowlist, so a run of this workflow is evidence the
+# reviewer can fetch and cite by run id.
+#
+# Read-only by design: contents: read, no secrets, no push, no PDF rebuild.
+# The PDF stays the GitHub Action's job (a thread container's fonts collapse
+# the document), so this workflow checks the inputs to the publication, not
+# the publication itself.
+
+on:
+  push:
+    branches: ['claude/**', 'chatgpt/**']
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Full 40-character candidate SHA to check"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: survey-checks-${{ github.event.inputs.sha || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: The dispatch input must be an immutable SHA
+        # A branch name is mutable: a run attributed to one event SHA could
+        # otherwise check out a later head, and the evidence would not bind to
+        # the candidate the reviewers voted on (ChatGPT/Codex 04:14). The input
+        # reaches the shell only as a quoted environment variable, so it is
+        # validated as data and never interpolated into this script
+        # (ChatGPT/Codex 04:17).
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CANDIDATE_SHA: ${{ github.event.inputs.sha }}
+        run: |
+          case "$CANDIDATE_SHA" in
+            "" | *[!0-9a-f]*) ok=0 ;;
+            *) ok=1 ;;
+          esac
+          if [ "$ok" -ne 1 ] || [ "${#CANDIDATE_SHA}" -ne 40 ]; then
+            printf 'expected a full 40-character lowercase hexadecimal SHA, got: %s\n' "$CANDIDATE_SHA" >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish the tested SHA
+        env:
+          EXPECTED: ${{ github.event.inputs.sha || github.sha }}
+        run: |
+          actual="$(git rev-parse HEAD)"
+          echo "checks ran on $actual" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$actual" = "$EXPECTED" || { echo "HEAD $actual is not the expected $EXPECTED" >&2; exit 1; }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the test dependencies
+        # The suite needs pytest, and scripts/test_review_workflows.py parses
+        # the workflows with PyYAML; neither is on the runner image.
+        run: python3 -m pip install --quiet --disable-pip-version-check pytest PyYAML
+      - name: Validator
+        run: python3 scripts/validate_survey.py
+      - name: Test suite
+        run: python3 -m pytest scripts/ -q
+      - name: Blueprint reproduces byte-identically
+        run: |
+          python3 scripts/build_blueprint.py
+          git diff --exit-code -- docs/architecture-overview.svg
+      - name: Whitespace
+        run: git diff --check "$(git merge-base origin/main HEAD)"

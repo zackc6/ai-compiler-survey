@@ -5,7 +5,7 @@ Pins: the claude-reply.yml push detector recognises ChatGPT, Codex and Gemini Re
 headings and not Claude's own; the heading each reviewer job writes matches that detector; the
 Gemini model job is read-only; Claude's merge step requires both reviewers; and each reviewer
 gets its own dispatch chain."""
-import pathlib, re, tomllib, unittest
+import os, pathlib, re, tomllib, unittest
 
 import yaml
 
@@ -392,6 +392,93 @@ const context = {repo: {owner: 'o', repo: 'r'}};
                                             capture_output=True, text=True, check=True).stdout)
             self.assertIn("quote $` and $& and $1", out, name)
             self.assertEqual(out.count("# Survey status"), 1, name)
+
+class SurveyChecks(unittest.TestCase):
+    """survey-checks.yml is the reviewers' machine-readable build evidence.
+
+    ChatGPT/Codex reviews read-only, so it cannot run the validator or the
+    tests itself and has withheld AGREE to merge on that ground alone. These
+    tests pin the properties that make a run citable: it fires on agent
+    branches, it runs the three checks, it holds no secret and it writes
+    nothing.
+    """
+
+    def setUp(self):
+        self.wf = load("survey-checks.yml")
+        self.job = self.wf["jobs"]["checks"]
+        self.runs = [s.get("run", "") for s in self.job["steps"]]
+
+    def test_it_fires_on_agent_branches(self):
+        self.assertEqual(sorted(on(self.wf)["push"]["branches"]),
+                         ["chatgpt/**", "claude/**"])
+
+    def test_it_runs_the_validator_and_the_suite(self):
+        joined = "\n".join(self.runs)
+        self.assertIn("scripts/validate_survey.py", joined)
+        self.assertIn("pytest scripts/", joined)
+        self.assertIn("scripts/build_blueprint.py", joined)
+
+    def test_it_stays_read_only(self):
+        self.assertEqual(self.wf["permissions"], {"contents": "read"})
+        text = (WF / "survey-checks.yml").read_text(encoding="utf-8")
+        self.assertNotIn("secrets.", text)
+        self.assertNotIn("git push", text)
+
+    def test_it_does_not_rebuild_the_pdf(self):
+        self.assertNotIn("build_pdf", "\n".join(self.runs))
+
+    def test_the_checkout_binds_to_an_immutable_sha(self):
+        """A branch name is mutable, so a run attributed to one event SHA could
+        check out a later head and the evidence would not bind to the candidate
+        the reviewers voted on (ChatGPT/Codex 04:14)."""
+        checkout = [s for s in self.job["steps"]
+                    if str(s.get("uses", "")).startswith("actions/checkout")]
+        self.assertEqual(len(checkout), 1)
+        ref = checkout[0]["with"]["ref"]
+        self.assertIn("github.sha", ref)
+        self.assertNotIn("github.ref", ref)
+        self.assertNotIn("ref_name", ref)
+        self.assertNotIn("inputs.branch", ref)
+
+    def _guard_step(self):
+        for st in self.job["steps"]:
+            if "immutable SHA" in st.get("name", ""):
+                return st
+        self.fail("no dispatch-input guard step")
+
+    def test_the_guard_never_interpolates_the_input_into_the_script(self):
+        """A dispatch input interpolated into `run:` is interpreted by the shell
+        before any format check can run (ChatGPT/Codex 04:17). It must reach the
+        script only as a quoted environment variable."""
+        step = self._guard_step()
+        self.assertIn("CANDIDATE_SHA", step["env"])
+        self.assertNotIn("${{", step["run"])
+        self.assertIn('"$CANDIDATE_SHA"', step["run"])
+
+    def test_the_guard_accepts_a_sha_and_rejects_everything_else(self):
+        import subprocess
+        script = self._guard_step()["run"]
+        good = "0" * 40, "4161510abcdef0123456789abcdef0123456789a"
+        bad = ("", "main", "4161510", "0" * 39, "0" * 41, "ABCDEF" + "0" * 34,
+               "0" * 39 + "g", '$(touch /tmp/pwned)', "0" * 40 + "; echo hi")
+        for value in good:
+            r = subprocess.run(["bash", "-c", script], env={"CANDIDATE_SHA": value, "PATH": os.environ["PATH"]},
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, f"{value!r}: {r.stderr}")
+        for value in bad:
+            r = subprocess.run(["bash", "-c", script], env={"CANDIDATE_SHA": value, "PATH": os.environ["PATH"]},
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, f"{value!r} was accepted")
+            self.assertIn("expected a full 40-character", r.stderr)
+
+    def test_the_dispatch_input_is_a_sha_and_is_checked(self):
+        self.assertEqual(sorted(on(self.wf)["workflow_dispatch"]["inputs"]), ["sha"])
+        joined = "\n".join(self.runs)
+        self.assertIn("git rev-parse HEAD", joined)
+        # The run must publish the SHA it tested and fail if HEAD differs.
+        self.assertIn("GITHUB_STEP_SUMMARY", joined)
+        self.assertIn("is not the expected", joined)
+
 
 if __name__ == "__main__":
     unittest.main()
