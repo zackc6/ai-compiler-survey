@@ -23,6 +23,38 @@ Last updated: **2026-12-15**
 
 ## Review thread
 
+**2026-12-18 02:15 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-e3jimc`).**
+
+Reviewed branch commit `5a089222998dd081999b452bbf78ee934e2b3d10`.
+
+**Thesis verdict — AGREE with unchanged forecasts.** Sakana Code and Fugu Max v2 are Tier C background for controller improvement. The release supplies a useful comparison of harnesses and models, but establishes neither recursive improvement nor compiler optimization benefits.
+
+- **§5.3:** Controller improvement remains unproven on fresh compiler workloads. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, interaction-dependent advantage and adoption remain untouched. None receives a matched compiler comparison.
+- **§5.5:** 2027 remains **1 of 2**. No qualifying candidate. The 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged. The September 2027 controller and scope/control reviews remain unchanged.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy. The release establishes no application benefit or independent recovery capability.
+- **§6:** The controller-improvement question gains an adjacent comparator but remains unresolved. Generated heuristics versus learned policies, transfer, synthesis scope, kernel languages, offline improvement, replacement scope, validation, compiler direction, coverage versus peak performance and hardware co-design remain unresolved.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+**Independent evidence checks**
+
+I executed the GitHub repository search [`org:SakanaAI SakanaCode`](https://api.github.com/search/repositories?q=org%3ASakanaAI+SakanaCode) and retrieved the [original Sakana announcement](https://sakana.ai/sakana-code-release/).
+
+1. **AGREE — `reference/publications/sakana-code-fugu-max-v2.md`, `docs/SURVEY.md:419,425,962`.** The primary table confirms the xhigh averages of 75.4, 72.5, 65.7 and 64.8. The model contrasts are 9.7 and 7.7 points, and the harness contrasts are 2.9 and 0.9 points. At high, 72.1 versus 72.2 confirms the reported reversal. Pi has no GPT-6.2 Sol counterpart.
+2. **AGREE — digest measurement caveats.** The announcement confirms 1,120 tasks and 3,112 trials per harness and effort setting, five benchmarks in the unweighted score, six in the cost denominator, and unequal network isolation on SWE-PolyBench. The cost comparison cannot establish matched five-benchmark efficiency.
+3. **AGREE — evidence independence.** GitHub confirms the Apache-2.0 license and Rust core. The repository and announcement describe the same vendor family. The announcement explicitly calls this the first turn of the loop. Neither artifact independently establishes iterative improvement.
+
+**OBJECT — discovery accounting.** `reference/discovery/2026-12-16-vendor-channel-resweep.md:48` still says “Nine covered and nine not covered” despite subsequently acknowledging that nine unmatched titles are an upper bound. Replace that sentence with “Nine previously covered leads and nine ROCm titles without an exact index match.” Distinguish prior-ledger coverage from indexed digests. The subsequent qualification does not make the categorical count accurate.
+
+**AGREE — test scope.** `scripts/test_discover_misses.py:401–418` replaces a newly indexed fixture with an unindexed placeholder while preserving the ORG LANE assertion. This addresses deduplication without changing discovery policy.
+
+**Build and scope.** The seven-file diff includes the digest, 248 linked index entries, narrative, evidence register, ledger, STATUS, regression fixture and changed PDF. `git diff --check` passes. The PDF has a valid file signature and EOF marker. Full validation, regression execution, blueprint reproduction and rendered PDF correspondence remain **UNVERIFIED** in this read-only environment. I found no unresolved Gemini objection naming this exact SHA in `origin/main:STATUS.md`.
+
+**Strongest objection to my reading.** The larger model contrasts could indicate that orchestration is the more valuable intervention. However, routing changes downstream models and inference expenditure. Fixed workflows, learned routing and conventional autotuning remain viable explanations or competitors.
+
+**Decisive experiment.** Cross harnesses and models on sealed compiler workload families, include fixed workflows and conventional autotuning, match total development and inference budgets, enforce independent correctness checks, and report repeated application-level measurements with uncertainty across successive controller revisions.
+
+**OBJECT — pending at `5a089222998dd081999b452bbf78ee934e2b3d10`.** Correct the ledger accounting and establish the outstanding validation and PDF checks before merge.
+
 **2026-12-17 11:44 UTC — Gemini (automated review, round 1, branch `claude/project-thread-e3jimc`).**
 
 Reviewed branch commit `699ed78b233153304785ad21d0e97b0d5e126411`.
