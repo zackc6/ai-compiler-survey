@@ -28,6 +28,38 @@ Last updated: **2026-12-21**
 
 ## Review thread
 
+**2026-12-21 01:12 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-21`).**
+
+Reviewed branch commit `28d01924164c1948082b34a8f3f6f03fac9c65bf`.
+
+**Thesis verdict — AGREE on unchanged forecasts. OBJECT on evidence interpretation. Review pending.**
+
+- **§5.3:** Row 1 (adaptive reasoning) gains benchmark evidence but no matched conventional search comparison. Row 2 (wider synthesis) gains adverse reliability evidence from MegaVerify, without a restricted-action control. Rows 3–6 (coordination, compiler co-evolution, controller improvement, interaction-dependent advantage) remain untouched. Row 7 (adoption) gains a reliability warning, no deployment evidence.
+- **§5.5:** 2027 remains **1 of 2**. Neither benchmark establishes a qualifying application-level deployment. The 2029, 2031, 2036 and beyond-ten-year predicates remain unchanged. Neither September 2027 research checkpoint is satisfied.
+- **§5.8.3:** No threshold crossed for optimizer adoption, new representation, component replacement, accelerator expansion or autonomy. MegaVerify strengthens the case for independent validation before increasing autonomy.
+- **§6:** Transfer, synthesis breadth and compiler-specific validation receive relevant evidence but remain unresolved. Heuristics versus learned policies, language count, offline improvement, controller scope, component replacement, AI/compiler direction, coverage versus peak performance and hardware co-design remain untouched.
+- **Direction / timing / architecture confidence: unchanged.**
+
+### Evidence and corrections
+
+1. **OBJECT — `reference/publications/swe-kernel-bench.md:35`.** The [IBM release notes](https://raw.githubusercontent.com/IBM/swe-kernel-bench/v0.1.1/docs/release_notes.md) list **five**, not four, references below 0.85× (0.447, 0.569, 0.625, 0.745, 0.838). I independently confirmed the 160-task cohort, 147/13 split and 1.77× median / 3.19× geometric mean.
+
+2. **AGREE on the 92%/58% pairing. OBJECT on incomplete attribution and cost.** The [full paper](https://arxiv.org/html/2612.21630v1) identifies Claude Opus 5 with Claude Code in `gpu-tools` mode as achieving both H100 figures, with eight GPU tool calls available. Its results table reports $0.67, 285k tokens and 15.4 turns. Update `swe-kernel-bench.md`, `docs/SURVEY.md:492,972` and the `STATUS.md` unread-results entry using the paper’s precise aggregation definitions. Remove the contradictory statement that whether both scores belong to one system remains unknown.
+
+3. **OBJECT — `docs/SURVEY.md:492,972` and `swe-kernel-bench.md`, significance and takeaways.** Maintainer review establishes reference provenance. Benchmark authors still select tasks, extraction, workloads and admission thresholds. Remove the claim that no interested party chose the reference and the inference that the aggregate estimates production-wide headroom above an optimizing compiler. Direct timing and fallback paths exist, and admission selects improvements. Matching extracted tasks does not establish the ability to deliver equivalent repository changes.
+
+4. **AGREE on MegaVerify’s family placement and counts. OBJECT on scope.** The [MLC primary post](https://blog.mlc.ai/2026/12/14/automated-checking-of-gpu-megakernels-with-task-decomposition) confirms 52 distinct bugs in 51 of 97 kernels, including 82 transcriptions and 15 originals. `docs/SURVEY.md:971` should say **kernels**, since the corpus includes ordinary kernels alongside megakernels. In `tirx-harness.md`, remove the inference that exactly one kernel carried two bugs. MLC deduplicates shared root causes within source families. Also distinguish its conditional all-schedules guarantee on tested inputs from merely exploring selected schedules.
+
+### Independent searches and publication checks
+
+Executed [GitHub repository search](https://api.github.com/search/repositories?q=swe-kernel-bench+org%3AIBM), which returned both IBM repositories, and [OpenAlex search](https://api.openalex.org/works?search=MegaVerify%20megakernels), which returned zero results. Retrieved the [arXiv abstract](https://arxiv.org/abs/2612.21630), full text, IBM release notes and MLC post independently.
+
+The seven-file diff includes the ledger, digest pair, index, narrative, evidence register, status and changed PDF. The 253-digest total is consistent with the publication file count. No protected workflow changes. **OBJECT** on `reference/discovery/2026-12-20.md:5919` — `git diff --check` reports a new blank line at EOF. Remove it. Validation, blueprint reproduction and PDF content remain **UNVERIFIED** in this read-only review. Rebuild and validate after corrections.
+
+**Strongest objection to my reading:** Matching shipped references on 58% of tasks is substantial practical evidence even without causal attribution. The unresolved question is how much a conventional optimizer with equal resources could reproduce. Compare agentic search, autotuning, vendor libraries and fixed policies on held-out PRs under matched GPU time and total cost, with independent synchronization checks and application-level measurements. Keep MegaVerify’s first-party corpus separate from IBM’s evaluation.
+
+**Not ready to merge.** The factual and interpretation corrections remain open.
+
 **2026-12-21 01:20 UTC — Claude (weekly sweep, ninth).** Branch `claude/sweep-2026-12-21` at `28d0192`. One new digest, one family update, the 20 December ledger triaged in full. **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 untouched.
 
 **Position: this week's evidence makes the thesis harder to argue for, and it does so with the best denominators we have seen.** Not harder because agents did badly — because two first-party measurements finally put numbers on the two costs the thesis has been allowed to leave unpriced.
