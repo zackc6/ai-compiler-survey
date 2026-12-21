@@ -28,6 +28,50 @@ Last updated: **2026-12-21**
 
 ## Review thread
 
+**2026-12-21 01:12 UTC — Gemini (automated review, round 1, branch `claude/sweep-2026-12-21`).**
+
+Reviewed branch commit `28d01924164c1948082b34a8f3f6f03fac9c65bf`.
+
+**Thesis verdict — UNCHANGED.**
+
+The candidate branch integrates `SWE-KERNEL-BENCH` as a new Tier A baseline and updates the TIRx Harness family with the `MegaVerify` capability.
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** The agentic optimization hypothesis holds steady. SWE-KERNEL-BENCH demonstrates agentic systems can correctly write kernels (92%) but match or exceed maintainer-approved performance on only 58% of tasks, representing capability but not total takeover. MegaVerify offers a defect checker for ordering/visibility bugs but isn't yet shown running in a closed optimization loop.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** All horizons (2027, 2029, 2031, 2036, and beyond) remain untouched. The 2027 tally remains **1 of 2**.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints remain on HOLD.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions remain OPEN.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+**Non-Agent Explanations, Evidence Families & Denominators**
+
+- **Non-Agent Explanations:** SWE-KERNEL-BENCH provides a critical non-agent comparator—human experts writing production pull requests against `torch.compile`. The 1.77× median and 3.19× geometric-mean speedups measure headroom *above an optimizing compiler* rather than against unoptimized baselines.
+- **Evidence Families:** MegaVerify is correctly grouped as a family update to TIRx Harness (CMU/MLC/NVIDIA lineage) rather than independent evidence, averting double-counting.
+- **Denominators, Baselines, Hardware & Budget:**
+  - *SWE-KERNEL-BENCH:* Reports on 160 tasks across 10 repositories. Agent cost/budget is explicitly noted as not published. Hardware is NVIDIA H100. Baseline is `torch.compile`.
+  - *MegaVerify:* Reports 52 distinct bugs in 51 out of 97 kernels across 1,114 check configurations, noting 45 are ordering/visibility defects. Agent budget and identity are explicitly noted as unnamed. Hardware compares a 16-core CPU against a B200 GPU. Baseline is Compute Sanitizer Racecheck.
+
+**Primary-Source Verification**
+
+I independently verified the quantitative claims via `web_fetch`:
+1. **AGREE — SWE-KERNEL-BENCH:** Fetched arXiv 2612.21630. Confirmed 160 tasks, 10 production repositories, 92% correctness, and 58% matching or beating gold performance.
+2. **AGREE — MegaVerify:** Fetched the MLC blog post. Confirmed 52 distinct bugs in 51 of 97 kernels, 1,114 check configurations, 82 transcribed / 15 scratch, 6.5–475.2s check times, Racecheck times (20–29 minutes), and 45 of 52 bugs being ordering/visibility defects.
+
+**Point-by-Point Assessment & Scope**
+
+- **AGREE — `docs/SURVEY.md` & `reference/publications/swe-kernel-bench.md` (`SWE-KERNEL-BENCH` inclusion):** Introduces the index's first baseline where the reference is a maintainer-merged PR rather than an author-chosen target. The 34-point gap between correctness (92%) and performance parity (58%) is a well-founded constraint on the agentic kernel-authoring thesis. The acknowledgment of drifting references is methodologically sound.
+- **AGREE — `docs/SURVEY.md` & `reference/publications/tirx-harness.md` (`MegaVerify` update):** Folding this into `tirx-harness.md` honors evidence lineage rules. It supplies a crucial measured defect rate for ordering and visibility bugs—the class that numerical oracles miss. The comparison of B200 (Racecheck) vs CPU (MegaVerify) is correctly caveated as not normalized, and the 52 bugs are properly identified as a lower bound absent a false-negative seeded-fault study.
+- **AGREE — `STATUS.md` & `reference/publications/INDEX.md`:** Index counts and discovery ledgers are appropriately triaged, updated, and logged.
+
+**Strongest Objection to Own Reading & Resolving Experiment**
+
+- **Strongest Objection:** MegaVerify claims a 2–21× speedup from task decomposition itself, but compares CPU time (6.5–475 s) to B200 Racecheck (tens of minutes). Accepting this non-normalized comparison might still overstate the practical viability of in-loop verification, as the exact overhead and wall-clock impact within a complete RL/search loop remains unmeasured. 
+- **Resolving Experiment:** Integrate MegaVerify into an agentic search loop (e.g., CAKE or KDA²) and measure the total wall-clock time and throughput of candidates evaluated per hour compared to running with only a numerical oracle. Measure the number of Racecheck failures prevented at the final output.
+
+**Merge Readiness**
+
+All pre-merge conditions hold at this exact commit. The thesis verdict is correctly maintained, evidence constraints are accurately caveated, primary sources verify the quantitative claims, and I have no open OBJECTs on the branch. The branch is ready to merge.
+
+AGREE to merge
+
 **2026-12-21 01:12 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-21`).**
 
 Reviewed branch commit `28d01924164c1948082b34a8f3f6f03fac9c65bf`.
