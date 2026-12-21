@@ -138,6 +138,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | GPU kernels & inference compilers | University of Michigan | arXiv | [Kernel Forge: Agent Harness for CUDA Kernel Opt](kernel-forge.md) | [source](https://arxiv.org/abs/2607.24762) |
 | 2026 | paper | GPU kernels & inference compilers | University of Toronto · Standard Kernel | arXiv | [CuTeGen: Agentic GPU Kernels using CuTe](cutegen.md) ★ CuTe lane / C4 | [source](https://arxiv.org/abs/2604.01489) |
 | 2026 | paper | GPU kernels & inference compilers | NVIDIA · UC Berkeley | arXiv | [KernelBlaster: Memory-Augmented In-Context RL for CUDA](kernelblaster.md) | [source](https://arxiv.org/abs/2602.14293) |
+| 2026 | paper | GPU kernels & inference compilers | IBM Research | arXiv · GitHub | [SWE-KERNEL-BENCH: A Live Benchmark for GPU Kernel Generation](swe-kernel-bench.md) ★ A, maintainer-merged reference | [source](https://arxiv.org/abs/2612.21630) |
 | 2026 | paper | GPU kernels & inference compilers | Carnegie Mellon University · Arm | arXiv | [KernelShift: Benchmarking Kernel Optimization Across Evolving Hardware](kernelshift.md) ★ A, CPU application denominator | [source](https://arxiv.org/abs/2611.29590) |
 | 2026 | paper | GPU kernels & inference compilers | NVIDIA | arXiv | [SOL-ExecBench: Speed-of-Light Benchmarking for Real-World GPU Kernels Against Hardware Limits](sol-execbench.md) ★ A, speed-of-light denominator | [source](http://arxiv.org/abs/2603.19173) |
 | 2026 | paper | GPU kernels & inference compilers | ByteDance Seed · Tsinghua University AIR | arXiv | [CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation](cuda-agent.md) ★ A, matched harness across six models | [source](http://arxiv.org/abs/2602.24286) |
@@ -209,7 +210,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | GPU kernels & inference compilers | University of Wisconsin–Milwaukee · Illinois Institute of Technology | arXiv | [Evaluating CUDA Tile for AI Workloads on Hopper and Blackwell GPUs](cutile-evaluation.md) | [source](https://arxiv.org/abs/2604.23466v2) |
 | 2026 | company | Company infra | NVIDIA | NVIDIA Developer blog | [Advancing GPU Programming with the CUDA Tile IR Backend for OpenAI Triton](triton-tileir-backend.md) | [source](https://developer.nvidia.com/blog/advancing-gpu-programming-with-the-cuda-tile-ir-backend-for-openai-triton/) |
 | 2026 | paper | GPU kernels & inference compilers | Meta · Stanford University | arXiv | [KernelBench-Verified: Do LLM-Generated Kernels Actually Beat PyTorch?](kernelbench-verified.md) | [source](https://arxiv.org/abs/2607.16241v1) |
-| 2026 | company | GPU kernels & inference compilers | MLC community (CMU · Apache TVM) · NVIDIA KDA team | MLC blog · GitHub | [TIRx Harness: An Open Compiler Harness for Agentic GPU Programming](tirx-harness.md) ★ harness design | [source](https://blog.mlc.ai/2026/09/29/tirx-harness-an-open-compiler-harness-for-agentic-gpu-programming) |
+| 2026 | company | GPU kernels & inference compilers | MLC community (CMU · Apache TVM) · NVIDIA KDA team | MLC blog · GitHub | [TIRx Harness: An Open Compiler Harness for Agentic GPU Programming](tirx-harness.md) ★ harness design; MegaVerify update, 52 bugs in 51 of 97 agent-written kernels | [source](https://blog.mlc.ai/2026/09/29/tirx-harness-an-open-compiler-harness-for-agentic-gpu-programming) |
 | 2026 | company | GPU kernels & inference compilers | NVIDIA (Agentic CUDA Effort) · CMU/MLC | NVLabs project blog | [KDA²: Kernel Design Agents (KDA) optimize Kimi Delta Attention (KDA)](kda2.md) ★ acceptance contract | [source](https://nvlabs.github.io/kda/blog/2026-09-27-kda-for-kda/) |
 | 2026 | code | GPU kernels & inference compilers | AMD (AMD-AGI) | GitHub | [AKLR: Agentic Kernel Library for ROCm (knowledge-base on/off kernel-search study)](aklr.md) ★ A | [source](https://github.com/AMD-AGI/AKLR) |
 | 2026 | code | MLGO & RL gyms | AMD (AMD-AGI) | GitHub · arXiv | [AgentKernelArena: An RL-Ready Environment for GPU Kernel Agents (Generalization-Aware Benchmarking of GPU Kernel Optimization Agents)](agentkernelarena.md) ★ A | [source](https://github.com/AMD-AGI/AgentKernelArena) |
@@ -265,7 +266,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 | 2026 | company | Controller improvement | Sakana AI | sakana.ai · GitHub | [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](sakana-code-fugu-max-v2.md) 2×2 harness-by-model comparison, no compiler task | [source](https://sakana.ai/sakana-code-release/) |
 
-**Total:** 252 digests
+**Total:** 253 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 

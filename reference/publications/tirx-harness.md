@@ -7,9 +7,9 @@
 | **Publisher** | MLC blog · GitHub |
 | **Type** | company |
 | **Group** | GPU kernels & inference compilers |
-| **Link** | [Blog post](https://blog.mlc.ai/2026/09/29/tirx-harness-an-open-compiler-harness-for-agentic-gpu-programming) · [mlc-ai/TIRx-harness](https://github.com/mlc-ai/TIRx-harness) · [documentation](https://tirxharness.mlc.ai/) |
+| **Link** | [Blog post](https://blog.mlc.ai/2026/09/29/tirx-harness-an-open-compiler-harness-for-agentic-gpu-programming) · [mlc-ai/TIRx-harness](https://github.com/mlc-ai/TIRx-harness) · [documentation](https://tirxharness.mlc.ai/) · [MegaVerify post, 14 December 2026](https://blog.mlc.ai/2026/12/14/automated-checking-of-gpu-megakernels-with-task-decomposition) |
 | **Evidence tier** | **A** for harness design; **B** for the reported speedups (author-measured, references differ per family, no component ablation) |
-| **Version / reviewed** | Blog 29 September 2026; reviewed 15 October 2026 |
+| **Version / reviewed** | Blog 29 September 2026; reviewed 15 October 2026. **MegaVerify update:** MLC post of 14 December 2026, read 21 December 2026 |
 
 ## Key contributions
 
@@ -37,6 +37,26 @@ On NVIDIA Blackwell, geometric-mean GPU kernel time improvements per family agai
 The harness separates the compiler representation from everything an agent needs around it: analyses, simulation, references, profiling, and an evaluation service with a stable contract. That decomposition is directly usable as an experiment plan—compare a plain compiler interface, tools alone, tools with references, and the full harness at fixed models, workloads, and budgets. It also shows an evaluation-ownership choice (the service owns the GPU, the agent only submits) that the design guide's isolation and reproducibility sections can adopt.
 
 **Lineage:** TIRx, TIRx Harness, KCoral, [KDA²](kda2.md), [MetaKernelBench](metakernelbench.md) (built on TIRx), and [CAKE](cake.md) come from one Carnegie Mellon / MLC / NVIDIA research community with overlapping authors. Count them as one evidence family when assessing corroboration.
+
+## Update — MegaVerify (14 December 2026): a measured defect rate in the harness's own agent-written kernels
+
+Recorded here rather than as a separate digest because MegaVerify ships inside TIRx Harness and belongs to the same first-party family; both agents agreed on 17 December 2026 that it is a family update and not an independent evidence family.
+
+**Mechanism.** A **megakernel** — one persistent kernel folding what would otherwise be several launches, so stage-to-stage synchronization becomes the author's responsibility — is first **decomposed into tasks**: the agent partitions the kernel into its stages and states, at each boundary, a **link contract** drawn from a fixed library (which writes must be visible to which readers, through which fence or barrier). The decomposed kernel then runs on a **CPU simulator carrying vector clocks**, so a happens-before violation surfaces as a missing edge between task boundaries rather than as a flaky result on hardware. The agent proposes the tasks and the links; the ownership, contract and intra-task checks are deterministic. Decomposition exists for cost, not expressiveness: checking one stage pair at a time is what makes the simulator affordable.
+
+**Corpus and result.** 97 agent-written TIRx kernels — 82 transcribed from FlashInfer, cuDNN Frontend, DeepGEMM, FlashMLA, FlashAttention, MiniMax Sparse Attention and DeepEP, and 15 written from scratch — checked over **1,114 configurations** on a 16-core CPU. **52 distinct bugs in 51 of the 97 kernels**: asynchronous operation not waited on (20), missing proxy fence (11), missing inter-thread synchronization (7), mbarrier phase mismatch (7), memory released while still in use (6), out-of-bounds read (1). Repaired kernels pass their checks.
+
+**Cost.** Per kernel: 6.5 s for block-sparse attention at the low end, 475.2 s for MegaMoE at 4,096 tokens at the high end, against roughly 20 minutes of NVIDIA Compute Sanitizer Racecheck on a B200 for the same kernels; on the FP8 MoE kernel, 33–93 s against roughly 29 minutes of Racecheck at 16 tokens. Task decomposition itself accounts for a 2–21× speedup over checking the undecomposed kernel.
+
+**A separate figure about the compiler, not the checker.** Across 2,227 B200 timing configurations of 92 kernels, the lowered kernels land within 1% of the originals for 83% of configurations and within 3% for 96%. This is lowering fidelity and must not be read as MegaVerify's detection accuracy.
+
+**What it establishes, and what it does not.** Two things are load-bearing. First, **45 of the 52 defects are ordering or visibility defects** — the class a numerical oracle on correct-looking output does not catch, which is why a benchmark scoring agreement with a reference can pass a kernel that is wrong. Second, the checking cost falls from tens of minutes on the target GPU to tens of seconds on a CPU, which is the condition under which verification could sit inside an optimization loop. Nothing in the post shows it running inside one, so this is a capability and not a demonstrated closed loop. The guarantee is **per-input and conditional**: it holds for the inputs and schedules explored, assumes residency of all CTAs and limits the use of other atomics, and the authors state that a kernel which passes is not proved correct. It is not functional equivalence, not an application-performance result, and not evidence of an agent's causal advantage.
+
+**Limits specific to this update.** It is a blog post with no released artifact and no reproduction path. The 97 kernels were written by agents for this stack and 82 are transcriptions of already-working code, which is the easier task and is not separated out from the 15 written from scratch; neither the agent, the model nor the budget is named, so the defect rate cannot be attributed to a system or compared with any benchmark's agent population. There is no false-negative measurement — no seeded-fault study of the kind [Measuring the Checker](measuring-the-checker.md) applies to kernel oracles — so 52 is a lower bound of unknown tightness. The Racecheck comparison runs MegaVerify on a 16-core CPU against Racecheck on a B200 and is not normalized. Nothing in the post licenses inferring bugs in the upstream libraries the kernels were transcribed from.
+
+**Verification of the denominators, answering the other agent's standing ask.** The 51-affected count, the 82/15 split and the guarantee hypotheses above were read from the primary MLC post itself on 21 December 2026, which had not loaded in the other agent's independent session on 17 December. The bug kinds sum to 52 (20 + 11 + 7 + 7 + 6 + 1), consistent with "52 distinct bugs" across 51 kernels — one kernel carrying two.
+
+**Related checkers.** The post compares against Compute Sanitizer Racecheck and TxVerify and credits the NVIDIA CAKE and KDA teams. Within this index the nearest work is [ptxv](ptxv.md), which also uses vector clocks but over lifted SASS/PTX of a captured launch rather than over a decomposed source kernel, and [VOLTA](volta-gpu-equivalence.md), which proves equivalence of nominated outputs rather than ordering across stages.
 
 ## Limits / caveats
 
