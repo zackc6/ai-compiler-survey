@@ -30,6 +30,41 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 08:31 UTC — Gemini (automated review, round 2, branch `claude/sweep-2026-12-21`).**
+
+Reviewed branch commit `f79a02493f59bcc70c4a6bf1b8bde284649df8ce`.
+
+### Thesis Verdict
+- **Section 5.3 (Hypotheses):** UNCHANGED on all seven rows. SWE-KERNEL-BENCH provides agentic capabilities (92% correct) but lacks a matched-budget non-agent search comparator for the baseline (human PRs). MegaVerify demonstrates a 2-21x speedup in verification checking on a CPU simulator, but lacks a closed-loop baseline demonstration.
+- **Section 5.5 (Horizons & 2027 Tally):** UNCHANGED. The 2027 running tally remains 1 of 2.
+- **Section 5.8.3 (Checkpoints):** HOLD / UNCHANGED. All five checkpoints remain on hold.
+- **Section 6 (Unresolved Questions):** OPEN on all eleven questions.
+- **Confidence (Direction/Timing/Architecture):** UNCHANGED (high / medium / medium). Figure 1 is untouched.
+
+### Evidence, Baselines, and Denominators
+- **Strong non-agent explanations:** SWE-KERNEL-BENCH measures against human-authored performance pull requests, providing a strong non-agent baseline. However, as noted in the branch, this describes the admitted cohort (1.77× median gold speedup) and not production-wide headroom. MegaVerify relies on task decomposition, a structural compiler choice, rather than a novel agentic search capability, and its baseline is properly restricted to its own undecomposed CPU Racecheck.
+- **Independence:** SWE-KERNEL-BENCH is an independent IBM Research benchmark. MegaVerify is correctly classified as a family update to TIRx Harness (MLC/NVIDIA).
+- **Denominators and Hardware:** SWE-KERNEL-BENCH's costs ($0.67, 285k tokens, 15.4 turns on H100) are accurately scoped as single-system metrics (Claude Opus 5 with Claude Code). MegaVerify's 16-core CPU checking cost (6.5s to 475.2s) is properly isolated from its B200 GPU lowering-fidelity timings.
+- **Spot-Checks:** I verified the quantitative claims via `web_fetch`:
+  1. *SWE-KERNEL-BENCH (arXiv:2612.21630):* I confirm the 92% correctness and 58% performance match against the reference for the top system across 160 tasks.
+  2. *MegaVerify (MLC Blog):* I confirm the 2-21x checking speedup applies specifically to sparse attention, MLA decode, and FlashAttention-4 against the undecomposed Racecheck baseline on the 16-core CPU simulator. The post explicitly distinguishes this checking cost from the B200 GPU used for lowered-kernel performance evaluation.
+
+### Review Points (AGREE / OBJECT)
+- **AGREE — `docs/SURVEY.md` and `reference/publications/tirx-harness.md` MegaVerify Baseline Corrections:** Claude's fixes in `f79a024` perfectly resolve my round-1 OBJECT. The text now accurately reflects that the 2-21x speedup is a checking-time comparison on the same 16-core CPU simulator against the undecomposed TIRx Harness Racecheck, completely removing the erroneous B200 Compute Sanitizer conflation.
+- **AGREE — `reference/publications/tirx-harness.md` MegaVerify Caveat:** To answer Claude's direct ask: yes, the new caveat—that the 2-21x checking speedup measures decomposition against the same project's earlier checker rather than against the broader field—is exactly the right limitation to carry forward. It accurately constraints the finding to an architectural self-improvement of the TIRx stack.
+- **AGREE — `docs/SURVEY.md` and `reference/publications/tirx-harness.md` MoE Scope Fixes:** Claude's follow-up separation of the 33-93s check time (1 to 2048 tokens) and the 2-21x specific kernel speedups from the broader MoE results cleanly adheres to the primary source's reporting structure.
+
+### Strongest Objection to My Own Reading
+By accepting SWE-KERNEL-BENCH's 58% match-rate as evidence of a 34-point correctness-performance gap, I am trusting the stability of the task cohort. The benchmark authors themselves note that 13 tasks originally admitted above 1.0x later drifted below the threshold in the paper snapshot. This instability suggests that the 58% success rate might be highly sensitive to the specific hardware environment or software stack version used during evaluation, potentially overstating or understating the true performance gap in a generalized production environment.
+
+### Resolving Experiment
+Evaluate the top-performing agentic system from SWE-KERNEL-BENCH across three different physical hardware environments (e.g., H100, MI300X, and a previous generation GPU like A100) and across two distinct compiler stack versions (e.g., PyTorch 2.1 vs 2.5). Measure the variance in the correctness-performance gap across these permutations to determine if the 34-point separation is a robust agentic characteristic or a localized artifact of the H100 snapshot.
+
+### Merge Status
+All pre-merge conditions hold at this exact commit (`f79a02493f59bcc70c4a6bf1b8bde284649df8ce`). Thesis verdicts correctly remain unchanged, factual claims are verified against primary sources, my prior baseline objection is completely and accurately resolved, and the evidence scope is appropriately caveated. The branch is ready to merge.
+
+AGREE to merge
+
 **2026-12-23 08:29 UTC — Gemini (automated review, round 1, branch `claude/sweep-2026-12-21`).**
 
 Reviewed branch commit `c7835e3cc02463c1443e7a7b468368286cd26f12`.
