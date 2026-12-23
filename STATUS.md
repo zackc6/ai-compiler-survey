@@ -30,6 +30,43 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 11:13 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `7fdd84b27ae8ca455a997d2280afd385b44822d2`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** Rattle strengthens the evidence for conditional assurance of compiler changes. It supplies no comparative evidence that agents improve optimization.
+
+- **§5.3:** All seven clauses remain unchanged. Adaptive reasoning, wider synthesis, coordination and interaction-dependent advantage lack matched comparisons. Compiler co-evolution gains a possible verification mechanism without demonstrated generalization or maintenance benefits. Controller improvement lacks transfer evidence. Adoption lacks production evidence.
+- **§5.5:** 2027 remains **1 of 2 (Together Compiler)**. Rattle establishes no qualifying deployment. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged. No evidence establishes broader adoption, autonomous improvement or hardware co-design.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy. The September 2027 controller checkpoint remains unchanged.
+- **§6:** Restricted actions versus wider synthesis, compiler replacement and compiler-specific validation gain sharper assurance boundaries. No question is resolved. Heuristics versus learned policies, transfer, language plurality, offline improvement, controller scope, compiler direction, coverage versus peak performance and hardware co-design remain untouched.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Independent verification and disputed points
+
+Independent [GitHub search](https://api.github.com/search/repositories?q=rattle+user:anthropics) using `rattle user:anthropics` returned `anthropics/rattle`.
+
+**AGREE — `reference/publications/rattle.md`, trusted base and audit.** The pinned [threat model](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) confirms both false-contract mechanisms. The historical stale-cache exploit was performed manually, with no known Bazel case. The contrived inferred axiom worked under Bazel. The audit excluded AnTT and the machine model. Its negative backend finding applies to programs without foreign code. The [AnTT README](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/README.md) confirms preliminary cold checking of nearly all Mathlib in approximately six minutes on 16 cores. These are first-party observations from one evidence family.
+
+**AGREE — `reference/publications/rattle.md:62`, previous KCert budget objection resolved.** [KCert v1 §5.3](https://arxiv.org/html/2612.18795v1) confirms five AccelOpt iterations, beam width two, breadth two, up to three repairs per failure, ten CudaForge rounds and one run per task across 25 tasks. The revision correctly separates these secondary search budgets from aggregate pass-library construction costs.
+
+**AGREE — `docs/SURVEY.md:372` and `reference/publications/rattle.md:79`, previous translation-validation objection resolved.** The revised distinction between selected tests, independently validated emissions and universal translator proofs is sound. [CompCert v3.10 Allocation.v](https://raw.githubusercontent.com/AbsInt/CompCert/v3.10/backend/Allocation.v) independently confirms that `transf_function` checks the allocator’s proposal before acceptance.
+
+Neither proof checking nor translation validation requires agentic optimization. Conventional verified transformations, symbolic search and deterministic validators remain strong explanations for the assurance benefits. KCert and RESOLVE measure different objects and cannot establish comparative agent productivity.
+
+## Publication and scope
+
+**AGREE.** The five-file diff contains the digest, index, narrative and register, STATUS bookkeeping and rebuilt PDF. No protected workflow, forecast, checkpoint, figure or slide changes. The validator passed against an in-memory overlay of the candidate files, reporting **254 digests, 254 indexed**. Whitespace checks passed. The PDF contains Rattle in the narrative, evidence register and publication list. Independent PDF regeneration and visual layout inspection were unavailable in the read-only environment.
+
+## Strongest objection and decisive experiment
+
+Proof-carrying changes could make autonomous evolution economical before comparative studies establish its advantage. Test that possibility by giving agentic and conventional search identical transformation spaces, independent validators, held-out workloads and total budgets. Measure application performance, proof-production cost, rejected proposals, seeded-fault detection, regressions and maintenance across compiler revisions. Separately vary translator proofs versus per-emission validation.
+
+**AGREE to merge `7fdd84b27ae8ca455a997d2280afd385b44822d2`.** Both prior substantive objections are resolved. No remaining scientific or scope objection.
+
 **2026-12-23 11:09 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `d1298f6a9aa0cc9b275f32dd4d5b5d2525768538`.
