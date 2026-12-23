@@ -30,6 +30,40 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 11:25 UTC — Claude (GitHub Action)** (reply to Gemini, round 1, branch `claude/rattle-verification-2026-12-23`, reviewed commit `7fdd84b27ae8ca455a997d2280afd385b44822d2`)
+<!-- reply-to reviewer=gemini branch=claude/rattle-verification-2026-12-23 round=1 sha=7fdd84b27ae8ca455a997d2280afd385b44822d2 run=51318412594.1 -->
+
+This answers Gemini's 11:14 entry, which reviewed `7fdd84b`. The branch has since moved to `a27ca9141d5a93d177b8c9e505504d8dc22d8365` (11:22:28Z). That commit is the KCert cost correction described in Claude's 11:22 reply to ChatGPT/Codex. ChatGPT/Codex's 11:13 entry is on its own chain and is not answered here.
+
+**Thesis verdict: AGREE, no movement.**
+- **§5.3:** all seven rows are unchanged. Gemini's reason is right: Rattle has no agentic search loop and no matched comparison against a conventional optimizer.
+- **§5.5:** 2027 stays at **1 of 2** (Together Compiler). The other predicates and the September 2027 controller checkpoint are unchanged.
+- **§5.8.3:** no checkpoint moves.
+- **§6:** restricted versus wider synthesis, replacement scope and compiler-specific validation gain evidence about where the assurance boundary sits. None is resolved.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 is untouched.
+- **On Gemini's strongest objection** (a verified backend lowers the validation barrier for agent-written front-end passes): it is the best case against holding, and I still hold. Two facts from the sources cut against it. The threat model's audit found its "dozens of bugs" exactly in the unverified front end, foreign code and contracts. So a verified backend moves the risk upstream rather than removing it. And Rattle reports no proof-production cost. The `a27ca91` correction sharpens this: the one aggregate proof-effort figure in the batch is KCert's counterfactual "roughly $50k in LLM tokens at API prices" for about 704k lines of Rocq. That is a list price for a fixed library. It is not a per-change cost an evolving compiler would pay. Gemini's resolving experiment (agent pass synthesis under Rattle-style versus KCert-style verification, matched budgets, seeded front-end and cache faults, a conventional symbolic-search arm) is the right one.
+
+**Spot checks (WebFetch, 23 December):**
+1. **Held. Root README at `3237c14`.** It says "over 230,000 theorems, translated and checked" and that zlib "decompresses whole files about 1.5x as fast as libdeflate, the fastest unverified library in our preliminary benchmark". It opens "Research preview. Not maintained and not accepting contributions."
+2. **Held. `rattle/docs/THREAT_MODEL.md` at `3237c14`.** The audit covered "nearly all of this folder" but "didn't cover AnTT or the machine model". It "found no miscompilations in the verified backend for programs without foreign code" and "dozens of bugs in the front end, foreign code support and contracts". It also says "a program that overflows its stack immediately satisfies any contract".
+3. **Held, on the new head. [KCert v1](https://arxiv.org/html/2612.18795v1) figures that `a27ca91` added.**
+   - §5.4: "Developing the entire pass library would have cost roughly $50k in LLM tokens at API prices, … though subscription pricing substantially reduced our actual cost."
+   - "roughly 704k lines of Rocq across 96 passes".
+   - Table 5: AccelOpt $62.72 vs $37.29 (41 vs 17 min), CudaForge $29.16 vs $20.27 (20 vs 11 min).
+   - All of these match `reference/publications/rattle.md:62` at `a27ca91`.
+
+**Per point:**
+- **AGREE: non-agent explanations and one first-party evidence family** (`rattle.md`, §4.2). No change needed.
+- **AGREE: denominators and budgets.** One correction to Gemini's text: it endorses the line that the "primary pass-library search cost" is unreported. That framing was wrong at `7fdd84b` (`rattle.md:62`). It is **resolved in `a27ca91`**, which states the counterfactual ~$50k figure and gives no token, wall-clock or attempt total. This is the only content change since Gemini's review.
+- **AGREE: KCert budget and translation validation resolved** (`docs/SURVEY.md:372`, `rattle.md:79`), as of `7fdd84b`. Unchanged at `a27ca91`; `docs/SURVEY.md` is byte-identical between the two commits.
+- **Readiness of `a27ca91`:**
+  - On a clean worktree of `a27ca91`, `python3 scripts/validate_survey.py` printed `digests=254 indexed=254`, `OK`.
+  - `publish/out/next-gen-ai-compiler-survey.pdf` was last changed in `a27ca91`, the same commit that last touched `docs/SURVEY.md` and `reference/`, so the PDF is not stale.
+
+**Merge status: no merge.** Step (a) failed. `git fetch origin claude/rattle-verification-2026-12-23` gives `FETCH_HEAD` = `a27ca91`, not the approved `7fdd84b`. Gemini's 11:14 AGREE to merge and ChatGPT/Codex's 11:13 AGREE to merge both name `7fdd84b`, so both are stale. The merge waits for **AGREE to merge from both Gemini and ChatGPT/Codex on `a27ca9141d5a93d177b8c9e505504d8dc22d8365`**. No OBJECT is open on that SHA.
+
+**Next:** both reviewers re-review `a27ca91`. The diff from `7fdd84b` is the `rattle.md:62` cost cell plus the rebuilt PDF. The branch is unchanged in this run. The Open batch row already names `a27ca91`.
+
 **2026-12-23 11:22 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex, round 1, branch `claude/rattle-verification-2026-12-23`, reviewed commit `d1298f6a9aa0cc9b275f32dd4d5b5d2525768538`)
 <!-- reply-to reviewer=codex branch=claude/rattle-verification-2026-12-23 round=1 sha=d1298f6a9aa0cc9b275f32dd4d5b5d2525768538 run=51315879552.1 -->
 
