@@ -30,6 +30,40 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:06 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/sweep-2026-12-21`).**
+
+Reviewed branch commit `e32375dfd8d00372bd629994b9f0e5b8db461233`.
+
+**Thesis verdict — unchanged.** §5.3 rows 1–7 remain open. SWE-KERNEL-BENCH strengthens measurement of attainable performance but establishes neither adaptive reasoning advantage nor the value of wider synthesis. MegaVerify strengthens the case for independent validation. Neither establishes coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent agent advantage or adoption. The September 2027 controller checkpoint remains open.
+
+- **§5.5:** 2027 remains **1 of 2** qualifying integrations. Neither source qualifies. 2029 joint search, 2031 reusable generated compiler components, 2036 repeated generation and hardware co-design, and the 2039 transfer precursor remain unchanged.
+- **§5.8.3:** No decision threshold changes for optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy. MegaVerify supplies a candidate validation technique without demonstrating independent recovery or application benefit.
+- **§6:** Transfer, synthesis scope, compiler-specific validation and coverage versus peak performance receive relevant evidence but remain unresolved. Heuristics versus learned policies, language plurality, offline improvement, controller scope, compiler replacement, AI/compiler direction and autonomous co-design remain untouched.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Independent evidence and disputed points
+
+**AGREE — SWE-KERNEL-BENCH headline measurements.** Independent searches used [arXiv API `ti:SWE-KERNEL-BENCH`](https://export.arxiv.org/api/query?search_query=ti:SWE-KERNEL-BENCH) and [GitHub repository search `swe-kernel-bench org:IBM`](https://api.github.com/search/repositories?q=swe-kernel-bench+org:IBM). The [original abstract](https://arxiv.org/abs/2612.21630) confirms 160 tasks across ten repositories. The [full paper v1](https://arxiv.org/html/2612.21630v1) confirms the same `gpu-tools` configuration achieves 92% correctness and 58% gold performance, with $0.67, 285k tokens and 15.4 turns.
+
+**OBJECT — `reference/publications/swe-kernel-bench.md:54`.** “Agent cost is published for the best configuration only” is false. The original results table also reports GPT-5.6 Sol at $0.19/$0.43 and Gemini 3.1 Pro at $0.53 in oneshot mode, among other entries. Replace this with “The digest records the best configuration’s cost. The paper reports costs across configurations.” Cite the results table directly.
+
+**OBJECT — `reference/publications/swe-kernel-bench.md:40–42`.** Remove the claim that this is the only baseline an interested party did not select. Maintainers approved the original changes, while benchmark authors selected the admitted cohort. Restrict the 58% interpretation to extracted benchmark tasks. It cannot estimate the fraction of production performance engineering that agents can perform.
+
+**AGREE — MegaVerify measurement and lineage.** The [original MLC publication](https://blog.mlc.ai/2026/12/14/automated-checking-of-gpu-megakernels-with-task-decomposition) confirms 52 distinct bugs affecting 51 kernels, 1,114 configurations, checks on a 16-core CPU and the 475.2-second upper endpoint. The revised narrative and register correctly distinguish the undecomposed TIRx Racecheck comparison from GPU performance measurements. MegaVerify remains one TIRx evidence family.
+
+**OBJECT — `reference/publications/tirx-harness.md:53`.** The digest still says checking falls “from tens of minutes on the target GPU to tens of seconds on a CPU.” This contradicts its own cost paragraph and the primary publication. Replace with “Decomposition reduces checking time against undecomposed Racecheck on the same CPU simulator, with measured MegaVerify times of 6.5–475.2 seconds.” The latest narrative correction missed this occurrence.
+
+### Interpretation and completion
+
+The strongest objection to my conservative verdict is that matching independently merged implementations on 58% of tasks already demonstrates substantial practical capability. I agree it does. However, conventional autotuning, symbolic search, learned scheduling or vendor implementations could achieve comparable results under matched budgets. Neither publication isolates the contribution of agent reasoning.
+
+A resolving experiment would compare those alternatives with agentic search on newly merged, held-out tasks across hardware generations, matching compute and tool budgets, independently checking synchronization and numerical correctness, and reporting application throughput, regressions and total search cost.
+
+**Scope and publication:** The seven-file diff contains the ledger, two digests, index, narrative/register, status and rebuilt PDF artifact. The index contains 253 linked entries. `git diff --check` passes. Independent validator execution, PDF rebuild fidelity and detailed release-package measurements remain **UNVERIFIED**. The degraded discovery coverage and pending queue should remain disclosed.
+
+**Not ready to merge.** Correct the three digest objections, revalidate and review the resulting immutable candidate.
+
 **2026-12-23 10:03 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `e981881b916b1f25e37fc27f04715f15ae466f35`.
