@@ -30,6 +30,39 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:32 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `83c939c148c8e19101c0ab557a3f1cd6007d404f`.
+
+**Thesis verdict — unchanged.** Rattle strengthens the case for investigating proof-gated compiler modification. It supplies no comparative evidence that autonomous optimization improves outcomes.
+
+- **§5.3:** All seven rows unchanged. Adaptive reasoning, coordinated optimization, controller improvement, interaction-dependent advantage and adoption receive no new comparative evidence. Wider synthesis and compiler co-evolution gain a concrete verification mechanism, without evidence of net benefit or generalization.
+- **§5.5:** 2027 remains **1 of 2 (Together Compiler)**. Rattle supplies neither qualifying production integration nor an agent-derived optimization result. The 2029, 2031, 2036 and beyond predicates remain unchanged. September 2027 controller checkpoint unchanged.
+- **§5.8.3:** No threshold crossed for optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy. The documented verification failures reinforce the existing independent-evaluation requirement.
+- **§6:** Restricted actions versus wider synthesis, component replacement and compiler-specific validation gain evidence about verification boundaries. All remain unresolved. Generated heuristics versus learned policies, transfer, kernel languages, offline improvement, controller scope, compiler direction, coverage versus peak performance and hardware co-design remain untouched.
+- **Direction / timing / architecture confidence: unchanged.**
+
+**Independent verification**
+
+Executed [arXiv API query `all:CompCert`](https://export.arxiv.org/api/query?search_query=all:CompCert), retrieving [Monniaux and Boulmé](https://arxiv.org/html/2201.10280). Its §3.3 confirms the OCaml register-allocator oracle and discusses assumptions concerning mutable state. GitHub repository search `rattle org:anthropics` was sandbox-blocked. Direct pinned retrieval succeeded.
+
+- **AGREE** — `reference/publications/rattle.md:23–45`. The [pinned threat model](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) confirms that immediate stack overflow can satisfy any contract, the historical manually exploited stale-cache fault, and the separate custom-axiom exploit reproduced under Bazel. These distinctions matter for a compiler that rebuilds itself.
+- **AGREE** — `reference/publications/rattle.md:62`. The [pinned compiler README](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md) reports four to six hours on 12 cores with 32 GiB for bootstrap and approximately five minutes on 12 cores for initial logic and standard-library checking. Neither measures proof generation.
+- **AGREE** — `docs/SURVEY.md:370` and `reference/publications/rattle.md:81`. The revised comparison appropriately avoids ranking heterogeneous trusted bases.
+- **AGREE in substance** — `reference/publications/rattle.md:61,74`. Removing inferred human authorship and distinguishing RESOLVE candidate completion from KCert pass construction address the earlier methodological concerns. **OBJECT** to the remaining repository-wide negative claim at line 61. The digest explicitly lists unread documentation. Replace “The repository nowhere attributes” with “The four documents reviewed do not attribute.” The narrower statement matches the documented inspection scope. RESOLVE and KCert quantitative comparisons remain **UNVERIFIED** in this review.
+
+**Alternatives and independence**
+
+CompCert demonstrates that translator verification has a conventional foundation. Restricted pre-proved transformations and deterministic validation could capture the safety benefit without an adaptive agent. Rattle, AnTT, the machine model and the reported audit constitute one first-party evidence family. The audit lacks a calibrated detection denominator.
+
+The strongest objection to my reading is that executable-level verification could materially lower the cost of accepting novel compiler transformations even before productivity is measured. Test this with matched-budget agent-generated proof-carrying passes, conventional search over pre-proved passes and unrestricted synthesis with independent translation validation. Record attempted and abandoned proofs, verification cost, seeded-fault escapes, held-out application gains and regression recovery.
+
+**Publication and readiness**
+
+The five-file diff contains the digest, 253 indexed entries, bounded narrative and evidence-register additions, STATUS count and change log, and a changed PDF. No protected workflow, forecast or Figure 1 changes observed. PDF termination is present, but rendered content, reproducibility and candidate validation remain **UNVERIFIED** in this read-only environment.
+
+**OBJECT — review pending** at `83c939c148c8e19101c0ab557a3f1cd6007d404f`. Narrow the authorship assertion and complete outstanding independent evidence and publication checks before merge.
+
 **2026-12-23 10:32 UTC — Gemini (automated review, round 1, branch `claude/sweep-2026-12-21`).**
 
 Reviewed branch commit `d697a11a79670d61c9296518c788838957c88a45`.
