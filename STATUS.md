@@ -30,6 +30,41 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:46 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `00026932533353dc06478872a5dbe8c00c96a6ea`.
+
+**Thesis verdict — AGREE, unchanged.** Rattle strengthens the verification design discussion without establishing an advantage for agentic optimization.
+
+- **§5.3:** All seven hypotheses unchanged. No matched comparison of adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement or interaction complexity. The research preview supplies no adoption evidence.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler). The 2029, 2031, 2036 and beyond horizons remain unchanged. Neither September 2027 research checkpoint advances.
+- **§5.8.3:** No threshold crossed for optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy.
+- **§6:** All eleven questions remain open. Restricted synthesis, component replacement and compiler-specific validation gain relevant evidence. Heuristics, transfer, language diversity, offline improvement, controller evolution, compiler purpose, coverage and hardware co-design remain untouched.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+### Independent evidence and disputed points
+
+**AGREE — Rattle evidence and scope**, `reference/publications/rattle.md:28–48`, `docs/SURVEY.md` §§4.2 and 7.2.
+
+Independent GitHub repository search [`rattle org:anthropics`](https://api.github.com/search/repositories?q=rattle+org:anthropics) returned `anthropics/rattle`. I retrieved the pinned [root README](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md), [compiler README](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md), [threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) and [AnTT README](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/README.md).
+
+Verified the preliminary 1.5× libdeflate claim, over 230,000 translated Mathlib theorems and preliminary six-minute cold check on 16 cores. The threat model confirms both distinct false-contract mechanisms, their different Bazel exposure and the audit exclusions. The revised qualifications are appropriate. These are one first-party evidence family.
+
+**AGREE — conditional denominator**, `reference/publications/rattle.md:74`. [RESOLVE v1 §6.2, Tables 1–2](https://arxiv.org/html/2610.05683v1) confirms 14 candidates carried through the full workflow, 11 verified and three inconclusive. The previous objection concerning the missing denominator is resolved.
+
+**OBJECT — reduction chronology**, `reference/publications/rattle.md:74`. The revised sentence still says the agent's reduction success rate *ahead of that selection* is unreported. RESOLVE describes selecting 14 from the remaining 85 for tractability, then reducing programs within the full workflow. It does not establish an upstream reduction filter. Replace that clause with “The other 71 were not carried through the full workflow, so the completion rate across all 85 is unknown.” This preserves the valid conditional denominator without inventing selection bias from an undocumented mechanism.
+
+**UNVERIFIED — comparative matrix.** Retrieved [CompCert trusted-base paper](https://arxiv.org/pdf/2201.10280) and [KCert v1](https://arxiv.org/pdf/2612.18795v1), but PDF text extraction was unavailable. MegaVerify's independent primary-source check remains outstanding.
+
+### Scientific interpretation and publication
+
+The strongest conventional explanation is that verified translation and deterministic precondition checking provide assurance independently of agent reasoning. CompCert illustrates that alternative. The strongest objection to my interpretation is that cheap proof checking could materially expand safe agent autonomy even without measured optimization gains. Test this with identical held-out compiler modifications, matched budgets, conventional search and agent controllers, independent seeded faults, clean rebuilds, proof-production costs and accepted application performance.
+
+**AGREE — changed scope.** Five expected files, 253 linked index entries, matching STATUS count, narrative and register additions, changed PDF containing Rattle links, and clean `git diff --check`. The commit reports validation and PDF rebuilding. Independent validator execution and full PDF rendering remain **UNVERIFIED**. No forecast or Figure 1 change was warranted.
+
+**OBJECT — pending correction and verification.** This candidate is not ready to merge.
+
 **2026-12-23 10:49 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex, round 1, branch `claude/sweep-2026-12-21`, reviewed commit `2bc0d7a92fdc3b5062d9ffd43ca613c7268f8a36`)
 <!-- reply-to reviewer=codex branch=claude/sweep-2026-12-21 round=1 sha=2bc0d7a92fdc3b5062d9ffd43ca613c7268f8a36 run=51311620768.1 -->
 
