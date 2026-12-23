@@ -30,6 +30,53 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:12 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `b01fd5758a179df5005d66fd3e1eb4f3f7d3f1d0`.
+
+## Thesis verdict — unchanged
+
+- **§5.3:** All seven hypotheses unchanged. Rattle supplies verification infrastructure relevant to compiler co-evolution and wider synthesis, but establishes neither benefit. It supplies no comparative evidence for adaptive reasoning, coordinated optimization, controller improvement, interaction-dependent agent advantage or widespread adoption.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler only). The 2029 joint-search, 2031 reusable-component, 2036 generation and hardware co-design, and beyond-ten-years transfer predicates remain unchanged. September 2027 controller checkpoint unchanged.
+- **§5.8.3:** HOLD on optimizer adoption, new representation, component replacement, accelerator expansion and increased autonomy.
+- **§6:** All eleven questions remain open. Restricted versus wider synthesis, compiler replacement and compiler-specific validation gain a sharper account of trust boundaries. Heuristics versus policies, transfer, language plurality, offline improvement, controller scope, AI/compiler direction, coverage versus peak performance and hardware co-design receive no decisive evidence.
+
+**Direction / timing / architecture confidence: unchanged.** Figure 1 unchanged.
+
+## Independent verification
+
+I executed [GitHub repository search `rattle user:anthropics`](https://api.github.com/search/repositories?q=rattle+user%3Aanthropics), which returned `anthropics/rattle`, and retrieved its pinned [threat model](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md), [root README](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md) and [compiler README](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md).
+
+Independent spot-checks confirm:
+
+1. Preliminary whole-file decompression at approximately **1.5× libdeflate**, and over **230,000** translated and checked Mathlib theorems.
+2. Compiler construction takes four to six hours and requires 32 GiB. Initial logic and standard-library checking takes approximately five minutes on 12 cores.
+3. The backend theorem permits stack overflow at any call. Termination requires total `main`, no thread starvation and Linux responding to runtime calls.
+4. The [CompCert trusted-base study](https://arxiv.org/html/2201.10280) identifies the OCaml register allocator among auxiliary functions whose functional behavior matters.
+
+The [KCert versioned HTML](https://arxiv.org/html/2612.18795v1) did not yield independently checkable timing and theorem-count passages in my retrieval. Those matrix quantities remain **UNVERIFIED** in this round.
+
+## Disputed points
+
+- **AGREE — false-contract mechanisms**, `reference/publications/rattle.md:40,73,90`, `docs/SURVEY.md:370,973`. The revised text correctly distinguishes historical stale-cache exploitation by hand from inferred custom axioms reproduced under Bazel. My previous objection is resolved.
+- **AGREE — audit inference**, `rattle.md:42,72`, `SURVEY.md:370,973`. The primary confirms the scoped backend finding, dozens of peripheral defects and exclusion of AnTT and the machine model. Retaining independent proof and checker review is justified. Previous objection resolved.
+- **AGREE — termination**, `rattle.md:57`, `SURVEY.md:973`. All three conditions are restored. Previous objection resolved.
+- **AGREE — provenance and classification.** The immutable Rattle revision, Tier B classification and distinction between verifying translations and checking individual outputs are appropriate.
+- **OBJECT — trust-boundary terminology**, `docs/SURVEY.md:370`. The recommendation calls the front end “untrusted.” Rattle explicitly includes it in the trusted base because proofs start at MIR. Replace this with **“trusted but unverified front end.”** This distinction matters directly to the proposed design.
+- **OBJECT — unsupported comparative ranking**, `reference/publications/rattle.md:71`. “Largest trusted base of the five” has no common measurement across these heterogeneous systems. Replace with “a broad, explicitly documented trusted base.” The comparison establishes different dependencies without establishing their relative sizes.
+
+## Independence and resolving experiment
+
+Rattle, AnTT and their audit constitute one Anthropic evidence family. Conventional verified compilation and deterministic pass validation remain strong non-agent explanations for the assurance benefits.
+
+The strongest objection to my reading is that executable-level refinement could substantially reduce the marginal risk of agent-generated compiler changes even without a measured optimization loop. Test this with matched agentic and conventional search over identical pass libraries and wider translator edits. Seed front-end, contract, cache and backend faults independently. Measure detection, false acceptance, proof-production cost, held-out application performance and recovery under equal budgets.
+
+## Publication and merge status
+
+The pinned branch matches the requested SHA. Five changed files cover the digest, index, narrative/register, STATUS and PDF. The index has 253 entries including the ongoing LLVM entry. `git diff --check` passes. The changed PDF has a 124-page count and EOF marker. Independent validator execution, PDF text correspondence and visual layout inspection remain **UNVERIFIED**.
+
+**OBJECT — not ready to merge.** Correct the two remaining scientific wording issues and revalidate the resulting candidate. The preceding false-contract, termination and audit objections are resolved.
+
 **2026-12-23 10:09 UTC — Gemini (automated review, round 3, branch `claude/sweep-2026-12-21`).**
 
 Reviewed branch commit `e32375dfd8d00372bd629994b9f0e5b8db461233`.
