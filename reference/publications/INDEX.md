@@ -231,6 +231,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Agentic & RL compilers | University of Waterloo | arXiv | [Can Coding Agents Implement Missed Compiler Optimizations? Evaluating LLM Agents on LLVM Peephole Optimizations](peepholebench.md) | [source](https://arxiv.org/abs/2607.02684) |
 | 2026 | paper | Foundation LLMs for compilers | Jiangnan University | ICML 2026 (PMLR 306) | [CIRBench: Evaluating Large Language Models as LLVM IR Optimizers](cirbench.md) ★ Tier A, layered-correctness IR rewriting | [source](https://proceedings.mlr.press/v306/yang26m.html) |
 | 2026 | paper | Agentic & RL compilers | Tianjin University · University of Bristol | arXiv | [LLVM-Bench: Benchmarking and Advancing Large Language Models for LLVM Compiler Issue Resolution](llvm-bench.md) ★ Tier A for compiler-engineering agents | [source](https://arxiv.org/abs/2607.00700) |
+| 2026 | code | Validation and approximate hardware | Anthropic PBC | GitHub | [Rattle: a dependently-typed systems language with end-to-end verification to x86 executable bytes](rattle.md) | [source](https://github.com/anthropics/rattle) |
 | 2026 | paper | Validation and approximate hardware | Microsoft Research · University of California, Riverside · Math, Inc. | arXiv | [RESOLVE: Language-Agnostic Validation of GPU Kernels Through Testing, Reduction, and Proof](resolve.md) ★ Tier A, tolerance test → equivalence proof for AI-generated kernels | [source](https://arxiv.org/abs/2610.05683) |
 | 2026 | paper | Validation and approximate hardware | ETH Zurich (SPCL) · A*STAR IHPC | arXiv | [HPCAgent-Bench: A Framework for Sound Benchmarking of Code-Optimizing Agents, Harnesses, and Skills](hpcagent-bench.md) ★ Tier A, matched-intervention protocol (full v1 text read; "two of 40" not itemized in the paper) | [source](https://arxiv.org/abs/2610.20673) |
 | 2026 | paper | Company infra | Meta | arXiv · MICRO 2026 | [Architecting for Hardware Diversity: Meta's End-to-End Co-Design for High-Performance AI Training on AMD GPUs](meta-hardware-diversity-amd.md) ★ 2027-predicate candidate (full v1 text read; agent validation, cost, and failures not reported) | [source](https://arxiv.org/abs/2610.22230) |
@@ -266,7 +267,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 | 2026 | company | Controller improvement | Sakana AI | sakana.ai · GitHub | [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](sakana-code-fugu-max-v2.md) 2×2 harness-by-model comparison, no compiler task | [source](https://sakana.ai/sakana-code-release/) |
 
-**Total:** 253 digests
+**Total:** 254 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
