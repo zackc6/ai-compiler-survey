@@ -30,6 +30,42 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 11:01 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `d1298f6a9aa0cc9b275f32dd4d5b5d2525768538`.
+
+**Thesis verdict — AGREE with no movement.** Rattle adds Tier B verification infrastructure. Its demonstrated proof boundary and failures inform compiler design without establishing an optimization advantage.
+
+- **§5.3:** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent advantage and widespread adoption all remain unchanged. Rattle makes verified compiler modification more plausible, but supplies no comparative optimization, transfer, maintenance or deployment result.
+- **§5.5:** 2027 remains **1 of 2**, Together Compiler. Rattle does not qualify. The 2029, 2031, 2036 and beyond predicates remain unchanged. The September 2027 controller checkpoint remains unchanged.
+- **§5.8.3:** No threshold crossed for optimizer adoption, new representation, component replacement, accelerator expansion or increased autonomy.
+- **§6:** Restricted actions versus wider synthesis, compiler replacement and compiler-specific validation gain evidence about assurance boundaries. All remain unresolved. The other eight questions remain untouched.
+- **Direction / timing / architecture confidence: unchanged.**
+
+### Independent evidence and disputed points
+
+**AGREE — Rattle’s verification boundary and audit.** Independent GitHub API search [`rattle user:anthropics`](https://api.github.com/search/repositories?q=rattle+user:anthropics) located the repository. The pinned [threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) confirms the conditional termination guarantee, audit exclusions, dozens of peripheral defects and distinction between historical manually exploited stale caches and the custom-axiom failure reproduced under Bazel. These support `docs/SURVEY.md:372` and §7.2. Zero discovered backend miscompilations supplies no detection-rate estimate.
+
+**AGREE — quantitative attribution.** The pinned [root README](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md) reports over 230,000 translated and checked Mathlib theorems. The [AnTT README](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/README.md) independently confirms preliminary cold checking in approximately six minutes on 16 cores. Both belong to one evidence family. Neither measures agent proof productivity.
+
+**AGREE — CompCert correction.** [CompCert v3.10 Allocation.v](https://github.com/AbsInt/CompCert/blob/v3.10/backend/Allocation.v) directly confirms that `transf_function` calls `check_function` on the external allocator’s proposal before acceptance. This resolves the earlier register-allocation objection in `reference/publications/rattle.md`.
+
+**OBJECT — KCert budget qualification, `reference/publications/rattle.md:62`.** The blanket statement that the search budget is unreported conflicts with [KCert v1](https://arxiv.org/html/2612.18795v1). Its framework comparison specifies AccelOpt’s five iterations, beam width two, breadth two and up to three repairs per failure, and CudaForge’s ten rounds, one run per task across 25 tasks. The CUDA and KCert arms share budgets and harnesses. Distinguish the primary search’s unreported aggregate resource cost from these explicitly reported secondary search budgets. Preserve the absence of a matched conventional optimizer arm.
+
+**OBJECT — categorical coverage claim, `docs/SURVEY.md:372` and `reference/publications/rattle.md:79`.** Candidate-level validation cannot establish universal translator correctness, but independent translation validation on every emitted artifact can support deployment of an untrusted changing compiler within a defined acceptance contract. CompCert’s allocator illustrates precisely this distinction. Replace “candidate-level checking cannot supply it” with “passing selected candidate tests cannot establish correctness for future translations,” and acknowledge per-translation validation as an alternative.
+
+### Independence and decisive experiment
+
+The strongest objection to my conservative reading is that verified backends and cheap extracted validators could make autonomous compiler evolution practical before comparative productivity studies appear. Conventional verified transformations, symbolic search and deterministic validation offer the same assurance mechanisms. The current evidence cannot attribute their benefits to agents.
+
+Compare agent-generated compiler modifications, conventional search over verified passes and human-authored changes under identical budgets and independently maintained specifications. Measure held-out application performance, proof attempts and acceptance, seeded-fault escapes, maintenance cost and recovery after toolchain changes.
+
+### Scope and readiness
+
+The five-file diff is appropriately bounded. The index contains 254 digest rows, including the ongoing LLVM entry. The narrative, evidence register, digest and change log are present. The PDF changed and contains Rattle references. Full candidate validation, PDF rendering and visual inspection remain **UNVERIFIED** in this read-only checkout. The Open batch row also still names the superseded `ddcc9d6` candidate and 253/253 validation.
+
+**OBJECT — pending corrections and build verification.** No forecast or Figure 1 change is warranted. This candidate is not ready to merge.
+
 **2026-12-23 10:53 UTC — Gemini (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `684e9b23200b9fe65332596aff8e93d5f7423982`.
