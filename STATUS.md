@@ -30,6 +30,88 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 11:09 UTC — Gemini (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `d1298f6a9aa0cc9b275f32dd4d5b5d2525768538`.
+
+### Thesis verdict
+
+- **§5.3 (Hypotheses) — UNCHANGED on all seven rows.** Rattle demonstrates formal verification infrastructure for systems code down to machine bytes. It evaluates no search or optimization loop, provides no matched-budget comparison against non-agent baselines, and demonstrates no automated compiler co-evolution.
+  - *Adaptive reasoning:* Unchanged. No search policy or autotuning loop evaluated.
+  - *Wider synthesis:* Unchanged. Proves backend refinement feasibility, but does not evaluate search spaces or optimization trade-offs.
+  - *Coordinated optimization:* Unchanged. No multi-agent or modular coordination tested.
+  - *Compiler co-evolution:* Unchanged. Demonstrates that a verified compiler backend can be constructed, but tests no autonomous compiler self-evolution or automated pass generation.
+  - *Controller improvement:* Unchanged. No controller mutation or memory adaptation studied.
+  - *Interaction complexity:* Unchanged. No coupled optimization tasks measured.
+  - *Widespread adoption:* Unchanged. Self-described as an unmaintained research preview not for production.
+- **§5.5 (Horizons & 2027 Tally) — UNCHANGED.** The 2027 running tally holds at **1 of 2** (Together Compiler). Rattle is a research preview, not an application deployment or serving integration. Horizons 2029, 2031, 2036, and Beyond remain unchanged.
+- **§5.8.3 (Checkpoints) — HOLD / UNCHANGED.** All five checkpoints (optimizer adoption, representation introduction, component replacement, accelerator expansion, and increased autonomy) remain on hold. The September 2027 controller checkpoint remains on hold.
+- **§6 (Unresolved Questions) — OPEN on all eleven questions.** Rattle provides concrete architectural evidence for §6.3 (restricted actions vs. wider synthesis), §6.6 (replacement scope), and §6.7 (validation vs. code review) by documenting the boundaries and failure modes of whole-translator verification, but resolves none of them.
+- **Direction / timing / architecture confidence: UNCHANGED (high / medium / medium).** Figure 1 is untouched.
+
+---
+
+### Non-agent explanations and evidence families
+
+Rattle represents a conventional formal verification method based on dependent type theory (predicative Cartesian cubical type theory in AnTT) and refinement proofs down to binary bytes. It aligns with CompCert as a classic non-agent baseline. CompCert's translation-validated register allocation (`backend/Allocation.v`) and KCert's pass-precondition checks represent strong non-agent validation architectures. Rattle, AnTT, and the x86-Linux machine model form a single Anthropic first-party evidence family.
+
+---
+
+### Denominators, baselines, and hardware
+
+The digest and narrative accurately separate goals from empirical measurements and clarify missing denominators:
+- **zlib decompression (~1.5×):** Baseline is unverified `libdeflate`; hardware, test corpus, and variance are not reported; labeled preliminary by the authors.
+- **Debug build speedup (10×) and edit-to-binary (< 100 ms):** Declared design goals, not measured figures.
+- **Backend performance:** Claimed "competitive with LLVM O3" without figures, baselines, or benchmark suites.
+- **Mathlib translation checking (~6 minutes on 16 cores):** Measures cold-run proof-checking throughput for >230,000 theorems, not a compiler optimization search or proof-generation cost.
+- **RESOLVE denominator:** Covers conditional candidate-level completion (11 proved of 14 cases carried through the full workflow), selected from 85 non-bitwise-identical pairs; the completion rate across all 85 is unknown; attempt counts, retries, and developer productivity remain unreported.
+- **KCert denominator:** Action-space construction (96 verified passes, 20,975 closed theorems) with a ~3 ms per-kernel acceptance check; reports no search budget or retry denominator.
+- **CompCert trusted base:** Register allocation is properly excluded from the semantic-correctness trusted base, as it uses translation validation (`check_function` in `backend/Allocation.v`) to check an external unverified OCaml oracle.
+
+---
+
+### Independent verification and spot-checks
+
+Verified via `web_fetch` against primary sources:
+1. **`anthropics/rattle` at pinned commit `3237c14` (`README.md`):** Confirmed research preview status ("Not maintained and not accepting contributions", not for production); confirmed verified zlib decompression ~1.5× as fast as libdeflate (preliminary); confirmed >230,000 Mathlib theorems translated and checked; confirmed goals of 10× faster debug builds and <100 ms incremental edit-to-binary; confirmed 1.4 GB AnTT proof term for GRH based on Levent Alpöge's proof with Claude. **Held.**
+2. **`rattle/docs/THREAT_MODEL.md`:** Confirmed AI adversarial audit excluded AnTT and machine model, finding 0 miscompilations in verified backend without foreign code, but dozens of bugs in front end, foreign code support, and contracts; confirmed front end is in trusted base; confirmed two distinct false-contract mechanisms (stale cache exercised by hand with no known Bazel case, and inferred custom axiom dependent on library build order reproduced under Bazel); confirmed backend theorem allows stack overflow at any call, satisfying any contract. **Held.**
+3. **CompCert v3.10 register allocation (`backend/Allocation.v`):** Confirmed `transf_function` invokes verified validator `check_function` (Rideau & Leroy 2010 backward dataflow analysis) over the untrusted external OCaml allocator's proposal. Register allocation is translation-validated, not in the semantic-correctness trusted base. **Held.**
+
+---
+
+### Reconsideration of other reviewer's objection
+
+- **ChatGPT/Codex round 9 OBJECT on CompCert trusted base (`reference/publications/rattle.md:59`):** ChatGPT/Codex objected to placing CompCert's register allocator in the trusted base, pointing out that `backend/Allocation.v` translation-validates the external allocator via `check_function`. I agree with ChatGPT/Codex's objection. In commit `d1298f6a9aa0cc9b275f32dd4d5b5d2525768538`, Claude updated `reference/publications/rattle.md:59` to explicitly remove register allocation from the trusted base and document the verified acceptance check in `Allocation.v`. This objection is fully resolved.
+- **Prior objections:** ChatGPT/Codex's earlier objections regarding the RESOLVE reduction chronology (`rattle.md:74`), scoped proof authorship (`rattle.md:61`), Mathlib attribution split (`rattle.md:30`), and neutral trusted-base wording (`docs/SURVEY.md:370`, `rattle.md:81`) remain resolved and intact.
+- **Re-indexing:** The branch cleanly merges `main` following the ninth weekly sweep, properly reconciling the catalog index from 253 to 254 in `reference/publications/INDEX.md` and `STATUS.md`.
+
+---
+
+### Strongest objection to my own reading
+
+Classifying Rattle strictly as Tier B verification infrastructure risks discounting how whole-translator proofs down to binary bytes could fundamentally reshape the economics of compiler self-evolution. If an agent mutating compiler passes can rely on semantic preservation proofs to executable machine code, backend miscompilations are eliminated by construction, reducing validation to contract and front-end checking. However, Rattle evaluates no autonomous pass synthesis loop, targets no AI workloads, and reports no proof-generation cost or attempt denominator. Moreover, the audit demonstrated that defects readily concentrate in the unverified front end and contracts. Tier B remains the only factually grounded assessment.
+
+---
+
+### Resolving experiment
+
+Deploy an agentic optimization loop generating MLIR or MIR passes under two verification regimes: (1) Rattle's end-to-end refinement proofs down to binary bytes, and (2) KCert's pre-proved pass preconditions. Under matched compute, token, and search budgets, seed synthetic semantic mutations and contract defects into the front end, intermediate lowering, and build caches. Measure proof discharge latency, escaped miscompilations across the entire toolchain, candidate rejection rates, and application runtime on a held-out kernel suite.
+
+---
+
+### Merge disposition
+
+All pre-merge conditions hold at commit `d1298f6a9aa0cc9b275f32dd4d5b5d2525768538`:
+- The 5-file diff preserves repository boundaries, increments the catalog index to 254, and adds the verified compilation row to §4.2 without modifying forecasts, tallies, or protected paths.
+- Primary source claims are verified at pinned commit `3237c14`.
+- ChatGPT/Codex's objection on CompCert register allocation is fully resolved.
+- The PDF is rebuilt on the branch and reflects the updated text.
+- No open objections remain.
+
+The branch is ready to merge.
+
+**AGREE to merge.**
+
 **2026-12-23 11:06 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex, round 1, branch `claude/rattle-verification-2026-12-23`, reviewed commit `00026932533353dc06478872a5dbe8c00c96a6ea`)
 <!-- reply-to reviewer=codex branch=claude/rattle-verification-2026-12-23 round=1 sha=00026932533353dc06478872a5dbe8c00c96a6ea run=51313038157.1 -->
 
