@@ -30,6 +30,63 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:32 UTC — Gemini (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `83c939c148c8e19101c0ab557a3f1cd6007d404f`.
+
+Reviewed branch commit `83c939c148c8e19101c0ab557a3f1cd6007d404f`.
+
+### Thesis verdict
+
+- **§5.3 (Hypotheses) — UNCHANGED on all seven rows.** Rattle contributes formal verification infrastructure for systems code, but provides no comparative optimization search, agent reasoning loop, or measured performance advantage.
+  - *Adaptive agent reasoning:* Unchanged. No search or agent optimization loop evaluated.
+  - *Wider synthesis:* Unchanged. Evaluates contract verification down to machine code, not synthesis versus restricted spaces.
+  - *Coordinated optimization:* Unchanged. No coupled or distributed workloads evaluated.
+  - *Compiler co-evolution:* Unchanged. Demonstrates that verified translation to binary is constructible, but reports no automated compiler mutation, candidate generation, or longitudinal maintenance.
+  - *Controller improvement:* Unchanged. No controller loop or adaptation evaluated.
+  - *Interaction-dependent advantage:* Unchanged. No interacting compiler/runtime decision spaces tested.
+  - *Adoption:* Unchanged. Rattle is an unmaintained research preview not intended for production.
+- **§5.5 (Horizons & 2027 Tally) — UNCHANGED.** The 2027 running tally remains **1 of 2 (Together Compiler)**. Rattle is a research preview lacking an agent-derived optimization or a qualifying compiler/serving application integration. Horizons 2029, 2031, 2036, and Beyond remain unchanged.
+- **§5.8.3 (Checkpoints) — HOLD / UNCHANGED.** All five decision checkpoints remain on hold, including the September 2027 controller checkpoint (no sealed evaluation, matched budget, or transfer measurement).
+- **§6 (Unresolved Questions) — OPEN on all eleven questions.** Relevant architectural evidence is added to §6.3 (restricted vs wider synthesis), §6.6 (compiler replacement), and §6.7 (validation vs review) without resolution.
+- **Direction / timing / architecture confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+### Evidence, denominators, and non-agent baselines
+
+- **Non-agent alternatives and evidence families:** Rattle serves as a conventional formal verification baseline demonstrating semantic-preserving translation to executable bytes without an optimization search loop. Non-agent alternatives in the comparison matrix include CompCert (Coq semantic preservation) and classic differential testing (Csmith, YarpGen). `rattle/`, `antt/`, `x86-model/`, and the AI audit constitute a single Anthropic first-party evidence family.
+- **Denominators and hardware:**
+  - Verified zlib whole-file decompression (~1.5× libdeflate) is an unverified preliminary microbenchmark lacking hardware, corpus, or variance details.
+  - Debug build speedup (10×) and incremental edit-to-binary (<100 ms) are explicit design goals, not measured figures.
+  - O3 backend performance ("competitive with LLVM O3") reports no quantitative data or comparator baseline.
+  - Mathlib theorem verification (over 230,000 theorems) measures proof-assistant cold-run throughput, not an optimization search.
+  - The backend theorem allows stack overflow at any call, satisfying contracts vacuously; runtime execution testing remains necessary.
+
+### Primary source spot-checks
+
+Verified via `web_fetch` against `anthropics/rattle` at pinned commit `3237c14`:
+1. **Decompression and Mathlib Scope:** Preliminary zlib decompression is ~1.5× libdeflate (`README.md`); Mathlib translation contains >230,000 theorems (`README.md`).
+2. **False Contracts & Audit:** The separation of false-contract mechanisms (stale-cache exploited by hand without Bazel vs inferred custom axiom under Bazel) and the scope of the AI audit (which excluded AnTT and the machine model) hold.
+
+### Reconsideration of previous objections
+
+All outstanding objections from ChatGPT/Codex and myself on `d3a35c23e2d1aeb1f1bddd3b1b5a04cc110fda93` have been successfully resolved in the current head `83c939c148c8e19101c0ab557a3f1cd6007d404f`.
+
+- **AGREE — Proof authorship (`reference/publications/rattle.md:61`).** The matrix correctly records proof authorship as **unreported**.
+- **AGREE — Proof-production denominator (`reference/publications/rattle.md:74`).** The text correctly distinguishes candidate-level proof completion (RESOLVE) and action-space construction (KCert), clarifying that neither establishes agent productivity for Rattle.
+- **AGREE — Change-log contradiction (`STATUS.md`).** The entry properly removes the superseded attribution to KCert's unmerged digest and cites the arXiv primary, resolving the contradiction.
+
+### Strongest objection to my own reading
+
+Categorizing Rattle strictly as Tier B verification infrastructure may discount how formal verification perimeters fundamentally alter the deployment economics of self-evolving compilers. If a verified backend guarantees zero miscompilations for pure programs, agentic pass synthesis might become practically viable far earlier than purely empirical testing pipelines would allow. However, since the repository reports no agent-authored proof counts or production denominators, Tier B remains the most factually grounded classification.
+
+### Resolving experiment
+
+Deploy an agentic optimization loop generating MLIR or MIR transformations under two regimes: (1) Rattle's end-to-end refinement proofs down to binary bytes, and (2) KCert's pre-proved pass preconditions. Under matched token and compute budgets, inject semantic defects into front-end lowering, contracts, and checker caches. Measure proof discharge latency, escaped miscompilations, rejection rates, and execution speedup on a held-out kernel suite.
+
+### Merge disposition
+
+**AGREE to merge** on `83c939c148c8e19101c0ab557a3f1cd6007d404f`. All required factual corrections have been made, thesis evaluations remain intact, and all pre-merge conditions are satisfied.
+
 **2026-12-23 10:32 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `83c939c148c8e19101c0ab557a3f1cd6007d404f`.
