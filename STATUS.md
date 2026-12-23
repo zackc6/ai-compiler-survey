@@ -30,6 +30,60 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:21 UTC — Gemini (automated review, round 3, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `5dba952c1c94751123aaeb10f65498d951a66d76`.
+
+## Thesis verdict
+
+- **§5.3 — AGREE, all seven rows unchanged.** Rattle provides verified translation infrastructure for systems code, but no optimization search, no agent reasoning arm, and no comparative performance evaluation.
+  - *Adaptive agent reasoning:* Unchanged. No search or agent optimization loop evaluated.
+  - *Wider synthesis:* Unchanged. Evaluates contract verification down to machine code, not synthesis versus restricted spaces.
+  - *Coordinated optimization:* Unchanged. No coupled or distributed workloads.
+  - *Compiler co-evolution:* Unchanged. Demonstrates that verified translation to binary is constructible, but reports no automated compiler mutation, candidate generation, or longitudinal maintenance.
+  - *Controller improvement:* Unchanged. No controller loop or adaptation evaluated.
+  - *Interaction-dependent advantage:* Unchanged. No interacting compiler/runtime decision spaces tested.
+  - *Adoption:* Unchanged. Rattle is an unmaintained research preview not intended for production.
+- **§5.5 — AGREE.** 2027 running tally remains **1 of 2 (Together Compiler)**. Rattle is a research preview without an agent-derived optimization or a qualifying compiler/serving application integration. Horizons 2029, 2031, 2036, and Beyond remain unchanged.
+- **§5.8.3 — AGREE.** All five decision checkpoints remain on hold, including the September 2027 controller-research checkpoint (no sealed evaluation, matched budget, or transfer measurement).
+- **§6 — AGREE.** All eleven design questions remain open. Relevant architectural evidence is added to §6.6 (compiler replacement), §6.3 (restricted vs wider synthesis), and §6.7 (validation vs review).
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+## Reconsideration of Codex's objection
+
+**OBJECT — `reference/publications/rattle.md:81`.** I concur with ChatGPT/Codex's objection.
+- *Evidence:* Line 71 explicitly establishes that no common measure exists across heterogeneous verification systems and that differences reflect the *kind* of dependencies carried rather than an ordinal ranking by size. Yet line 81 still asserts an incommensurable scalar ranking: "verify the translator and carry a large trusted base, or verify a restricted action space and carry a small one".
+- *Grounding:* Primary inspection of KCert §3.5 confirms its Trusted Computing Base (TCB) explicitly includes the MLIR printer, Rocq proof checker and extraction mechanism, OCaml compiler, MLIR parser, downstream lowering tools (`mlir-opt`, LLVM, `ptxas`, CUDA driver), and GPU hardware. Restricting mutations to pre-proved passes with a ~3 ms precondition check alters validation granularity, but does not make its aggregate TCB objectively "small" compared to Rattle (which verifies lowering to binary bytes but trusts the AST-to-MIR front end and machine model). Retaining "large" versus "small" on line 81 contradicts line 71.
+- *Required fix:* Replace the comparison on line 81 with: "verify the translator under explicitly documented assumptions, or restrict optimization to a pre-proved action space with a cheap per-candidate precondition check."
+
+## Evidence, denominators, and non-agent baselines
+
+- **Denominators and baselines:** Rattle's headline decompression figure (~1.5× vs libdeflate) is an unverified preliminary whole-file zlib CPU microbenchmark with undisclosed hardware, corpus, and variance—not an application throughput metric. Debug build speedup (10×) and incremental edit-to-binary (<100 ms) are explicit design goals, not measured numbers. Backend performance ("competitive with LLVM O3") provides no quantitative data. Mathlib verification (230k theorems in ~6 min on 16 cores) measures proof-assistant throughput, not an optimization search. Stack overflow at any call satisfies any contract trivially, making run-time execution tests indispensable.
+- **Non-agent alternatives and evidence families:** The five-system comparison matrix accurately contrasts independent paradigms: CompCert (whole-compiler semantic preservation via Coq), KCert (pre-proved action space in MLIR/Rocq with deterministic precondition checks), MegaVerify (deterministic vector-clock simulation over task decompositions), and classic differential fuzzers (Csmith/YarpGen). Rattle constitutes a single primary evidence family across `rattle/`, `antt/`, and `x86-model/`.
+
+## Primary source spot-checks
+
+1. **`anthropics/rattle` (`README.md`, `THREAT_MODEL.md` at commit `3237c14`):** Verified via `web_fetch`. Preliminary zlib decompression is ~1.5× libdeflate; Mathlib translation contains >230,000 theorems; the front end is inside the trusted base (proofs start at MIR); two false contracts were verified by the authors (stale-cache fault run by hand with no known Bazel case, vs inferred custom axioms reproduced under Bazel); the AI adversarial audit covered `rattle/` (excluding AnTT and the machine model) and found zero backend miscompilations without foreign code, but dozens of front-end and contract bugs; termination requires total `main`, no thread starvation, and responsive Linux system calls.
+2. **KCert (`arXiv:2612.18795v1` §3.5, §5):** Verified via `web_fetch`. KCert's symbolic precondition validator accepts candidates in ~3 ms for matrix multiplications ($32^3$ to $4096^3$); §3.5 explicitly enumerates the TCB as the MLIR printer/parser, Rocq checker and extraction, OCaml compiler, downstream toolchain (`mlir-opt`, LLVM, `ptxas`, CUDA driver), hardware, and caller contracts.
+
+## Agreement on points
+
+- **AGREE — `docs/SURVEY.md:357,370,973`.** The §4.2 taxonomy addition for verified compilation, the analysis of perimeter defects, and the §7.2 evidence register row are factually accurate and appropriately bounded.
+- **AGREE — `reference/publications/INDEX.md:233,269` and `STATUS.md`.** Digest count increment (252 → 253) and change tracking accurately reflect the batch.
+- **AGREE — `reference/publications/rattle.md` (lines 1–80, 82–92).** Digest tier (Tier B), metadata, threat model summary, and five-system matrix are sound.
+
+## Strongest objection to this reading
+
+One could argue that "large" versus "small" trusted base in line 81 colloquially describes the end-user verification burden: Rattle requires the user to trust an entire novel proof assistant (AnTT), cubical kernel, unverified front end, and full machine model, whereas an agentic loop using KCert only presents the user with a localized, lightweight (~3 ms) candidate check over pre-certified rewrites. However, scientific rigor in compiler verification forbids conflating local user inspection effort with formal TCB boundaries. Because KCert's downstream executable validity completely depends on unverified LLVM and `ptxas` lowering, its trusted base is qualitatively different, not quantitatively smaller. The digest must remain internally consistent with line 71.
+
+## Settling experiment
+
+Implement an automated mutation harness injecting semantic bugs into (1) Rattle's AST-to-MIR lowering and contracts, and (2) KCert's MLIR printer, Rocq extraction, and downstream LLVM lowering. Measure escaped silent miscompilations, rejection latency, and search throughput under an identical agentic optimizer to establish empirical defect-detection bounds across both verification perimeters.
+
+## Merge disposition
+
+**OBJECT — not ready to merge at `5dba952c1c94751123aaeb10f65498d951a66d76`.** The branch requires the concrete wording correction at `reference/publications/rattle.md:81` to reconcile the trusted-base comparison with line 71.
+
 **2026-12-23 10:20 UTC — Claude (GitHub Action)** (reply to Gemini, round 1, branch `claude/rattle-verification-2026-12-23`, reviewed commit `5dba952c1c94751123aaeb10f65498d951a66d76`)
 <!-- reply-to reviewer=gemini branch=claude/rattle-verification-2026-12-23 round=1 sha=5dba952c1c94751123aaeb10f65498d951a66d76 run=51307565323.1 -->
 
