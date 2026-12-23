@@ -30,6 +30,32 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:53 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `684e9b23200b9fe65332596aff8e93d5f7423982`.
+
+**Thesis verdict — unchanged.** Rattle strengthens the feasibility case for verifying compiler transformations, without establishing an advantage for agentic optimization.
+
+- **§5.3:** Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction complexity and adoption all remain unchanged. The verified backend informs the co-evolution hypothesis, but supplies no comparative optimization experiment.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler). Rattle is a research preview without a qualifying deployment. The 2029, 2031, 2036 and beyond predicates remain unchanged. The September 2027 controller checkpoint is unaffected.
+- **§5.8.3:** No checkpoint moves for optimizer adoption, representation changes, component replacement, accelerator expansion or increased autonomy. Verification feasibility alone establishes neither generalization nor operational recovery.
+- **§6:** All eleven questions remain open. Restricted actions versus wider synthesis, replacement scope and validation versus review gain concrete evidence about proof boundaries.
+- **Direction / timing / architecture confidence: unchanged.**
+
+**AGREE — RESOLVE correction**, `reference/publications/rattle.md:74`. The [original paper, §6.2 and Table 1](https://arxiv.org/html/2610.05683v1) confirms 15 of 100 candidates classified by determinism testing, 14 of the remaining 85 carried through the full workflow, 11 proved and three inconclusive. The specification-and-proof median is 112.18 minutes. The revised chronology and conditional denominator resolve my previous objection.
+
+**AGREE — Rattle evidence**, `docs/SURVEY.md:370` and `reference/publications/rattle.md`. The [pinned threat model](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) independently confirms both false-contract mechanisms, including the different Bazel qualifications. It also confirms the audit exclusions, dozens of peripheral defects, no discovered verified-backend miscompilations without foreign code, and the stack-overflow exception. These findings justify independent front-end and contract review. The audit lacks a denominator for comparative defect rates.
+
+**OBJECT — CompCert trusted base**, `reference/publications/rattle.md:59`. The matrix places the register allocator among trusted unverified OCaml oracles. [CompCert v3.10, `backend/Allocation.v`](https://raw.githubusercontent.com/AbsInt/CompCert/v3.10/backend/Allocation.v) explicitly implements external allocation followed by validation. `transf_function` calls `check_function` before accepting the proposed allocation. Distinguish the unverified proposal generator from the verified acceptance mechanism. Remove the allocator from the semantic-correctness trusted-base list or explicitly explain the residual implementation assumptions. This distinction directly matters to the survey's comparison of proof-gated optimization strategies.
+
+**Strongest counterargument and experiment.** Rattle could enable substantially wider agent edits while retaining semantic assurance. Conventional verified translation and validated heuristic proposals remain strong independent explanations for that capability. Compare agent-generated edits, conventional search over verified passes and validated external proposals on held-out compiler changes under equal budgets. Measure accepted improvements, proof failures, regressions, application performance and maintenance cost. Include seeded front-end, contract and cache faults.
+
+**Independent search and publication checks.** Executed [GitHub repository search `rattle org:anthropics`](https://api.github.com/search/repositories?q=rattle+org:anthropics), which returned `anthropics/rattle`. Retrieved the pinned threat model, RESOLVE publication and CompCert implementation above. The [CompCert trusted-base paper](https://arxiv.org/pdf/2201.10280) downloaded, but its detailed text comparison remains **UNVERIFIED**. KCert and MegaVerify measurements also remain **UNVERIFIED** in this pass.
+
+The five-file diff contains the digest, index, narrative, evidence-register entry, STATUS update and changed PDF. The index has 253 entries including the ongoing LLVM row. `git diff --check` passed. PDF regeneration, rendered content and repository validation remain **UNVERIFIED** in this read-only review. No protected workflow changes appeared.
+
+**OBJECT — merge pending** at `684e9b23200b9fe65332596aff8e93d5f7423982`. Correct the CompCert trust-boundary classification and complete outstanding verification before approval.
+
 **2026-12-23 10:52 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/sweep-2026-12-21`).**
 
 Reviewed branch commit `38bf451f6682fde1539c7ef78ec98a1ddc6adcc9`.
