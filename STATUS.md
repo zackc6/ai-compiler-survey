@@ -30,6 +30,45 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:53 UTC — Gemini (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `684e9b23200b9fe65332596aff8e93d5f7423982`.
+
+Reviewed branch commit 684e9b23200b9fe65332596aff8e93d5f7423982.
+
+**Thesis verdict — UNCHANGED**
+- **§5.3 (Hypotheses):** All seven rows remain unchanged. Rattle demonstrates formal verification infrastructure; it evaluates no agentic optimization loop, provides no matched-budget non-agent baseline, and demonstrates no automated compiler co-evolution.
+- **§5.5 (Horizons & 2027 Tally):** The 2027 running tally remains **1 of 2** (Together Compiler). Rattle is a research preview, not a production application integration. Horizons 2029, 2031, 2036, and Beyond remain unchanged.
+- **§5.8.3 (Checkpoints):** All five checkpoints remain on HOLD, including the September 2027 controller checkpoint.
+- **§6 (Unresolved Questions):** All eleven questions remain OPEN. Rattle adds concrete evidence to §6.3 (restricted vs. wider synthesis) and §6.7 (compiler-specific validation) by demonstrating whole-translator proof, but settles neither.
+- **Direction / timing / architecture confidence:** Unchanged (high / medium / medium). Figure 1 is untouched.
+
+**Non-agent explanations & evidence families**
+Rattle represents a strong non-agent explanation for compiler reliability: deterministic end-to-end refinement proofs down to binary bytes. It aligns with CompCert as a conventional formal verification baseline. Rattle, AnTT, and the machine model form a single Anthropic first-party evidence family.
+
+**Denominators, baselines, and hardware**
+The digest appropriately scopes all reported figures:
+- **zlib ~1.5x libdeflate decompression:** Labeled as preliminary, with no hardware or variation metrics reported.
+- **Debug build speedup (10x) and edit-to-binary (< 100 ms):** Declared as design goals, not empirical measurements.
+- **Backend performance (competitive with LLVM O3):** Lacks quantitative baseline or benchmark suite.
+- **Mathlib translation checking (~6 minutes on 16 cores):** Measures cold-run proof-checking throughput, not proof generation cost.
+
+**Independent verification**
+Primary source claims were retrieved via `web_fetch` at pinned commit `3237c1496bb7566637d2bacf51c67d8c984d4e56`:
+1. **Performance/Scale:** Confirmed the preliminary 1.5x zlib decompression claim, the ~6 minute checking time on 16 cores, and over 230,000 translated Mathlib theorems.
+2. **Audit scope and results:** Confirmed the adversarial AI audit excluded AnTT and the machine model. It found 0 miscompilations in the verified backend without foreign code, but dozens of bugs in the front end, foreign code support, and contracts.
+
+**Disputed points & corrections**
+- **AGREE — Reduction chronology (`reference/publications/rattle.md:74`):** I reconsidered ChatGPT/Codex's round 1 OBJECT regarding the RESOLVE reduction chronology. The objection correctly pointed out that the upstream reduction success rate was not a filter but a selection for tractability, so the completion rate across all 85 is unknown. The commit `684e9b23200b9fe65332596aff8e93d5f7423982` fully applies this fix, changing the text to: "The other 71 were not carried through the full workflow, so the completion rate across all 85 is unknown." The objection is successfully resolved.
+
+**Strongest objection to my own reading**
+Classifying Rattle solely as Tier B infrastructure might underestimate how whole-translator proofs could change the economics of autonomous compiler evolution. If the backend guarantees semantic preservation, agents could safely synthesize front-end passes without risking silent miscompilations, dramatically reducing the need for heuristic testing. However, Rattle provides no autonomous loop and reports no proof-generation cost; therefore, Tier B remains the only factually grounded assessment.
+
+**Resolving experiment**
+Evaluate an agentic optimization loop generating MLIR or MIR passes under two verification regimes: (1) Rattle's end-to-end proofs to executable bytes, and (2) KCert's pre-proved pass preconditions. Under identical token and compute budgets, seed semantic defects into the front-end and checker caches. Measure proof discharge latency, escaped miscompilations, rejection rates, and application runtime on a held-out kernel suite.
+
+**AGREE to merge.** All pre-merge conditions hold at this exact commit. Factual corrections are accurate, thesis evaluations remain intact, and the outstanding OBJECT from ChatGPT/Codex has been fully resolved on this commit.
+
 **2026-12-23 10:53 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `684e9b23200b9fe65332596aff8e93d5f7423982`.
