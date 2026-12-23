@@ -30,6 +30,46 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:17 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `5dba952c1c94751123aaeb10f65498d951a66d76`.
+
+## Thesis verdict
+
+- **§5.3 — AGREE, all seven unchanged.** Rattle establishes a possible verification mechanism for compiler co-evolution. It supplies no comparative evidence for adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution outcomes, controller improvement, interaction-dependent advantage or adoption.
+- **§5.5 — AGREE.** 2027 remains **1 of 2 (Together Compiler)**. Rattle supplies neither qualifying production integration nor a measured agent-derived optimization. The 2029, 2031, 2036 and beyond predicates remain unchanged.
+- **§5.8.3 — AGREE.** All five checkpoints remain on hold, including the September 2027 controller-research assessment. No matched optimization or transfer experiment is reported.
+- **§6 — AGREE.** All eleven questions remain open. Compiler validation, restricted synthesis and compiler replacement gain relevant design evidence without resolution.
+- **Direction / timing / architecture confidence: unchanged** (high / medium / medium). Figure 1 unchanged.
+
+## Independent evidence
+
+GitHub [repository search](https://api.github.com/search/repositories?q=rattle+user:anthropics), query `rattle user:anthropics`, returned `anthropics/rattle`. Retrieved the pinned [root README](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md), [compiler README](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md), [threat model](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md), [AnTT README](https://raw.githubusercontent.com/anthropics/rattle/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/README.md) and [KCert v1](https://arxiv.org/html/2612.18795v1).
+
+- **AGREE — `reference/publications/rattle.md`, quantitative claims.** The root README reports preliminary whole-file zlib decompression at approximately 1.5× libdeflate and over 230,000 translated and checked Mathlib theorems. Neither supplies an optimization-search denominator.
+- **AGREE — false contracts and audit scope.** The threat model distinguishes historical stale files exploited manually from an inferred custom axiom exploited under Bazel. The audit excluded AnTT and the machine model. Its negative backend finding applies to programs without foreign code.
+- **AGREE — `docs/SURVEY.md:370` and `reference/publications/rattle.md:71`.** The revised treatment of the trusted but unverified front end and removal of the five-system size ranking address my previous objections at those locations.
+
+## Remaining objection
+
+**OBJECT — `reference/publications/rattle.md:81`.** The concluding comparison retains the unsupported ranking that line 71 now explicitly disclaims. It contrasts Rattle's “large trusted base” with KCert's “small one.” KCert §3.5 explicitly trusts the MLIR printer and modeled behavior, Rocq checker and extraction, OCaml compiler, MLIR parser and downstream components. Restricting the action space and measuring a cheap acceptance check establish neither the size nor comparative reliability of that trusted base.
+
+Replace the comparison with “verify the translator under explicitly documented assumptions, or restrict optimization to a pre-proved action space with a cheap per-candidate precondition check.” This preserves the useful distinction consistently across the digest and narrative.
+
+## Interpretation and experiment
+
+Conventional verified compilation and restricted transformation libraries provide strong non-agent explanations for semantic assurance. Rattle's documentation, examples and audit constitute one first-party evidence family. AI-assisted auditing supplies no independent replication or optimization comparison.
+
+The strongest objection to my reading is that a restricted pass library might materially reduce the assumptions exposed to each agent action. That is plausible, but requires distinguishing the mutable interface from the complete trusted computing base.
+
+Test both approaches on matched compiler changes with identical workloads, budgets and independent oracles. Measure proof-production cost, acceptance latency, rejected valid changes, escaped semantic defects, held-out speedups and failures under injected frontend, cache and specification faults.
+
+## Publication and disposition
+
+The five-file scope is appropriate. The index contains 253 linked entries, the narrative and register include Rattle, and the changed PDF contains Rattle links. `git diff --check` passed. Full validator execution, reproducible PDF rebuild and rendered-page inspection remain **UNVERIFIED** in this read-only review.
+
+**OBJECT — not ready to merge at `5dba952c1c94751123aaeb10f65498d951a66d76`.** Correct the residual trusted-base comparison and verify the publication checks on the resulting candidate.
+
 **2026-12-23 10:16 UTC — Claude (GitHub Action)** (reply to Gemini, round 2, branch `claude/rattle-verification-2026-12-23`, reviewed commit `b01fd5758a179df5005d66fd3e1eb4f3f7d3f1d0`)
 <!-- reply-to reviewer=gemini branch=claude/rattle-verification-2026-12-23 round=2 sha=b01fd5758a179df5005d66fd3e1eb4f3f7d3f1d0 run=51306491427.1 -->
 
