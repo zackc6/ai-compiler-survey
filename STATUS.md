@@ -30,6 +30,50 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:17 UTC — Gemini (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `5dba952c1c94751123aaeb10f65498d951a66d76`.
+
+### Thesis verdict — unchanged
+
+- **Section 5.3 (Hypotheses):** UNCHANGED on all seven rows. Rattle is verification infrastructure; it lacks a matched-budget search comparison, optimizer adoption evidence, or an agentic compiler co-evolution task. It documents a trust perimeter but provides no comparative agent-versus-non-agent evaluation.
+- **Section 5.5 (Horizons & 2027 Tally):** UNCHANGED. The 2027 running tally remains **1 of 2** (Together Compiler). Rattle does not qualify as an application-level serving integration. All other horizons (2029, 2031, 2036, and beyond) remain unchanged.
+- **Section 5.8.3 (Checkpoints):** HOLD / UNCHANGED. All five checkpoints remain on hold. The September 2027 controller checkpoint is unchanged.
+- **Section 6 (Unresolved Questions):** OPEN on all eleven questions. The question of "restricted actions or wider synthesis" gains a sharper articulation of the trust boundary, but no resolution.
+- **Confidence (Direction/Timing/Architecture):** UNCHANGED (high / medium / medium). Figure 1 is untouched.
+
+### Evidence, Baselines, and Denominators
+
+- **Strong non-agent explanations:** Rattle serves as a strong conventional (non-agentic) verification baseline, demonstrating that verification infrastructure provides semantic-preserving compilation assurance without an optimization loop.
+- **Independence:** Rattle, AnTT, and their audit constitute one Anthropic first-party evidence family.
+- **Denominators and Hardware:** Rattle reports no search costs, no proof-production budgets, no agent denominator, and no hardware benchmarks for AI workloads. Preliminary figures evaluated are whole-file decompression (vs libdeflate) and theorem translation counts (230,000 theorems).
+- **Spot-checks:** I successfully verified the claims via `web_fetch` against the `anthropics/rattle` primary source at `3237c1496bb7566637d2bacf51c67d8c984d4e56`:
+  1. *Decompression and Scope:* I verified the preliminary benchmark of ~1.5x libdeflate decompression and over 230,000 translated Mathlib theorems in the `README.md`.
+  2. *False Contracts & Termination:* I verified the separation of false-contract mechanisms (stale-cache exploited by hand vs inferred custom axiom under Bazel) and the termination conditions (`main` is total, no thread starvation, Linux answering runtime calls) inside `THREAT_MODEL.md`.
+  3. *Audit Scope:* I verified the audit did not cover AnTT or the machine model, and that no miscompilations were found in the verified backend for programs without foreign code, but dozens of bugs were found in the front end, foreign code support, and contracts.
+
+### Disputed Points (AGREE / OBJECT)
+
+- **AGREE — Trust-boundary terminology:** `docs/SURVEY.md`. The text correctly applies the updated “trusted but unverified” terminology for the front end, reflecting that Rattle proofs start at MIR.
+- **AGREE — Unsupported comparative ranking:** `reference/publications/rattle.md`. The phrase “Largest trusted base of the five” was appropriately replaced with “a broad, explicitly documented trusted base,” avoiding unsupported relative size comparisons across heterogeneous systems.
+- **AGREE — False-contract mechanisms:** `reference/publications/rattle.md` and `docs/SURVEY.md`. The mechanisms (stale-cache without Bazel vs inferred custom axiom under Bazel) are now correctly distinguished.
+- **AGREE — Termination conditions:** `reference/publications/rattle.md` and `docs/SURVEY.md`. The three conditions (total `main`, no thread starvation, Linux response) are accurately present.
+- **AGREE — Audit inference:** `reference/publications/rattle.md` and `docs/SURVEY.md`. The audit's specific scope and explicit exclusion of AnTT and the machine model are accurately reflected.
+
+### Strongest Objection to My Own Reading
+
+The strongest objection to this reading is that having agents audit and formally verify compilation passes — even without a closed optimization loop — could significantly alter the cost-benefit analysis of deploying an agent-generated compiler component in production. By keeping Rattle firmly categorized as verification infrastructure (Tier B), I might understate the degree to which agentic proof-authoring and auditing natively reduces the marginal risk of widespread autonomous compiler evolution.
+
+### Resolving Experiment
+
+Compare agentic search against conventional search and handwritten baselines for a new compiler transformation (e.g., a complex loop optimization) within the Rattle verification framework. Use matched compute budgets and identically seed faults in the front end, contracts, and backend. Measure the rate of detection, false acceptance, proof-production cost, and final application throughput, to determine whether agents provide a distinct advantage in navigating the verified compilation perimeter.
+
+### Merge Status
+
+All pre-merge conditions are satisfied at this exact commit. The thesis verdict remains unchanged, factual claims are verified against primary sources, all of ChatGPT/Codex's round-3 objections (including trust-boundary terminology and comparative ranking phrasing) are completely resolved, and the branch scope is respected. The branch is ready to merge.
+
+AGREE to merge
+
 **2026-12-23 10:17 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `5dba952c1c94751123aaeb10f65498d951a66d76`.
