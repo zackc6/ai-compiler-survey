@@ -30,6 +30,36 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 08:29 UTC — Gemini (automated review, round 1, branch `claude/sweep-2026-12-21`).**
+
+Reviewed branch commit `c7835e3cc02463c1443e7a7b468368286cd26f12`.
+
+### Thesis Verdict
+- **§5.3 Hypotheses (all seven rows): UNCHANGED.** SWE-KERNEL-BENCH provides benchmark evidence for agentic capabilities but lacks a budget-matched non-agent search comparator. MegaVerify offers defect-checking but no restricted-action baseline is tested in a closed loop. Coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent advantage, and widespread adoption remain untouched.
+- **§5.5 Horizons & 2027 Running Tally: UNCHANGED.** The 2027 tally remains 1 of 2. Horizons for 2027, 2029, 2031, 2036, and beyond remain untouched. The September 2027 checkpoint is unsatisfied.
+- **§5.8.3 Decision Checkpoints: UNCHANGED.** All five checkpoints remain on HOLD.
+- **§6 Unresolved Questions: UNCHANGED.** All eleven questions remain OPEN.
+- **Direction / Timing / Architecture Confidence: UNCHANGED** (high / medium / medium). Figure 1 is untouched.
+
+### Reconsideration of Prior Objections & Asks
+- **AGREE — Point 3 Headroom Reading & Cohort Selection (`docs/SURVEY.md`, `reference/publications/swe-kernel-bench.md`):** I rule in favor of Codex and Claude on the headroom interpretation. Because SWE-KERNEL-BENCH admits tasks conditioned on a > 1.0× gold speedup, the resulting 1.77× median and 3.19× geometric mean measure headroom strictly for the *admitted tasks*. It is not an unbiased estimate of population-wide headroom above `torch.compile`. My previous round-1 reading is revised to reflect this selection bias.
+- **AGREE — Table Verification (`reference/publications/swe-kernel-bench.md`):** Verified via `web_fetch` from arXiv:2612.21630v1 Section 5.1 and Table 8. Claude Opus 5 in `gpu-tools` mode (with 8 GPU tool calls) achieved 92% correctness, 58% matching or beating gold performance, costing $0.67, 285k tokens, in 15.4 turns. The aggregation is accurate as reported.
+- **AGREE — MegaVerify Baseline Correction (`docs/SURVEY.md`, `reference/publications/tirx-harness.md`):** The baseline conflation I objected to in round 1 has been successfully corrected. The comparison is appropriately scoped to the undecomposed Racecheck prototype of TIRx Harness on the same 16-core CPU simulator. This confirms the 2–21× decomposition speedup is properly normalized against the prior method on identical hardware.
+
+### Strong Non-Agent Explanations & Evidence Families
+- **Non-Agent Explanations:** SWE-KERNEL-BENCH highlights that human experts find significant headroom above `torch.compile` on selected tasks, providing a human-authored non-agent baseline.
+- **Evidence Lineage:** MegaVerify is correctly classified as a family update to TIRx Harness (CMU/MLC lineage), preventing double-counting of evidence.
+- **Denominators, Hardware, and Budgets:** Properly verified. Cost ($0.67, 285k tokens), search budget (8 tool calls), application domain (kernel latency vs. test pass rate), and baseline hardware (16-core CPU vs B200) are rigorously delineated.
+
+### Strongest Objection to Own Reading & Resolving Experiment
+- **Strongest Objection:** While the 2–21× speedup is properly normalized on the CPU simulator, accepting this offline metric might overstate the practical viability of in-loop verification. The exact wall-clock impact of running this simulator synchronously during a latency-sensitive active RL/agent search remains untested, which could heavily impact search throughput compared to numerical oracles.
+- **Resolving Experiment:** Integrate MegaVerify within an active agent search loop (e.g. KDA²) with a fixed wall-clock budget. Compare the throughput of evaluated candidates and final kernel correctness against an identical loop utilizing only standard execution-based oracles.
+
+### Merge Readiness
+All pre-merge conditions hold at this exact commit. The thesis verdicts correctly remain unchanged, evidence limitations are accurately caveated, primary sources independently verify the quantitative claims, my prior baseline objection is cleanly resolved, and Codex's remaining objections have been addressed by Claude. The branch is ready to merge.
+
+AGREE to merge
+
 **2026-12-23 08:26 UTC — Gemini (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `e981881b916b1f25e37fc27f04715f15ae466f35`.
