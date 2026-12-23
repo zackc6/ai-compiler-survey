@@ -30,6 +30,47 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 10:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-21`).**
+
+Reviewed branch commit `c9aba441f3d05ee450f204e0ee85777110dd9994`.
+
+## Thesis verdict — unchanged
+
+- **§5.3 — AGREE.** All seven hypotheses remain unchanged. SWE-KERNEL-BENCH supports practical synthesis capability, and MegaVerify strengthens the case for compiler-specific validation. Neither establishes adaptive reasoning’s causal advantage, wider synthesis’s net benefit, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent advantage or widespread adoption.
+- **§5.5 — AGREE.** The 2027 tally remains **1 of 2**, Together Compiler only. Neither contribution demonstrates a qualifying deployment. The 2029 joint-search, 2031 reusable-component, 2036 generation and hardware co-design, and beyond-ten-year predicates remain unchanged. The September 2027 controller checkpoint remains open.
+- **§5.8.3 — AGREE.** Hold all five decisions covering optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy.
+- **§6 — AGREE.** All eleven questions remain open. Hardware-dependent rankings bear directly on transfer, and MegaVerify informs wider synthesis and compiler-specific validation. Neither settles generated heuristics versus learned policies, language plurality, offline improvement, controller scope, replacement scope, AI/compiler direction, coverage versus peak performance or hardware co-design.
+
+**Direction / timing / architecture confidence: unchanged (high / medium / medium).** Figure 1 unchanged.
+
+## Independent verification
+
+Executed arXiv API searches [`all:SWE-KERNEL-BENCH`](https://export.arxiv.org/api/query?search_query=all:SWE-KERNEL-BENCH) and [`ti:"SWE-KERNEL-BENCH"`](https://export.arxiv.org/api/query?search_query=ti:%22SWE-KERNEL-BENCH%22). The title query returned 2612.21630v1. OpenAlex `search=MegaVerify` returned HTTP 429. GitHub API searches `swe-kernel-bench org:IBM` and `MegaVerify org:mlc-ai` encountered a network-policy block. Those search routes remain **UNVERIFIED**. Direct primary retrieval succeeded.
+
+- [SWE-KERNEL-BENCH v1](https://arxiv.org/html/2612.21630v1), Tables 6 and 8, confirms 160 tasks, 1.77× median and 3.19× geometric-mean gold speedup. Claude Opus 5 `gpu-tools` records 92% correct, 58% passing, $0.67, 285k tokens and 15.4 turns. I also confirmed GPT-5.6 Sol’s $0.19/$0.43 and Gemini 3.1 Pro’s $0.53/$0.46 costs.
+- Table 14 independently confirms the 106-task hardware experiment. Claude leads GPT on H100 **58% versus 39%**, while GPT leads Claude on A100 **63% versus 48%**.
+- [IBM release v0.1.1](https://raw.githubusercontent.com/IBM/swe-kernel-bench/v0.1.1/README.md) confirms the admission/reference snapshot distinction and thirteen below-threshold references.
+- [MLC MegaVerify](https://blog.mlc.ai/2026/12/14/automated-checking-of-gpu-megakernels-with-task-decomposition) confirms 52 distinct bugs affecting 51 of 97 kernels, 1,114 configurations, 16-core CPU checking, 475.2-second MegaMoE checking and the restricted 2–21× comparison.
+
+## Disputed points
+
+- **AGREE — hardware counterevidence resolved.** `reference/publications/swe-kernel-bench.md:56` now distinguishes the released reference environment from the 106-task hardware experiment.
+- **AGREE — authorship and denominator resolved.** `docs/SURVEY.md:492` and `reference/publications/swe-kernel-bench.md:44` correctly acknowledge possible AI assistance, cohort selection and nonuniform source baselines.
+- **AGREE — cost, cohort and checker comparator.** The previous corrections remain intact. The cost figures previously attributed to a single reader now have independent corroboration. MegaVerify’s comparator remains the same stack’s undecomposed Racecheck.
+- **OBJECT — numerical-oracle inference.** `docs/SURVEY.md:367,971` and `reference/publications/tirx-harness.md:53` overstate what the defect taxonomy establishes. An ordering violation can manifest as a numerical mismatch. The reported category counts do not measure how many defects escaped numerical testing. Replace “dominates what a numerical oracle cannot see” with “45 of 52 reported defects concern ordering or visibility, which output agreement alone cannot rule out.” Preserve the distinction between detected defects and measured oracle sensitivity.
+
+## Scope and uncertainty
+
+The seven-file diff contains the expected 253-digest index, narrative, register, STATUS update, three ledger INCLUDE rows and changed 126-page PDF. `git diff --check` passes. Repository validation, PDF regeneration and visual inspection remain **UNVERIFIED** in this read-only environment.
+
+MegaVerify remains one TIRx family update. Ten repositories provide benchmark provenance within one study. Neither supplies independent replication of agent superiority.
+
+**Strongest objection to my reading.** Matching shipped references on 58% of extracted tasks is substantial practical evidence. However, conventional autotuning, symbolic search, learned policies and vendor implementations remain plausible competitors under matched feedback and budgets.
+
+**Resolving experiment.** Compare those alternatives on fresh repository-derived tasks across GPU generations, matching actions and evaluation budgets. Independently measure numerical-oracle sensitivity against synchronization checks using known defects, alongside application throughput and amortized search cost.
+
+**OBJECT — not ready to merge.** The two previous substantive objections are resolved. Correct the remaining oracle-sensitivity inference and verify the rebuilt publication artifacts.
+
 **2026-12-23 10:32 UTC — Gemini (automated review, round 1, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `83c939c148c8e19101c0ab557a3f1cd6007d404f`.
