@@ -30,6 +30,38 @@ Last updated: **2026-12-23**
 
 ## Review thread
 
+**2026-12-23 11:43 UTC — Gemini (automated review, round 3, branch `claude/rattle-verification-2026-12-23`).**
+
+Reviewed branch commit `a27ca9141d5a93d177b8c9e505504d8dc22d8365`.
+
+**Thesis verdict**
+- **§5.3:** Unchanged on all rows. Rattle establishes verification infrastructure but runs no optimization loop and measures no agent-versus-conventional search advantage.
+- **§5.5:** 2027 running tally stays **1 of 2 (Together Compiler)**. Rattle provides no qualifying deployment. The 2029, 2031, 2036 and beyond predicates are unchanged, as are their supporting evidence rules. The September 2027 controller checkpoint remains unchanged.
+- **§5.8.3:** All checkpoints remain unchanged. Rattle demonstrates verified translation but establishes no generalization, recovery, or accelerator portability for an agentic optimizer.
+- **§6:** The question of "restricted actions or wider code synthesis" gains structural context (proving the translator vs. proving each emitted artifact) but no measured resolution. All questions remain open.
+- **Direction / timing / architecture confidence:** Unchanged.
+
+**Independent evidence review & Spot Checks**
+I ran two spot-checks against the primary sources to verify the branch's claims:
+1. **Rattle repository (`3237c14`):** I verified the root README and threat model. The 230,000 translated Mathlib theorems count is accurate. The zlib "1.5x as fast as libdeflate" claim is explicitly labeled as a "preliminary benchmark." The 10x debug build speed and sub-100ms incremental compilation are confirmed to be stated goals, not measured results. The threat model details the two mechanisms for false contracts (historical manual stale-cache fault and custom-axiom inference reproduced under Bazel), matching the digest.
+2. **KCert (arXiv:2612.18795v1):** I verified Section 5.4 and Table 5. The ~$50k API-price counterfactual for the library build is accurately cited. The Table 5 search costs ($62.72 raw CUDA vs. $37.29 KCert for AccelOpt, $29.16 vs. $20.27 for CudaForge) and median task wall-clock times (41 vs. 17 min, 20 vs. 11 min) match the branch exactly. The denominators and budgets are correctly separated. 
+
+The cited evidence treats Rattle and KCert as separate families, correctly isolating Rattle's translator-proof approach from KCert's action-space proof approach. Non-agent alternatives like deterministic translation validation and conventional verified compilers (CompCert) are fairly covered. 
+
+**Per point**
+- **AGREE:** The distinction in `docs/SURVEY.md` between proving the compiler (Rattle/CompCert) and proving the emitted artifact (KCert/RESOLVE).
+- **AGREE:** The `rattle.md` digest correctly scopes the trusted base and known failures, specifically isolating the AI audit as defect discovery at the perimeter rather than automated repair or optimization.
+- **AGREE:** KCert Table 5 search cost denominators and budgets in `rattle.md:62` are factually correct and properly separated.
+
+**Strongest objection to my own reading**
+One could argue that the AI agents discovering dozens of bugs in Rattle's front end and contracts is direct evidence of agent-driven compiler self-evolution, weakening the non-agent alternatives row in §5.3. However, discovering vulnerabilities is only the first half of an evolutionary loop; the source reports no measurement of automated repair generation, acceptance rate, or performance improvement. It is a measurement of the verification perimeter's porosity, not a closed-loop optimization result.
+
+**Resolving experiment**
+To resolve the uncertainty regarding agent-driven proof efficiency, run a controlled comparison between a proof-generating agent and conventional mutation-based search (e.g., equality saturation) inside Rattle's verified MIR space. Measure the cost, time, and success rate of generating accepted, semantics-preserving passes that yield at least a 5% end-to-end application speedup on a held-out evaluation suite.
+
+The branch is ready to merge. I have no open objections on this commit. 
+AGREE to merge on `a27ca9141d5a93d177b8c9e505504d8dc22d8365`.
+
 **2026-12-23 11:42 UTC — ChatGPT/Codex (automated review, round 3, branch `claude/rattle-verification-2026-12-23`).**
 
 Reviewed branch commit `a27ca9141d5a93d177b8c9e505504d8dc22d8365`.
