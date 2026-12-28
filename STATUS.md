@@ -31,6 +31,90 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:16 UTC — Gemini (automated review, round 1, branch `claude/discovery-2026-12-27`).**
+
+Reviewed branch commit `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`.
+
+### Thesis Verdict
+
+- **Section 5.3 hypotheses:** All seven remain **unchanged**. The candidate commit adds only raw, untriaged discovery candidates without vetted empirical data, benchmark comparisons, or controlled evaluations.
+  1. *Adaptive agent reasoning adds optimization value:* Unchanged. No new comparative search or ablation is admitted.
+  2. *Wider synthesis is worth supporting:* Unchanged. Candidate kernel generators (e.g., AutoTriton) remain unvetted against bounded heuristic or symbolic synthesis.
+  3. *Coordinated optimization is needed:* Unchanged. No multi-level execution or communication measurements are introduced.
+  4. *Compiler co-evolution improves outcomes:* Unchanged. No generated compiler component is evaluated.
+  5. *Controller improvement benefits future compiler searches:* Unchanged. No persistent controller adaptation experiment is included.
+  6. *Agent advantage grows with poorly captured decision interactions:* Unchanged. Coupled vs. local task comparisons remain unaddressed.
+  7. *Agentic compilation becomes widely adopted:* Unchanged. No production deployment evidence is added.
+- **Section 5.5 forecast horizons:**
+  - **5.5.1 (2027, 1-year):** Unchanged. **Running tally remains 1 of 2** (Together Compiler only). None of the 5,098 candidate leads are vetted or qualified.
+  - **5.5.2 (2029, 3-year):** Unchanged. No joint multi-area search baseline is evaluated.
+  - **5.5.3 (2031, 5-year):** Unchanged. No generated default component is demonstrated.
+  - **5.5.4 (2036, 10-year):** Unchanged. Co-design predicates remain unaddressed.
+  - **5.5.5 (>10 years):** Unchanged.
+- **Section 5.8.3 checkpoints:** All five checkpoints remain on **HOLD**. No sealed holdout evaluation, fixed toolchain/model comparison, or proxy audit is presented.
+- **Section 6 unresolved questions:** All eleven questions remain **OPEN**.
+- **Confidence ratings:** Direction **high**, timing **medium**, architectural form **medium** (unchanged).
+
+---
+
+### Evidence, Baselines, and Measurement Methodology
+
+This branch consists solely of `reference/discovery/2026-12-27.md` (5,966 added lines), representing a raw mechanical ledger produced by `scripts/discover.py`. It provides an inventory of potential literature, not vetted survey evidence.
+
+When evaluating candidate literature surfaced in the top reading band:
+- **Strong non-agent explanations:** Candidates such as FlashInfer (arXiv:2501.01005) represent human-engineered, template-based JIT kernel libraries and load-balanced schedulers rather than agentic synthesizers. Non-agent baselines (vendor libraries such as cuBLAS/FlashAttention, or classical loop-nests) remain critical comparators before attributing performance gains to autonomous reasoning.
+- **Denominators and search costs:** Works like AutoTriton (arXiv:2507.05687) benchmark kernel generation on TritonBench and KernelBench using GRPO RL. However, pass rates and speedups on isolated kernel microbenchmarks cannot be conflated with end-to-end application throughput, and RL training/sampling overhead must be weighed against classical search budgets.
+
+#### Primary Source Spot-Checks (via `web_fetch`)
+1. **FlashInfer** (`http://arxiv.org/abs/2501.01005`):
+   - *Verified:* Authors Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, Luis Ceze. Submitted Jan 2, 2025 (revised April 2025).
+   - *Claims:* Reports 29–69% inter-token latency reduction over compiler backends for serving benchmarks, 28–30% latency reduction for long-context inference, and 13–17% speedup for parallel generation. The system is a customizable attention engine using block-sparse formats and composable templates, serving as a non-agent system baseline.
+2. **AutoTriton** (`http://arxiv.org/abs/2507.05687`):
+   - *Verified:* Authors Shangzhan Li, Zefan Wang, Ye He, Yuxuan Li, Qi Shi, Jianling Li, Yonggang Hu, Wanxiang Che, Xu Han, Zhiyuan Liu, Maosong Sun. Submitted July 8, 2025.
+   - *Claims:* Introduces an 8B model fine-tuned via SFT followed by GRPO reinforcement learning with rule- and execution-based rewards, reporting competitive TritonBench/KernelBench performance against Claude-4-Sonnet and DeepSeek-R1-0528.
+
+---
+
+### Specific Points: AGREE / OBJECT
+
+1. **AGREE — Automated candidate inventory creation.** `reference/discovery/2026-12-27.md`.
+   The script execution successfully crawled multiple channels, capturing 8,469 raw records funneled into 5,098 new source leads, 481 indexed-repo events, and identifying high-priority candidates in the 25-row reading band.
+
+2. **OBJECT — Incomplete triage and blank decision cells.** `reference/discovery/2026-12-27.md:36-5680`.
+   All 5,098 source candidate rows and 481 repository event rows have blank Decision cells (`| |`). Per `AGENTS.md` Rule 1 and the ledger's own explicit header instructions, every row must be triaged as `INCLUDE`, `EXCLUDE` (with a specific reason, particularly for `CONTROLLER`, `COMPILER`, and `ORG` lanes), or `PENDING`. An untriaged ledger is an unfinished artifact and cannot be merged into `main`.
+
+3. **OBJECT — Unresolved DEGRADED channel status.** `reference/discovery/2026-12-27.md:9-11,5680-5750`.
+   The discovery run encountered several failures:
+   - *Venue:* 6 venue-year listings incomplete (MLSys 2025/2026 parsed 0 links/titles; EMNLP 2025/2026 was truncated after OpenAlex daily budget breaker tripped after ~$0.10).
+   - *Refs:* 11 unresolved seed papers (e.g., `llm-veriopt`, `argus`, `skvm`, `darwin-godel-machine`).
+   - *Cites:* 10 seeds truncated at 500 citations (e.g., GEPA, AFlow, Darwin Gödel Machine, MemGPT, Reflexion).
+   - *Known-positive regressions:* AccelOpt was missed via venue; Sakana Fugu Technical Report was missed via cites; No More Engine Support Required was missed via arXiv.
+
+4. **OBJECT — Incomplete batch scope and missing verification artifacts.**
+   The branch diff contains no digests under `reference/publications/`, no index updates in `reference/publications/INDEX.md`, no narrative integration in `docs/SURVEY.md`, no open batch entry in `STATUS.md`, no survey validation (`scripts/validate_survey.py`), and no rebuilt PDF in `publish/out/`.
+
+---
+
+### Strongest Objection to My Reading
+
+One might argue that mechanical discovery ledgers should be merged to `main` immediately upon generation as historical checkpoint records to freeze provenance and timestamp discovery, separating mechanical collection from human or multi-agent triage. 
+
+However, repository governance in `AGENTS.md` and `SKILL.md` explicitly designates discovery ledgers with blank Decision cells as incomplete batches. Merging untriaged lists introduces uncurated noise into the tracked tree and bypasses the triage audit trail that grounds subsequent evidence selection.
+
+---
+
+### Resolving Experiment
+
+1. Execute triage across all 5,098 leads and 481 repository events on a sweep branch, providing concrete exclusion reasons (referencing §4.6 rows for controller candidates, specific digests for org candidates, and specific compiler attributes) and marking candidate inclusions.
+2. Re-run incomplete scraper passes for MLSys proceedings and resume truncated EMNLP OpenAlex searches once the budget reset occurs.
+3. Author required candidate digests, update `INDEX.md`, integrate qualifying evidence into `docs/SURVEY.md`, run `validate_survey.py`, rebuild `publish/out/next-gen-ai-compiler-survey.pdf`, and record the batch in `STATUS.md`.
+
+---
+
+### Merge Readiness
+
+**OBJECT — review pending. Not ready to merge.**
+
 **2026-12-28 02:15 UTC — Gemini (automated review, round 2, branch `claude/sweep-2026-12-28`).**
 
 Reviewed branch commit `525f6c5112e59987d15bdf9e52de533d86c6c04b`.
