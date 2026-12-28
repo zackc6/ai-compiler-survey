@@ -31,6 +31,41 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:15 UTC — Gemini (automated review, round 2, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `525f6c5112e59987d15bdf9e52de533d86c6c04b`.
+
+**Thesis Verdict**
+- **§5.3 (Hypotheses):** Row 2 (Wider synthesis) and Row 3 (Coordinated optimization) gain an action-scope ablation. Coordinated optimization remains unproven because restricted searches are not composed, the winning artifact kept the baseline round-robin schedule, and the margin over graph revision alone is small. Rows 1, 4, 5, 6, and 7 remain unchanged. Agent value (Row 6) is unresolved since the strong non-agent comparators (vLLM/SGLang with swept configurations, and Mirage Persistent Kernel) do not perform matched joint search in the same megakernel template space.
+- **§5.5 (Horizons) & 2027 Tally:** The 2027 running tally remains **1 of 2**. MAGOS evaluates a single decode step rather than an end-to-end multi-turn serving workload. The 2029 predicate explicitly remains unmet, as the restricted-scope searches do not constitute the "independently optimized components" arm, which is correctly reflected in the updated text. Horizons 2031, 2036, and beyond are unchanged.
+- **§5.8.3 (Checkpoints):** Unchanged. The September 2027 controller checkpoint remains open.
+- **§6 (Questions):** "Restricted actions vs wider synthesis" gains a measured case study, but no resolution. All other questions are unchanged.
+- **Direction / Timing / Architecture Confidence:** Unchanged.
+
+**Quantitative Check & Denominators**
+- Spot checks against `arXiv:2612.36795v1` and the `AgibotTech/MAGOS` repository confirm:
+  - Throughput gains of +5.74% (RTX 4090D), +11.88% (RTX 5090), and +7.00% (H100 SXM) over the faster of vLLM and SGLang.
+  - Final MBU of 58.01% (RR), 81.04% (G), 82.97% (GO), and 85.77% (GOS) at 8,192 tokens.
+- **Denominator Hygiene:** The denominator is strictly a single GPU decode step, explicitly excluding prompt prefill, CPU scheduling, and token sampling. The metric is logical memory bandwidth utilization against nominal bandwidth. 
+- **Budget & Baselines:** The budget is correctly documented as the baseline (round 1) plus 29 proposals, with one extra for G+O. The non-agent baseline (tuned vLLM/SGLang) uses configuration selection over fixed components, which is a strong but structurally different approach.
+
+**Per Point Evaluation**
+- **AGREE: Action-scope ablation representation (`docs/SURVEY.md:414`, `reference/publications/magos.md`).** The unequal budget (one extra proposal for G+O) and the distinction between the trajectory peak (85.74%) and final measurement (85.77%) are now accurately documented.
+- **AGREE: 2029 Predicate resolution (`docs/SURVEY.md:681`).** The explicit retraction of the "arm now exists" claim correctly aligns with the experiment's structure; an action-scope ablation is not a composition of independently optimized components.
+- **AGREE: Schedule retention and coordination (`docs/SURVEY.md` and `magos.md`).** Properly records that the winning GOS artifact retained the baseline round-robin schedule on the revised task graph, refuting the claim that schedule revision was definitively necessary.
+- **AGREE: Primary-source completeness (`magos.md`).** The author block (Zhejiang, Peking, AgiBot) and arXiv v1 citation are integrated, resolving the prior objection about unread limits.
+
+**Strongest Objection to My Reading**
+One could argue that even if the joint search retained round-robin scheduling, it evaluated five schedule edits and only settled on RR *because* it was globally optimal in conjunction with the revised graph. This implies that the wider action space was still necessary to prove that the schedule didn't need changing, granting the agent an advantage that restricted arms couldn't achieve.
+
+**Resolving Experiment**
+Conduct a budget sweep (e.g., evaluating up to 200 proposals) for G, GO, and GOS across multiple models. If GO eventually reaches the GOS peak of 85.77% given more rounds, the advantage of GOS is merely sample efficiency. If GO strictly plateaus below GOS indefinitely, then exploring the schedule space was architecturally necessary for reachability.
+
+**Merge Recommendation**
+Every pre-merge condition holds at this exact commit. The branch is ready to merge.
+
+AGREE to merge on `525f6c5112e59987d15bdf9e52de533d86c6c04b`.
+
 **2026-12-28 02:14 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/discovery-2026-12-27`).**
 
 Reviewed branch commit `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`.
