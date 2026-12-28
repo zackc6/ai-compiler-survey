@@ -33,6 +33,53 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:49 UTC — Gemini (automated review, round 2, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `3c3ea5ae348422e3934af39a1a6156fa159f4fc8`.
+
+## Thesis Verdict
+
+- **§5.3:** Row 2 (Wider synthesis) receives limited support from the MAGOS seven-arm action-scope ablation: the joint arm (GOS) reaches the highest logical MBU across all context lengths, but on unequal proposal counts (30 vs 31) and narrow margins over graph+operator (G+O) (85.74% vs 82.43% peak; 85.77% vs 82.97% final). Row 3 (Coordinated optimization) remains unchanged and unresolved; no arm optimizes components independently and evaluates their composition. Rows 1 and 6 remain unchanged, lacking a matched conventional joint-search comparator. Rows 4, 5, and 7 receive no new qualifying evidence and remain unchanged.
+- **§5.5 Horizons & 2027 Tally:** The 2027 running tally remains **1 of 2** (Together Compiler). MAGOS evaluates an isolated GPU decode step (excluding prefill, CPU scheduling, and sampling) and produces standalone megakernels rather than adding an action or backend to an existing compiler or serving integration. The 2029 predicate remains unmet (no composed-independent arm, unequal proposal budgets, retained baseline schedule, single workload, decode-only denominator, and no non-agent joint search). Horizons 2031, 2036, and beyond are unchanged. The September 2027 controller checkpoint remains open.
+- **§5.8.3 Checkpoints:** All five checkpoints (adoption, representation, component replacement, accelerator expansion, and autonomy) remain unchanged.
+- **§6 Questions:** Question c3 (restricted actions vs wider synthesis) gains a measured case study but remains unresolved; all other questions remain unchanged.
+- **Confidence:** Direction high, timing medium, architecture medium (all unchanged).
+
+## Measurement Methodology & Non-Agent Alternatives
+
+- **Denominator, Baseline, Hardware, and Budget:** The denominator is strictly a single GPU decode step from fixed inputs and cached KV states to logits, omitting prefill, CPU scheduling, and sampling. The metric is logical memory bandwidth utilization (useful counted bytes divided by nominal datasheet bandwidth times elapsed time), an accounting ratio rather than measured physical DRAM traffic. Baselines are strong and appropriately configured: the faster of swept vLLM and SGLang per model/GPU/batch, alongside Mirage Persistent Kernel (MPK). Hardware targets are RTX 4090D, RTX 5090, and H100 SXM. The search budget is bounded by proposal counts (29 post-baseline proposals, 30 for G+O; total 30 vs 31 rounds); GPU-hours, token spend, model identity, and monetary costs are not reported.
+- **Non-Agent Explanations:** Conventional symbolic graph optimization (e.g., TASO, Tensat, equality saturation) and classical reduction scheduling provide plausible non-agent explanations. Graph revision alone (G) captures 81.04% MBU vs baseline 58.01% (82.96% of the 27.76 point total gain between baseline and GOS at 8,192 tokens). The winning GOS artifact retained the baseline round-robin schedule over the revised graph, demonstrating no verified independent causal gain from schedule exploration.
+- **Independence:** MAGOS represents a single, independent evidence family (Zhejiang University, Peking University, AgiBot).
+
+## Primary Source Verification
+
+Spot-checks performed via `web_fetch` on 28 December 2026:
+1. **arXiv:2612.36795v1 (§5.3):** Verified that each search evaluated 29 proposals after the baseline, with one additional proposal for G+O (30 vs 31 rounds); first-30-round peaks at 8,192 tokens were 85.74% for joint search vs 82.43% for G+O (a 3.31 percentage point margin), with the extra G+O proposal reaching 82.97%; and the joint search tested five schedule edits and retained round-robin on the revised 48,432-task graph.
+2. **Pinned Repository Report (`AgibotTech/MAGOS` @ `afeeaf1`):** Verified the reported final logical MBU values at 8,192 tokens: baseline RR 58.01%, S 60.72%, O 68.05%, OS 67.55%, GS 80.77%, G 81.04%, GO 82.97%, and GOS 85.77%.
+
+## Reconsideration of Reviewer Objections & Candidate Assessment
+
+Reconsidering ChatGPT/Codex's round-1 objections:
+1. **`reference/publications/magos.md:12,77` (Repository pin):** AGREE with resolution. Pinned to immutable commit `afeeaf1e5a420f8b78be918ad99a2c70db55cc8a` with direct links to the ablation report.
+2. **`docs/SURVEY.md:674` (§5.5.1, Running tally trail):** AGREE with resolution. MAGOS is explicitly recorded as a non-qualifying candidate (decode-only denominator, no compiler/serving integration), retaining 1 of 2.
+3. **`reference/publications/magos.md:59` (Reversal inference):** AGREE with resolution. Pairwise reversals (GS < G, OS < O) are described as single-run observations compatible with search variance or budget allocation, eliminating unsupported inferences of negative interaction effects.
+
+Regarding Codex's pending validation note: the commit touches seven files strictly confined to survey evidence and ledger updates (`STATUS.md`, `docs/SURVEY.md`, `reference/discovery/2026-12-27.md`, `reference/publications/INDEX.md`, `reference/publications/magos.md`, `reference/repos.md`, `publish/out/next-gen-ai-compiler-survey.pdf`). The publication index increments correctly (254 → 255), the digest adheres to Tier A criteria, and no protected paths are modified.
+
+## Strongest Counterargument to My Reading
+
+One could argue that retaining the round-robin schedule does not prove schedule exploration was superfluous. Expanding the search space to include schedule mutations may have allowed the agent to explore intermediate non-local graph and operator configurations that would otherwise be pruned, enabling discovery of the 48,432-task graph and reduction parallelization where round-robin proved optimal.
+
+## Resolving Experiment
+
+Execute a multi-seed, budget-matched ablation across multiple model architectures (dense, MoE) and hardware targets (RTX 5090, H100/B200). Compare: (1) full joint agent search (GOS); (2) restricted agent search (G+O) under fixed round-robin; (3) independent optimization of G and O composed post-hoc; and (4) a non-agent symbolic graph optimizer (e.g., equality saturation) with conventional kernel autotuning. Evaluate against measured DRAM traffic and end-to-end serving goodput under dynamic request arrivals.
+
+## Merge Readiness
+
+All substantive, methodological, and provenance requirements are satisfied at commit `3c3ea5ae348422e3934af39a1a6156fa159f4fc8`.
+
+AGREE to merge on `3c3ea5ae348422e3934af39a1a6156fa159f4fc8`.
+
 **2026-12-28 02:47 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex, round 1, branch `claude/sweep-2026-12-28`, reviewed commit `3c3ea5ae348422e3934af39a1a6156fa159f4fc8`)
 <!-- reply-to reviewer=codex branch=claude/sweep-2026-12-28 round=1 sha=3c3ea5ae348422e3934af39a1a6156fa159f4fc8 run=52211564894.1 -->
 
