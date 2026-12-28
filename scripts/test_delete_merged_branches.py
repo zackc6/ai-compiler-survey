@@ -46,24 +46,30 @@ class DeleteMergedBranches(unittest.TestCase):
         return head
 
     def squash(self, message):
-        self.commit("squashed", message)
+        git(self.repo, "commit", "-q", "--allow-empty", "-m", message)
         git(self.repo, "push", "-q", "origin", "main")
 
-    def run_script(self, *args):
+    def run_script(self, *args, expect=0):
         env = {"PATH": __import__("os").environ["PATH"], "HOME": str(self.repo)}
         out = subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.repo, env=env,
                              text=True, capture_output=True)
-        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertEqual(out.returncode, expect, out.stdout + out.stderr)
         return out.stdout
 
     def remaining(self):
         return {line.split("refs/heads/")[1]
                 for line in git(self.repo, "ls-remote", "--heads", "origin").splitlines()}
 
-    def test_squashed_branch_is_deleted(self):
+    def hook(self, name, body):
+        path = self.repo.parent / "remote.git" / "hooks" / name
+        path.write_text("#!/bin/sh\n" + body)
+        path.chmod(0o755)
+
+    def test_squashed_branch_is_deleted_and_absence_is_confirmed(self):
         head = self.branch("claude/batch", "a")
         self.squash(f"survey: batch\n\nSquashed-From: claude/batch@{head}")
-        self.run_script()
+        out = self.run_script()
+        self.assertIn("remote ref confirmed absent", out)
         self.assertEqual(self.remaining(), {"main"})
 
     def test_unmerged_fresh_and_other_branches_are_kept(self):
@@ -75,23 +81,65 @@ class DeleteMergedBranches(unittest.TestCase):
 
     def test_branch_that_moved_after_the_squash_is_kept(self):
         head = self.branch("claude/batch", "a")
-        self.squash(f"Squashed-From: claude/batch@{head}")
+        self.squash(f"survey: batch\n\nSquashed-From: claude/batch@{head}")
         git(self.repo, "checkout", "-q", "claude/batch")
         self.commit("later")
         git(self.repo, "push", "-q", "origin", "claude/batch")
         self.run_script()
         self.assertIn("claude/batch", self.remaining())
 
-    def test_branch_the_batch_was_built_on_is_deleted_with_it(self):
+    def test_branch_the_batch_was_built_on_needs_its_own_supersedes_trailer(self):
         ledger = self.branch("claude/discovery", "ledger")
         head = self.branch("claude/sweep", "triage", start=ledger)
-        self.squash(f"Squashed-From: claude/sweep@{head}")
+        self.squash(f"survey: sweep\n\nSquashed-From: claude/sweep@{head}")
+        self.run_script()
+        self.assertEqual(self.remaining(), {"main", "claude/discovery"})
+        self.squash(f"status: cleanup\n\nSupersedes: claude/discovery@{ledger}")
         self.run_script()
         self.assertEqual(self.remaining(), {"main"})
 
+    def test_unrelated_branch_sharing_an_ancestor_is_kept(self):
+        shared = self.branch("claude/shared", "s")
+        other = self.branch("chatgpt/other", start=shared)  # same head, never named
+        head = self.branch("claude/batch", "a", start=shared)
+        self.assertEqual(other, shared)
+        self.squash(f"survey: batch\n\nSquashed-From: claude/batch@{head}")
+        self.run_script()
+        self.assertEqual(self.remaining(), {"main", "claude/shared", "chatgpt/other"})
+
+    def test_prose_proposed_rejected_and_abbreviated_records_delete_nothing(self):
+        head = self.branch("claude/batch", "a")
+        for message in (
+                f"status: proposed squash of claude/batch @ {head}; merge waits for Gemini",
+                f"status: rejected\n\nSquashed from claude/batch at {head[:7]} was not agreed",
+                f"status: x\n\nSquashed-From: claude/batch@{head[:12]}",
+                f"status: x\n\nSquashed-From: claude/batch@{head}\n\nThe trailer above is quoted, not ours.",
+                f"status: x\n\nSquashed-From: claude/other@{head}"):
+            self.squash(message)
+        out = self.run_script()
+        self.assertIn("advisory only", out)
+        self.assertIn("claude/batch", self.remaining())
+
+    def test_refused_deletion_is_reported_and_fails(self):
+        head = self.branch("claude/batch", "a")
+        self.squash(f"survey: batch\n\nSquashed-From: claude/batch@{head}")
+        self.hook("pre-receive", "exit 1\n")
+        out = self.run_script(expect=1)
+        self.assertIn("still exists on origin", out)
+        self.assertNotIn("confirmed absent", out)
+        self.assertIn("claude/batch", self.remaining())
+
+    def test_recreated_branch_is_not_reported_deleted(self):
+        head = self.branch("claude/batch", "a")
+        self.squash(f"survey: batch\n\nSquashed-From: claude/batch@{head}")
+        self.hook("post-receive", f"git update-ref refs/heads/claude/batch {head}\n")
+        out = self.run_script(expect=1)
+        self.assertIn("surviving or recreated", out)
+        self.assertIn("claude/batch", self.remaining())
+
     def test_dry_run_deletes_nothing(self):
         head = self.branch("claude/batch", "a")
-        self.squash(f"Squashed-From: claude/batch@{head}")
+        self.squash(f"survey: batch\n\nSquashed-From: claude/batch@{head}")
         self.assertIn("would delete claude/batch", self.run_script("--dry-run"))
         self.assertIn("claude/batch", self.remaining())
 
@@ -106,21 +154,26 @@ class DeleteMergedBranches(unittest.TestCase):
 
 
 class SquashRecords(unittest.TestCase):
-    def test_forms_on_main(self):
-        for text, want in (
-            ("Squashed-From: claude/x@" + "a" * 40, ("claude/x", "a" * 40)),
-            ("(squash of claude/rattle-verification-2026-12-23 @ a27ca91)",
-             ("claude/rattle-verification-2026-12-23", "a27ca91")),
-            ("Squashed from claude/sweep-2026-12-21 at 38bf451 after",
-             ("claude/sweep-2026-12-21", "38bf451")),
-        ):
-            self.assertEqual(dmb.squash_records(text), [want])
+    def test_terminal_full_sha_trailers(self):
+        sha = "a" * 40
+        self.assertEqual(dmb.squash_records(f"survey: x\n\nbody\n\nSquashed-From: claude/x@{sha}\n"
+                                            f"Co-Authored-By: Claude\0"),
+                         [("Squashed-From", "claude/x", sha)])
+        self.assertEqual(dmb.squash_records(f"s\n\nSupersedes: claude/d@{sha}"),
+                         [("Supersedes", "claude/d", sha)])
 
-    def test_review_notes_are_not_squash_records(self):
-        for text in ("status: reply on claude/x (reviewed a27ca91; merge waits)",
-                     "merge waits; AGREE to squash claude/x @ a27ca91",
-                     "Squash of claude/x (fc55442..516a5a5)"):
-            self.assertEqual(dmb.squash_records(text), [])
+    def test_prose_short_shas_and_non_terminal_lines_are_not_records(self):
+        sha = "a" * 40
+        for text in (f"Squashed-From: claude/x@{sha}",  # subject line only
+                     f"s\n\nSquashed-From: claude/x@{sha[:7]}",
+                     f"s\n\nSquashed-From: claude/x@{sha}\n\nlater paragraph",
+                     "(squash of claude/rattle-verification-2026-12-23 @ a27ca91)",
+                     "status: reply on claude/x (reviewed a27ca91; merge waits)"):
+            self.assertEqual(dmb.squash_records(text), [], text)
+
+    def test_prose_is_advisory(self):
+        self.assertEqual(dmb.advisory_records("Squashed from claude/sweep-2026-12-21 at 38bf451 after"),
+                         [("claude/sweep-2026-12-21", "38bf451")])
 
 
 if __name__ == "__main__":
