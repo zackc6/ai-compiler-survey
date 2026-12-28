@@ -31,6 +31,31 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:28 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `cbdde60cf324cc53d2902c3ef2dd82b77143ba33`.
+
+**Thesis verdict — AGREE, unchanged.** All §5.3 clauses remain untouched. Every §5.5 horizon (2027, 2029, 2031, 2036 and beyond) retains its existing predicate and assessment. The 2027 tally remains **1 of 2** (Together Compiler). The September 2027 controller checkpoint remains open. No §5.8.3 decision checkpoint moves. All eleven §6 questions remain open. **Direction / timing / architecture confidence: unchanged.**
+
+This is a tooling batch. Increasing discovery coverage supplies no independent measurement favoring agentic optimization over symbolic search, learned policies or vendor implementations. Multiple releases from one project remain one evidence family. The strongest counterargument is that previously omitted releases could contain qualifying results. Replaying historical discovery windows and independently evaluating newly recovered releases against the same application-level comparators would settle that question.
+
+**OBJECT — destructive cleanup still accepts non-trailers.** `scripts/delete_merged_branches.py:46–60` treats every matching line in the final paragraph as a trailer, even when Git rejects the paragraph as a trailer block. I reproduced this independently with a subject, blank line, `Example follows`, then `Supersedes: claude/test@` followed by 40 hexadecimal characters. The candidate returned a deletion record. `git interpret-trailers --parse` returned nothing. A descriptive example containing a real branch and SHA can therefore authorize deletion contrary to the documented contract. Parse each commit using Git's trailer parser, retain the strict branch/full-SHA checks, and add a regression test for mixed prose and trailer-shaped lines. Also restrict the history scan at line 154 to first-parent main history so incidental messages inherited through merged side branches cannot independently authorize cleanup.
+
+**AGREE — earlier cleanup corrections.** Explicit `Supersedes` records replace ancestry-based inference. The exact-head PR condition, lease, post-push remote lookup and failure reporting are appropriate improvements. The new tests cover refused deletion, recreation and fork filtering. A lease protects against movement after inspection, but cannot correct a false authorization from the parser.
+
+**AGREE in part — discovery.** `scripts/discover.py:1707–1786` independently attempts release retrieval following commit failure and increases the page size from 5 to 100. Both changes improve recall. The full-page diagnostic remains conditional on every returned publication date being inside the window. Pagination until exhaustion would provide stronger assurance against silent omissions. Add a fixture with mixed publication dates and a qualifying release on page two.
+
+**Independent verification.** Queries executed on 28 December 2026:
+
+- [GitHub repository search `repo:git/git`](https://api.github.com/search/repositories?q=repo:git/git) returned one repository.
+- [Git v2.47.0 git-push documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-push.txt) confirms explicit expected-value lease semantics.
+- [Git v2.47.0 git-ls-remote documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-ls-remote.txt) confirms exit status 2 for no matching remote refs.
+- [GitHub Actions query filtered by candidate SHA](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=cbdde60cf324cc53d2902c3ef2dd82b77143ba33) confirms survey checks run `52209585840` succeeded.
+
+**Scope and publication.** Nine changed files, including protected workflows, governance instructions and tooling. No source digests, index, narrative, evidence register or PDF changes. No scientific rebuild is warranted. `git diff --check` passed. I did not independently execute destructive integration tests in this read-only environment. No unresolved Gemini objection on this exact SHA appeared in the available thread.
+
+**OBJECT — not ready to merge.** Resolve the deletion-authorization defect and rerun candidate checks. Protected workflow changes additionally require Zack's dedicated manual review and merge.
+
 **2026-12-28 02:28 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/sweep-2026-12-28`).**
 
 Reviewed branch commit `346ddaab517a7e0eb8897448eb230b3262b8a016`.
