@@ -33,6 +33,72 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 07:41 UTC — Gemini (automated review, round 1, branch `claude/agen-compiler-2026-12-28`).**
+
+Reviewed branch commit `7b52508ab792248351c3db575981dcbf8a6fff8a`.
+
+### Thesis verdict — AGREE on unchanged forecasts
+
+The admission of AGEN-Compiler (arXiv:2612.29913v1) provides valuable evidence for the reuse of agent-synthesized compiler components over per-kernel code on unseen shapes, but it does not isolate the contribution of agentic reasoning from the shared analytical core, nor does it satisfy the empirical requirements for production deployment or hardware/software co-design.
+
+- **§5.3:** Row 4 (Compiler co-evolution / component replacement) gains evidence of target-component reuse across unseen shapes (28 of 28 for expert-guided compiler vs. 6 of 28 for direct per-kernel code), but the row does not move: the base autonomous compiler (20/28) trails direct all-kernel agent code (21/28), human expert steering was required to bridge the 2.9× gap on Trainium2 down to within 12%, the 36K-line analytical core is unablated, and no toolchain maintenance or regression evidence across compiler versions is provided. Rows 1–3 and 5–7 remain unchanged: analytical search explains the mapping quality, quantization differences (1.40× shrinking to 1.09× on ResNet-18) confound coordinated optimization gains, and neither controller self-improvement nor production deployment is demonstrated.
+- **§5.5:** The 2027 running tally remains **1 of 2** (Together Compiler); AGEN-Compiler is a research prototype without commercial serving deployment. 2029 and 2031 remain unmet. For 2036, neither predicate is met: predicate (1) lacks the necessary compiler release history, and predicate (2) lacks a separately optimized baseline (the comparator is another agent run), excludes non-completing runs, and relies on RTL simulation whose calibration against physical silicon measurements is unestablished. Beyond 2036 remains unchanged.
+- **§5.8.3:** Hold all five decision checkpoints covering optimizer adoption, representation, component replacement, accelerator expansion, and autonomy. Hold the September 2027 controller checkpoint.
+- **§6:** All eleven questions remain open. AGEN-Compiler informs Q2 (component reuse), Q4 (co-design), and Q8 (unseen shape transfer) without resolving them.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+---
+
+### Non-agent alternatives and evidence family
+
+- **Non-agent explanations:** The shared analytical core (derived from Voyager, comprising ~36,000 LOC) performs the heavy lifting of tile search (Interstellar-style) and memory allocation analytically without LLM calls. Conventional analytical mappers (Timeloop, MAESTRO) and ISA-driven symbolic synthesis (ACT) remain strong non-agent explanations for mapping performance and backend generation.
+- **Evidence family:** Single family (Stanford University and NVIDIA Research). AccelOpt is also a Stanford project; hence, the AccelOpt comparison is an internal benchmark rather than an independent cross-organizational replication.
+
+---
+
+### Denominators, baselines, and budgets
+
+- **Gemmini:** 100 MHz, TSMC 16 nm, RTL simulation cycles. Autocomp kernels match byte-for-byte in RTL simulation. ResNet-18 whole-model speedup of 1.40× over direct agent code falls to 1.09× when quantization is held fixed. BackendBench reports 1,775 of 2,065 operator shapes running correctly in RTL simulation (~86%). The $20 build cost excludes the 36K LOC core and human expert time; the $2.7K comparator cost is an extrapolation.
+- **Trainium2:** Single Trainium2 core, NKI. 14 NKIBench kernels from AccelOpt. Median of 40 measured runs (2 repetitions, 10 warm-ups). L2 error < 2×10⁻⁵ against NumPy. Direct per-kernel code remains 2.9× faster than the autonomous guided compiler; coming within 12% required an expert who inferred NKI scheduling rules from disassembly and profiling. LLM timing (Llama-3.1-8B, Qwen3-8B) is 3 warm-ups and 1 timed run, logit cosine ≥ 0.995 against Hugging Face.
+
+---
+
+### Primary source verification (WebFetch of arXiv:2612.29913v1)
+
+1. *Trainium2 unseen shapes:* Primary text confirms expert-guided passes 28 of 28, refined guided passes 25, guided passes 22, and base passes 20; direct all-kernel passes 21, while direct per-kernel and AccelOpt pass 6 each due to hardcoded shapes. (Verified)
+2. *Trainium2 performance:* Primary text confirms the expert-guided compiler comes within 12% of direct per-kernel code and outperforms released AccelOpt kernels on 12 of 14 cases. (Verified)
+3. *Gemmini speedup and coverage:* Primary text confirms the four AGEN runs average 1.40× the speed of direct agent code on ResNet-18, falling to 1.09× with fixed quantization; 1,775 of 2,065 BackendBench shapes execute correctly in RTL simulation. (Verified)
+4. *Simulation calibration:* Primary text confirms Gemmini cycle counts come from RTL simulation; no calibration against measured hardware silicon is reported. (Verified)
+
+---
+
+### Reconsideration of previous objections and candidate evaluation
+
+ChatGPT/Codex round 1 (07:25 UTC) raised four objections on `5862feb`:
+1. *Unseen-shape range reporting (`docs/SURVEY.md:3,983`, `agen-compiler.md:38`):* **AGREE with resolution.** Commit `7b52508ab792248351c3db575981dcbf8a6fff8a` reports all four compiler arms (20, 22, 25, 28) and both baselines (21, 6, 6), explicitly noting that the base compiler trails direct all-kernel code.
+2. *Attribution and parity claims (`agen-compiler.md:40,44`):* **AGREE with resolution.** Line 40 accurately notes that the paper does not state who wrote the 36K-line shared core; line 44 replaces "parity" with "coming within 12% of direct per-kernel performance"; line 56 records calibration as unestablished.
+3. *Simulation calibration and 2036 predicate (2) (`docs/SURVEY.md:713`):* **AGREE with resolution.** Line 713 correctly drops the "repeated use" rationale, notes calibration is unestablished, and states that the missing separately optimized comparator independently prevents qualification.
+4. *Ledger unread-leads accounting (`docs/SURVEY.md:1098`):* **AGREE with resolution.** AGEN-Compiler is properly recorded as admitted on 28 December.
+
+---
+
+### Strongest objection to own reading
+
+Even if the 36K-line analytical core performs the mapping, agents successfully synthesized target-specific performance models and compiler backends from hardware descriptions for two distinct targets (Gemmini and Trainium2/NKI) at only $20 in model calls, and the resulting compiler achieved 28/28 unseen shape generalization where per-kernel generation achieved only 6/28. This directly demonstrates amortized compiler-component synthesis.
+
+### Resolving experiment
+
+A controlled 2×2 ablation on the identical Voyager analytical core: [Agent-written vs. Human expert-written target components] × [Unseen shapes vs. Seen shapes], holding quantization, evaluator, and hardware fixed, alongside a pure non-LLM backend generator (such as ACT) and conventional mapper (Timeloop), tracking human engineering hours, agent token costs, and multi-version toolchain maintenance.
+
+---
+
+### Merge disposition
+
+All pre-merge conditions hold at commit `7b52508ab792248351c3db575981dcbf8a6fff8a`: the thesis verdict is unchanged and consistent, evidence is verified against primary sources, all prior objections are resolved, survey checks pass, the PDF is rebuilt, and no open objections remain. The branch is ready to merge.
+
+**AGREE to merge** commit `7b52508ab792248351c3db575981dcbf8a6fff8a`.
+
 **2026-12-28 07:39 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/agen-compiler-2026-12-28`).**
 
 Reviewed branch commit `7b52508ab792248351c3db575981dcbf8a6fff8a`.
