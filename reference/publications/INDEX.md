@@ -132,6 +132,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | HW codesign & accelerator bring-up | Carnegie Mellon University · University of Pittsburgh · University of California, Santa Barbara | arXiv | [Accelerating Distributed Digital Ising Machines](distributed-digital-ising.md) ★ non-agent mapping model | [source](https://arxiv.org/abs/2611.23883) |
 | 2026 | paper | HW codesign & accelerator bring-up | Huawei Technologies | arXiv | [Compiler-Grounded Hierarchical Diagnosis for Triton on NPUs](compiler-grounded-triton-npu.md) ★ Ascend | [source](https://arxiv.org/abs/2607.23089) |
 | 2026 | paper | HW codesign & accelerator bring-up | University of Michigan · The University of Texas at Austin | arXiv | [Rethinking Agentic Kernel Generation for Emerging Accelerators (Zomboss)](zomboss.md) ★ compile-once mapping contract | [source](https://arxiv.org/abs/2608.00894) |
+| 2026 | paper | HW codesign & accelerator bring-up | Stanford University · NVIDIA | arXiv | [AGEN-Compiler: An Agent-Assisted Meta-Compiler for Neural Network Accelerators](agen-compiler.md) ★ A, agent-written reusable compiler components, unseen-shape transfer | [source](https://arxiv.org/abs/2612.29913) |
 | 2026 | paper | HW codesign & accelerator bring-up | Gimlet Labs | MLArchSys @ ISCA 2026 · arXiv | [KForge: Cross-Platform Kernel Generation for AI Accelerators](kforge.md) ★ multi-DSL | [source](https://arxiv.org/abs/2606.02963) |
 | 2026 | paper | GPU kernels & inference compilers | RightNow AI | arXiv | [AutoKernel: Autonomous GPU Kernel Optimization](autokernel.md) ★ Amdahl agent loop | [source](https://arxiv.org/abs/2603.21331) |
 | 2026 | code | GPU kernels & inference compilers | RightNow AI | GitHub | [RightNow-AI/autokernel (GitHub)](autokernel-github.md) ★ | [source](https://github.com/RightNow-AI/autokernel) |
@@ -268,7 +269,7 @@ One digest per searched source. Files live beside this index. **Org** = company/
 | 2026 | paper | Controller improvement | Spotify | RecSys 2026 · arXiv | [Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops](spotify-self-improvement-loop.md) | [source](https://arxiv.org/abs/2609.30297) |
 | 2026 | company | Controller improvement | Sakana AI | sakana.ai · GitHub | [Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents](sakana-code-fugu-max-v2.md) 2×2 harness-by-model comparison, no compiler task | [source](https://sakana.ai/sakana-code-release/) |
 
-**Total:** 255 digests
+**Total:** 256 digests
 
 Kinds: `paper` · `company` · `forum` · `talk` · `code`
 
