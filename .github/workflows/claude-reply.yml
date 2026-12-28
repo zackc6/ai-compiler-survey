@@ -182,7 +182,9 @@ jobs:
                the thesis verdict (what moved, what did not, 2027 tally), and the review rounds.
                End it with the trailer line `Squashed-From: <branch>@<APPROVED, all 40 characters>`:
                delete-merged-branches.yml deletes the branch from that record if the
-               deletion below does not happen.
+               deletion below does not happen. Add one `Supersedes: <branch>@<full head SHA>` line
+               per draft or discovery branch this batch replaces. Keep these lines in the message's
+               last paragraph, with the Co-Authored-By lines, or git does not read them as trailers.
                (d) Immediately before `git push origin HEAD:main`, run
                    `git ls-remote origin refs/heads/<branch>` again; if it is not APPROVED, do not
                    push: `git reset --hard origin/main` and say in the thread that the branch moved.

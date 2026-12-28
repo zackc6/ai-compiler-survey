@@ -1,4 +1,5 @@
 """Runs scripts/delete_merged_branches.py against a real local remote."""
+import json
 import pathlib
 import subprocess
 import sys
@@ -49,8 +50,16 @@ class DeleteMergedBranches(unittest.TestCase):
         git(self.repo, "commit", "-q", "--allow-empty", "-m", message)
         git(self.repo, "push", "-q", "origin", "main")
 
-    def run_script(self, *args, expect=0):
+    def run_script(self, *args, expect=0, pulls=None):
+        """Run against the local remote; `pulls` is what a stub `gh` returns, if given."""
         env = {"PATH": __import__("os").environ["PATH"], "HOME": str(self.repo)}
+        if pulls is not None:
+            stub = self.repo.parent / "bin"
+            stub.mkdir(exist_ok=True)
+            (stub / "pulls.json").write_text(json.dumps(pulls))
+            (stub / "gh").write_text(f"#!/bin/sh\ncat {stub}/pulls.json\n")
+            (stub / "gh").chmod(0o755)
+            env.update(PATH=f"{stub}:{env['PATH']}", GITHUB_REPOSITORY="o/r")
         out = subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.repo, env=env,
                              text=True, capture_output=True)
         self.assertEqual(out.returncode, expect, out.stdout + out.stderr)
@@ -136,6 +145,18 @@ class DeleteMergedBranches(unittest.TestCase):
         out = self.run_script(expect=1)
         self.assertIn("surviving or recreated", out)
         self.assertIn("claude/batch", self.remaining())
+
+    def test_pull_request_api_response_is_checked_for_merge_head_and_fork(self):
+        head = self.branch("claude/pr", "a")
+
+        def pull(sha, merged_at, repo="o/r"):
+            return [{"merged_at": merged_at,
+                     "head": {"ref": "claude/pr", "sha": sha, "repo": {"full_name": repo}}}]
+        for kept in (pull(head, None), pull("a" * 40, "2026-12-28"), pull(head, "2026-12-28", "fork/r")):
+            self.run_script(pulls=kept)
+            self.assertIn("claude/pr", self.remaining())
+        self.run_script(pulls=pull(head, "2026-12-28"))
+        self.assertEqual(self.remaining(), {"main"})
 
     def test_dry_run_deletes_nothing(self):
         head = self.branch("claude/batch", "a")
