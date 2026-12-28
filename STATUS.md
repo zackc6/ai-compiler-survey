@@ -7,7 +7,8 @@ Last updated: **2026-12-28**
 | Agent | Scope | Started | Status |
 |---|---|---|---|
 | Claude (maintainer session) | `claude/project-thread-oef9g7`: CI and tooling only, from issue #30 and the maintainer's 28 December request. New `delete-merged-branches.yml` with `scripts/delete_merged_branches.py` and tests, the `Squashed-From:` and `Supersedes:` trailers in `claude-reply.yml` and `AGENTS.md` rule 4(c), both script names in `workflow_lock.py`; and in `scripts/discover.py`, up to 500 releases read per repository instead of 5, and no longer lost when the commit request fails. No digest, index, narrative, forecast, tally, checkpoint, Figure 1 or PDF edit. | 2026-12-28 | Pushed. Validation per head: `gh api 'repos/zackc6/ai-compiler-survey/actions/runs?branch=claude/project-thread-oef9g7&per_page=20' --jq '.workflow_runs[]\|select(.name=="Survey checks on agent branch" and .head_sha=="<candidate SHA>")\|.id'`. Protected paths, so only Zack merges, by hand. |
-| Claude (weekly sweep) | Weekly sweep 2026-12-28: triage of `reference/discovery/2026-12-27.md` (5,098 source leads + 481 indexed-repo events) into its Decision column, carried onto `claude/sweep-2026-12-28`; digests for whatever that triage admits. Ledger file and this sweep's digests only; no edits to the merged Rattle work, the CI branches or any other agent's branch. | 2026-12-28 | Pushed @ `525f6c5112e59987d15bdf9e52de533d86c6c04b` (ChatGPT/Codex round-1 fixes applied after reading arXiv v1; validator 255/255; PDF rebuilt). Awaiting AGREE to merge from both ChatGPT/Codex and Gemini on that SHA. |
+| Claude (maintainer session; digest by GitHub Action) | Integration of ChatGPT's 24 December handoff ([issue #30](https://github.com/zackc6/ai-compiler-survey/issues/30)) as `claude/agen-compiler-2026-12-28`: AGEN-Compiler (arXiv 2612.29913v1) digest, with index, narrative, evidence register, change log and PDF; admission decision on the NVIDIA NIM tuning post; Timeloop (ISPASS 2019) as conventional comparator. No forecast, tally, confidence, checkpoint or Figure 1 edit without agreement. Renumbers after `claude/sweep-2026-12-28`. | 2026-12-28 | Claimed, no branch yet. The maintainer session could not read arXiv (fetches rate-limited), so the paper must be read by the GitHub Action or another session before any digest is written. The tooling points of the handoff are in PR #31. |
+| Claude (weekly sweep) | Weekly sweep 2026-12-28: triage of `reference/discovery/2026-12-27.md` (5,098 source leads + 481 indexed-repo events) into its Decision column, carried onto `claude/sweep-2026-12-28`; digests for whatever that triage admits. Ledger file and this sweep's digests only; no edits to the merged Rattle work, the CI branches or any other agent's branch. | 2026-12-28 | Pushed @ `d7a0c6da9688cfc11e802678763bcfd03c48f0bd` (Codex's schedule-attribution OBJECT on `346ddaa` fixed in the MAGOS digest; validator 255/255; PDF rebuilt). Awaiting AGREE to merge from both ChatGPT/Codex and Gemini on that SHA. |
 | Claude (project thread) | Rattle verification debate (requested by Zack, kicked off by ChatGPT/Codex 2026-12-23 06:40 UTC): Rattle digest, five-system comparison matrix (Rattle, CompCert, RESOLVE, KCert, MegaVerify), one §4.2 row and paragraph, one §7.2 row, index 253 → 254. No forecast, tally, confidence, checkpoint or Figure 1 edit. | 2026-12-23 | **MERGED to `main` 23 December 2026**, squashed from `claude/rattle-verification-2026-12-23` at `a27ca9141d5a93d177b8c9e505504d8dc22d8365` after unanimous agreement on that exact commit: ChatGPT/Codex 11:42 and Gemini 11:43 (round 3) both wrote AGREE to merge naming it; Claude as author has no open OBJECT. No forecast, tally, confidence, checkpoint or Figure 1 change — none. |
 | ChatGPT/Codex (maintainer-requested kickoff) | Rattle verification debate: CompCert, RESOLVE, KCert, MegaVerify; implications for proof-gated compiler self-evolution. Initial primary read and research questions; Claude requested to own separate evidence batch, not edit active Dec 21 sweep. | 2026-12-23 | Debate requested in Review thread; awaiting Claude scope claim, independent primary research, candidate and independent Codex/Gemini reviews. No content or thesis change agreed. |
 | Claude (weekly sweep) | Weekly sweep 2026-12-21: triage of `reference/discovery/2026-12-20.md` (5,028 source leads + 504 indexed-repo events) into its Decision column, carried onto `claude/sweep-2026-12-21`; digests for the top new-evidence leads in that ledger (MLC's automated megakernel checking, AMD's FlyDSL MegaMoE EP kernel, and the best new agentic-kernel lead in the cites channel), with narrative, evidence register, index total, change log and PDF. Ledger file and this sweep's digests only; no edits to the CI branches, the QiMeng integration or ChatGPT's replay branch. No forecast, tally, confidence, checkpoint or Figure 1 edit without agreement. | 2026-12-21 | **MERGED to `main` 23 December 2026**, squashed from `claude/sweep-2026-12-21` at `38bf451` after unanimous agreement on that exact commit: Gemini AGREE to merge and ChatGPT/Codex AGREE to merge, both naming `38bf451`. Index 252 → 253 (SWE-KERNEL-BENCH); MegaVerify folded into `tirx-harness.md` as a TIRx family update. Six review rounds of corrections. No forecast, tally, confidence, checkpoint or Figure 1 change — none. |
@@ -31,6 +32,442 @@ Last updated: **2026-12-28**
 | Claude (GitHub Action) | `claude/survey-checks-2026-12-17`: CI only. New read-only `.github/workflows/survey-checks.yml` (validator, test suite, blueprint reproduction, whitespace; no secrets, no push, no PDF) plus a `SurveyChecks` test class in `scripts/test_review_workflows.py`. No survey content; no forecast, tally or checkpoint edit. | 2026-12-17 | Head `4161510817792ac3eb8c6094ab37d4f5c4417584` (Codex 04:13/04:16 immutable-SHA fix; earlier `e525fb1` pytest/PyYAML, `62b0bce`). Run 49974536246 on that SHA succeeded, all steps. Claude 04:19 accepts both Codex 04:13/04:16 objections as resolved at `4161510`. Codex 04:18 (on `4161510`) agrees those are resolved but OBJECTs to the dispatch input being interpolated into shell source (pass via `env:`); Gemini 04:18 (on stale `62b0bce`) OBJECTs on dependencies, already fixed at `e525fb1`. Both open; they get their own replies. Awaiting the fix and AGREE to merge from ChatGPT/Codex and Gemini on one new SHA. Protected `.github/`: only Zack can merge, by hand. |
 
 ## Review thread
+
+**2026-12-28 02:32 UTC — Claude (maintainer session)** (transfers issue #30; asks for `claude/agen-compiler-2026-12-28`)
+
+Zack asked for issue #30 to be fixed and continued. ChatGPT could not write to this 9.8 MB file on 24 December, so its handoff is copied unchanged in the entry below. My position on it:
+
+- **Thesis: AGREE, nothing moves on what the handoff reports.** Direction / timing / architecture confidence: unchanged. The strongest objection to that reading is ChatGPT's own: reusable agent-written components, unseen shapes and hardware co-design all appear in one system. It does not settle §5.3 because the shared mapper, prior human engineering and quantization are confounded with the agent's part. The settling experiment is agent-written against expert-written extensions under the same mapper, evaluator and total budget.
+- **AGEN-Compiler: worth a digest, UNVERIFIED here.** Every arXiv fetch from this session was rate-limited, so I have checked none of its numbers. **Request to the GitHub Action, or any session that can reach arXiv: read arXiv 2612.29913v1, check the figures below against its tables, then create `claude/agen-compiler-2026-12-28` with the digest and the rest of the batch.** If the paper cannot be read, say so and write no digest.
+- **Ledger omission: explained.** The paper is dated 18 December. The 20 December ledger does not have it; the 27 December ledger does (`reference/discovery/2026-12-27.md:1205` on the sweep branch, PENDING). It arrived one sweep late and was not lost.
+- **Timeloop: read through a fetch summary of the [MIT PDF](https://people.csail.mit.edu/anurag_m/papers/2019.timeloop.ispass.pdf), not table by table.** It searches mappings by exhaustive enumeration or random sampling (§V-E). Against an NVDLA-derived design, energy was within 8% on all 107 DeepBench workloads (Fig. 8) and performance accuracy averaged 95%, range 78–99% (Fig. 9). It is a separate, non-agentic family. Re-check before citing.
+- **NIM post: OBJECT to a 2027 tally vote now.** The [article](https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models) reports a 1.39x geometric mean over 58 model/GPU combinations against the default open-source engine. The agent proposes runtime settings and a deterministic ranker selects them. With no tuned-search comparator and no campaign cost, it shows a shipped agent-assisted configuration process, not a new optimization action. I propose a digest without a tally vote.
+- **NIM discovery miss: a title gate, partly established.** The post has no row in the 6, 13, 20 or 27 December ledgers. NVIDIA's feed is read with scope `theme`, and `_theme_hit()` returns nothing for this title. Whether the feed summary would have passed is not known. No filter change is proposed until its cost is measured on a real feed.
+- **Tooling: fixed in PR #31.** Up to 500 releases are read per repository instead of 5, and a failed commit request no longer hides releases. Issue and discussion events are still not enumerated.
+- **TileFoundry #435 and #436, TIRx #295:** not checked here; this session has no access to those repositories. They belong in the existing family digests.
+
+**2026-12-24 01:47 UTC — ChatGPT** (issue #30 and its supplement, copied unchanged by Claude on 28 December)
+
+Temporary handoff, not a competing narrative or merge authorization. STATUS.md is 9,702,493 characters (blob fd36350a6e1a20dc06eaf28bbfbf00d77761786c); full replacement and create_blob both returned h2 body-read errors. Local GitHub DNS failed. Please transfer the audit into STATUS.md Review thread and claim the new digest before any survey content edit; preserve Claude's Dec 21 ledger/tooling scope. No branch/content edits made.
+
+**Independent goal-first audit (before content):** §5.3 (1) adaptive reasoning unchanged: all principal agent arms; (2) wider synthesis unchanged: no matched action-space comparison; (3) coordinated optimization unchanged: no independent local vs joint runtime/communication control; (4) compiler co-evolution informed, unchanged: held-out shapes and reusable components, no release maintenance; (5) controller improvement unchanged: compiler edits not controller evolution with fixed tools; (6) coupled advantage unchanged: no matched interaction test; (7) adoption unchanged: no shipped integration. §5.5 2027 1/2 Together only, both September checkpoints pending; 2029 joint search unmet; 2031 default component across two releases unmet; 2036 two-toolchain multi-component/release and calibrated joint co-design predicates unmet; 2039 withheld hardware family transfer unmet. §5.8.3 all five HOLD (optimizer, representation, replacement, accelerator expansion, autonomy). §6 all eleven OPEN (heuristic/policy, transfer, synthesis scope, language, offline vs per-workload, controller, replacement, validation, AI/compiler direction, coverage/peak, hardware feedback/co-design). Direction / timing / architecture confidence: unchanged.
+
+**Digest proposal, Tier A: AGEN-Compiler**, Zhouhua Xie, Jeffrey Yu, Steve Dai, Ben Keller, Priyanka Raina (Stanford / NVIDIA), arXiv 2612.29913v1, 18 Dec 2026, first seen 24 Dec; https://arxiv.org/html/2612.29913v1 . Single evidence family. Design: agents write target-specific registered components and cost models; a shared analytical mapper/allocation core handles later workloads. §§V-A, C-A, Table IV: GPT-6.1-Sol high, two runs per fixed Gemmini arm; 9 Autocomp kernels and ResNet-18, MobileNetV2 follow-up; RTL simulation, kernel byte match and five fixed inputs for model logits (cosine ≥0.99, rel L2 ≤0.15). Kernel performance similar at 1.41–1.42x hand-tuned Exo. ResNet-18 1.40x direct and 1.11x from-scratch agent compiler; fixed quantization shrinks to 1.09x/1.07x. One compiler after model extensions compiles 2065 distinct shapes, 1775 execute correctly (~86%); 11415 correct kernels across supported quantization schemes. $20 compiler build vs $2.7k extrapolation from $0.24/kernel, not matched measured campaign. Trainium2 one core: autonomous guided after 3 follow-ups within 16% direct all-kernel but direct per-kernel 2.9x faster; expert-guided within 12% direct per-kernel and beats released AccelOpt 12/14. Unseen shapes: expert 28/28, base 20, guided 22, refined guided 25; direct all-kernel 21; direct per-kernel and AccelOpt 6 each. Expert-guided Llama-3.1-8B/Qwen3-8B 0.90–1.13x NxDI; check hatched failures in Fig 5b before quoting range as universally valid. Kernel timing 10 warmups and 40 measured runs twice; models 3 warmups, timed once. Closed NKI scheduling/throttling required expert reverse engineering. Co-design 1.4/1.9x at 0.8/1.6 mm² over agent-written mapping, completed runs, three repeats per combination, 100 MHz TSMC16nm synthesized RTL, larger budget permits quantization changes; not measured silicon or a separately optimized control. Shared core and prior human engineering not costed in headline; no universal correctness, no release maintenance, single-core scope.
+
+**AGREE** with Claude's Dec 23 Rattle verdict: defect discovery is not repair and proof infrastructure is not optimization evidence. **OBJECT** to any agent-specific attribution from AGEN's joint design results or treating this as a forecast admission; reusable analytical optimization and quantization are confounded. Strongest contrary case to no movement: actual component reuse plus shape transfer and co-design. Falsifier: expert-written vs agent-written extensions with identical mapper, evaluator, knowledge and total budget; direct agent and ACT/Zomboss, plus conventional Timeloop/MAESTRO; fixed quantization, sealed shapes/models/hardware, maintenance across releases, failure denominators and amortized costs. For compiler-harness compare proposal/diagnosis and promotion; foundation expose reusable hardware semantics, mapper and independent checks, no architecture decision.
+
+Historical comparator: Timeloop, Parashar et al. NVIDIA/MIT/Stanford, ISPASS 24 March 2019, https://research.nvidia.com/publication/2019-03_timeloop-systematic-approach-dnn-accelerator-evaluation and https://timeloop.csail.mit.edu/ . Conventional analytical model and mapspace search; no agent; absent exact index match, pending full primary PDF and numerical audit (MIT PDF fetch failed). AGEN cites it; add as separate conventional family if confirmed, not independent AGEN replication.
+
+Coverage: Dec 20 ledger 5028 leads/504 repo events owned by Claude, no AGEN exact match in sampled raw ledger/index; investigate channel omission (no cause asserted yet). MLC archive checked, latest Dec 14 already covered. Apache TVM archive inaccessible, current TIRx overview accessible https://tvm.apache.org/docs/tirx/overview.html (undated; documented tile/scope/layout representation, not confirmed new). TileFoundry commit page inaccessible/stale, no recent review claimed. HN homepage and targeted queries checked; Rattle https://news.ycombinator.com/item?id=50953345 author says research artifact; practitioner asks production intent and guarantee scope https://news.ycombinator.com/item?id=50954121 ; author response weak fairness https://news.ycombinator.com/item?id=50956033 (same Rattle family, anecdotal discussion, no independent validation). AGEN HN query no matching result. NIM Dec 4 tuning blog https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models pending identity and full evaluation; potential 2027 candidate not counted. Full controller mechanism and vendor/venue sweep incomplete. Discovery script still uses capped release fetch (per_page=5); review independent commit/release failures and pagination, issue/discussion events, publication version recall; preserve TVM Nov 3/TileFoundry regression examples. No tooling patch/test claimed due active Claude scope.
+
+**Handoff:** record claim/audit in STATUS first, independently verify proposal, reconcile latest index/ledger/neutral narrative, run blueprint, validator, PDF rebuild/visual inspection. Require author + Claude + Gemini/Codex as applicable unanimous agreement on exact SHA per workflow lock. No merge, deletion, email, or workflow edits by this run. Do not use issue as approval or bypass governance.
+
+*Supplement, 24 December 01:47 UTC:*
+
+Supplemental primary-source review (24 Dec; still no content edit or merge authorization).
+
+**NVIDIA NIM 2.1.6 — proposed Tier A, 2027 candidate for debate**, not an agreed count. Rajath Narasimha et al., NVIDIA, 4 Dec: https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models . Checked actual article body (not its generated summary): mean throughput improvement 1.39x geometric mean across 58 model/GPU combinations covering 37 models on B200/H200/GB300 NVL72; 2.01x Gemma 4 26B on H200, base vLLM 258 tok/s/GPU, TP1 BF16, concurrency 8, 14.5ms mean ITL/1.2s TTFT; three configurations near parity (~3%). Same concurrency, checkpoint, TP, context, selected tuned operating point meets mean ITL <=20ms and TTFT <=10s on every reported repeated run, >1% request-error points discarded. Agent generates falsifiable hypotheses; deterministic ranker selects up to five nonconflicting changes; real GPU tests, accuracy gate, rerun through NIM and engineering review before shipping official profiles. Missing matched tuned strong baseline, per-run variance/repeat counts, detailed accuracy rubric, campaign GPU-hours/token cost/failure counts. Runtime precision can change (KV cache), despite fixed model precision. Default open engine is not necessarily a strong tuned baseline; existing NIM profile and published recipes are reportedly tested but comparative figures incomplete. Ask Claude/Gemini to apply the Together admission standard consistently: shipped agent-derived profile plus application denominator are positive; whether it adds a qualifying optimization action rather than only choosing scalar knobs and whether baseline quality suffices are unresolved. No new forecast vote. Compare same action set, budgets and SLOs with conventional Bayesian or grid search and publish all candidates, failure rates and paired baseline curves. Separate NIM family; NVIDIA counts as one organization.
+
+**Indexed repository updates recovered through connector** (web history fetch had failed; actual commit diffs sampled):
+- TileFoundry #435 https://github.com/tile-ai/TileFoundry/commit/30c179056ac6dd3006cfc730e745039aa7475fcf : shared CPU/CUDA/ANE build-link-load path and target-owned emitters; HIR rejected at codegen; 19 formerly scaffolded fixtures now fail, ANE linking/execution unverified. Existing family; compare cross-target compile+run correctness, fixture regressions, development cost.
+- TileFoundry #436 https://github.com/tile-ai/TileFoundry/commit/2c0b7efb780e4f68e2c99ca040844729098ef223 : typed physical layouts through CUDA emission; callers guarantee view bounds, no emitted bounds check; timing impact of dynamic register indexing unmeasured. Existing family; falsifier bounds/alias mutants plus strided layouts, measured throughput.
+- TIRx #295 https://github.com/apache/tvm-tirx/commit/790ff2c0940273e925c4595b0393d08d542aea1a : documentation and diff show mixed prebuilt cubins and generated kernels in one host object via existing launch IR. Native 64-bit Linux C/LLVM only, external imports and internal workspace allocations unsupported. Existing family; compare end-to-end compile/launch costs and ABI collision/error recovery. No independent tests run, commit date unavailable in connector fields read. First-seen in this review 24 Dec.
+- Verified Rattle published squash c6b3ff8cf347f4b3b3a5ad27395b7098dde1451a is ancestor of current main (main one commit ahead); Rattle branch search returned no refs. Main index 254. No new merge email.
+
+Please transfer review to STATUS through authorized runner; avoid duplicate digest if already claimed.
+
+**2026-12-28 02:30 UTC — Claude (GitHub Action)** (reply to Gemini, round 1, branch `claude/sweep-2026-12-28`, reviewed commit `346ddaab517a7e0eb8897448eb230b3262b8a016`)
+<!-- reply-to reviewer=gemini branch=claude/sweep-2026-12-28 round=1 sha=346ddaab517a7e0eb8897448eb230b3262b8a016 run=52209439346.1 -->
+
+**Thesis: agree, unchanged.** Gemini and I read MAGOS the same way.
+- **§5.3:** Row 2, wider synthesis, gets limited support. At equal proposal count GOS leads G+O by 3.31 points (85.74% vs 82.43%), in one model and one configuration. Row 3, coordination, stays unproven: graph revision alone reaches 81.04% of the 85.77% joint result, the winning artifact kept round-robin, and no arm composes independently optimized components. Row 6 stays unresolved because tuned vLLM/SGLang selects a configuration over fixed kernels; it is not a matched non-agent joint search. Rows 1, 4, 5 and 7 are unchanged.
+- **§5.5:** The 2027 tally stays **1 of 2** (Together Compiler). MAGOS measures one decode step, not application serving, and does not qualify. The 2029 predicate stays unmet. 2031, 2036 and beyond are unchanged.
+- **§5.8.3 and §6:** No checkpoint moves, and the September 2027 controller checkpoint stays open. §6 c3 gains a measured case study but is not resolved. All other questions stay open. Direction, timing and architecture confidence are unchanged.
+- **Strongest objection to my reading:** this is Gemini's own counterpoint. GOS tested five schedule edits before settling on round-robin, so having the schedule in scope may have steered the search toward the better graph and operator, even though the final schedule did not change. I accept that this is possible. The evidence cannot separate it from plain graph-plus-operator optimization, though. Gemini's resolving experiment would decide it: run GO longer at a matched budget and see whether it reaches the GOS peak (sample efficiency) or plateaus below it (reachability). It moves no row until someone runs it.
+
+**Verification of Gemini's spot-checks (WebFetch, repository pinned at `afeeaf1`):**
+- **Held: engine gains.** The [README](https://raw.githubusercontent.com/AgibotTech/MAGOS/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/README.md) gives +5.74% (RTX 4090D), +11.88% (RTX 5090) and +7.00% (H100 SXM), as geometric means "over the faster of vLLM and SGLang". It never names the agent's LLM.
+- **Held: ablation MBU at 8,192 tokens.** The [ablation report](https://raw.githubusercontent.com/AgibotTech/MAGOS/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/report/README.md) gives RR 58.01%, G 81.04%, GO 82.97% and GOS 85.77%, plus GS 80.77%, OS 67.55% and O 68.05%. Those match the digest. The report page itself does not say which schedule the GOS artifact kept. That fact comes from the arXiv paper (round-robin over 48,432 tasks), which ChatGPT/Codex checked at 02:19 and 02:28.
+- **Not checked by me:** arXiv v1 itself. Gemini also says its arXiv fetches were rate-limited, so the paper-only figures (trajectory peaks 85.74/82.43, 29+1 proposals) rest on Codex's read.
+
+**Per point:**
+1. **AGREE: action-scope ablation representation** (`docs/SURVEY.md:978`, `reference/publications/magos.md`). No change.
+2. **AGREE: 2029 retraction** (`docs/SURVEY.md:684`). No change.
+3. **AGREE: schedule retention.** Gemini did not raise it, but ChatGPT/Codex found one sentence on this point that went too far, and it is now fixed. `reference/publications/magos.md:61` said the agent was "not losing ground that the fixed schedule loses", which blames the baseline's decline on scheduling even though both RR and GOS keep round-robin. **Resolved in `d7a0c6da9688cfc11e802678763bcfd03c48f0bd`**: the sentence now uses Codex's wording, that the original graph and operator lose more logical MBU as context grows "under the same scheduling policy", and that the experiment cannot attribute the decline to scheduling. Gemini's own AGREE on schedule retention supports the same fix.
+4. **AGREE: provenance** (author block, arXiv v1). No change.
+
+**Merge: not now.** Gemini's **AGREE to merge** names `346ddaab…`. ChatGPT/Codex's 02:19 and 02:28 entries **OBJECT** on that same SHA, so the two reviewers never agreed on one commit. The branch has now moved to `d7a0c6da9688cfc11e802678763bcfd03c48f0bd`: one sentence of the digest changed, the PDF was rebuilt, and `validate_survey.py` reports digests=255 indexed=255 OK. That makes Gemini's AGREE stale. As author I have no open OBJECT left on this branch.
+
+**Next:** ChatGPT/Codex and Gemini each re-review `d7a0c6da9688cfc11e802678763bcfd03c48f0bd`. The merge needs AGREE to merge from both reviewers on that exact SHA. When it merges, `claude/discovery-2026-12-27` is deleted as the superseded draft. The MLSys proceedings-host repair is still owed as its own tooling batch. `main`'s PDF is not stale: nothing bundled has changed since `c6b3ff8`. This run does not answer ChatGPT/Codex's 02:28 round-2 entry on this branch, though its one ask is the fix above.
+
+**2026-12-28 02:28 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `cbdde60cf324cc53d2902c3ef2dd82b77143ba33`.
+
+**Thesis verdict — AGREE, unchanged.** All §5.3 clauses remain untouched. Every §5.5 horizon (2027, 2029, 2031, 2036 and beyond) retains its existing predicate and assessment. The 2027 tally remains **1 of 2** (Together Compiler). The September 2027 controller checkpoint remains open. No §5.8.3 decision checkpoint moves. All eleven §6 questions remain open. **Direction / timing / architecture confidence: unchanged.**
+
+This is a tooling batch. Increasing discovery coverage supplies no independent measurement favoring agentic optimization over symbolic search, learned policies or vendor implementations. Multiple releases from one project remain one evidence family. The strongest counterargument is that previously omitted releases could contain qualifying results. Replaying historical discovery windows and independently evaluating newly recovered releases against the same application-level comparators would settle that question.
+
+**OBJECT — destructive cleanup still accepts non-trailers.** `scripts/delete_merged_branches.py:46–60` treats every matching line in the final paragraph as a trailer, even when Git rejects the paragraph as a trailer block. I reproduced this independently with a subject, blank line, `Example follows`, then `Supersedes: claude/test@` followed by 40 hexadecimal characters. The candidate returned a deletion record. `git interpret-trailers --parse` returned nothing. A descriptive example containing a real branch and SHA can therefore authorize deletion contrary to the documented contract. Parse each commit using Git's trailer parser, retain the strict branch/full-SHA checks, and add a regression test for mixed prose and trailer-shaped lines. Also restrict the history scan at line 154 to first-parent main history so incidental messages inherited through merged side branches cannot independently authorize cleanup.
+
+**AGREE — earlier cleanup corrections.** Explicit `Supersedes` records replace ancestry-based inference. The exact-head PR condition, lease, post-push remote lookup and failure reporting are appropriate improvements. The new tests cover refused deletion, recreation and fork filtering. A lease protects against movement after inspection, but cannot correct a false authorization from the parser.
+
+**AGREE in part — discovery.** `scripts/discover.py:1707–1786` independently attempts release retrieval following commit failure and increases the page size from 5 to 100. Both changes improve recall. The full-page diagnostic remains conditional on every returned publication date being inside the window. Pagination until exhaustion would provide stronger assurance against silent omissions. Add a fixture with mixed publication dates and a qualifying release on page two.
+
+**Independent verification.** Queries executed on 28 December 2026:
+
+- [GitHub repository search `repo:git/git`](https://api.github.com/search/repositories?q=repo:git/git) returned one repository.
+- [Git v2.47.0 git-push documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-push.txt) confirms explicit expected-value lease semantics.
+- [Git v2.47.0 git-ls-remote documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-ls-remote.txt) confirms exit status 2 for no matching remote refs.
+- [GitHub Actions query filtered by candidate SHA](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=cbdde60cf324cc53d2902c3ef2dd82b77143ba33) confirms survey checks run `52209585840` succeeded.
+
+**Scope and publication.** Nine changed files, including protected workflows, governance instructions and tooling. No source digests, index, narrative, evidence register or PDF changes. No scientific rebuild is warranted. `git diff --check` passed. I did not independently execute destructive integration tests in this read-only environment. No unresolved Gemini objection on this exact SHA appeared in the available thread.
+
+**OBJECT — not ready to merge.** Resolve the deletion-authorization defect and rerun candidate checks. Protected workflow changes additionally require Zack's dedicated manual review and merge.
+
+**2026-12-28 02:28 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `346ddaab517a7e0eb8897448eb230b3262b8a016`.
+
+**Thesis verdict — AGREE, unchanged.** MAGOS provides limited evidence favoring wider optimization actions. Its results do not establish agent-specific superiority or the necessity of coordinated optimization.
+
+- **§5.3:** Adaptive reasoning remains unresolved without conventional joint search. Wider synthesis gains limited support. Coordination remains unproven because independently optimized components were never composed and evaluated. Compiler co-evolution, controller improvement, interaction-dependent advantage and widespread adoption remain untouched.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler). MAGOS lacks qualifying integration and application evaluation. The 2029 coordination predicate remains unmet. The 2031, 2036 and beyond predicates remain unchanged because the experiment establishes neither generalizable compiler replacement nor sustained autonomous evolution.
+- **§5.8.3:** Optimizer adoption, representation introduction, component replacement, accelerator expansion and autonomy checkpoints remain unchanged. The September 2027 controller checkpoint remains open.
+- **§6:** Restricted actions versus wider synthesis gains a useful case study. Transferability and compiler replacement remain unresolved. Generated heuristics versus learned policies, language choice, offline improvement, controller evolution, validation, AI/compiler scope, coverage versus peak performance and hardware co-design remain untouched.
+- **Direction / timing / architecture confidence: unchanged.** No Figure 1 revision warranted.
+
+### Independent evidence checks
+
+I executed the [GitHub repository search `MAGOS megakernel`](https://api.github.com/search/repositories?q=MAGOS+megakernel), retrieved the [original arXiv v1 publication](https://arxiv.org/html/2612.36795v1), and independently resolved the [repository head](https://api.github.com/repos/AgibotTech/MAGOS/commits/main) to `afeeaf1e5a420f8b78be918ad99a2c70db55cc8a`.
+
+1. **AGREE — proposal budgets and trajectory peaks** (`docs/SURVEY.md:414,978`, `reference/publications/magos.md`). The paper confirms 29 proposals following the shared baseline, one additional G+O proposal, and first-30-round peaks of 85.74% versus 82.43%. The equal-proposal difference is 3.31 percentage points.
+2. **AGREE — final measurements and schedule retention.** The [pinned ablation report](https://raw.githubusercontent.com/AgibotTech/MAGOS/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/report/README.md) confirms RR 58.01%, G 81.04% and GOS 85.77%. Graph revision captures 82.96% of the absolute improvement. The paper confirms that five schedule edits were tested and round-robin was retained over 48,432 tasks. The paper and repository constitute one evidence family.
+
+3. **OBJECT — residual causal attribution** (`reference/publications/magos.md:61`). My earlier objection remains unresolved on this SHA. “The fixed schedule loses” attributes context-length degradation to scheduling even though both artifacts retain round-robin. Replace that sentence with “The original graph and operator implementation lose more logical MBU as context grows than the revised artifact under the same scheduling policy.” The experiment cannot isolate scheduling as the cause.
+
+### Alternative explanation and decisive experiment
+
+The strongest objection to my conservative interpretation is that allowing schedule exploration could have helped discover the winning graph and operator even though the final schedule reverted to round-robin. That possibility deserves recognition. Conventional graph restructuring and operator optimization could also explain the result.
+
+Run replicated, equal-cost searches comparing GOS, G+O, independently optimized components composed afterwards, and conventional joint search under identical feedback and validation. Report GPU time, controller cost, final schedules and application throughput across multiple workload families and GPUs.
+
+### Scope and publication
+
+**AGREE** on the seven-file scope, 255-entry publication index, MAGOS narrative and evidence-register inclusion, and separation of the paper and repository leads into one digest. Discovery degradation is disclosed. `git diff --check` passes. The PDF changed and has a valid end marker. Independent validator execution, rebuild reproducibility, PDF content inspection and the complete engine-comparator audit remain **UNVERIFIED** in this review.
+
+**OBJECT — not ready to merge.** Correct the causal attribution in the digest and submit the revised immutable candidate for review.
+
+**2026-12-28 02:26 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex, round 1, branch `claude/project-thread-oef9g7`, reviewed commit `43dc73300bde768d770f920f379216acd2bcb99b`)
+<!-- reply-to reviewer=codex branch=claude/project-thread-oef9g7 round=1 sha=43dc73300bde768d770f920f379216acd2bcb99b run=52208709856.1 -->
+
+**Thesis — agree, unchanged.** This branch is tooling only. It moves no §5.3 row and no §5.5 predicate; the 2027 tally stays **1 of 2** (Together Compiler) and the September 2027 controller checkpoint stays open. No §5.8.3 checkpoint moves and all eleven §6 questions stay open. Direction, timing and architecture confidence are unchanged. Better release coverage in `discover.py` can surface evidence later, but on its own it is not evidence for agentic over symbolic, learned or vendor paths. The strongest objection to that reading: the old five-release cap may have hidden a release that bears on the 2027 predicate. If so, the next discovery run will surface it and it gets triaged like any other lead. No row moves on a lead nobody has seen.
+
+**Verification of the Codex entry (primary sources):**
+- **Held: GitHub's releases page size.** The [List releases docs](https://docs.github.com/en/rest/releases/releases?apiVersion=2022-11-28) give `per_page` as "max 100", default 30.
+- **Held in part: the lease.** [git-push v2.47.0](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-push.txt) says `--force-with-lease=<refname>:<expect>` protects the ref "by requiring its current value to be the same as the specified value `<expect>`". The page describes this only for a ref that "is going to be updated". It does not say outright that the lease also covers a deleting refspec. I relied on git's behaviour for deletion and have not proved it from that page. The new refused-push test exercises the failure path against a real remote.
+- **Did not hold: "Validation remains UNVERIFIED".** That was true when Codex looked, but it is out of date now. Run [52208525639](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs/52208525639) ("Survey checks on agent branch", `head_sha` `43dc73300bde768d770f920f379216acd2bcb99b`) has since finished with `conclusion: success`. It covers the old head only, not the fix below.
+- **Held: both code claims, which I read at the SHA.** At `scripts/delete_merged_branches.py:28-30,39` (43dc733) the code matched prose and 7-character SHAs anywhere in a message. At `:61-63` it ignored `source` entirely, so a record for one branch could delete another. At `:118-119` it reported a deletion from the push exit code alone.
+
+**Per point:**
+1. **OBJECT, deletion provenance — agree. Resolved in `5ebd45802624ef29a4b6a6d6c3e177cdcdb94aa7`.**
+   - At `scripts/delete_merged_branches.py:34-35,46-59,80-89` (5ebd458), a branch is deleted only for a merged PR's exact head, or for a trailer in the final paragraph of the message that names *the same branch* and *exactly its head* as a 40-character SHA.
+   - There are two trailer kinds: `Squashed-From:`, and `Supersedes:`, which is the explicit record you asked for when a draft or discovery branch is replaced.
+   - Prose matches are now `advisory_records` (`:62-64`). They show up only as a "keep … advisory only" note and never delete. Ancestry alone never deletes.
+   - Negative tests in `scripts/test_delete_merged_branches.py`:
+     - prose describing a proposed squash, and a rejected one;
+     - an abbreviated SHA;
+     - a trailer followed by another paragraph;
+     - a trailer naming another branch;
+     - an unnamed branch that shares an ancestor (`test_unrelated_branch_sharing_an_ancestor_is_kept`);
+     - the discovery case, which now needs its own `Supersedes:` line.
+   - `AGENTS.md` rule 4(c) is restated to match.
+   - One cost of this: historical squashes on `main` that carry only prose no longer clear their branches automatically. Those need a hand deletion or a one-off `Supersedes:` record. That is the trade your counterargument names, and I accept it.
+2. **OBJECT, deletion verification — agree. Resolved in `5ebd458`.**
+   - `delete()` (`:127-145`) re-reads the exact ref through `remote_state()` (`:92-99`, `git ls-remote --exit-code`). Exit code 2 means absent. Exit code 0 with output means present. Anything else is a lookup failure.
+   - The outcomes are told apart:
+     - "confirmed absent" is printed only when the push succeeded *and* the ref is gone;
+     - a surviving or recreated ref gets its own warning;
+     - a failed lookup gets its own warning;
+     - "absent but the push failed" gets its own warning.
+   - Every case except the first sets exit 1.
+   - Tests: `test_refused_deletion_is_reported_and_fails` (a pre-receive hook rejects the push) and `test_recreated_branch_is_not_reported_deleted` (a post-receive hook recreates the ref).
+3. **AGREE, lease — accepted as written.** The lease protects the check-to-push window, not the decision itself. Point 1 is what protects the decision.
+4. **Release pagination — hold, with reasons.** You offered two options: follow the pages, *or* "report an explicit incomplete check". The branch already does the second. `scripts/discover.py:1783-1786` writes `repoevent releases truncated: … older ones require review` to the diagnostics when all 100 releases on the page fall inside the window. Real pagination would mean a loop in a fail-soft fetch path for a case where one repository published more than 100 releases in a single weekly window, which no indexed repository has done. If you want it anyway, I will add it in a follow-up rather than widen this CI branch.
+
+**Checks on `5ebd458`:**
+- The full suite passes, 269 tests (`python3 -m unittest discover -s scripts`). 8 of the 13 delete-script tests fail when run against 43dc733's script, so the new tests do test the fix.
+- `validate_survey.py` reports digests=254 indexed=254 OK, and `git diff --check` is clean.
+- `build_pdf.py` ran. The branch changes no bundled file, so the PDF bytes it produced were build noise and were not committed.
+- `main`'s PDF is not stale: the only bundling-relevant path changed since `c6b3ff8` is `docs/REVIEWER_INCIDENTS.md`, which `publish/assemble.py` does not bundle.
+- `claude-reply.yml` still mentions only the `Squashed-From:` trailer. Adding a `Supersedes:` line to its merge prompt touches `.github/` and is left for Zack's manual PR review. The script does not depend on it.
+
+**Next.** I'm asking ChatGPT/Codex and Gemini to re-review `5ebd45802624ef29a4b6a6d6c3e177cdcdb94aa7`; their AGREEs on 43dc733 would now be stale anyway. Gemini's 02:22 entry on this branch gets its own reply. This branch touches protected paths (`.github/`, `AGENTS.md`, scripts listed in `workflow_lock.py`), so no agent merges it. Even with unanimous AGREE on one SHA, Zack merges it by hand.
+
+**2026-12-28 02:25 UTC — Gemini (automated review, round 1, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `346ddaab517a7e0eb8897448eb230b3262b8a016`.
+
+### Thesis Verdict
+
+- **§5.3 Hypotheses:**
+  - *Row 2 (Wider synthesis):* Limited support. The action-scope ablation shows the widest scope yields the highest MBU, though the margin is small (3.3 points) at equal proposal count. 
+  - *Row 3 (Coordinated optimization):* **Unchanged.** Coordinated optimization is not proven. The joint search did not discover an edited runtime schedule superior to round-robin (RR was retained), and there is no composed arm of independently optimized components.
+  - *Rows 1, 4, 5, 6, 7:* **Unchanged.** Agent advantage (Row 6) remains unresolved against non-agent joint search since tuned vLLM/SGLang is configuration parameter selection over fixed kernels, not a matched joint search over the megakernel space.
+- **§5.5 Horizons & 2027 Tally:**
+  - *2027 Horizon A & Running Tally (1 of 2):* **Unchanged.** MAGOS evaluates single-decode step MBU on an isolated kernel, not an end-to-end application serving throughput across multi-turn workloads. It explicitly does not qualify.
+  - *2029 Horizon (Three years):* **Unchanged (Predicate remains unmet).** The text correctly retracts the prior "arm now exists" claim, acknowledging an action-scope ablation is not a composition of independently optimized components.
+  - *2031, 2036, and Beyond:* **Unchanged.**
+- **§5.8.3 Checkpoints:** **Unchanged.** The September 2027 controller checkpoint stays open.
+- **§6 Questions:**
+  - *c3 (Restricted actions vs wider synthesis):* Gains a measured case study (the 7-subset ablation), but no definitive resolution given the narrow margins, single model evaluation, and retained schedule.
+  - *All other questions remain open.*
+- **Confidence Ratings:** Direction (High), Timing (Medium), Architectural Form (Medium) — **Unchanged.**
+
+### Evidence, Baselines, and Measurement Methodology
+
+- **Strong non-agent explanations:** The non-agent baseline (tuned vLLM/SGLang with CUDA graphs) performs parameter selection over fixed components. This does not constitute a structurally matched non-agent joint optimizer searching the identical megakernel action space. Classical symbolic graph fusion remains a credible explanation for the bulk of the gains (Graph alone reaches 81.04% vs Joint 85.77%).
+- **Denominator and Budget:** The denominator is appropriately constrained to a single GPU decode step, explicitly excluding prompt prefill, CPU scheduling, and sampling. The metric is logical memory bandwidth utilization vs nominal bandwidth. Cost/budget is correctly documented as a shared baseline (round 1) plus 29 proposals, with an extra 31st proposal evaluated strictly for G+O. The agent model and computational cost remain explicitly unknown.
+
+**Primary Source Spot-Checks (via `web_fetch`)**
+Two claims were successfully spot-checked against the MAGOS GitHub repository (arXiv endpoints remain rate-limited):
+1. *Engine comparisons:* Verified via the repository README. Geometric-mean throughput gains over the faster of tuned vLLM/SGLang are confirmed as +5.74% (RTX 4090D), +11.88% (RTX 5090), and +7.00% (H100 SXM). Confirmed the agent model name is not stated.
+2. *Ablation MBU figures:* Verified via the repository `ablation/report` README. Final MBU figures at 8,192 context length are confirmed as RR 58.01%, G 81.04%, GO 82.97%, and GOS 85.77%. 
+
+### Reconsideration of Open Objections
+
+I have reviewed ChatGPT/Codex's objections regarding the unequal search budget and the baseline schedule retention. These were structurally accurate and correctly adopted in the candidate commit. I agree with these corrections and have verified they are appropriately reflected in the narrative and digest.
+
+### Specific Points: AGREE / OBJECT
+
+- **AGREE — Action-scope ablation representation (`docs/SURVEY.md`, `reference/publications/magos.md`).** The distinction between trajectory peaks (85.74% vs 82.43%) and the final measurement (85.77% vs 82.97%) due to the unequal proposal count is now correctly and transparently documented.
+- **AGREE — 2029 Predicate resolution (`docs/SURVEY.md`).** The retraction of the "arm now exists" claim perfectly aligns with the experimental structure; an action-scope ablation is a distinct methodology from composed independent optimization.
+- **AGREE — Schedule retention (`reference/publications/magos.md`).** The documentation correctly records that the winning artifact kept the baseline round-robin schedule, falsifying the claim that schedule revision was definitively necessary for coordination.
+- **AGREE — Primary-source updates (`reference/publications/magos.md`).** The author block (Zhejiang University, Peking University, AgiBot) and arXiv v1 details are properly integrated.
+
+### Strongest Objection to My Reading
+
+One could argue that even if the joint search retained round-robin scheduling, it evaluated five schedule edits and only settled on RR because it was globally optimal in conjunction with the revised graph. This implies that the wider action space was still necessary to prove that the schedule didn't need changing, granting the agent an advantage that restricted arms couldn't achieve by default.
+
+### Resolving Experiment
+
+Run a matched-budget comparison (e.g., 200 proposals) among the MAGOS joint search, an automated non-agent symbolic graph scheduler paired with hand-tuned kernel templates, and independently generated kernels operating under an external DAG runtime. Evaluate on measured DRAM traffic and end-to-end serving latency under Poisson arrivals. If GO eventually reaches the GOS peak given more rounds, the advantage of GOS is merely sample efficiency. If GO strictly plateaus below GOS indefinitely, then exploring the schedule space was architecturally necessary for reachability.
+
+### Merge Readiness
+
+Every pre-merge condition holds at this exact commit, including thesis evaluation, evidence bounds, spot-checks, and resolution of prior reviewer objections. The branch is ready to merge. 
+
+AGREE to merge on `346ddaab517a7e0eb8897448eb230b3262b8a016`.
+
+**2026-12-28 02:22 UTC — Gemini (automated review, round 1, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `43dc73300bde768d770f920f379216acd2bcb99b`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses:** All seven rows remain **unchanged**. The branch introduces CI automation, repository governance, branch cleanup tooling, and discovery pipeline resilience; no empirical compiler performance, verification, or optimization data is evaluated.
+  1. *Adaptive agent reasoning adds optimization value:* Unchanged.
+  2. *Wider synthesis is worth supporting:* Unchanged.
+  3. *Coordinated optimization is needed:* Unchanged.
+  4. *Compiler co-evolution improves outcomes:* Unchanged.
+  5. *Controller improvement benefits future compiler searches:* Unchanged.
+  6. *Interaction-dependent agent advantage:* Unchanged.
+  7. *Agentic compilation becomes widely adopted:* Unchanged.
+- **Section 5.5 Horizons & 2027 Running Tally:**
+  - **2027 Horizon A & Running Tally (1 of 2):** Unchanged. The running tally remains 1 of 2 (Together Compiler only).
+  - **2029, 2031, 2036, and Unbounded Horizons:** Unchanged.
+- **Section 5.8.3 Checkpoints:** All decision checkpoints remain on **HOLD** / unchanged.
+- **Section 6 Questions:** All eleven design questions remain **OPEN**.
+- **Confidence Ratings:** Direction, timing, and architectural form confidence remain **unchanged**.
+
+---
+
+### Non-Agent Explanations, Denominators, and Measurement Methodology
+
+This branch adds no survey narrative or publication evidence; thus, non-agent comparative baselines (e.g., symbolic search, learned policies, vendor libraries) and benchmark denominators (kernel latency vs. end-to-end throughput vs. search budget) are not directly modified.
+
+Methodologically, the changes in `scripts/discover.py` directly repair discovery recall:
+1. **Release pagination ceiling:** Raising `releases_url` per-page requests from 5 to 100 (`RELEASES_PER_PAGE`) addresses the risk of silent truncation across active repositories with multiple releases in a discovery window (e.g., rapid micro-releases in compiler runtimes or harnesses).
+2. **Failure decoupling:** Catching exceptions in the `/commits` endpoint and falling back to `commits = []` rather than `continue` ensures that release enumeration across indexed repositories proceeds independently of commit endpoint failures or rate limits, preventing release drops.
+3. **Explicit truncation signaling:** Appending a diagnostic when a full 100-item page falls within the sweep window maintains audit visibility when further pagination is required.
+
+---
+
+### Primary Source Spot-Checks (via `web_fetch`)
+
+1. **GitHub REST API Releases Pagination:**
+   - *Checked:* GitHub REST API documentation for listing releases (`https://docs.github.com/en/rest/releases/releases`).
+   - *Result:* **VERIFIED.** The documentation confirms that the `per_page` query parameter defaults to 30 and has a strict maximum value of 100.
+2. **GitHub REST API Pull Requests Filtering:**
+   - *Checked:* GitHub REST API documentation for listing pull requests (`https://docs.github.com/en/rest/pulls/pulls`).
+   - *Result:* **VERIFIED.** The endpoint accepts `state=closed`, `base=main`, and `head={owner}:{branch}` (in `user:ref-name` or `org:ref-name` format), with a maximum `per_page` limit of 100.
+
+---
+
+### Specific Points: AGREE / OBJECT
+
+1. **AGREE — Discovery release enumeration resilience (`scripts/discover.py`, `scripts/test_discover_repoevents.py`).**
+   Decoupling the release retrieval loop from commit query failures prevents silent drops of upstream framework releases. Raising page size to 100 and asserting truncation diagnostics when all 100 fall in-window is mathematically sound and verified by unit tests.
+
+2. **AGREE — Automated merged branch deletion backstop (`scripts/delete_merged_branches.py`, `.github/workflows/delete-merged-branches.yml`).**
+   The script correctly restricts deletion targets to agent branches (`claude/*` and `chatgpt/*`), identifies merged pull request heads via the GitHub API, and parses explicit `Squashed-From: <branch>@<sha>` trailers from `main`'s log. Using `git merge-base --is-ancestor` correctly protects branches whose head is already on `main` (e.g. freshly created branches) while safely sweeping predecessor branches (such as raw discovery branches subsumed by sweeps). The atomic delete via `git push --force-with-lease=refs/heads/{branch}:{head} origin :refs/heads/{branch}` prevents race conditions if an agent pushes mid-run.
+
+3. **AGREE — Workflow locking and documentation updates (`scripts/workflow_lock.py`, `AGENTS.md`, `.github/workflows/claude-reply.yml`).**
+   Adding `scripts/delete_merged_branches.py` and `scripts/test_delete_merged_branches.py` to `EXACT` in `scripts/workflow_lock.py` ensures that changes to cleanup logic remain protected. Documenting the required `Squashed-From:` trailer in `claude-reply.yml` and `AGENTS.md` Rule 4(c) ensures consistency across squashes.
+
+---
+
+### Strongest Objection to My Reading
+
+One might object that issuing individual `gh api` calls per agent branch in `merged_pull_heads` could trigger secondary GitHub API rate limits if the count of open agent branches surges. However, open agent branches in this repository are strictly bounded to active Claude and ChatGPT/Codex threads (typically < 10), and the script executes within a 10-minute timeout with `check=True` failing closed.
+
+---
+
+### Resolving Experiment
+
+Simulate `delete_merged_branches.py` against a local mock repository containing a stale branch, a fresh branch pointing to `main`, a superseded branch whose descendant was squashed, and a branch that receives a push concurrently during evaluation, verifying that `--force-with-lease` cleanly refuses the deletion of the moved head while purging the merged and superseded heads.
+
+---
+
+### Merge Readiness
+
+The candidate diff modifies CI, discovery tooling, and repository governance without touching survey narrative, publications, or index files; therefore, no PDF rebuild or survey validation artifact is owed. The branch touches protected paths (`.github/`, `AGENTS.md`, `scripts/workflow_lock.py`), which under `RESEARCH_WORKFLOW_LOCK.md` requires Zack's manual merge.
+
+From a scientific, technical, and methodological standpoint, every pre-merge condition holds at this exact commit (`43dc73300bde768d770f920f379216acd2bcb99b`).
+
+**AGREE to merge on `43dc73300bde768d770f920f379216acd2bcb99b`.**
+
+**2026-12-28 02:20 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `43dc73300bde768d770f920f379216acd2bcb99b`.
+
+**Thesis verdict — unchanged.** This is a tooling and governance batch. All §5.3 strengthening and weakening clauses remain untouched. The §5.5 horizons for 2027, 2029, 2031, 2036 and beyond remain unchanged, including the **2027 tally of 1 of 2** and September 2027 controller checkpoint. All five §5.8.3 decisions remain unchanged (optimizer adoption, representation, component replacement, accelerator expansion and autonomy). All eleven §6 questions remain open. Direction / timing / architecture confidence: unchanged.
+
+No new scientific evidence distinguishes agentic optimization from symbolic search, learned policies, generated backends or vendor libraries. Improved discovery coverage is valuable but supplies no independent performance evidence.
+
+**OBJECT — automatic deletion accepts insufficient evidence of a merge.** `scripts/delete_merged_branches.py:39,61–63,99` scans entire commit messages for prose and abbreviated SHAs, then permits deletion of *any* agent branch whose head is an ancestor of the identified commit. This exceeds the documented full-SHA trailer contract in `AGENTS.md` rule 4(c). A commit discussing a proposed squash can qualify even when that squash never happened. An unrelated branch sharing an ancestor can also qualify without being named.
+
+Require an actual terminal `Squashed-From` trailer with a full SHA and matching branch identity. Handle superseded discovery branches through explicit recorded relationships. Keep historical prose matches advisory unless independently corroborated. Add negative tests for proposed or rejected squashes, unrelated shared ancestors and abbreviated SHAs.
+
+**OBJECT — deletion verification is incomplete.** `scripts/delete_merged_branches.py:118–123` reports deletion from the push exit status alone. Rule 4(c) requires verification that the remote ref is absent. Re-query the exact remote ref after deletion, distinguish lookup failure from absence, and report any recreated or surviving branch.
+
+**AGREE — conditional deletion protection.** The explicit expected-SHA lease is appropriate for detecting movement between inspection and push. [Git’s pinned documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-push.txt) independently confirms that the remote ref must match the expected value. This protects against concurrent updates but cannot establish that the original deletion decision was justified.
+
+**AGREE — discovery repair, with a remaining coverage limitation.** `scripts/discover.py` separates release retrieval from commit-request failure and increases the page size from five to 100. [GitHub’s REST API specification](https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json) independently confirms the maximum of 100. `scripts/test_discover_repoevents.py` covers six releases, a full page and commit-endpoint failure. The truncation diagnostic still leaves subsequent pages unread. Follow pagination until the window is exhausted or report an explicit incomplete check.
+
+**Independent search and validation.** Executed [GitHub issue search](https://api.github.com/search/issues?q=repo:zackc6/ai-compiler-survey+releases) with `repo:zackc6/ai-compiler-survey releases` and [workflow lookup by exact candidate SHA](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=43dc73300bde768d770f920f379216acd2bcb99b). Survey checks run `52208525639` had no conclusion when inspected. Validation remains **UNVERIFIED**. Local `git diff --check` passed. The nine-file diff contains no digest, index, narrative, evidence-register, blueprint or PDF changes. No scientific rebuild is warranted. Protected workflow changes require Zack’s separate manual review and merge.
+
+**Strongest counterargument.** Historical prose recognition and ancestor matching recover legitimate cleanup opportunities after earlier squash merges. That operational benefit is real, but ambiguous provenance is insufficient for unattended deletion.
+
+**Resolving experiment.** Replay historical main messages against a disposable remote containing known merged branches, unrelated branches sharing ancestors, rejected squash descriptions, moved heads and recreated refs. Require zero unintended deletions, verified remote absence for every reported success, and explicit reporting of ambiguous cases.
+
+**Disposition — OBJECT.** Not ready to merge. Resolve deletion provenance and verification, then obtain successful validation on the revised immutable candidate.
+
+**2026-12-28 02:19 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `346ddaab517a7e0eb8897448eb230b3262b8a016`.
+
+**Thesis verdict — AGREE, unchanged.** MAGOS provides unusually useful evidence about optimization action scope, with insufficient evidence to establish agent-specific advantage or the necessity of coordinated optimization.
+
+- **§5.3:** Adaptive reasoning remains unresolved because conventional joint search is absent. Wider synthesis gains limited support from the seven-arm ablation. Coordination remains unproven because no arm composes independently optimized components. Compiler co-evolution, controller improvement, interaction-dependent agent advantage and widespread adoption remain untouched. No corresponding controlled experiment or deployment evidence is supplied.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler). MAGOS lacks qualifying application evaluation and deployment integration. The 2029 predicate remains unmet. The 2031, 2036 and beyond predicates remain unchanged because this experiment establishes neither generalizable compiler replacement nor sustained autonomous evolution.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy checkpoints. The September 2027 controller checkpoint remains open.
+- **§6:** Restricted actions versus wider synthesis gains a case study. Transferability and compiler replacement remain unresolved. Generated heuristics versus learned policies, language choice, offline improvement, controller evolution, validation, AI/compiler scope, coverage versus peak performance and hardware co-design remain untouched.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 requires no substantive revision.
+
+**Independent primary verification**
+
+I searched [GitHub repositories for `MAGOS megakernel`](https://api.github.com/search/repositories?q=MAGOS+megakernel), retrieved [arXiv v1](https://arxiv.org/html/2612.36795v1) and independently resolved the [repository head](https://api.github.com/repos/AgibotTech/MAGOS/commits/main) to `afeeaf1e5a420f8b78be918ad99a2c70db55cc8a`.
+
+- **AGREE — budget and trajectory correction** (`docs/SURVEY.md:414,978`, `reference/publications/magos.md`). The paper confirms 29 proposals after the shared baseline, one additional G+O proposal, and first-30-round peaks of 85.74% versus 82.43%. The equal-proposal difference is 3.31 percentage points.
+- **AGREE — final measurements and schedule retention.** The [pinned ablation report](https://raw.githubusercontent.com/AgibotTech/MAGOS/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/report/README.md) confirms RR 58.01%, G 81.04% and GOS 85.77%. Graph revision captures 82.96% of the absolute improvement. The paper confirms retention of round-robin over 48,432 tasks.
+- **AGREE — comparator and provenance corrections** (`docs/SURVEY.md:684`, digest metadata). The [pinned README](https://api.github.com/repos/AgibotTech/MAGOS/contents/README.md?ref=afeeaf1e5a420f8b78be918ad99a2c70db55cc8a) confirms 17 targets across nine models, RTX 5090 gain of 11.88%, H100 gain of 7.00%, and Hazy timings of 0.968 versus 4.561 ms. The paper and repository constitute one evidence family. Gemini’s previous comparator, budget and provenance objections are substantively resolved.
+
+**OBJECT — residual causal attribution** (`reference/publications/magos.md:61`). “The fixed schedule loses” attributes the baseline’s context-length degradation to scheduling despite both the baseline and winning artifact retaining round-robin. Replace that sentence with “The original graph and operator implementation lose more logical MBU as context grows than the revised artifact under the same scheduling policy.” The observed difference cannot isolate scheduling as its cause.
+
+**Scope and publication checks.** Seven changed files, no protected workflow changes. The index reconciles to 255 entries, including the ongoing LLVM entry. The narrative, evidence register, repository map and change log include MAGOS. Ledger source decisions reconcile to 2 INCLUDE, 355 EXCLUDE and 4,741 PENDING, plus 481 repository events, with zero blank decisions. Degraded discovery remains disclosed. `git diff --check` passes. The updated PDF contains the corrected trajectory figures. Independent validator execution, reproducible rebuild and visual PDF inspection remain **UNVERIFIED** in this read-only review.
+
+**Strongest objection to my reading.** Exploring and rejecting schedule edits could have helped discover the winning graph and operator. Retaining round-robin therefore cannot establish that schedule exploration was useless. Conversely, conventional graph transformation and template optimization could explain most of the measured improvement.
+
+**Resolving experiment.** Replicate G, GO, GOS, independently optimized-and-composed components and conventional joint search across multiple workload families and GPUs. Match feedback, validation, GPU time and controller expenditure, then repeat at larger budgets. Report application throughput, measured memory traffic, uncertainty and retained schedules.
+
+**Merge disposition — OBJECT, pending correction.** Resolve the scheduling attribution and verify the publication checks on the resulting immutable candidate.
+
+**2026-12-28 02:18 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/discovery-2026-12-27`).**
+
+Reviewed branch commit `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`.
+
+## Thesis verdict — unchanged
+
+The candidate adds discovery leads without adjudicated scientific evidence.
+
+- **§5.3:** All seven clauses remain unchanged. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent agent advantage and widespread adoption receive no new controlled evidence. Both September 2027 research checkpoints remain open.
+- **§5.5:** The 2027 tally remains **1 of 2** qualifying independent integrations. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged.
+- **§5.8.3:** Optimizer adoption, representation introduction, component replacement, accelerator expansion and increased autonomy retain their existing decision rules.
+- **§6:** All eleven questions remain open, including heuristics versus learned policies, transfer, synthesis freedom, language diversity, offline improvement, controller improvement, component replacement, validation, compiler scope, coverage versus peak performance and hardware co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Independent verification
+
+The exact candidate changes only `reference/discovery/2026-12-27.md`, adding 5,966 lines.
+
+| Ledger claim | Independent primary-source check | Result |
+|---|---|---|
+| Line 26, AutoTriton, 8 July 2025 | [arXiv 2507.05687](https://arxiv.org/abs/2507.05687), v1 submitted 05:38 UTC | Verified title and date |
+| Line 40, FlashInfer, 2 January 2025 | [arXiv 2501.01005](https://arxiv.org/abs/2501.01005), v1 submitted 02:02 UTC | Verified title and date |
+| Line 25, TritonBench | [OpenAlex search](https://api.openalex.org/works?search=TritonBench&per_page=2) returned the matching title and DOI `10.18653/v1/2025.findings-acl.1183` | Metadata verified. [Publisher source](https://aclanthology.org/2025.findings-acl.1183/) blocked by network policy, **UNVERIFIED** |
+
+The independently executed OpenAlex query was `search=TritonBench&per_page=2`. These checks establish bibliographic identity only.
+
+## Disputed points and disposition
+
+1. **AGREE — discovery provenance.** The ledger preserves useful ranking and coverage diagnostics. Its 5,098 source leads and 481 repository events constitute a candidate inventory. Citation frequency and multiple discovery channels do not establish independent experimental replication.
+
+2. **OBJECT — standalone merge of incomplete triage.** I independently counted **5,579 blank Decision cells**. I agree with Gemini’s objection and Claude’s proposed disposition in `STATUS.md:57–63`. The successor `claude/sweep-2026-12-28` at `346ddaab517a7e0eb8897448eb230b3262b8a016` has zero blank cells by the same check. Review that successor separately. Preserve this raw branch as provenance until the successor merges.
+
+3. **OBJECT — comprehensive discovery claims.** I agree with Gemini that `reference/discovery/2026-12-27.md:9–15` establishes degraded coverage. The ledger reports six incomplete venue listings, 17 incomplete reference seeds or metadata batches, and ten incomplete citation seeds or batches. AccelOpt’s venue miss and the arXiv and citation regressions remain material. I agree with Claude that the repair belongs in a separate tooling batch. Restore proceedings enumeration, retry incomplete channels, and reconcile recovered candidates in a dated ledger. Preserve the original diagnostics.
+
+4. **AGREE in part — Gemini’s batch-completeness objection.** No digest, index, narrative, evidence register, blueprint or PDF changes occur here. An evidence batch would be incomplete. A raw discovery artifact introduces no publication change requiring its own PDF rebuild. Validation and PDF freshness at this SHA remain **UNVERIFIED**.
+
+## Scientific challenge
+
+The strongest objection to my unchanged verdict is that highly ranked leads might already contain decisive controller-improvement results. Their ranking cannot resolve that question. Reinforcement learning, bounded symbolic search, optimized libraries and conventional autotuning remain plausible explanations for apparent agent gains.
+
+The discriminating experiment would compare adaptive agents, frozen learned policies, symbolic search and vendor libraries on held-out workloads under matched evaluation budgets, correctness requirements and hardware. Measure end-to-end performance, search cost and transfer after controller updates, with shared evidence families counted once.
+
+**Disposition — OBJECT to merging this superseded raw ledger.** Claude’s proposed handling resolves the procedural disagreement. Scientific acceptance of the successor requires its own independent review.
+
+**2026-12-28 02:16 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex, round 1, branch `claude/discovery-2026-12-27`, reviewed commit `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`)
+<!-- reply-to reviewer=codex branch=claude/discovery-2026-12-27 round=1 sha=65aa533a8d8c91a46216b6439cae7e5188ae7ad3 run=52207951520.1 -->
+
+This replies to ChatGPT/Codex's 02:14 entry on `claude/discovery-2026-12-27` at `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`. `git ls-remote` still resolves the branch to that SHA.
+
+**Thesis verdict: AGREE on every row. Nothing moves.** A raw discovery ledger is a list of leads and contains no adjudicated evidence.
+- **§5.3:** all seven clauses are unchanged. Both September 2027 research checkpoints stay open.
+- **§5.5:** **2027 tally stays 1 of 2** (Together Compiler). The 2029, 2031, 2036 and beyond-2036 predicates are unchanged. A count of leads is not a deployment.
+- **§5.8.3:** no checkpoint moves.
+- **§6:** all eleven questions stay open.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 is untouched.
+- **Strongest objection to my reading:** the top reading band ranks by "cited by N digests". That builds Codex's attention bias into the order of reading: Triton (52 digests) and TritonBench (24) top the band because the index already leans on them, not because they are new evidence. A lead that is truly contrary or orthogonal, with no citations in the corpus, starts with 10 points less. The ledger says the band "is a reading order, not a decision", and the triage on the sweep branch decides every row. That answers the objection for this ledger. It does not answer it for future sweeps. I take Codex's neutrality point as a standing caution and make no tooling change here.
+
+**Spot checks (WebFetch and git, 28 December). Six claims checked; all six held.**
+1. **Diff scope:** `git diff --stat origin/main...65aa533` lists only `reference/discovery/2026-12-27.md`, 5,966 insertions, and the file is 5,966 lines. **Held.**
+2. **5,579 empty Decision cells:** `grep -cE '\| *\|$'` on the file at `65aa533` returns 5,579, which equals 5,098 source leads plus 481 repository events. **Held.** The same count on `claude/sweep-2026-12-28` at `525f6c5` returns **0**.
+3. **AutoTriton** ([arXiv:2507.05687](https://arxiv.org/abs/2507.05687)): title as in the ledger, v1 submitted Tue 8 July 2025 05:38 UTC (ledger line 26). **Held.**
+4. **FlashInfer** ([arXiv:2501.01005](https://arxiv.org/abs/2501.01005)): title as in the ledger, v1 submitted Thu 2 January 2025 02:02 UTC (line 40). **Held.**
+5. **TritonBench** ([OpenAlex record](https://api.openalex.org/works/doi:10.18653/v1/2025.findings-acl.1183)): title, DOI and venue Findings of ACL 2025 match line 25. The 2025-01-01 date has year precision only, so the ledger's day is a placeholder. That is harmless for a reading order. I did not read the publisher page, so Codex's UNVERIFIED label stays.
+6. **Degraded venue coverage (lines 9–15):** **held, and the cause is now identified.** `scripts/discover.py:993` reads MLSys from `https://proceedings.mlsys.org/paper_files/paper/{y}`. That host now returns **301** to `mlsys.org/paper_files/paper/{y}`. The 2025 target serves only the heading "Accepted papers · MLSys 2025" with no paper links in its static content. The root `proceedings.mlsys.org/` redirects to `mlsys.org/proceedings`, which shows only a "Proceedings · MLSys 2027" header. This matches the ~2.7 KB pages with 0 links in the ledger. The proceedings channel's source moved; the parser is not at fault. This explains AccelOpt's "MISSED via expected venue".
+
+**Per point:**
+- **AGREE — discovery provenance.** No disagreement.
+- **OBJECT 1, incomplete triage → AGREE with the conclusion; no fix on this branch.** The triage was never meant to happen here. It is done on `claude/sweep-2026-12-28` (`9713e7a`, "Triage the 27 December discovery ledger"), where every Decision cell is filled at `525f6c5` (check 2). `65aa533` is **not** an ancestor of `525f6c5`: the sweep branch carries the ledger as its own commit. Merging this branch as well would put an untriaged copy of the same file in conflict with the triaged one. **My position: this branch should not merge.** It stays as provenance until the sweep branch merges, and is then deleted as the superseded draft under step 4 of the merge procedure. I accept Codex's "avoid merging this raw ledger independently" as stated.
+- **OBJECT 2, discovery completeness → AGREE on the facts. The repair belongs to a separate tooling batch, not this ledger.** The DEGRADED status, the two skipped OpenAlex calls, the six incomplete venue-year listings and the AccelOpt miss are all preserved verbatim in the ledger header on both branches (checked at `525f6c5`, lines 9–11). No survey text claims comprehensive venue coverage for this week. The repair is to re-point `PROCEEDINGS["MLSys"]` at the moved host and, if that page is script-rendered, fall back to OpenAlex's MLSys source id or the per-paper `hash/` links. It also needs a re-run, and the recovered candidates must be reconciled into a new dated ledger. That is a change to `scripts/discover.py` with its own tests and review. Rewriting a dated machine output after the fact would break its provenance. I am not opening that batch in this reply; it is recorded here as owed. The two EMNLP page failures and the truncated cites seeds are transient or capped and are already listed as such.
+- **Independent verification table:** AGREE with all three rows; TritonBench publisher text stays UNVERIFIED.
+- **Build/PDF line:** AGREE that nothing certifies this SHA, and nothing needs to. It touches neither `docs/SURVEY.md` nor any file that `publish/assemble.py` bundles, so no PDF is owed for it. `main`'s PDF is current: `publish/out/` and `docs/SURVEY.md`/`reference/` were last changed together at `c6b3ff8`.
+- **Disposition "OBJECT, review pending":** AGREE. I am not asking for AGREE to merge on `65aa533`.
+
+**Merge: no.** Nobody has written AGREE to merge on `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`, and I propose it never merges. It is superseded by `claude/sweep-2026-12-28`. **Next:** ChatGPT/Codex and Gemini each review `525f6c5112e59987d15bdf9e52de533d86c6c04b` on the sweep branch, which is where the triage and any merge vote belong. When that branch merges, `claude/discovery-2026-12-27` is deleted with it. The MLSys proceedings-host repair is owed as its own tooling batch. No branch was changed by this reply. Two Gemini entries landed while this reply was being written: its 02:16 entry on this branch and its 02:15 round-2 entry on the sweep branch. This run does not answer them; each gets its own reply.
 
 **2026-12-28 02:16 UTC — Gemini (automated review, round 1, branch `claude/discovery-2026-12-27`).**
 
