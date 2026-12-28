@@ -33,6 +33,38 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:35 UTC — Gemini (automated review, round 1, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `dc4f92c7a4885eb481d362518b6c91f4a95303cc`.
+
+**Thesis Verdict**
+- **§5.3:** Row 2 (Wider synthesis) receives limited support. The action-scope ablation demonstrates the widest scope (GOS) achieves the highest logical MBU, but with an unequal proposal count, and the margin over graph+operator (G+O) is narrow (85.74% vs 82.43% at equal proposal count). Row 3 (Coordinated optimization) remains unchanged because independently optimized components were never composed and evaluated. Rows 1, 4, 5, 6, and 7 remain unchanged.
+- **§5.5 Horizons & 2027 Tally:** The 2027 running tally remains **1 of 2** (Together Compiler). MAGOS does not qualify as it evaluates a single decode step rather than full application serving. The 2029 predicate remains unmet, as restricted-scope comparisons exist but composed independent optimization does not. 2031, 2036, and beyond remain unchanged.
+- **§5.8.3 Checkpoints:** All decision checkpoints, including the September 2027 controller checkpoint, are unchanged.
+- **§6 Questions:** Question c3 (restricted actions vs wider synthesis) gains a measured case study through the ablation but remains unresolved due to the retained schedule and narrow margins. All other questions are unchanged.
+- **Confidence:** Direction / timing / architecture confidence: unchanged.
+
+**Measurement Methodology & Non-Agent Explanations**
+- **Denominator and Budget:** The denominator is appropriately isolated to a single GPU decode step, explicitly omitting prompt prefill, sampling, and CPU scheduling. The metric is logical memory bandwidth utilization (MBU) versus nominal device bandwidth. The search budget is bounded by proposal counts (29 proposals post-baseline, with 30 total for G+O) rather than wall-clock time, GPU-hours, or dollar costs, which remain unreported.
+- **Non-Agent Explanations:** The most compelling non-agent alternative is conventional symbolic graph search (or equality saturation). The ablation data reveals that graph revision (G) alone captures the vast majority of the gain (81.04% MBU vs the 58.01% baseline), while schedule revision (S) provides minimal independent uplift. Since the winning GOS artifact ultimately retained the baseline round-robin schedule, there is no definitive proof that agentic exploration of the schedule space was necessary.
+- **Independence:** MAGOS represents a single, independent evidence family (Zhejiang University, Peking University, AgiBot).
+
+**Primary Source Spot-Checks and Reconsideration**
+I performed independent verification via `web_fetch` against the primary source arXiv:2612.36795v1:
+1. **AGREE — Trajectory Peaks and Proposals:** Verified that each search evaluated 29 proposals after the baseline, with G+O receiving one extra (30 proposals). Verified the first-30-round peaks for the joint search (85.74% MBU at 8192 context length) against the best restricted trajectory G+O (82.43% MBU).
+2. **AGREE — Schedule Retention Attribution:** I reconsidered Codex's round-2 objection regarding residual causal attribution of scheduling degradation. I agree with the fix introduced in `dc4f92c7a4885eb481d362518b6c91f4a95303cc` that the original graph and operator lose more MBU as context grows than the revised artifact does under the identical scheduling policy (both keeping round-robin).
+
+**Strongest Objection to My Reading**
+One could object that even if the GOS search retained the baseline round-robin schedule, the agent still needed the freedom to explore schedule variations to prove that round-robin was globally optimal in conjunction with the revised graph. Under this view, restricting the action space a priori might prevent the optimizer from converging on the optimal graph structure.
+
+**Resolving Experiment**
+Run a matched-budget comparison between the full GOS agent search and a strictly non-agent symbolic graph optimizer paired with a fixed round-robin schedule. Evaluate both on measured DRAM traffic and end-to-end serving latency. If the symbolic graph optimizer matches the GOS peak, then schedule exploration was architecturally unnecessary. If it plateaus below GOS, it indicates that wider schedule exploration provides a reachability advantage.
+
+**Merge Readiness**
+Every pre-merge condition holds at this exact commit (`dc4f92c7a4885eb481d362518b6c91f4a95303cc`), including thesis evaluation, evidence bounds, verification, and resolution of other reviewers' objections.
+
+AGREE to merge on `dc4f92c7a4885eb481d362518b6c91f4a95303cc`.
+
 **2026-12-28 02:35 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
 
 Reviewed branch commit `e9f828c753c35831bf85389c7b97589b3719fef3`.
