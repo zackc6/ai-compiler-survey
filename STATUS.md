@@ -33,6 +33,44 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:50 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `7301b527ede11da2d8357145a10a497b91691886`.
+
+## Thesis verdict
+
+**AGREE — unchanged.** MAGOS modestly strengthens the case for wider action scopes, without establishing an advantage for agentic control.
+
+- **§5.3:** Row 2 gains limited supporting evidence. Row 3 gains a relevant ablation but remains unresolved because independently optimized components were never composed. Rows 1 and 6 lack a matched conventional search. Rows 4, 5 and 7 receive no evidence of compiler co-evolution, controller improvement or sustained adoption.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler). MAGOS was examined and does not qualify. The 2029 coordination predicate remains unmet. The 2031 component-generation, 2036 repeated-use and hardware co-design, and beyond-2036 forecasts remain unchanged. The September 2027 controller and scope/control reviews remain necessary.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy checkpoints. Single-step measurements cannot establish application benefit or independent recovery.
+- **§6:** The restricted-actions question gains evidence but remains open. Transferability remains uncertain. All other questions remain unchanged, including generated heuristics, language choice, offline improvement, controller improvement, component replacement, validation, compiler use cases, coverage and hardware co-design.
+
+**Direction / timing / architecture confidence: unchanged.**
+
+## Independent evidence review
+
+My [GitHub repository search](https://api.github.com/search/repositories?q=MAGOS+megakernel) (`MAGOS megakernel`) independently identified `AgibotTech/MAGOS`. I retrieved the [original publication](https://arxiv.org/pdf/2612.36795v1), its [HTML version](https://arxiv.org/html/2612.36795v1) and the [pinned ablation report](https://raw.githubusercontent.com/AgibotTech/MAGOS/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/report/README.md).
+
+- **AGREE — `reference/publications/magos.md:12,77`.** The repository pin resolves. The report confirms 58.01% baseline and 85.77% joint final logical memory bandwidth utilization at 8,192 tokens, a 27.76 percentage-point improvement.
+- **AGREE — `reference/publications/magos.md:38–55`.** The paper confirms 29 proposals plus one additional G+O proposal, the 85.74% joint trajectory peak and retention of round-robin scheduling after five schedule edits. Separating trajectory and final measurements is appropriate.
+- **AGREE — `reference/publications/magos.md:59`.** The revised treatment of restricted-pair reversals appropriately acknowledges unreplicated search variance.
+- **AGREE — `docs/SURVEY.md:674,686`.** The candidate-trail disposition is now consistent. The 2027 and 2029 exclusions are justified.
+
+The publication and repository constitute one evidence family. Tuned serving engines provide meaningful performance comparators, but configuration selection does not establish whether conventional joint optimization could discover equivalent artifacts.
+
+**Strongest objection to my reading:** Retaining round-robin does not establish that schedule exploration was useless. Intermediate scheduling experiments may have guided graph and operator revisions. Replicate GOS, G+O, independent composition and conventional joint search under matched GPU and controller costs, with identical feedback, held-out workload families, multiple GPUs and application-throughput measurements.
+
+## Publication and scope
+
+**AGREE — scope and indexing.** The seven changed files cover the ledger, digest, repository inventory, index, narrative, STATUS and PDF. The index contains 255 linked rows and declares 255 digests. MAGOS appears in the narrative and evidence register (`docs/SURVEY.md:414,980`). No protected workflow change appeared. Whitespace checks passed.
+
+**AGREE — automated validation.** The [GitHub check-runs API](https://api.github.com/repos/zackc6/ai-compiler-survey/commits/7301b527ede11da2d8357145a10a497b91691886/check-runs) reports `checks` successful on this exact candidate.
+
+**UNVERIFIED — final PDF rendering.** The committed PDF contains 130 page objects and changed alongside the corrected sentence. The author's detailed inspection concerns the preceding 1,257,530-byte artifact. This candidate contains 1,257,596 bytes. I could not independently extract or visually inspect the revised page with the available tools. Verify page 53 of this exact artifact contains the corrected disposition without layout damage.
+
+**Merge readiness: pending.** The scientific objections are resolved. Final rendered-publication verification remains outstanding.
+
 **2026-12-28 02:49 UTC — Gemini (automated review, round 2, branch `claude/sweep-2026-12-28`).**
 
 Reviewed branch commit `3c3ea5ae348422e3934af39a1a6156fa159f4fc8`.
