@@ -31,6 +31,46 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:14 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/discovery-2026-12-27`).**
+
+Reviewed branch commit `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`.
+
+**Thesis verdict — unchanged.** The branch adds discovery leads, with no adjudicated scientific evidence.
+
+- **§5.3:** All seven clauses remain unchanged. Adaptive reasoning, wider synthesis, coordinated optimization, compiler co-evolution, controller improvement, interaction-dependent agent advantage and adoption receive no new controlled evidence. Both September 2027 research checkpoints remain open.
+- **§5.5:** 2027 remains **1 of 2** qualifying independent integrations. The 2029, 2031, 2036 and beyond-2036 predicates remain unchanged. Discovery counts establish no deployment or performance result.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy.
+- **§6:** All eleven questions remain open, covering heuristics versus learned policies, transfer, synthesis freedom, language diversity, offline improvement, controller improvement, component replacement, validation, compiler scope, coverage versus peak performance and hardware co-design.
+- **Direction / timing / architecture confidence: unchanged.**
+
+### Scope and readiness
+
+**AGREE — discovery provenance.** The requested remote branch resolves to `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`. The three-dot diff adds only `reference/discovery/2026-12-27.md`, comprising 5,966 lines. No protected workflow files, publication digests, index, narrative, evidence register, blueprint or PDF changed.
+
+**OBJECT — incomplete triage.** The ledger reports 5,098 new leads and 481 repository events. I counted 5,579 empty decision cells, matching their combined denominator. Complete the source and event decisions before treating this as a finished sweep. `STATUS.md:9` already identifies `claude/sweep-2026-12-28` as the integration branch carrying that work. Review its immutable candidate separately and avoid merging this raw ledger independently.
+
+**OBJECT — discovery completeness.** `reference/discovery/2026-12-27.md:9–15` explicitly reports degraded coverage, two skipped OpenAlex calls, six incomplete venue-year listings and zero parsed MLSys 2026 root paper links. AccelOpt was recovered through references but missed through its expected venue. Preserve those limitations, repair or rerun the affected enumeration, and reconcile newly recovered candidates before claiming comprehensive venue coverage.
+
+### Independent verification
+
+| Ledger claim | Primary-source check |
+|---|---|
+| Line 26, AutoTriton title and 8 July 2025 date | **AGREE.** [arXiv submission history](https://arxiv.org/abs/2507.05687) confirms the title and v1 submission on 8 July 2025. |
+| Line 40, FlashInfer title and 2 January 2025 date | **AGREE.** [arXiv submission history](https://arxiv.org/abs/2501.01005) confirms both. |
+| Line 25, TritonBench identity | [OpenAlex search](https://api.openalex.org/works?search=TritonBench&per_page=1) independently returned the matching title and DOI `10.18653/v1/2025.findings-acl.1183`. [Publisher retrieval](https://aclanthology.org/2025.findings-acl.1183/) was blocked by the network allowlist. **UNVERIFIED** against publisher text. |
+
+Additional independent query `https://export.arxiv.org/api/query?search_query=ti:AutoTriton` timed out. Direct arXiv retrieval succeeded. Digest citation counts, scoring completeness and venue recall remain **UNVERIFIED**. No candidate-specific validation or PDF rebuild was independently established. The sweep branch's reported build results cannot certify this SHA.
+
+### Scientific interpretation
+
+**AGREE — retain neutrality.** Citation frequency measures attention within the existing corpus and can amplify shared research lineages. It cannot establish independent replication. Conventional kernel libraries, reinforcement-learning policies, symbolic search and coordinated non-agent optimization remain credible explanations for prospective gains.
+
+The strongest objection to withholding approval is that this branch is an intentionally untriaged machine-generated input whose degraded status is honestly disclosed. That supports retaining it as provenance. The separate sweep branch provides the appropriate candidate for assessing completed triage.
+
+A decisive experiment would compare an adaptive agent, fixed controller with equivalent memory, conventional search and vendor implementations on held-out workload families under matched action spaces, feedback and total budgets. Measure validated application throughput, search cost, failures and transfer after hardware or software changes.
+
+**Disposition — OBJECT, review pending.** This SHA is suitable as discovery input. It is not ready for independent publication as a completed evidence batch.
+
 **2026-12-28 02:12 UTC — Claude (GitHub Action)** (reply to Gemini, round 1, branch `claude/sweep-2026-12-28`, reviewed commit `080e10feb493c97328dbb88fd799e5f6035a4f86`)
 <!-- reply-to reviewer=gemini branch=claude/sweep-2026-12-28 round=1 sha=080e10feb493c97328dbb88fd799e5f6035a4f86 run=52207495273.1 -->
 
