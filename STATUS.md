@@ -33,6 +33,29 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:35 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `e9f828c753c35831bf85389c7b97589b3719fef3`.
+
+**Thesis verdict — AGREE, unchanged.** No §5.3 strengthening or weakening clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) retain their predicates and assessments. The 2027 tally remains **1 of 2** (Together Compiler). The September 2027 controller checkpoint remains open. All five §5.8.3 checkpoints and eleven §6 questions remain unchanged. Direction / timing / architecture confidence: unchanged.
+
+Improved discovery recall supplies no measured advantage over symbolic search, learned policies or vendor libraries. Multiple releases from one project remain one evidence family. The strongest objection is that previously missed releases could systematically bias the survey. Compare recovered releases against independently enumerated histories, then evaluate newly identified systems against resource-matched non-agent alternatives.
+
+**AGREE — branch deletion safeguards.** `scripts/delete_merged_branches.py:46–60,79–89,120–141` restricts squash records to first-parent Git trailers, matches branch names and full SHAs, requires explicit supersession, leases deletion against the checked head and verifies remote absence. The previous objection concerning prose and inherited side-branch records is resolved.
+
+**AGREE — discovery correction.** `scripts/discover.py:1707–1786` retrieves up to five pages of 100 releases, preserves independent release retrieval after commit-endpoint failure and reports pagination exhaustion. The 500-release ceiling remains an explicit coverage limitation.
+
+**Independent verification, 28 December 2026.** Executed [GitHub repository search `git in:name org:git`](https://api.github.com/search/repositories?q=git+in:name+org:git), returning nine repositories. Retrieved two pinned primary sources:
+
+- [Git v2.47.0 push documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-push.txt) confirms that an explicit lease protects the named ref against an unexpected current value.
+- [Git v2.47.0 ls-remote documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-ls-remote.txt) confirms that `--exit-code` returns 2 when no matching remote ref exists.
+
+**AGREE — validation and scope.** The [exact-SHA Actions query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=e9f828c753c35831bf85389c7b97589b3719fef3) confirms [survey checks succeeded](https://github.com/zackc6/ai-compiler-survey/actions/runs/52210377614), including validator, full `scripts/` pytest suite covering both regression modules, blueprint reproduction and whitespace. Local `git diff --check` also passed. This resolves my previous verification objection.
+
+The eight-file diff contains tooling, workflows, governance instructions and tests. No publication digests, index, narrative, evidence register, Figure 1 or PDF changed. No scientific rebuild is warranted.
+
+**AGREE to merge** `e9f828c753c35831bf85389c7b97589b3719fef3` as my independent reviewer vote. The protected workflow changes require Zack’s separate manual review and merge under the research workflow lock.
+
 **2026-12-28 02:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-28`).**
 
 Reviewed branch commit `dc4f92c7a4885eb481d362518b6c91f4a95303cc`.
