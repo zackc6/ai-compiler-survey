@@ -82,6 +82,27 @@ class IndexedRepoEventTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertIn("release:v0.1.0", rows[0]["id"])
 
+    def test_release_is_found_when_the_commit_request_fails(self):
+        def fake(url):
+            if "/commits?" in url:
+                raise ConnectionError("inaccessible")
+            return [{"tag_name": "v1", "published_at": "2026-11-11T12:00:00Z"}]
+        rows = d.indexed_repo_event_candidates(
+            {"github": {"apache/tvm-tirx"}}, self.start, fetch_json=fake)
+        self.assertEqual([r["id"] for r in rows], ["apache/tvm-tirx@release:v1"])
+        self.assertTrue(any("repoevent failed:" in x for x in d.DIAG))
+
+    def test_every_release_in_the_window_is_kept_and_a_full_page_is_reported(self):
+        def releases(n):
+            return [{"tag_name": f"v{i}", "published_at": "2026-11-11T12:00:00Z"} for i in range(n)]
+        for count, truncated in ((6, False), (d.RELEASES_PER_PAGE, True)):
+            d.DIAG.clear()
+            rows = d.indexed_repo_event_candidates(
+                {"github": {"other/compiler"}}, self.start,
+                fetch_json=lambda url: releases(count) if "/releases?" in url else [])
+            self.assertEqual(len(rows), count)
+            self.assertEqual(any("releases truncated:" in x for x in d.DIAG), truncated)
+
     def test_non_release_objects_not_mislabeled_as_source(self):
         def fake(url):
             if "/releases?" in url:

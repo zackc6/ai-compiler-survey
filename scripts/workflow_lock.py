@@ -7,6 +7,7 @@ EXACT = {
     "AGENTS.md", "docs/RESEARCH_WORKFLOW_LOCK.md", "CODEOWNERS", "docs/CODEOWNERS",
     "scripts/workflow_lock.py", "scripts/test_workflow_lock.py",
     "scripts/test_review_workflows.py",
+    "scripts/delete_merged_branches.py", "scripts/test_delete_merged_branches.py",
 }
 PREFIXES = (".github/", ".cursor/skills/survey/", ".cursor/rules/")
 ZERO = "0" * 40

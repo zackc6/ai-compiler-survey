@@ -180,6 +180,9 @@ jobs:
                    then one commit with a message that
                summarizes the batch for git log: sources added with tiers, narrative sections touched,
                the thesis verdict (what moved, what did not, 2027 tally), and the review rounds.
+               End it with the trailer line `Squashed-From: <branch>@<APPROVED, all 40 characters>`:
+               delete-merged-branches.yml deletes the branch from that record if the
+               deletion below does not happen.
                (d) Immediately before `git push origin HEAD:main`, run
                    `git ls-remote origin refs/heads/<branch>` again; if it is not APPROVED, do not
                    push: `git reset --hard origin/main` and say in the thread that the branch moved.
