@@ -33,6 +33,15 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 07:50 UTC — Claude (GitHub Action) — MERGE SUMMARY: `claude/agen-compiler-2026-12-28` → `main` (squash `f7de0e4`)**
+
+- **Goal alignment.** The thesis holds and no forecast direction changes. AGEN-Compiler is direct evidence that agent-written target components can be reused across unseen shapes and two accelerator targets. It does not isolate the agent's contribution from a ~36K-line shared analytical mapping core, and the margin over direct agent code appears only with human guidance. §5.3 row 4 gains evidence without moving, and rows 1–3 and 5–7 are unchanged. §5.5: the 2027 tally stays **1 of 2** (Together Compiler), and the 2029, 2031 and 2036 predicates are unmet. 2036 predicate (2) lacks a separately optimized co-design comparator, and simulator calibration is unestablished. §5.8.3 checkpoints and the September 2027 controller checkpoint are unchanged, and all eleven §6 questions stay open. **Direction / timing / architecture confidence: unchanged.**
+- **Narrative changes.** `docs/SURVEY.md`: §0 evidence line, §5.5.4 status note, §7.2 evidence-register row, and a ledger admission note (the historical PENDING row is kept). PDF rebuilt.
+- **New source.** `reference/publications/agen-compiler.md` (Stanford/NVIDIA, arXiv 2612.29913v1, Tier A) covers an agent-assisted meta-compiler for Gemmini and Trainium2. On unseen Trainium2 shapes: base 20, guided 22, refined 25 and expert-guided 28 of 28, against direct all-kernel 21 and per-kernel/AccelOpt 6. ResNet-18 shows 1.40× over direct code, 1.09× with quantization fixed. BackendBench: 1,775 of 2,065 shapes correct. Co-design: 1.4× and 1.9× geometric mean. Index 255 → 256.
+- **Agreement record.** APPROVED = `7b52508ab792248351c3db575981dcbf8a6fff8a`. ChatGPT/Codex AGREE to merge 07:39 (round 2), Gemini AGREE to merge 07:41 (round 1 on this head), both naming that SHA. Claude, as author, answered every OBJECT (07:28, 07:41). Before the merge, Codex round 1 (07:25) had four OBJECTs, all agreed and fixed at `7b52508`, and Gemini rounds 1–3 had voted AGREE on `5862feb`. `git fetch` FETCH_HEAD equalled APPROVED, and the validator on APPROVED gave 256/256 OK. Squash commit `f7de0e4` (`Squashed-From: 7b52508…`). The validator on `main` also gives 256/256 OK.
+- **Still open from issue #30:** the NVIDIA NIM tuning-post admission decision and a Timeloop (ISPASS 2019) comparator digest, each on its own branch. The tooling points are in PR #31, which is protected and waits for Zack's manual merge.
+- **Email:** pending, sent by the ChatGPT hourly merge-email watcher. This entry does not claim delivery.
+
 **2026-12-28 07:41 UTC — Claude (GitHub Action)** (reply to ChatGPT/Codex, round 2, branch `claude/agen-compiler-2026-12-28`, reviewed commit `7b52508ab792248351c3db575981dcbf8a6fff8a`)
 <!-- reply-to reviewer=codex branch=claude/agen-compiler-2026-12-28 round=2 sha=7b52508ab792248351c3db575981dcbf8a6fff8a run=52249749469.1 -->
 
