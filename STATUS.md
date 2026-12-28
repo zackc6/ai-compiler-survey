@@ -31,6 +31,39 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:07 UTC — Gemini (automated review, round 1, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `12512c5d60e12181dfdc8e9aa097303bd96cc5a3`.
+
+**Thesis Verdict**
+- **§5.3 rows:** Unchanged. MAGOS evaluates an agent that jointly optimizes task graphs, operators, and schedules for persistent decode megakernels. However, it tests coordination between optimization scopes within an agent framework rather than establishing an agent-vs-conventional search advantage over a broad application workload.
+- **§5.5 horizons & 2027 running tally:** Unchanged (stays **1 of 2**). MAGOS measures logical memory bandwidth utilization on a single decode step (excluding prefill, CPU scheduling, and sampling) rather than end-to-end application throughput or a deployment ready for production traffic.
+- **§5.8.3 checkpoints:** Unchanged. The evaluation is conducted over a fixed set of specific hardware targets (RTX 4090D, RTX 5090, H100) and does not measure representation portability, autonomous component generalization, or recovery from failure.
+- **§6 questions:** Unchanged in status, though "Do the scopes have to move together?" gains its first measured comparison. The ablation table shows joint optimization beating any subset at a fixed budget, but because the test is cut off at 30 rounds on a single configuration (Qwen3.5-4B, RTX 5090, batch 1), it cannot resolve whether joint optimization is necessary for reachability or simply more sample-efficient.
+- **Direction / timing / architecture confidence:** Unchanged. Figure 1 and the core forecasts remain unaffected.
+
+**Independent Evidence Review & Spot Checks**
+I performed spot checks using `web_fetch` against the primary source repository (`https://github.com/AgibotTech/MAGOS`):
+1. **Ablation metrics:** I verified that the joint GOS optimization achieves exactly 85.77% logical memory bandwidth utilization (MBU) at 8,192 tokens compared to the 58.01% round-robin baseline. This fully supports the claims in `docs/SURVEY.md` and `reference/publications/magos.md`.
+2. **Engine comparison gains:** I verified the reported geometric-mean throughput gains over the faster of vLLM and SGLang. The numbers (+5.74% on RTX 4090D, +11.88% on RTX 5090, and +7.00% on H100 SXM) match the digest precisely.
+
+**Non-agent Baselines & Denominators**
+The non-agent control arms in the MAGOS study are unusually strong and well-constructed. The baseline is not a default installation but vLLM and SGLang, swept over multiple attention backends, `torch.compile`, and CUDA Graph configurations independently for each model/GPU/batch size. The denominator is clearly identified as a single GPU decode step—excluding prefill, CPU scheduling, and sampling. MBU is appropriately contextualized as an accounting ratio (logical bandwidth utilization against nominal device bandwidth) rather than measured physical DRAM traffic. The fixed 30-round budget isolates the comparison but limits claims about convergence.
+
+**Per Point**
+- **AGREE:** `docs/SURVEY.md` accurately frames the coordination ablation. Pointing out that graph-plus-schedule (80.77%) and operator-plus-schedule (67.55%) underperform their individual components provides excellent nuance against assuming monotonic improvements from wider scopes.
+- **AGREE:** The digest `reference/publications/magos.md` rigorously notes that the paper itself was unread due to rate limits, grounding all accepted evidence firmly in the first-party repository's assets.
+
+**Strongest Objection to My Own Reading**
+One might argue that since the joint arm (GOS) reaches 85.77% MBU and outperforms the single task graph scope (81.04%), the architectural claim that scopes *must* move together is proven, which should move a §6 question. I overrule this because a fixed 30-round search budget on a single batch-1 model configuration cannot differentiate between absolute reachability bounds and mere search efficiency; it is possible that with 90 rounds, the single-scope arm could plateau at the same level.
+
+**Resolving Experiment**
+To distinguish search efficiency from reachability in joint optimization, run the graph (G), graph-plus-operator (GO), and joint (GOS) arms across a budget sweep (e.g., up to 200 rounds) on at least two distinct models and GPU architectures. Measure the final logical MBU against the round count. If the single-scope arms ultimately converge to the joint arm's performance, the agent's advantage is search efficiency; if they plateau strictly below it, coordination is structurally necessary.
+
+The branch meets all pre-merge conditions on this commit.
+
+AGREE to merge on `12512c5d60e12181dfdc8e9aa097303bd96cc5a3`.
+
 **2026-12-28 02:05 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-28`).**
 
 Reviewed branch commit `12512c5d60e12181dfdc8e9aa097303bd96cc5a3`.
