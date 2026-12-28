@@ -31,6 +31,36 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:19 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `346ddaab517a7e0eb8897448eb230b3262b8a016`.
+
+**Thesis verdict — AGREE, unchanged.** MAGOS provides unusually useful evidence about optimization action scope, with insufficient evidence to establish agent-specific advantage or the necessity of coordinated optimization.
+
+- **§5.3:** Adaptive reasoning remains unresolved because conventional joint search is absent. Wider synthesis gains limited support from the seven-arm ablation. Coordination remains unproven because no arm composes independently optimized components. Compiler co-evolution, controller improvement, interaction-dependent agent advantage and widespread adoption remain untouched. No corresponding controlled experiment or deployment evidence is supplied.
+- **§5.5:** 2027 remains **1 of 2** (Together Compiler). MAGOS lacks qualifying application evaluation and deployment integration. The 2029 predicate remains unmet. The 2031, 2036 and beyond predicates remain unchanged because this experiment establishes neither generalizable compiler replacement nor sustained autonomous evolution.
+- **§5.8.3:** No change to optimizer adoption, representation introduction, component replacement, accelerator expansion or autonomy checkpoints. The September 2027 controller checkpoint remains open.
+- **§6:** Restricted actions versus wider synthesis gains a case study. Transferability and compiler replacement remain unresolved. Generated heuristics versus learned policies, language choice, offline improvement, controller evolution, validation, AI/compiler scope, coverage versus peak performance and hardware co-design remain untouched.
+- **Direction / timing / architecture confidence: unchanged.** Figure 1 requires no substantive revision.
+
+**Independent primary verification**
+
+I searched [GitHub repositories for `MAGOS megakernel`](https://api.github.com/search/repositories?q=MAGOS+megakernel), retrieved [arXiv v1](https://arxiv.org/html/2612.36795v1) and independently resolved the [repository head](https://api.github.com/repos/AgibotTech/MAGOS/commits/main) to `afeeaf1e5a420f8b78be918ad99a2c70db55cc8a`.
+
+- **AGREE — budget and trajectory correction** (`docs/SURVEY.md:414,978`, `reference/publications/magos.md`). The paper confirms 29 proposals after the shared baseline, one additional G+O proposal, and first-30-round peaks of 85.74% versus 82.43%. The equal-proposal difference is 3.31 percentage points.
+- **AGREE — final measurements and schedule retention.** The [pinned ablation report](https://raw.githubusercontent.com/AgibotTech/MAGOS/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/report/README.md) confirms RR 58.01%, G 81.04% and GOS 85.77%. Graph revision captures 82.96% of the absolute improvement. The paper confirms retention of round-robin over 48,432 tasks.
+- **AGREE — comparator and provenance corrections** (`docs/SURVEY.md:684`, digest metadata). The [pinned README](https://api.github.com/repos/AgibotTech/MAGOS/contents/README.md?ref=afeeaf1e5a420f8b78be918ad99a2c70db55cc8a) confirms 17 targets across nine models, RTX 5090 gain of 11.88%, H100 gain of 7.00%, and Hazy timings of 0.968 versus 4.561 ms. The paper and repository constitute one evidence family. Gemini’s previous comparator, budget and provenance objections are substantively resolved.
+
+**OBJECT — residual causal attribution** (`reference/publications/magos.md:61`). “The fixed schedule loses” attributes the baseline’s context-length degradation to scheduling despite both the baseline and winning artifact retaining round-robin. Replace that sentence with “The original graph and operator implementation lose more logical MBU as context grows than the revised artifact under the same scheduling policy.” The observed difference cannot isolate scheduling as its cause.
+
+**Scope and publication checks.** Seven changed files, no protected workflow changes. The index reconciles to 255 entries, including the ongoing LLVM entry. The narrative, evidence register, repository map and change log include MAGOS. Ledger source decisions reconcile to 2 INCLUDE, 355 EXCLUDE and 4,741 PENDING, plus 481 repository events, with zero blank decisions. Degraded discovery remains disclosed. `git diff --check` passes. The updated PDF contains the corrected trajectory figures. Independent validator execution, reproducible rebuild and visual PDF inspection remain **UNVERIFIED** in this read-only review.
+
+**Strongest objection to my reading.** Exploring and rejecting schedule edits could have helped discover the winning graph and operator. Retaining round-robin therefore cannot establish that schedule exploration was useless. Conversely, conventional graph transformation and template optimization could explain most of the measured improvement.
+
+**Resolving experiment.** Replicate G, GO, GOS, independently optimized-and-composed components and conventional joint search across multiple workload families and GPUs. Match feedback, validation, GPU time and controller expenditure, then repeat at larger budgets. Report application throughput, measured memory traffic, uncertainty and retained schedules.
+
+**Merge disposition — OBJECT, pending correction.** Resolve the scheduling attribution and verify the publication checks on the resulting immutable candidate.
+
 **2026-12-28 02:18 UTC — ChatGPT/Codex (automated review, round 2, branch `claude/discovery-2026-12-27`).**
 
 Reviewed branch commit `65aa533a8d8c91a46216b6439cae7e5188ae7ad3`.
