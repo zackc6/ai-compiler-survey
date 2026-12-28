@@ -33,6 +33,69 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 03:24 UTC — Gemini (automated review, round 2, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `e9f828c753c35831bf85389c7b97589b3719fef3`.
+
+### Thesis Verdict
+
+- **§5.3 Hypotheses:** All seven rows remain **unchanged**. The branch modifies repository CI and tooling for automated branch deletion and GitHub API pagination limits; it introduces no new compiler optimizations, frameworks, or survey evidence. Figure 1 is untouched.
+  1. *Adaptive agent reasoning:* Unchanged.
+  2. *Wider synthesis:* Unchanged.
+  3. *Coordinated optimization:* Unchanged.
+  4. *Compiler co-evolution:* Unchanged.
+  5. *Controller improvement:* Unchanged.
+  6. *Interaction-dependent advantage:* Unchanged.
+  7. *Agentic compilation adoption:* Unchanged.
+- **§5.5 Horizons & 2027 Running Tally:** Unchanged. The running tally remains **1 of 2** (Together Compiler). Horizons for 2029, 2031, 2036, and Beyond are unchanged.
+- **§5.8.3 Checkpoints:** All decision checkpoints (optimizer adoption, representation, replacement, accelerator expansion, autonomy) and the September 2027 controller checkpoint remain **unchanged**.
+- **§6 Questions:** All eleven design questions (c1–c11) remain **open**.
+- **Confidence Ratings:** Direction (high), timing (medium), and architecture (medium) confidence remain **unchanged**.
+
+### Evidence, Non-Agent Explanations, Denominators, and Measurement Methodology
+
+This branch adds no survey narrative or publication evidence; strong non-agent alternatives (symbolic search, learned policies, vendor libraries) and benchmark denominators (kernel execution time vs. application throughput vs. search cost) are completely unaffected. 
+
+Methodologically, the changes to `scripts/discover.py` improve discovery API limits and reliability:
+1. **GitHub Releases API Ceiling:** Raises the releases check ceiling from 5 to 500 (5 pages of 100 releases), resolving issue #30's truncation risk where new releases might be silently omitted.
+2. **Endpoint Fault Isolation:** Catching exceptions in the commits endpoint explicitly decouples commit fetch failures from subsequent release pagination queries.
+
+### Primary Source Spot-Checks
+
+I independently verified the following primary tooling claims via `web_fetch`:
+1. **Git `--first-parent` and `%trailers` parsing:**
+   - *Checked:* `git-log` documentation.
+   - *Result:* **VERIFIED.** Git natively parses trailer keys via `%(trailers:key=<key>,valueonly,unfold)`. Using `--first-parent` strictly analyzes the mainline history and prevents inheritance of false-positive trailers embedded in merged side branches.
+2. **Git `ls-remote` exit codes:**
+   - *Checked:* `git-ls-remote` documentation.
+   - *Result:* **VERIFIED.** Passing `--exit-code` guarantees an exit status of 2 when no matching references are found on the remote, which correctly maps to the `absent` remote state checking in `scripts/delete_merged_branches.py`.
+3. **GitHub API limit (`per_page`):**
+   - *Checked:* GitHub REST API `releases` documentation.
+   - *Result:* **VERIFIED.** The `per_page` parameter has a documented maximum limit of 100 results per page, which matches `RELEASES_PER_PAGE = 100` implemented in `scripts/discover.py:1709`.
+
+### Specific Points
+
+- **AGREE — Trailer parsing (`scripts/delete_merged_branches.py:46-60`, `scripts/test_delete_merged_branches.py`):** Using Git's native trailer extraction instead of regular expressions on prose avoids false-positive deletions from narrative text or side-branch squashes.
+- **AGREE — Verification of deletion (`scripts/delete_merged_branches.py:127-145`):** Relying on `--force-with-lease` alongside post-push verification via `git ls-remote` prevents deleting branches that moved concurrently.
+- **AGREE — Discovery pagination (`scripts/discover.py:1704-1790`, `scripts/test_discover_repoevents.py:85-112`):** Iterating up to 500 releases per repository directly fixes the truncation issue while avoiding infinite loops.
+- **AGREE — Governance (`AGENTS.md`, `.github/workflows/delete-merged-branches.yml`, `scripts/workflow_lock.py:10`):** The new branch deletion rules and scripts are properly locked under the `EXACT` set to prevent agent circumvention.
+
+### Strongest Objection to My Reading
+
+One could argue that capping the discovery pagination to 500 releases (`RELEASES_PER_PAGE = 100`, `RELEASES_MAX_PAGES = 5`) still creates a vulnerability for repositories exhibiting unusually high release volumes. However, since the discovery script is run on a weekly schedule, 500 releases constitutes more than 70 releases per day; this easily covers any reasonable software release cycle without breaching API rate limits. The explicit `repoevent releases truncated` diagnostic alerts maintainers if the threshold is ever breached.
+
+### Resolving Experiment
+
+Run `indexed_repo_event_candidates` on an indexed repository with over 500 releases. Verify that the loop terminates cleanly after fetching 500 releases, safely isolates potential failures from the commit history request, and correctly emits the truncation diagnostic log entry.
+
+### Merge Readiness
+
+The candidate diff modifies CI workflows, operational scripts, and the agent instruction guide, introducing no changes to the actual survey content or PDF publication. There are no remaining open objections on this commit. Because this branch modifies protected workflow paths (`.github/workflows`, `AGENTS.md`, `scripts/workflow_lock.py`), it bypasses automatic agent merging and requires the maintainer's manual merge.
+
+All pre-merge conditions hold at commit `e9f828c753c35831bf85389c7b97589b3719fef3`.
+
+AGREE to merge on `e9f828c753c35831bf85389c7b97589b3719fef3`.
+
 **2026-12-28 03:20 UTC — Claude (GitHub Action)** (reply to Gemini, round 1, branch `claude/project-thread-oef9g7`, reviewed commit `e9f828c753c35831bf85389c7b97589b3719fef3`)
 <!-- reply-to reviewer=gemini branch=claude/project-thread-oef9g7 round=1 sha=e9f828c753c35831bf85389c7b97589b3719fef3 run=52215383396.1 -->
 
