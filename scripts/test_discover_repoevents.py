@@ -92,16 +92,24 @@ class IndexedRepoEventTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in rows], ["apache/tvm-tirx@release:v1"])
         self.assertTrue(any("repoevent failed:" in x for x in d.DIAG))
 
-    def test_every_release_in_the_window_is_kept_and_a_full_page_is_reported(self):
-        def releases(n):
-            return [{"tag_name": f"v{i}", "published_at": "2026-11-11T12:00:00Z"} for i in range(n)]
-        for count, truncated in ((6, False), (d.RELEASES_PER_PAGE, True)):
-            d.DIAG.clear()
-            rows = d.indexed_repo_event_candidates(
-                {"github": {"other/compiler"}}, self.start,
-                fetch_json=lambda url: releases(count) if "/releases?" in url else [])
-            self.assertEqual(len(rows), count)
-            self.assertEqual(any("releases truncated:" in x for x in d.DIAG), truncated)
+    def test_releases_are_paged_until_exhausted_whatever_their_dates(self):
+        # Releases are not ordered by publication date: page one mixes dates, page two holds a hit.
+        pages = {1: [{"tag_name": f"v{i}", "published_at": "2026-11-11" if i < 6 else "2025-01-01"}
+                     for i in range(d.RELEASES_PER_PAGE)],
+                 2: [{"tag_name": "late", "published_at": "2026-11-12"}]}
+        rows = d.indexed_repo_event_candidates(
+            {"github": {"other/compiler"}}, self.start,
+            fetch_json=lambda url: pages[int(url.rsplit("=", 1)[1])] if "/releases?" in url else [])
+        self.assertEqual(len(rows), 7)
+        self.assertIn("other/compiler@release:late", [r["id"] for r in rows])
+        self.assertFalse(any("releases truncated:" in x for x in d.DIAG))
+
+    def test_release_page_cap_is_reported(self):
+        full = [{"tag_name": f"v{i}", "published_at": "2025-01-01"} for i in range(d.RELEASES_PER_PAGE)]
+        d.indexed_repo_event_candidates(
+            {"github": {"other/compiler"}}, self.start,
+            fetch_json=lambda url: full if "/releases?" in url else [])
+        self.assertTrue(any("releases truncated:" in x for x in d.DIAG))
 
     def test_non_release_objects_not_mislabeled_as_source(self):
         def fake(url):

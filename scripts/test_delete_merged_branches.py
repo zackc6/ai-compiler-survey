@@ -123,11 +123,30 @@ class DeleteMergedBranches(unittest.TestCase):
                 f"status: rejected\n\nSquashed from claude/batch at {head[:7]} was not agreed",
                 f"status: x\n\nSquashed-From: claude/batch@{head[:12]}",
                 f"status: x\n\nSquashed-From: claude/batch@{head}\n\nThe trailer above is quoted, not ours.",
+                f"status: x\n\nExample follows\nSupersedes: claude/batch@{head}",
+                f"Squashed-From: claude/batch@{head}",
                 f"status: x\n\nSquashed-From: claude/other@{head}"):
             self.squash(message)
         out = self.run_script()
         self.assertIn("advisory only", out)
         self.assertIn("claude/batch", self.remaining())
+
+    def test_trailer_inherited_through_a_merged_side_branch_is_not_a_record(self):
+        head = self.branch("claude/batch", "a")
+        git(self.repo, "checkout", "-q", "-b", "side")
+        git(self.repo, "commit", "-q", "--allow-empty", "-m", f"x\n\nSquashed-From: claude/batch@{head}")
+        git(self.repo, "checkout", "-q", "main")
+        git(self.repo, "merge", "-q", "--no-ff", "-m", "merge side", "side")
+        git(self.repo, "push", "-q", "origin", "main")
+        self.run_script()
+        self.assertIn("claude/batch", self.remaining())
+
+    def test_trailer_beside_other_trailers_is_a_record(self):
+        head = self.branch("claude/batch", "a")
+        self.squash(f"survey: x\n\nbody\n\nSquashed-From: claude/batch@{head}\n"
+                    "Co-Authored-By: Claude <noreply@anthropic.com>\nClaude-Session: https://x")
+        self.run_script()
+        self.assertEqual(self.remaining(), {"main"})
 
     def test_refused_deletion_is_reported_and_fails(self):
         head = self.branch("claude/batch", "a")
@@ -174,24 +193,7 @@ class DeleteMergedBranches(unittest.TestCase):
         self.assertIsNone(dmb.reason_merged("claude/pr", head, "main", [], merged))
 
 
-class SquashRecords(unittest.TestCase):
-    def test_terminal_full_sha_trailers(self):
-        sha = "a" * 40
-        self.assertEqual(dmb.squash_records(f"survey: x\n\nbody\n\nSquashed-From: claude/x@{sha}\n"
-                                            f"Co-Authored-By: Claude\0"),
-                         [("Squashed-From", "claude/x", sha)])
-        self.assertEqual(dmb.squash_records(f"s\n\nSupersedes: claude/d@{sha}"),
-                         [("Supersedes", "claude/d", sha)])
-
-    def test_prose_short_shas_and_non_terminal_lines_are_not_records(self):
-        sha = "a" * 40
-        for text in (f"Squashed-From: claude/x@{sha}",  # subject line only
-                     f"s\n\nSquashed-From: claude/x@{sha[:7]}",
-                     f"s\n\nSquashed-From: claude/x@{sha}\n\nlater paragraph",
-                     "(squash of claude/rattle-verification-2026-12-23 @ a27ca91)",
-                     "status: reply on claude/x (reviewed a27ca91; merge waits)"):
-            self.assertEqual(dmb.squash_records(text), [], text)
-
+class AdvisoryRecords(unittest.TestCase):
     def test_prose_is_advisory(self):
         self.assertEqual(dmb.advisory_records("Squashed from claude/sweep-2026-12-21 at 38bf451 after"),
                          [("claude/sweep-2026-12-21", "38bf451")])

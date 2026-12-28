@@ -31,8 +31,8 @@ import sys
 
 BRANCH = r"(?:claude|chatgpt)/[A-Za-z0-9._/-]+"
 AGENT_BRANCH = re.compile(BRANCH)
-TRAILER = re.compile(
-    rf"^(?P<kind>Squashed-From|Supersedes):[ \t]*(?P<branch>{BRANCH})@(?P<sha>[0-9a-f]{{40}})[ \t]*$")
+TRAILERS = ("Squashed-From", "Supersedes")
+RECORD = re.compile(rf"({BRANCH})@([0-9a-f]{{40}})")
 # Older prose forms, reported only: "squash of claude/x @ <sha>", "Squashed from claude/x at <sha>".
 PROSE = re.compile(
     rf"\bsquash(?:ed)?[ -](?:of|from):?\s+`?(?P<branch>{BRANCH})`?"
@@ -43,19 +43,19 @@ def git(*args, check=True):
     return subprocess.run(["git", *args], check=check, text=True, capture_output=True)
 
 
-def trailer_block(message):
-    """Lines of the message's final paragraph (git's trailer block); [] for a one-paragraph message."""
-    paragraphs = [p for p in re.split(r"\n[ \t]*\n", message.strip()) if p.strip()]
-    return paragraphs[-1].splitlines() if len(paragraphs) > 1 else []
+def squash_records(tip):
+    """(kind, branch, sha) for each trailer on main's own commits.
 
-
-def squash_records(messages):
-    """(kind, branch, sha) for each trailer ending one of the NUL-separated commit messages."""
+    Git's trailer parser decides what a trailer is, so a trailer-shaped line in a prose paragraph
+    is not one. Only first-parent commits count: a message brought in through a merged side branch
+    records nothing about main (ChatGPT/Codex, 28 December 2026)."""
     found = []
-    for message in messages.split("\0"):
-        for line in trailer_block(message):
-            if m := TRAILER.match(line.strip()):
-                found.append((m["kind"], m["branch"], m["sha"]))
+    for kind in TRAILERS:
+        values = git("log", "--first-parent",
+                     f"--format=%(trailers:key={kind},valueonly,unfold)", tip).stdout
+        for value in values.splitlines():
+            if m := RECORD.fullmatch(value.strip()):
+                found.append((kind, m[1], m[2]))
     return found
 
 
@@ -152,9 +152,8 @@ def main(argv):
     tip = resolve("refs/remotes/origin/main")
     if tip is None:
         raise RuntimeError("origin/main is not available")
-    messages = git("log", "--format=%B%x00", tip).stdout
-    records = squash_records(messages)
-    advisory = advisory_records(messages)
+    records = squash_records(tip)
+    advisory = advisory_records(git("log", "--format=%B%x00", tip).stdout)
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     merged_heads = merged_pull_heads(repo, branches) if repo else set()
     failed = False
