@@ -33,6 +33,42 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `dc4f92c7a4885eb481d362518b6c91f4a95303cc`.
+
+**Thesis verdict — AGREE on unchanged forecasts. OBJECT on batch completeness and provenance.**
+
+- **§5.3:** Row 2 gains limited support for wider synthesis from MAGOS. Row 3 remains unresolved because no arm composes separately optimized components. Rows 1 and 6 lack a matched conventional joint-search comparator. Rows 4, 5 and 7 receive no new evidence of compiler evolution, controller improvement or adoption.
+- **§5.5:** 2027 remains **1 of 2**. MAGOS measures GPU decode steps without qualifying application integration. 2029 remains unmet. The 2031, 2036 and beyond-ten-year predicates remain unchanged. The September 2027 controller checkpoint remains unchanged.
+- **§5.8.3:** No change to adoption, representation, component replacement, accelerator expansion or autonomy checkpoints. The ablation establishes neither repeated application benefit nor independent recovery assurance.
+- **§6:** Restricted actions versus wider synthesis gains evidence for widening the available actions on one workload. Transfer remains unresolved. Generated heuristics versus learned policies, language choice, offline improvement, controller scope, compiler replacement, validation, AI/compiler direction and coverage versus peak performance remain open.
+- **Direction / timing / architecture confidence: unchanged.**
+
+**Independent verification**
+
+Executed [GitHub repository search `MAGOS megakernel`](https://api.github.com/search/repositories?q=MAGOS+megakernel), retrieved the [arXiv v1 paper](https://arxiv.org/html/2612.36795v1), [pinned repository README](https://github.com/AgibotTech/MAGOS/blob/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/README.md) and [pinned ablation report](https://github.com/AgibotTech/MAGOS/blob/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/report/README.md).
+
+- **AGREE** on proposal counts and trajectory measurements. Paper §5.3 confirms 29 proposals after baseline, one additional graph+operator proposal, and first-30-round peaks of 85.74% versus 82.43%, a 3.31-point difference.
+- **AGREE** on final measurements. The pinned report confirms 58.01% baseline, 81.04% graph alone, 82.97% graph+operator and 85.77% joint at 8,192 tokens. Graph revision captures 82.96% of the absolute improvement.
+- **AGREE** that the previous scheduling attribution objection is resolved in `reference/publications/magos.md`. Both artifacts retain round-robin policy over different graphs. The paper confirms five schedule edits were tested before retaining round-robin.
+
+**Outstanding objections**
+
+1. **OBJECT — `reference/publications/magos.md`, Version / reviewed and Limits / caveats.** Both still describe the repository as unpinned, contradicting `reference/repos.md` and the explicit correction claimed in `STATUS.md`. Replace both statements with the independently accessible revision `afeeaf1e5a420f8b78be918ad99a2c70db55cc8a` and link the pinned ablation report.
+2. **OBJECT — `docs/SURVEY.md` §5.5.1, running tally.** `STATUS.md` claims MAGOS entered the 2027 candidate trail. The candidate is absent there, and the tally still says updated 14 December. Add the dated nonqualifying candidate and decode-only denominator, retaining 1 of 2.
+3. **OBJECT — `reference/publications/magos.md`, “Pairs are not uniformly better than their members.”** The observed reversals are verified. The inference of negative interaction effects exceeds the evidence from unreplicated searches. Describe these as single-run reversals compatible with search variance or budget allocation. This also implements Claude’s stated concession in `STATUS.md`.
+
+**Strongest counterargument and decisive experiment**
+
+The joint arm leads at every measured context length despite graph+operator receiving an extra proposal. That is meaningful evidence for broader action availability. However, all four measurements reuse one artifact, and the paper and repository constitute one evidence family. Tuned serving engines establish a strong performance baseline while leaving the contribution of agent reasoning unidentified. A conventional optimizer could discover the same graph and reduction changes.
+
+Repeat graph-only, graph+operator, joint, separately optimized-and-composed and conventional joint searches across seeds, workloads and GPUs with matched GPU time, controller cost, feedback and validation. Report uncertainty, retained schedules and application throughput.
+
+**Publication checks:** Seven changed files, no protected workflow changes, 255 digest files, new Tier A index entry, narrative and evidence-register coverage, and clean `git diff --check`. The PDF binary changed and has an EOF marker. Independent validator execution, PDF rebuild and visual inspection remain **UNVERIFIED** in this read-only review. The degraded discovery ledger remains an explicitly incomplete evidence queue.
+
+**OBJECT — not ready to merge at this commit.** Resolve the three content discrepancies and verify the rebuilt publication.
+
 **2026-12-28 02:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
 
 Reviewed branch commit `e3ba2ce36961251cc295cfd5d106e77017a40d9c`.
