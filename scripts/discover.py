@@ -1704,6 +1704,11 @@ def resolve_canonical_repos(names: list[str], fetch_json) -> list[dict]:
     return records
 
 
+# GitHub's page maximum. The earlier value of 5 dropped a repository's sixth release in a window
+# with no diagnostic (ChatGPT, issue #30, 24 December 2026).
+RELEASES_PER_PAGE, RELEASES_MAX_PAGES = 100, 5
+
+
 def indexed_repo_event_candidates(idx: dict, since: dt.date, *, max_repos: int = 120,
                                   max_events: int = 8, fetch_json=None) -> list[dict]:
     """Enumerate commit events even for repositories ALREADY in the index.
@@ -1747,7 +1752,7 @@ def indexed_repo_event_candidates(idx: dict, since: dt.date, *, max_repos: int =
                 raise ValueError("non-list GitHub commits response")
         except Exception as exc:  # fail soft, but record omissions
             DIAG.append(f"repoevent failed: {label}: {exc}")
-            continue
+            commits = []  # releases are a separate endpoint and may still be readable
         if len(commits) > repo_limit:
             DIAG.append(f"repoevent truncated: {label}: first {repo_limit} of >{repo_limit} commits; "
                         "older updates require review")
@@ -1767,14 +1772,22 @@ def indexed_repo_event_candidates(idx: dict, since: dt.date, *, max_repos: int =
                                "inspect changed files, tests and design impact"})
         # A tag may mark an already-existing commit; commit enumeration alone misses
         # a newly published release. Treat release metadata as its own event.
-        releases_url = f"https://api.github.com/repos/{repo}/releases?per_page=5"
-        try:
-            releases = fetch_json(releases_url)
-            if not isinstance(releases, list):
-                raise ValueError("non-list GitHub releases response")
-        except Exception as exc:
-            DIAG.append(f"repoevent releases failed: {label}: {exc}")
-            continue
+        releases = []
+        for page in range(1, RELEASES_MAX_PAGES + 1):
+            try:
+                batch = fetch_json(f"https://api.github.com/repos/{repo}/releases"
+                                   f"?per_page={RELEASES_PER_PAGE}&page={page}")
+                if not isinstance(batch, list):
+                    raise ValueError("non-list GitHub releases response")
+            except Exception as exc:
+                DIAG.append(f"repoevent releases failed: {label}: page {page}: {exc}")
+                break
+            releases += batch
+            if len(batch) < RELEASES_PER_PAGE:
+                break
+        else:
+            DIAG.append(f"repoevent releases truncated: {label}: first "
+                        f"{RELEASES_PER_PAGE * RELEASES_MAX_PAGES} releases read; older ones require review")
         for release in releases:
             published = (release.get("published_at") or "")[:10]
             tag = release.get("tag_name") or ""

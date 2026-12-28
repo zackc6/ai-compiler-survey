@@ -1,0 +1,50 @@
+name: Delete merged agent branches
+
+# Maintainer's request, 28 December 2026: a branch is deleted automatically once it is merged.
+# GitHub's own setting only covers pull requests; survey batches are mostly squashed onto main by
+# claude-reply.yml without one. scripts/delete_merged_branches.py decides what counts as merged and
+# always runs from main. GITHUB_TOKEN pushes do not trigger `push`, hence `workflow_run`.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+  workflow_run:
+    workflows: ["Wake Claude when ChatGPT writes in the review thread"]
+    types: [completed]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be deleted"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: delete-merged-branches
+  cancel-in-progress: false
+
+jobs:
+  delete:
+    if: github.event_name != 'pull_request' || github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Delete branches whose current head is merged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          set -o pipefail
+          python3 scripts/delete_merged_branches.py $DRY_RUN | tee -a "$GITHUB_STEP_SUMMARY"

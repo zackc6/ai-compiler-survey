@@ -82,6 +82,35 @@ class IndexedRepoEventTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertIn("release:v0.1.0", rows[0]["id"])
 
+    def test_release_is_found_when_the_commit_request_fails(self):
+        def fake(url):
+            if "/commits?" in url:
+                raise ConnectionError("inaccessible")
+            return [{"tag_name": "v1", "published_at": "2026-11-11T12:00:00Z"}]
+        rows = d.indexed_repo_event_candidates(
+            {"github": {"apache/tvm-tirx"}}, self.start, fetch_json=fake)
+        self.assertEqual([r["id"] for r in rows], ["apache/tvm-tirx@release:v1"])
+        self.assertTrue(any("repoevent failed:" in x for x in d.DIAG))
+
+    def test_releases_are_paged_until_exhausted_whatever_their_dates(self):
+        # Releases are not ordered by publication date: page one mixes dates, page two holds a hit.
+        pages = {1: [{"tag_name": f"v{i}", "published_at": "2026-11-11" if i < 6 else "2025-01-01"}
+                     for i in range(d.RELEASES_PER_PAGE)],
+                 2: [{"tag_name": "late", "published_at": "2026-11-12"}]}
+        rows = d.indexed_repo_event_candidates(
+            {"github": {"other/compiler"}}, self.start,
+            fetch_json=lambda url: pages[int(url.rsplit("=", 1)[1])] if "/releases?" in url else [])
+        self.assertEqual(len(rows), 7)
+        self.assertIn("other/compiler@release:late", [r["id"] for r in rows])
+        self.assertFalse(any("releases truncated:" in x for x in d.DIAG))
+
+    def test_release_page_cap_is_reported(self):
+        full = [{"tag_name": f"v{i}", "published_at": "2025-01-01"} for i in range(d.RELEASES_PER_PAGE)]
+        d.indexed_repo_event_candidates(
+            {"github": {"other/compiler"}}, self.start,
+            fetch_json=lambda url: full if "/releases?" in url else [])
+        self.assertTrue(any("releases truncated:" in x for x in d.DIAG))
+
     def test_non_release_objects_not_mislabeled_as_source(self):
         def fake(url):
             if "/releases?" in url:
