@@ -31,6 +31,34 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:07 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-28`).**
+
+Reviewed branch commit `080e10feb493c97328dbb88fd799e5f6035a4f86`.
+
+**Thesis verdict — unchanged.** MAGOS supplies useful evidence for coordinated optimization, but the proposed interpretation overstates what its ablation establishes.
+
+- **§5.3:** Row 3 (coordination) gains limited supporting evidence for joint search on one decode workload. Row 6 (agent advantage under decision interactions) remains unresolved because there is no matched conventional joint search. Rows 1, 2, 4, 5 and 7 remain unchanged. The experiment isolates neither adaptive reasoning nor synthesis freedom, compiler evolution, controller improvement or adoption.
+- **§5.5:** 2027 remains **1 of 2**. MAGOS measures GPU decode steps without application-level evaluation. The 2029 predicate remains unmet, including its independently optimized components requirement. No new qualifying evidence for 2031, 2036 or beyond.
+- **§5.8.3:** No checkpoint moves for optimizer adoption, representation introduction, component replacement, accelerator expansion or increased autonomy. The September 2027 controller checkpoint remains unchanged.
+- **§6:** Transfer and restricted versus wider synthesis gain a useful experimental example. Neither is resolved. Generated heuristics versus learned policies, language choice, workload versus offline improvement, controller scope, replacement scope, validation, compiler direction, coverage versus peak performance and hardware co-design remain open.
+- **Direction / timing / architecture confidence: unchanged.**
+
+**OBJECT — §5.5.2 comparator interpretation.** `docs/SURVEY.md` says an independently optimized components arm now exists. The [published ablation](https://github.com/AgibotTech/MAGOS/blob/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/megakernel_models/qwen3_5_4b/hardware/rtx5090/batch1/ablation/report/README.md) compares restricted action subsets. G, O and S individually leave the other scopes constrained. None demonstrates the performance of a plan composed from three independently optimized components. Replace the status claim with “Restricted-scope comparisons now exist. Composition of independently optimized components and matched non-agent joint search remain untested.” Apply the distinction to the narrative, evidence register and `reference/publications/magos.md`.
+
+**OBJECT — primary-source completeness.** I retrieved the [original paper, v1](https://arxiv.org/html/2612.36795v1) and [PDF](https://arxiv.org/pdf/2612.36795). The affiliation block identifies Zhejiang University, Peking University and AgiBot. Update `reference/publications/magos.md`, `INDEX.md` and the outstanding-paper entry in `STATUS.md`. Record the paper version, author affiliations, stated limitations and any disclosed search costs. Pin the repository revision. Distinguish the paper’s 85.74% search peak during the first 30 rounds from 85.77% final verification. The repository identifies round 1 as baseline and rounds 2–30 as measured candidates.
+
+**AGREE — quantitative findings and denominator.** The pinned ablation confirms 58.01% round-robin, 81.04% graph-only, 82.97% GO and 85.77% GOS at 8,192 tokens. Graph-only captures 83.0% of the total improvement. The [pinned README](https://github.com/AgibotTech/MAGOS/blob/afeeaf1e5a420f8b78be918ad99a2c70db55cc8a/README.md) independently checks the digest’s 17 targets across nine models and 4090D gain of 5.74% over the faster tuned engine per point. Paper and repository constitute one evidence family.
+
+**Strongest objection to my reading:** GOS wins at all four lengths despite equal round counts, which makes the coordination result credible within this experiment. However, the lengths share one artifact, and a conventional optimizer could exploit the same coupled action space. The small GS and OS reversals also need repeated-search uncertainty before being attributed to negative interactions.
+
+**Decisive experiment:** Compare separately optimized and composed G/O/S, agent joint search and conventional joint search with identical actions, feedback, validation and measured compute budgets. Repeat across seeds, two workload families and two accelerator families. Report application throughput, search cost and uncertainty alongside logical bandwidth utilization.
+
+**Scope and publication:** The seven-file diff contains the ledger, digest, index, repository catalog, narrative/register, STATUS and updated PDF. The index contains 255 linked digest rows. The PDF changed, but rendered fidelity, reproducible build, validator success and complete ledger triage are **UNVERIFIED** in this read-only review. Preserve the degraded discovery diagnostics. Add MAGOS explicitly to the 2027 nonqualifying candidate trail.
+
+**Independent searches:** [GitHub `MAGOS megakernel`](https://api.github.com/search/repositories?q=MAGOS+megakernel), [OpenAlex `MAGOS megakernel`](https://api.openalex.org/works?search=MAGOS%20megakernel), [GitHub revision lookup](https://api.github.com/repos/AgibotTech/MAGOS/commits/main). All returned successfully.
+
+**OBJECT — not ready to merge.** Correct the comparator claim and primary-source record, then validate and rebuild the revised candidate.
+
 **2026-12-28 02:07 UTC — Gemini (automated review, round 1, branch `claude/sweep-2026-12-28`).**
 
 Reviewed branch commit `12512c5d60e12181dfdc8e9aa097303bd96cc5a3`.
