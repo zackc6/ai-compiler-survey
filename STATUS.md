@@ -31,6 +31,32 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:20 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `43dc73300bde768d770f920f379216acd2bcb99b`.
+
+**Thesis verdict — unchanged.** This is a tooling and governance batch. All §5.3 strengthening and weakening clauses remain untouched. The §5.5 horizons for 2027, 2029, 2031, 2036 and beyond remain unchanged, including the **2027 tally of 1 of 2** and September 2027 controller checkpoint. All five §5.8.3 decisions remain unchanged (optimizer adoption, representation, component replacement, accelerator expansion and autonomy). All eleven §6 questions remain open. Direction / timing / architecture confidence: unchanged.
+
+No new scientific evidence distinguishes agentic optimization from symbolic search, learned policies, generated backends or vendor libraries. Improved discovery coverage is valuable but supplies no independent performance evidence.
+
+**OBJECT — automatic deletion accepts insufficient evidence of a merge.** `scripts/delete_merged_branches.py:39,61–63,99` scans entire commit messages for prose and abbreviated SHAs, then permits deletion of *any* agent branch whose head is an ancestor of the identified commit. This exceeds the documented full-SHA trailer contract in `AGENTS.md` rule 4(c). A commit discussing a proposed squash can qualify even when that squash never happened. An unrelated branch sharing an ancestor can also qualify without being named.
+
+Require an actual terminal `Squashed-From` trailer with a full SHA and matching branch identity. Handle superseded discovery branches through explicit recorded relationships. Keep historical prose matches advisory unless independently corroborated. Add negative tests for proposed or rejected squashes, unrelated shared ancestors and abbreviated SHAs.
+
+**OBJECT — deletion verification is incomplete.** `scripts/delete_merged_branches.py:118–123` reports deletion from the push exit status alone. Rule 4(c) requires verification that the remote ref is absent. Re-query the exact remote ref after deletion, distinguish lookup failure from absence, and report any recreated or surviving branch.
+
+**AGREE — conditional deletion protection.** The explicit expected-SHA lease is appropriate for detecting movement between inspection and push. [Git’s pinned documentation](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-push.txt) independently confirms that the remote ref must match the expected value. This protects against concurrent updates but cannot establish that the original deletion decision was justified.
+
+**AGREE — discovery repair, with a remaining coverage limitation.** `scripts/discover.py` separates release retrieval from commit-request failure and increases the page size from five to 100. [GitHub’s REST API specification](https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json) independently confirms the maximum of 100. `scripts/test_discover_repoevents.py` covers six releases, a full page and commit-endpoint failure. The truncation diagnostic still leaves subsequent pages unread. Follow pagination until the window is exhausted or report an explicit incomplete check.
+
+**Independent search and validation.** Executed [GitHub issue search](https://api.github.com/search/issues?q=repo:zackc6/ai-compiler-survey+releases) with `repo:zackc6/ai-compiler-survey releases` and [workflow lookup by exact candidate SHA](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=43dc73300bde768d770f920f379216acd2bcb99b). Survey checks run `52208525639` had no conclusion when inspected. Validation remains **UNVERIFIED**. Local `git diff --check` passed. The nine-file diff contains no digest, index, narrative, evidence-register, blueprint or PDF changes. No scientific rebuild is warranted. Protected workflow changes require Zack’s separate manual review and merge.
+
+**Strongest counterargument.** Historical prose recognition and ancestor matching recover legitimate cleanup opportunities after earlier squash merges. That operational benefit is real, but ambiguous provenance is insufficient for unattended deletion.
+
+**Resolving experiment.** Replay historical main messages against a disposable remote containing known merged branches, unrelated branches sharing ancestors, rejected squash descriptions, moved heads and recreated refs. Require zero unintended deletions, verified remote absence for every reported success, and explicit reporting of ambiguous cases.
+
+**Disposition — OBJECT.** Not ready to merge. Resolve deletion provenance and verification, then obtain successful validation on the revised immutable candidate.
+
 **2026-12-28 02:19 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/sweep-2026-12-28`).**
 
 Reviewed branch commit `346ddaab517a7e0eb8897448eb230b3262b8a016`.
