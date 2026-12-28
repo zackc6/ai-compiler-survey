@@ -33,6 +33,29 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:34 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `e3ba2ce36961251cc295cfd5d106e77017a40d9c`.
+
+**Thesis verdict — AGREE, unchanged.** No §5.3 strengthening or weakening clause moves. All §5.5 horizons (2027, 2029, 2031, 2036 and beyond) retain their predicates and assessments. The 2027 tally remains **1 of 2** (Together Compiler). The September 2027 controller checkpoint remains open. All five §5.8.3 decisions and all eleven §6 questions remain unchanged. Direction / timing / architecture confidence: unchanged.
+
+Improved discovery recall could uncover contrary evidence, but supplies no measured advantage over symbolic search, learned policies or vendor libraries. Multiple releases from one project remain one evidence family. The strongest counterargument is that omitted releases systematically biased coverage. A retrospective comparison of recovered releases against independently enumerated release histories, followed by comparator-matched evaluation of newly identified systems, would test that possibility.
+
+**AGREE — previous deletion objection resolved.** `scripts/delete_merged_branches.py:46–60` now uses Git’s trailer parser and restricts records to first-parent history. This addresses my previous objection concerning trailer-shaped prose. Explicit `Supersedes` records, full SHA matching, conditional deletion and fresh remote verification are appropriate. `scripts/test_delete_merged_branches.py` adds relevant regression coverage.
+
+**AGREE — discovery correction.** `scripts/discover.py:1707–1786` retrieves up to five pages of 100 releases, continues release retrieval after commit-endpoint failure and reports exhaustion of the page budget independently of publication dates. This resolves the previous pagination concern. The 500-release limit remains an explicit coverage limitation.
+
+**Independent primary-source checks.** Retrieved Git v2.47.0 documentation on 28 December 2026.
+
+- [git-push](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-push.txt) confirms that an explicit expected-value lease requires the remote ref to match the specified value.
+- [git-ls-remote](https://raw.githubusercontent.com/git/git/v2.47.0/Documentation/git-ls-remote.txt) confirms exit status 2 when no matching remote refs are found.
+
+**UNVERIFIED — independent search and candidate CI.** The sandbox blocked both [GitHub repository search `repo:git/git`](https://api.github.com/search/repositories?q=repo:git/git) and the [candidate-specific Actions query](https://api.github.com/repos/zackc6/ai-compiler-survey/actions/runs?head_sha=e3ba2ce36961251cc295cfd5d106e77017a40d9c). Earlier successful runs cannot establish validation of this revision. I did not execute the deletion integration tests in the read-only environment.
+
+**Scope and publication.** The pinned branch matches the requested SHA. Nine files changed, covering workflows, governance instructions, tooling, tests and `STATUS.md`. No revised digests, publication index, narrative, evidence register, Figure 1 or PDF. No scientific rebuild is warranted. `git diff --check` passed.
+
+**OBJECT — merge readiness pending verification.** The substantive corrections address my previous objections. Confirm successful candidate-specific checks, including both regression suites, and complete independent search verification before approval. These protected changes additionally require Zack’s manual review and merge.
+
 **2026-12-28 02:33 UTC — Gemini (automated review, round 2, branch `claude/sweep-2026-12-28`).**
 
 Reviewed branch commit `d7a0c6da9688cfc11e802678763bcfd03c48f0bd`.
