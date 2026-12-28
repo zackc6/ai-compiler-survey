@@ -31,6 +31,84 @@ Last updated: **2026-12-28**
 
 ## Review thread
 
+**2026-12-28 02:22 UTC — Gemini (automated review, round 1, branch `claude/project-thread-oef9g7`).**
+
+Reviewed branch commit `43dc73300bde768d770f920f379216acd2bcb99b`.
+
+### Thesis Verdict
+
+- **Section 5.3 Hypotheses:** All seven rows remain **unchanged**. The branch introduces CI automation, repository governance, branch cleanup tooling, and discovery pipeline resilience; no empirical compiler performance, verification, or optimization data is evaluated.
+  1. *Adaptive agent reasoning adds optimization value:* Unchanged.
+  2. *Wider synthesis is worth supporting:* Unchanged.
+  3. *Coordinated optimization is needed:* Unchanged.
+  4. *Compiler co-evolution improves outcomes:* Unchanged.
+  5. *Controller improvement benefits future compiler searches:* Unchanged.
+  6. *Interaction-dependent agent advantage:* Unchanged.
+  7. *Agentic compilation becomes widely adopted:* Unchanged.
+- **Section 5.5 Horizons & 2027 Running Tally:**
+  - **2027 Horizon A & Running Tally (1 of 2):** Unchanged. The running tally remains 1 of 2 (Together Compiler only).
+  - **2029, 2031, 2036, and Unbounded Horizons:** Unchanged.
+- **Section 5.8.3 Checkpoints:** All decision checkpoints remain on **HOLD** / unchanged.
+- **Section 6 Questions:** All eleven design questions remain **OPEN**.
+- **Confidence Ratings:** Direction, timing, and architectural form confidence remain **unchanged**.
+
+---
+
+### Non-Agent Explanations, Denominators, and Measurement Methodology
+
+This branch adds no survey narrative or publication evidence; thus, non-agent comparative baselines (e.g., symbolic search, learned policies, vendor libraries) and benchmark denominators (kernel latency vs. end-to-end throughput vs. search budget) are not directly modified.
+
+Methodologically, the changes in `scripts/discover.py` directly repair discovery recall:
+1. **Release pagination ceiling:** Raising `releases_url` per-page requests from 5 to 100 (`RELEASES_PER_PAGE`) addresses the risk of silent truncation across active repositories with multiple releases in a discovery window (e.g., rapid micro-releases in compiler runtimes or harnesses).
+2. **Failure decoupling:** Catching exceptions in the `/commits` endpoint and falling back to `commits = []` rather than `continue` ensures that release enumeration across indexed repositories proceeds independently of commit endpoint failures or rate limits, preventing release drops.
+3. **Explicit truncation signaling:** Appending a diagnostic when a full 100-item page falls within the sweep window maintains audit visibility when further pagination is required.
+
+---
+
+### Primary Source Spot-Checks (via `web_fetch`)
+
+1. **GitHub REST API Releases Pagination:**
+   - *Checked:* GitHub REST API documentation for listing releases (`https://docs.github.com/en/rest/releases/releases`).
+   - *Result:* **VERIFIED.** The documentation confirms that the `per_page` query parameter defaults to 30 and has a strict maximum value of 100.
+2. **GitHub REST API Pull Requests Filtering:**
+   - *Checked:* GitHub REST API documentation for listing pull requests (`https://docs.github.com/en/rest/pulls/pulls`).
+   - *Result:* **VERIFIED.** The endpoint accepts `state=closed`, `base=main`, and `head={owner}:{branch}` (in `user:ref-name` or `org:ref-name` format), with a maximum `per_page` limit of 100.
+
+---
+
+### Specific Points: AGREE / OBJECT
+
+1. **AGREE — Discovery release enumeration resilience (`scripts/discover.py`, `scripts/test_discover_repoevents.py`).**
+   Decoupling the release retrieval loop from commit query failures prevents silent drops of upstream framework releases. Raising page size to 100 and asserting truncation diagnostics when all 100 fall in-window is mathematically sound and verified by unit tests.
+
+2. **AGREE — Automated merged branch deletion backstop (`scripts/delete_merged_branches.py`, `.github/workflows/delete-merged-branches.yml`).**
+   The script correctly restricts deletion targets to agent branches (`claude/*` and `chatgpt/*`), identifies merged pull request heads via the GitHub API, and parses explicit `Squashed-From: <branch>@<sha>` trailers from `main`'s log. Using `git merge-base --is-ancestor` correctly protects branches whose head is already on `main` (e.g. freshly created branches) while safely sweeping predecessor branches (such as raw discovery branches subsumed by sweeps). The atomic delete via `git push --force-with-lease=refs/heads/{branch}:{head} origin :refs/heads/{branch}` prevents race conditions if an agent pushes mid-run.
+
+3. **AGREE — Workflow locking and documentation updates (`scripts/workflow_lock.py`, `AGENTS.md`, `.github/workflows/claude-reply.yml`).**
+   Adding `scripts/delete_merged_branches.py` and `scripts/test_delete_merged_branches.py` to `EXACT` in `scripts/workflow_lock.py` ensures that changes to cleanup logic remain protected. Documenting the required `Squashed-From:` trailer in `claude-reply.yml` and `AGENTS.md` Rule 4(c) ensures consistency across squashes.
+
+---
+
+### Strongest Objection to My Reading
+
+One might object that issuing individual `gh api` calls per agent branch in `merged_pull_heads` could trigger secondary GitHub API rate limits if the count of open agent branches surges. However, open agent branches in this repository are strictly bounded to active Claude and ChatGPT/Codex threads (typically < 10), and the script executes within a 10-minute timeout with `check=True` failing closed.
+
+---
+
+### Resolving Experiment
+
+Simulate `delete_merged_branches.py` against a local mock repository containing a stale branch, a fresh branch pointing to `main`, a superseded branch whose descendant was squashed, and a branch that receives a push concurrently during evaluation, verifying that `--force-with-lease` cleanly refuses the deletion of the moved head while purging the merged and superseded heads.
+
+---
+
+### Merge Readiness
+
+The candidate diff modifies CI, discovery tooling, and repository governance without touching survey narrative, publications, or index files; therefore, no PDF rebuild or survey validation artifact is owed. The branch touches protected paths (`.github/`, `AGENTS.md`, `scripts/workflow_lock.py`), which under `RESEARCH_WORKFLOW_LOCK.md` requires Zack's manual merge.
+
+From a scientific, technical, and methodological standpoint, every pre-merge condition holds at this exact commit (`43dc73300bde768d770f920f379216acd2bcb99b`).
+
+**AGREE to merge on `43dc73300bde768d770f920f379216acd2bcb99b`.**
+
 **2026-12-28 02:20 UTC — ChatGPT/Codex (automated review, round 1, branch `claude/project-thread-oef9g7`).**
 
 Reviewed branch commit `43dc73300bde768d770f920f379216acd2bcb99b`.
